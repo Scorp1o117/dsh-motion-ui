@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DELIVERY_CONTRACT, NATIVE_CONTRACT, TOOL_DIRECTORY} from '../lib/prompt-contract.js';
 import {resolveSettledFence, resolveSourceFence} from '../lib/delivery.js';
+import {extractUiFences} from '../lib/fences.js';
 
 test('delivery contract states the only two legal dsh-ui fence bodies and when to omit the fence', () => {
   const contract = [DELIVERY_CONTRACT, NATIVE_CONTRACT, TOOL_DIRECTORY].join('\n');
@@ -20,6 +21,15 @@ test('placeholder and plan text can never become a settled source candidate', ()
   assert.match(result.diagnostics[0].message, /Invalid JSON/);
   const plan = {language: 'motion-ui', raw: '先调用 render_ui，然后放入 documentId', complete: true};
   assert.equal(resolveSettledFence(plan).valid, false);
+});
+
+test('real unclosed fences stay out of the settled renderer, while closed fences still resolve', () => {
+  const [open] = extractUiFences('```dsh-ui\n{"version":1,"title":"截断"');
+  assert.equal(open.complete, false);
+  assert.equal(resolveSettledFence(open), null);
+  const [closed] = extractUiFences('```motion-ui\n' + JSON.stringify({version: 1, title: '闭合', fallback: '闭合', nodes: [{id: 'n', type: 'text', text: '闭合'}]}) + '\n```');
+  assert.equal(closed.complete, true);
+  assert.equal(resolveSettledFence(closed).valid, true);
 });
 
 test('unclosed dsh-ui and motion-ui fences are skipped instead of parsed, while closed ones are unchanged', () => {

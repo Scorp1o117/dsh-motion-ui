@@ -13,7 +13,7 @@
 
 | 命令 | 结果 |
 | --- | --- |
-| `npm test` | 通过，163 项单元/集成测试，0 失败 |
+| `npm test` | 通过，164 项单元/集成测试，0 失败 |
 | `npm run build` | 通过，重建 `client.js`、`lib/build-info.js`、`lib/chart-runtime-bundle.js` |
 | `npm run check` | 通过（`index.js` 与 `client.js` 语法） |
 | `node tests/verify-charts.mjs`（`DSH_PLAYWRIGHT=playwright-core`） | 通过：20 项全部真实挂载；十字浮标、实时波形暂停、排名竞赛、环形图例、热力矩阵、showcase、Glass 控件、样式顺序、深色同步、reduced motion |

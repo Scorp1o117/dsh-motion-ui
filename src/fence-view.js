@@ -5,7 +5,7 @@ import {parsePartialGenuiSpec} from '../lib/visual-guard.js';
 import {validateDocument} from '../lib/protocol.js';
 import {UiView,UiBoundary} from './view.js';
 import {rememberUi} from './presentation-store.js';
-import {resolveSourceFence} from '../lib/delivery.js';
+import {resolveSettledFence} from '../lib/delivery.js';
 const h=React.createElement,roots=new WeakMap();
 function FenceContent({document,sessionId,source,settled,sendPrompt}){
  const[record,setRecord]=useState(),[error,setError]=useState('');
@@ -16,7 +16,7 @@ function candidates(state){
  const steps=new Map();for(const b of state.blocks){if(!steps.has(b.step))steps.set(b.step,[]);steps.get(b.step).push(b)}
  const all=[];for(const[step,blocks]of steps){const text=blocks.sort((a,b)=>a.index-b.index).map(b=>b.text).join('\n');for(const[fence,index]of extractUiFences(text).map((f,i)=>[f,i])){
   // UUID markers belong to PresentationView, never to the source renderer.
-  let spec;try{if(state.settled){const result=resolveSourceFence(fence.raw,{svg:fence.language==='svg'});if(result.marker)continue;all.push({key:`${state.turn}:${step}:${index}`,raw:fence.raw,document:result.document,error:result.valid?undefined:result.diagnostics.map(d=>d.message).join('; ')});continue}spec=fence.language==='svg'?fence.complete?{items:[{type:'svg',title:'SVG',code:fence.raw}]}:null:parsePartialGenuiSpec(fence.raw);if(!spec)continue;const document=validateDocument(spec);all.push({key:`${state.turn}:${step}:${index}`,raw:fence.raw,document})}catch{/* invalid prefixes remain source until final diagnostics */}
+  let spec;try{if(state.settled){const result=resolveSettledFence(fence);if(result===null||result.marker)continue;all.push({key:`${state.turn}:${step}:${index}`,raw:fence.raw,document:result.document,error:result.valid?undefined:result.diagnostics.map(d=>d.message).join('; ')});continue}spec=fence.language==='svg'?fence.complete?{items:[{type:'svg',title:'SVG',code:fence.raw}]}:null:parsePartialGenuiSpec(fence.raw);if(!spec)continue;const document=validateDocument(spec);all.push({key:`${state.turn}:${step}:${index}`,raw:fence.raw,document})}catch{/* invalid prefixes remain source until final diagnostics */}
  }}return all;
 }
 function dispose(e){if(e.disposed)return;e.disposed=true;clearTimeout(e.timer);e.observer.disconnect();for(const v of e.views.values()){if(v.block)v.block.style.display=v.display;v.host.remove();queueMicrotask(()=>v.root.unmount())}e.views.clear();e.entries.delete(e.key)}

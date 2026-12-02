@@ -21,7 +21,11 @@
     "LICENSE",
     "DESIGN.zh-CN.md",
     "RELEASE-PLAN.zh-CN.md",
-    "VERIFICATION.md"
+    "VERIFICATION.md",
+    "docs/CHART-MOTION.md",
+    "docs/CHART-MOTION.zh-CN.md",
+    "docs/LIQUID-GLASS.md",
+    "docs/LIQUID-GLASS.zh-CN.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

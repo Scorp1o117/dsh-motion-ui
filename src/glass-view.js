@@ -71,7 +71,7 @@ export function GlassPanel({node, state, specs, update, disabled, preview, onAct
   const controlDisabled = disabled || preview;
   return h('section', {'data-ui-node': node.id, 'data-dgui-glass': true, 'data-theme': theme, className: 'dgui-glass'},
     h('div', {'data-glisse-backdrop': true, 'aria-hidden': true, className: 'dgui-glass-backdrop'}),
-    h(Glass, {className: 'dgui-glass-surface', variant: node.variant === 'clear' ? 'clear' : 'regular', tint: node.tint, 'aria-label': node.title ?? 'Liquid Glass 控件'},
+    h(Glass, {className: 'dgui-glass-surface', role: 'group', variant: node.variant === 'clear' ? 'clear' : 'regular', tint: node.tint, 'aria-label': node.title ?? 'Liquid Glass 控件'},
       node.title && h('h4', {className: 'dgui-glass-title'}, node.title),
       node.text && h('p', {className: 'dgui-glass-copy'}, node.text),
       inline.length > 0 && h('div', {className: 'dgui-glass-controls'},

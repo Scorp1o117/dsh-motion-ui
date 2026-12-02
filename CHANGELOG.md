@@ -1,4 +1,52 @@
-# DSH Motion UI
+## 未发布 — 设置页改版
+
+### 设置页
+
+- 参考 Soul MD 0.14.0 的设置页层级：大标题、按用户任务分组的设置行、右侧“设置分类”双层双色图标目录、吸底保存区与窄屏原生分类选择器。
+- 保留 `designMode` / `visualStyle` / `showDetails` / `autoRepair` 四个设置键与默认值；`defaultPreset` / `displayMode` 继续作为兼容字段保留，不做迁移。
+- 修改改为本地草稿 + 显式保存；冲突与失败保留草稿；新增撤销修改和两步恢复默认；保存后焦点留在状态行。
+- 820px 以下隐藏右栏改用原生选择器，430px 以下控件整行；支持 reduced motion、`prefers-contrast`、forced-colors 与宿主深色。
+- 新增 `src/settings-model.js`、`src/settings-icons.js`、`src/settings-styles.js` 和 `tests/settings.test.mjs`；更新设置页与 freeform 验证。
+
+### 验证
+
+- `npm test` 169 项通过；`npm run build`、`npm run check` 通过。
+- `tests/verify-style-settings.mjs`、`tests/verify-freeform.mjs`、`tests/verify-motion.mjs` 通过。
+- 隔离 DSH Web 0.2.2-rc.5 实测 1440×900 亮/暗、390×844、分类切换、保存、重载回读与恢复默认；证据见 `evidence/settings-redesign/`。
+
+## 0.8.13 — 2026-12-02
+
+### dsh-ui 围栏交付加固（Issue #7）
+
+- `DELIVERY_CONTRACT` 明确：`dsh-ui` / `motion-ui` 围栏正文只能是工具返回的 bare `documentId` 或完整合法 JSON document；禁止占位符、计划、说明文字和半截 JSON；本轮没有成功 render 时完全不输出围栏。
+- 客户端 settled 分支对未闭合的 `dsh-ui` / `motion-ui` / svg 围栏统一跳过解析，与 svg 分支行为一致，不再产生不可操作的 `Invalid JSON` 红条。
+- 新增 `resolveSettledFence` 纯函数与回归测试，覆盖占位符、说明文字、未闭合围栏和完整合法围栏。
+
+### 统一未知参数策略（Issue #8）
+
+- 五个 render 工具共用 `assertArguments`：全部拒绝未知/错位参数，并为 `fallback`、`nodes`、`blocks`、`document`、`items`、`values` 等易混键给出归属提示。
+- `NATIVE_CONTRACT` 补充“参数键不跨工具复用”和 `fallback` 的三处归属；`render_text` 的 `fallback` 错误直接指向 `render_ui.document` 与 `render_canvas` 顶层。
+- 回归测试覆盖 `render_text` / `render_ui` / `render_canvas` / `render_scene` / `render_mechanism` 的拒绝提示、真正未知键以及合法调用不受影响。
+
+### Liquid Glass（Glisse 1.0.2，MIT）
+
+- 构建期把 Glisse 打入 `client.js`，不引入 CDN 或运行时远程依赖；保留 MIT LICENSE 与 NOTICE。
+- 新增可选原生 `glass` 节点：Glass 表面与 Button / Switch / Slider / SegmentedControl / TabBar / Toolbar / Dialog 组合，绑定已声明 state/actions，不替换现有组件与主题。
+- 保留 Glisse `--lg-*` 变量、`data-glisse-backdrop`、reduced-motion / transparency 行为；wrapper 同步 DSH 深色主题并提供真实 aria 标签。
+- 新增 `ui_catalog` topic `glass`、`examples/glass-controls.json`、校验与浏览器回归。
+
+### 20 种图表/数据动效
+
+- 新增 `render_chart` 与 20 个稳定 preset：KPI 滚动计数、机械翻牌、迷你趋势、仪表指针、占比条、交错柱、目标线、排名竞赛、同比叠影、堆叠柱、折线描绘、焦点曲线、十字浮标、瀑布、实时波形、环形扇区、热力矩阵、散点回归、转化漏斗、能力雷达。
+- 每项都有按 preset 校验的数据、示例默认值、静态回退表、真实交互、reduced-motion 终态与完整清理；`preset:"showcase"` 可一次验收全部 20 项。
+- 新增本地 chart runtime（隔离 iframe，无 CDN）、`ui_catalog` topic `charts`、`examples/chart-showcase.json`、单元测试与真实浏览器 smoke。
+- 主人反馈以 `speed:0.5` 作为舒适调参与验收节奏；默认仍为 `1`，未强制改变运行时默认速度。
+
+### 验证
+
+- `npm test`、`npm run build`、`npm run check` 通过。
+- 新增 `tests/verify-charts.mjs` 真实渲染检查 20 项动效、十字浮标、实时波形暂停、排名竞赛、热力矩阵、showcase、Glass 控件与 reduced motion。
+- 既有 motion / visual / release 验证按环境执行；记录见 `VERIFICATION.md`。
 
 ## 0.8.9 — 2026-10-31
 

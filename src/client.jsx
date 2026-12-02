@@ -14,6 +14,7 @@ import {setRuntimeActivation} from './runtime-diagnostics.js';
 import {VISUAL_CSS} from './visual-styles.js';
 import {mediaHistoryDefinition} from './media-history.js';
 import {MediaNodeView,MediaToolView,MEDIA_PLAYER_CSS,disposeMediaSurfaces} from './media-player.js';
+import {GLASS_CSS} from './glass-styles.js';
 export const inject = ['slots', 'sessions', 'conversation', 'uiConversation', 'configForms'];
 export function apply(ctx) {
   setRuntimeActivation({active:true,channel:'会话事件渲染 / 正文围栏定位'});
@@ -33,7 +34,7 @@ export function apply(ctx) {
     name: 'conversation.chat.turnTail', id: 'dsh-generative-ui',
     inject: sessionId => ({ presentationScope:scope,sendPrompt: prompt => ctx.sessions.scope(sessionId).get("conversation").send(prompt) })
   }, TurnUiView));
-  ctx.effect(() => { const style = document.createElement('style'); style.dataset.plugin = 'dsh-generative-ui'; style.textContent = CSS+VISUAL_CSS+MEDIA_PLAYER_CSS; document.head.append(style); return () => style.remove(); });
+  ctx.effect(() => { const style = document.createElement('style'); style.dataset.plugin = 'dsh-generative-ui'; style.textContent = CSS+VISUAL_CSS+MEDIA_PLAYER_CSS+GLASS_CSS; document.head.append(style); return () => style.remove(); });
   for(const name of ['render_video','process_video'])ctx.slots.inject('tool.call.toolview',()=>ctx.slots.register({name:'tool.call.toolview',key:name},MediaToolView));
   for(const name of ['render_ui','render_canvas','render_text','render_mechanism','render_scene'])ctx.slots.inject('tool.call.toolview', () => ctx.slots.register({
     name: 'tool.call.toolview', key: name,

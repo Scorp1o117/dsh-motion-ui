@@ -7,7 +7,7 @@ const h=React.createElement;
 export function MotionLibrary(){
  const[open,setOpen]=useState(false),[months,setMonths]=useState(1),[seats,setSeats]=useState(2),[checks,setChecks]=useState([false,false,false]),style=useNativeStyle();
  const total=29*months*seats,done=checks.filter(Boolean).length;
- return h('section',{'aria-label':'动态交互案例'},h('h4',null,'动态交互案例'),h('p',null,'可直接操作的本地演示。示例价格不是报价，勾选不代表已执行检查；操作不会调用模型或改动设置。'),h('button',{className:'dgui-secondary',type:'button','aria-expanded':open,onClick:()=>setOpen(!open)},open?'收起交互演示':'体验交互演示'),open&&h('section',{className:'dgui-root','data-preset':'brief','data-visual-style':style,'data-motion-demo':true},
+ return h('section',{className:'dgui-embedded-section','aria-label':'动态交互案例'},h('h3',null,'动态交互案例'),h('p',null,'可直接操作的本地演示。示例价格不是报价，勾选不代表已执行检查；操作不会调用模型或改动设置。'),h('button',{className:'dgui-secondary',type:'button','aria-expanded':open,onClick:()=>setOpen(!open)},open?'收起交互演示':'体验交互演示'),open&&h('section',{className:'dgui-root','data-preset':'brief','data-visual-style':style,'data-motion-demo':true},
  h('h4',null,'方案切换与预算联动'),h(SegmentedControl,{id:'demo-period',label:'示例购买月数',options:[1,3,12],value:months,onChange:setMonths}),
  h('div',{className:'dgui-control'},h('label',{htmlFor:'demo-seats'},'示例使用人数'),h('input',{id:'demo-seats',type:'range',min:1,max:8,value:seats,style:{'--du-range':((seats-1)/7*100)+'%'},onChange:e=>setSeats(Number(e.target.value))}),h('output',{htmlFor:'demo-seats'},seats)),
  h('div',{className:'dgui-metric'},h('span',{className:'dgui-metric-label'},'示例单价 29 元/人/月'),h(MetricValue,{value:total,expressive:true},total,' ',h('small',null,'元'))),

@@ -13,6 +13,8 @@ Turn [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) respons
 | Learning and input | Local quizzes, forms, function plots and structural diagrams |
 | Freeform expression | Model-authored HTML/SVG, animations, basic 3D and interactive canvases |
 | Mechanical illustrations | Adjustable assembly, gear and crank-linkage demonstrations |
+| Data motion | 20 reusable KPI / bar / line / distribution presets with real interaction and reduced motion |
+| Liquid Glass | Optional glass surface and Button/Switch/Slider/SegmentedControl/TabBar/Toolbar/Dialog control layer |
 | Video production | Motion timelines, storyboard previews, MP4 export, editing, and optional voice and captions |
 
 Interfaces appear in the response and the **Smart UI** sidebar. Compatible parameters and some view state can be saved, and the model can later edit an existing interface. Controls respond locally; parameters are sent to the Agent only when a follow-up is explicitly submitted.
@@ -61,10 +63,17 @@ In plugin settings, choose **Guided** or **Free** mode. Guided mode supplies des
 | `render_ui` | Validated native components, charts, quizzes and forms |
 | `render_canvas` | Freeform HTML / SVG canvases and animation |
 | `render_mechanism` | Assembly, gear and crank-linkage illustrations |
-| `ui_catalog` | Retrieve protocol, fields and examples on demand |
+| `render_chart` | 20 chart/data-motion presets, or a showcase rendering all 20 for acceptance |
+| `ui_catalog` | Retrieve protocol, fields and examples on demand (including `glass` and `charts`) |
 | `inspect_ui` / `update_ui` / `patch_ui` | Inspect and continue editing an existing interface |
 
 Completed content can appear progressively during generation. Full interaction starts after a successful result and state restoration. Some PTC / composite tool paths may show the text fallback instead. Removing the plugin does not automatically delete locally saved interface state.
+
+## Chart motion and Liquid Glass
+
+`render_chart` provides 20 stable chart and data-motion ids: KPI count-up, split-flap, sparkline KPI, arc gauge, segmented ratio, staggered bars, threshold bars, bar race, YoY ghost, stacked bars, path draw, spotlight lines, crosshair, waterfall, live pulse, donut, activity heatmap, scatter regression, conversion funnel and capability radar. Every preset has validated data, a static fallback, real hover / tooltip / crosshair / ranking interaction, and a complete final state under `prefers-reduced-motion`. `speed:0.5` is the recommended comfortable tuning and acceptance rhythm; the runtime default remains `1`. See the [chart motion documentation](docs/CHART-MOTION.md) for the full catalogue, fields and acceptance steps, and [examples/chart-showcase.json](examples/chart-showcase.json) for the unified demo.
+
+The native `glass` node exposes Glisse (MIT) as an optional component layer: `Glass`, `Button`, `Switch`, `Slider`, `SegmentedControl`, `TabBar`, `Toolbar` and `Dialog` share declared state/actions. Existing themes, components and documents are unchanged. Glisse is bundled at build time with no CDN; its `--lg-*` theme variables and reduced-motion/transparency behavior are preserved. See the [Liquid Glass documentation](docs/LIQUID-GLASS.md) and [examples/glass-controls.json](examples/glass-controls.json).
 
 ## Video production
 
@@ -82,5 +91,5 @@ Optional voice synthesis uses MiniMax, requires separate authentication and may 
 ## More information
 
 - [Changelog](CHANGELOG.md) · [Verification](VERIFICATION.md) · [Historical detailed documentation](https://github.com/Scorp1o117/dsh-motion-ui/blob/52ad63919cd1b40b26f80a65102ca1459b4a7ec4/README.md) (protocol and examples; older installation and compatibility notes may be outdated)
-- The extended component core reuses [dsh-genui](https://github.com/omdsh-dev/dsh-genui); mechanical illustrations reference Anatomy; the motion skill comes from OpenDesign. See [dsh-genui NOTICE](lib/third-party/dsh-genui-NOTICE.md), [Anatomy NOTICE](lib/third-party/anatomy-NOTICE.md) and [motion-design NOTICE](skills/motion-design/NOTICE.md) for versions, attribution and licenses.
+- The extended component core reuses [dsh-genui](https://github.com/omdsh-dev/dsh-genui); mechanical illustrations reference Anatomy; the motion skill comes from OpenDesign; the optional Liquid Glass control layer uses [Glisse](https://github.com/0kzh/glisse) 1.0.2 (MIT). See [dsh-genui NOTICE](lib/third-party/dsh-genui-NOTICE.md), [Anatomy NOTICE](lib/third-party/anatomy-NOTICE.md), [motion-design NOTICE](skills/motion-design/NOTICE.md) and the [Glisse NOTICE](lib/third-party/glisse-NOTICE.md) for versions, attribution and licenses.
 - [npm](https://www.npmjs.com/package/dsh-motion-ui) · [Issues](https://github.com/Scorp1o117/dsh-motion-ui/issues) · [MIT License](LICENSE)

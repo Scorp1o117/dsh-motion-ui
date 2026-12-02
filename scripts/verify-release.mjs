@@ -19,6 +19,7 @@ steps.push(['unframed-reading-shell-cascade',['tests/verify-reading-shell.mjs']]
 steps.push(['guided-native-style-coverage', ['tests/verify-native-style.mjs']]);
 steps.push(['motion-controls-and-real-state', ['tests/verify-motion.mjs']]);
 steps.push(['mechanism-structure-and-kinematics',['tests/verify-mechanism.mjs']]);
+steps.push(['chart-motion-and-liquid-glass',['tests/verify-charts.mjs']]);
 steps.push(['shadow-card-content-fit-and-audits',['tests/verify-card-layout.mjs']]);
 steps.push(['timeline-control-legibility-and-height',['tests/verify-timeline-controls.mjs']]);
 steps.push(['copyable-text-and-code', ['tests/verify-copy.mjs']]);

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "wide layout shows a five-category rail with aria-current and no empty save action",
+    "all six visual styles and six read-only layout previews remain reachable without writes",
+    "draft edits wait for one explicit save; save applies both keys and moves focus to the status line",
+    "saved mode and style survive reload with no dirty footer",
+    "display details switch saves and restores after reload",
+    "refused writes keep the draft and report a conflict; retry saves the same draft",
+    "failed writes preserve the draft and a retry recovers",
+    "restore defaults requires an explicit confirmation and still saves through the draft",
+    "keyboard reaches categories, switches and style radios with a visible focus ring",
+    "sticky rail/footer, increased contrast and forced-colors switch fallback all hold",
+    "reduced motion disables the category fade without disabling edits",
+    "all eight scene previews and the interactive motion demo stay local and writable without settings calls",
+    "video capability and runtime diagnostics remain reachable and report real local state",
+    "category, light and host-dark screenshots captured",
+    "narrow layout swaps the rail for the native picker and keeps save inside 390x844",
+    "a 750px host pane also uses the native category picker"
+  ],
+  "errors": [],
+  "shots": "evidence/settings-redesign"
+}

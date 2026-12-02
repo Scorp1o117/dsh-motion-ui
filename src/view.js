@@ -1,6 +1,6 @@
 import {ExpressiveAction,ElasticToggle,Stepper} from './expressive-controls.js';
 import {SegmentedControl,MetricValue} from './motion-controls.js';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { evaluate, initialState, validateDocument, validateState, followupPrompt } from '../lib/protocol.js';
 import { Icon } from './icons.js';
 const h = React.createElement;
@@ -23,10 +23,11 @@ import {VisualView} from './visual-view.js';
 import {deliveryDiagnostics} from '../lib/delivery.js';
 import {CopyBlock} from './copy-block.js';
 import {useExportedCanvases} from './media-presentation.js';
+import {GlassPanel} from './glass-view.js';
 const display = value => value === undefined || value === null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value);
 function NumericInput({ id, spec, value, onChange, invalidChanged, disabled }) {
   const [draft, setDraft] = useState(String(value)), [invalid, setInvalid] = useState(false);
-  useEffect(() => { setDraft(String(value)); setInvalid(false); invalidChanged(id, false); }, [value, id, invalidChanged]);
+  useLayoutEffect(() => { setDraft(String(value)); setInvalid(false); invalidChanged(id, false); }, [value, id, invalidChanged]);
   return h('input', {
     id, type: 'number', value: draft, min: spec.min, max: spec.max, step: spec.step, disabled,
     'aria-invalid': invalid,
@@ -117,6 +118,7 @@ export function UiView({ record, sessionId, sendPrompt, openFile, preview = fals
     const copy=()=>n.spans?n.spans.map((span,i)=>h('span',{key:i,style:typographyStyle(span)},span.text)):display(resolve(n.text));
     switch (n.type) {
       case 'visual': return h(VisualView,{key:n.id,node:n,state:state[n.stateKey],update:value=>updatePatch({[n.stateKey]:value}),disabled,preview,sendPrompt,openFile,documentTitle:doc.title,provenance:{documentId:record.documentId,sourceSessionId:record.sessionId,viewedSessionId:sessionId}});
+      case 'glass': return h(GlassPanel,{key:n.id,node:n,state,specs:doc.state,update:(key,value)=>updatePatch({[key]:value}),disabled:disabled||!ready,preview,onAction:key=>followup(key)});
       case 'code': return h(CopyBlock,{key:n.id,nodeId:n.id,text:n.code,lang:n.lang,title:n.title,wrap:n.wrap,code:true,disabled:preview});
       case 'sandbox': return h(Sandbox, { key: n.id, node: n, document:doc, state, data: doc.data, derived: computed.derived ?? {}, disabled, preview: preview || !ready, update: updatePatch, onAudit });
       case 'heading': return h('h4', { ...props, className: 'dgui-section-title' }, n.icon&&h(Icon, { name: n.icon }), h('span', null, copy()));

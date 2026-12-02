@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "title": "外观与反馈 · Liquid Glass 示例",
+  "fallback": "示例设置使用本地参数：减少动态、音量、外观、密度。点击“按这些设置继续”会把当前参数发送给 Agent，不会执行系统设置。",
+  "state": {
+    "reduced": {
+      "type": "boolean",
+      "default": false
+    },
+    "volume": {
+      "type": "number",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "appearance": {
+      "type": "string",
+      "default": "自动",
+      "options": [
+        "浅色",
+        "深色",
+        "自动"
+      ]
+    },
+    "density": {
+      "type": "string",
+      "default": "舒适",
+      "options": [
+        "舒适",
+        "紧凑"
+      ]
+    }
+  },
+  "actions": {
+    "apply": {
+      "type": "agent.followup",
+      "intent": "按下面的外观与反馈参数继续处理当前请求。",
+      "stateKeys": [
+        "reduced",
+        "volume",
+        "appearance",
+        "density"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "glass_settings",
+      "type": "glass",
+      "title": "外观与反馈",
+      "text": "可选的 Liquid Glass 控件层；参数保存在当前界面状态中，不会修改系统设置。",
+      "variant": "regular",
+      "controls": [
+        {
+          "kind": "switch",
+          "label": "减少动态效果",
+          "bind": "state.reduced"
+        },
+        {
+          "kind": "slider",
+          "label": "提示音量",
+          "bind": "state.volume"
+        },
+        {
+          "kind": "segmented",
+          "label": "外观",
+          "bind": "state.appearance"
+        },
+        {
+          "kind": "tabs",
+          "label": "界面密度",
+          "bind": "state.density"
+        },
+        {
+          "kind": "button",
+          "text": "按这些设置继续",
+          "variant": "filled",
+          "action": "apply"
+        },
+        {
+          "kind": "dialog",
+          "text": "查看说明",
+          "title": "关于这一层",
+          "description": "玻璃材质与控件来自 Glisse（MIT）。",
+          "body": "数值仍由 Motion UI 的原生状态保存；对话框、分段控件和开关都使用真实的可访问控件。",
+          "confirm": "知道了"
+        }
+      ]
+    }
+  ]
+}

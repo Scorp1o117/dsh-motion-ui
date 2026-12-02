@@ -118,7 +118,7 @@ export function UiView({ record, sessionId, sendPrompt, openFile, preview = fals
     const copy=()=>n.spans?n.spans.map((span,i)=>h('span',{key:i,style:typographyStyle(span)},span.text)):display(resolve(n.text));
     switch (n.type) {
       case 'visual': return h(VisualView,{key:n.id,node:n,state:state[n.stateKey],update:value=>updatePatch({[n.stateKey]:value}),disabled,preview,sendPrompt,openFile,documentTitle:doc.title,provenance:{documentId:record.documentId,sourceSessionId:record.sessionId,viewedSessionId:sessionId}});
-      case 'glass': return h(GlassPanel,{key:n.id,node:n,state,update:(key,value)=>updatePatch({[key]:value}),disabled:disabled||!ready,preview,onAction:key=>followup(key)});
+      case 'glass': return h(GlassPanel,{key:n.id,node:n,state,specs:doc.state,update:(key,value)=>updatePatch({[key]:value}),disabled:disabled||!ready,preview,onAction:key=>followup(key)});
       case 'code': return h(CopyBlock,{key:n.id,nodeId:n.id,text:n.code,lang:n.lang,title:n.title,wrap:n.wrap,code:true,disabled:preview});
       case 'sandbox': return h(Sandbox, { key: n.id, node: n, document:doc, state, data: doc.data, derived: computed.derived ?? {}, disabled, preview: preview || !ready, update: updatePatch, onAudit });
       case 'heading': return h('h4', { ...props, className: 'dgui-section-title' }, n.icon&&h(Icon, { name: n.icon }), h('span', null, copy()));

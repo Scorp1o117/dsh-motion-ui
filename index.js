@@ -9,6 +9,7 @@ import {mechanismDocument} from './lib/mechanism-entry.js';
 import {mechanismCatalog} from './lib/mechanism-catalog.js';
 import {motionCatalog} from './lib/motion-library.js';
 import {glassCatalog} from './lib/glass-example.js';
+import {chartDocument, chartCatalog, CHART_PRESET_IDS} from './lib/chart-motion.js';
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import { dshHomePath } from '@deepseek-ai/dsh-home-paths';
 import { validateDocument, fallbackText } from './lib/protocol.js';
@@ -89,6 +90,12 @@ export function apply(ctx,config={}) {
     output:{schema:{type:'json'},render:(_a,v)=>[{type:'text',text:fallbackText(v.document)+`\nUI documentId=${v.documentId}; documentRevision=${v.documentRevision??0}; canvas nodeId=canvas.`+placement(v)}],presentationMeta:(_a,v)=>({dshGenerativeUi:v})},
     async execute(args,exec){exec.signal.throwIfAborted();assertArguments('render_canvas',args,['title','fallback','html','css','script','height','libraries','state','data','derived'],{usage:'Put markup in html, styles in css and browser code in script.'});const record=await store.create(canvasDocument(args),{sessionId:exec.agent?.id??'unscoped',callId:exec.callId});exec.signal.throwIfAborted();return record;}
   })));
+  ctx.effect(()=>ctx.tools.register(defineTool({
+    name:'render_chart',description:"Render one of 20 tested chart/data-motion presets, or preset:\"showcase\" for all 20, with real hover/tooltip/crosshair/ranking interaction, static fallback table and reduced-motion final state. Data is preset-specific; query ui_catalog({topic:\"charts\",scene:preset}). speed 0.5 is the recommended acceptance rhythm, 1 the runtime default.",
+    parameters:{preset:{type:'string',required:true,enum:[...CHART_PRESET_IDS,'showcase']},title:{type:'string'},data:{type:'json',description:'Preset-specific fields from ui_catalog({topic:"charts",scene:preset}); defaults are labelled examples.'},height:{type:'number',description:'160..1000; default 420, showcase 620.'},speed:{type:'number',description:'0.25..2 playback multiplier; 0.5 is the comfortable tuning/acceptance rhythm, 1 is default.'}},
+    output:{schema:{type:'json'},render:(_a,v)=>[{type:'text',text:fallbackText(v.document)+'\nUI documentId='+v.documentId+'; documentRevision='+v.documentRevision+'.'+placement(v)}],presentationMeta:(_a,v)=>({dshGenerativeUi:v})},
+    async execute(args,exec){exec.signal.throwIfAborted();const record=await store.create(chartDocument(args),{sessionId:exec.agent?.id??'unscoped',callId:exec.callId});exec.signal.throwIfAborted();return record;}
+  })));
   ctx.effect(()=>ctx.tools.register(defineTool({name:'render_scene',description:'Deliver a complete flow/comparison/allocation/budget UI from short task data; Host creates nodes, controls and formulas. No source or catalog needed. values/items must be complete; never invent prices. Custom UI remains render_ui/render_canvas.',parameters:SCENE_PARAMETERS,output:{schema:{type:'json'},render:(_a,v)=>[{type:'text',text:fallbackText(v.document)+'\nUI documentId='+v.documentId+'; documentRevision='+v.documentRevision+'. To revise this saved scene, use inspect_ui then patch_ui/update_ui with this documentId; calling render_scene again creates an extra UI.'+placement(v)}],presentationMeta:(_a,v)=>({dshGenerativeUi:v})},async execute(args,exec){exec.signal.throwIfAborted();const parsed={...args};for(const key of['items','values'])if(parsed[key]!==undefined)parsed[key]=toolJson(parsed[key],key);const record=await store.create(sceneDocument(parsed),{sessionId:exec.agent?.id??'unscoped',callId:exec.callId});exec.signal.throwIfAborted();return record;}})));
   ctx.effect(()=>ctx.tools.register(defineTool({
     name:'render_mechanism',description:"Create an adjustable assembly/gears/crank diagram from parameters, no source or catalog needed. Gear driver16 teeth; crank rod70. Educational geometry/kinematics. For other structures use render_canvas libraries:[\"mechanism\"] and ui_catalog topic=mechanism.",
@@ -98,13 +105,14 @@ export function apply(ctx,config={}) {
   })));
   ctx.effect(() => ctx.tools.register(defineTool({
     name: 'ui_catalog', description: "Read one optional reference topic or scene. text=native typography; native=v1 fields/formulas; visual=extended components; canvas=API/construction/examples; style=selected guided style/examples; templates/motion/mechanism=targeted recipes. overview/quick/data/scenes/all remain available; avoid all unless needed.",
-    parameters: { topic: { type: 'string', enum: ['overview','quick','text','native','style','visual','glass','motion','video','mechanism','templates','canvas','data','scenes','all'], description:'Optional topic; default overview.' },scene:{type:'string',description:'Scene for canvas/templates/motion/mechanism, or explicit style ID for style. Omit to get summaries/current guided style.'} }, output: { schema: { type: 'json' }, render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }] },
+    parameters: { topic: { type: 'string', enum: ['overview','quick','text','native','style','visual','glass','charts','motion','video','mechanism','templates','canvas','data','scenes','all'], description:'Optional topic; default overview.' },scene:{type:'string',description:'Scene for canvas/templates/motion/mechanism, or explicit style ID for style. Omit to get summaries/current guided style.'} }, output: { schema: { type: 'json' }, render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }] },
     isConcurrencySafe: () => true,
     async execute({ topic = 'overview',scene } = {}) {
       if((topic==='motion'||topic==='video')&&scene==='motion-design')return {topic,designSkill:await loadMotionDesignSkill()};
       if(topic==='video')return{topic,guide:VIDEO_GUIDE,designReference:MOTION_DESIGN_REFERENCE,...(scene==='promo'?{production:PROMO_GUIDE,designSkill:await loadMotionDesignSkill()}:{}),capabilities:await video.capabilities(),workflow:'Author render_canvas with exactly one DSHUI.timeline({id:"main",duration,draw}) and #stage. Then render_video({documentId,duration,...}). For input videos inspect_video then view sampled frames, process_video clips/audio/captions. No unrequested video export. Output URLs are authenticated same-host downloads; HTML sources are attachments, never executed in the Host origin.'};
       if(topic==='text')return {topic,guide:TEXT_GUIDE};
       if(topic==='glass')return glassCatalog(scene);
+      if(topic==='charts')return chartCatalog(scene);
       if(topic==='native')return {topic,protocol:PROTOCOL_GUIDE,components:componentCatalog(),example:calculatorExample};
       if(topic==='style'){if(settings().designMode==='free'&&!scene)return{topic,mode:'free',note:'No style is selected in free mode. An explicit scene equal to a style ID requests reference guidance only.',styles:VISUAL_STYLE_IDS};const id=scene??settings().visualStyle??DEFAULT_VISUAL_STYLE;return{topic,style:id,guide:stylePrompt(id),examples:styleExamples(id)}}
       if(topic==='canvas'){
@@ -120,7 +128,7 @@ export function apply(ctx,config={}) {
       const groups = { overview: [calculatorExample, oscillatorExample], canvas: [bicycleExample, oscillatorExample, architectureExample, scatterExample], data: [calculatorExample, comparisonExample, budgetExample, curveExample, scatterExample], scenes: sceneExamples, all: [calculatorExample, comparisonExample, budgetExample, curveExample, ...sceneExamples, bicycleExample, oscillatorExample, architectureExample, scatterExample] };
       groups.quick=QUICK_EXAMPLES;groups.overview=QUICK_EXAMPLES.slice(0,2);
       groups.visual=VISUAL_EXAMPLES;
-      if (!Object.hasOwn(groups, topic)) throw new Error('Unknown ui_catalog topic; use text, native, style, glass, templates, overview, quick, visual, canvas, data, scenes, motion, mechanism or all');
+      if (!Object.hasOwn(groups, topic)) throw new Error('Unknown ui_catalog topic; use text, native, style, glass, charts, templates, overview, quick, visual, canvas, data, scenes, motion, mechanism or all');
       if(topic==='visual')return{build:BUILD_INFO,topic,protocol:VISUAL_GUIDE,components:visualCatalog(),examples:VISUAL_EXAMPLES};
       return { build: BUILD_INFO, topic, protocol: PROTOCOL_GUIDE, components: componentCatalog(), design: topic === 'quick' ? QUICK_GUIDE : topic === 'canvas' || topic === 'all' ? CANVAS_DESIGN_GUIDE : 'Choose composition by the question: editorial reading, technical relationships, analytical data, exploratory objects, aligned comparisons or ordered instruction. Keep theme, accessible labels and readable Chinese. Use topic=canvas for the full visual design guide.', examples: groups[topic] };
     }

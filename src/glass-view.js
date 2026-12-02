@@ -20,29 +20,31 @@ function valueForOption(options, raw) {
   return options.find(option => String(option) === raw) ?? raw;
 }
 
-function GlassControl({control, state, update, disabled, onAction}) {
+function GlassControl({control, state, specs, update, disabled, onAction}) {
   const [open, setOpen] = useState(false);
   const key = control.bind?.startsWith('state.') ? control.bind.slice(6) : undefined;
+  const options = control.options ?? specs?.[key]?.options ?? [];
+  const spec = specs?.[key];
   switch (control.kind) {
     case 'switch':
       return h(Switch, {checked: Boolean(state[key]), disabled, 'aria-label': control.label, onCheckedChange: checked => update(key, checked)});
     case 'slider':
-      return h(Slider, {value: Number(state[key]), disabled, 'aria-label': control.label, onValueChange: value => update(key, value)});
+      return h(Slider, {value: Number(state[key]), min: spec?.min, max: spec?.max, step: spec?.step, disabled, 'aria-label': control.label, onValueChange: value => update(key, value)});
     case 'segmented':
       return h(SegmentedControl, {
-        items: (control.options ?? []).map(option => ({value: String(option), label: String(option)})),
+        items: options.map(option => ({value: String(option), label: String(option)})),
         value: state[key] === undefined ? null : String(state[key]),
         disabled,
         'aria-label': control.label,
-        onValueChange: value => update(key, valueForOption(control.options, value))
+        onValueChange: value => update(key, valueForOption(options, value))
       });
     case 'tabs':
       return h(TabBar, {
-        items: (control.options ?? []).map(option => ({value: String(option), label: String(option)})),
+        items: options.map(option => ({value: String(option), label: String(option)})),
         value: state[key] === undefined ? null : String(state[key]),
         disabled,
         'aria-label': control.label,
-        onValueChange: value => update(key, valueForOption(control.options, value))
+        onValueChange: value => update(key, valueForOption(options, value))
       });
     case 'button':
       return h(Button, {variant: control.variant === 'filled' ? 'filled' : 'glass', disabled: disabled || typeof onAction !== 'function', onClick: () => onAction?.(control.action)}, control.text);
@@ -61,7 +63,7 @@ function GlassControl({control, state, update, disabled, onAction}) {
   }
 }
 
-export function GlassPanel({node, state, update, disabled, preview, onAction}) {
+export function GlassPanel({node, state, specs, update, disabled, preview, onAction}) {
   const theme = useGlassTheme();
   const controls = node.controls ?? [];
   const inline = controls.filter(control => control.kind !== 'button' && control.kind !== 'dialog');
@@ -75,7 +77,6 @@ export function GlassPanel({node, state, update, disabled, preview, onAction}) {
       inline.length > 0 && h('div', {className: 'dgui-glass-controls'},
         inline.map((control, index) => h('div', {key: index, className: 'dgui-glass-control'},
           h('span', {className: 'dgui-glass-label'}, control.label),
-          h(GlassControl, {control, state, update, disabled: controlDisabled, onAction})))),
-      actions.length > 0 && h(Toolbar, {className: 'dgui-glass-toolbar', 'aria-label': node.title ? `${node.title}操作` : '操作'},
-        actions.map((control, index) => h(React.Fragment, {key: index}, h(GlassControl, {control, state, update, disabled: controlDisabled, onAction}))))));
+          h(GlassControl, {control, state, specs, update, disabled: controlDisabled, onAction})))),
+      actions.length > 0 && h(Toolbar, {className: 'dgui-glass-toolbar', 'aria-label': node.title ? `${node.title}操作` : '操作', items: actions.map((control, index) => h(React.Fragment, {key: index}, h(GlassControl, {control, state, update, disabled: controlDisabled, onAction})))})));
 }

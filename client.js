@@ -36,7 +36,7 @@ __export(client_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var import_react30 = __toESM(require("react"), 1);
+var import_react31 = __toESM(require("react"), 1);
 
 // src/expressive-controls.js
 var import_react2 = __toESM(require("react"), 1);
@@ -4309,7 +4309,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
 }
 
 // lib/build-info.js
-var BUILD_INFO = Object.freeze({ "version": "0.8.13", "id": "0.8.13+0ab3502abc33", "sourceHash": "0ab3502abc33e7bd71f929958d1362aa9a16d7127199017d752c0f4bf16d7ffb" });
+var BUILD_INFO = Object.freeze({ "version": "0.8.13", "id": "0.8.13+d52de2b6d682", "sourceHash": "d52de2b6d68227fc90a5ffbd92f9c0489abff15ae517b07ea10f0425abb2c3a7" });
 
 // lib/refinement.js
 var AUDIT_MESSAGES = Object.freeze({ overflow: "\u5185\u5BB9\u8D85\u51FA\u89C6\u53E3\u5BBD\u5EA6", smallText: "\u6587\u5B57\u5B9E\u9645\u663E\u793A\u5C3A\u5BF8\u5C0F\u4E8E 12px", contrast: "\u6587\u5B57\u4E0E\u80CC\u666F\u5BF9\u6BD4\u5EA6\u504F\u4F4E", missingLabel: "\u4EA4\u4E92\u63A7\u4EF6\u7F3A\u5C11\u53EF\u8BBF\u95EE\u540D\u79F0", runtimeError: "\u753B\u5E03\u62A5\u544A\u8FD0\u884C\u5F02\u5E38", clippedText: "\u6587\u5B57\u53EF\u80FD\u88AB\u9690\u85CF\u6216\u88C1\u5207", cardTextOverflow: "\u6587\u5B57\u8D85\u51FA\u5361\u7247\u5185\u5BB9\u8FB9\u754C\uFF1B\u8BF7\u4FDD\u7559\u9634\u5F71\u5E76\u8C03\u6574\u5BB9\u5668\u5C3A\u5BF8\u3001\u5185\u8FB9\u8DDD\u6216\u6587\u5B57\u6392\u7248", bottomWhitespace: "\u5185\u5BB9\u4E0B\u65B9\u5B58\u5728\u660E\u663E\u7A7A\u767D" });
@@ -5011,7 +5011,7 @@ function partGeometry(p2) {
   }) : void 0;
   faces = sweep(ring, height, f, inner);
   const center = p2.type === "rod" ? mul(add(p2.from, p2.to), 0.5) : p2.at ?? [0, 0, 0];
-  faces = faces.map((face) => ({ ...face, points: face.points.map((v2) => add(v2, center)), holes: face.holes?.map((h22) => h22.map((v2) => add(v2, center))) }));
+  faces = faces.map((face) => ({ ...face, points: face.points.map((v2) => add(v2, center)), holes: face.holes?.map((h23) => h23.map((v2) => add(v2, center))) }));
   return { faces, points: faces.flatMap((f2) => f2.points) };
 }
 function sceneBounds(spec) {
@@ -5123,8 +5123,8 @@ function renderFaces(spec, projection, { explode = 0, selected = "all", cutaway 
     for (const [index, face] of geometry.faces.entries()) {
       const facing = dot(face.normal, view);
       if (facing <= 1e-4) continue;
-      const points = face.points.map((v2) => add(v2, offset)), holes = face.holes?.map((h22) => h22.map((v2) => add(v2, offset))), center = mul(points.reduce((s, v2) => add(s, v2), [0, 0, 0]), 1 / points.length), light = dot(face.normal, [-0.25, -0.4, 0.88]);
-      faces.push({ floor, key: p2.id + "_" + index, part: p2.id, group: p2.group, d: path(points.map((v2) => iso(v2, projection))) + (holes ?? []).map((h22) => path(h22.map((v2) => iso(v2, projection)))).join(""), depth: depthOf(center, projection), line: false, tone: light > 0.5 ? 0 : light > 0.1 ? 1 : light > -0.4 ? 2 : 3, material: p2.material ?? "metal", active });
+      const points = face.points.map((v2) => add(v2, offset)), holes = face.holes?.map((h23) => h23.map((v2) => add(v2, offset))), center = mul(points.reduce((s, v2) => add(s, v2), [0, 0, 0]), 1 / points.length), light = dot(face.normal, [-0.25, -0.4, 0.88]);
+      faces.push({ floor, key: p2.id + "_" + index, part: p2.id, group: p2.group, d: path(points.map((v2) => iso(v2, projection))) + (holes ?? []).map((h23) => path(h23.map((v2) => iso(v2, projection)))).join(""), depth: depthOf(center, projection), line: false, tone: light > 0.5 ? 0 : light > 0.1 ? 1 : light > -0.4 ? 2 : 3, material: p2.material ?? "metal", active });
     }
   }
   if (faces.length > 8192) throw Error("Motion mechanism: face budget exceeded");
@@ -10304,17 +10304,17 @@ var ContextMenu = (0, import_react18.forwardRef)(function ContextMenu2({ items, 
       const settled = t === 1;
       const grown = t ** 1.45;
       const w2 = seed + (width - seed) * grown;
-      const h22 = seed + (height - seed) * grown;
+      const h23 = seed + (height - seed) * grown;
       const scale = Math.min(1, 0.85 + 0.195 * grown);
       card2.style.transform = fade === 1 ? "" : `scale(${0.96 + 0.04 * fade})`;
       surface.style.width = settled ? "" : `${w2}px`;
-      surface.style.height = settled ? "" : `${h22}px`;
+      surface.style.height = settled ? "" : `${h23}px`;
       surface.style.opacity = String(clamp$3(t / 0.08) * fade);
       content2.style.opacity = String(clamp$3((t - 0.3) / 0.4) * fade);
       content2.style.transform = settled ? "" : `scale(${scale})`;
       content2.style.filter = settled || t < 0.3 ? "" : `blur(${6 * (1 - grown)}px)`;
       const across = Math.max(0, width - w2 / scale);
-      const down = Math.max(0, height - h22 / scale);
+      const down = Math.max(0, height - h23 / scale);
       const [top, bottom] = card2.dataset.y === "end" ? [down, 0] : [0, down];
       const [left, right] = card2.dataset.x === "end" ? [across, 0] : [0, across];
       content2.style.clipPath = settled ? "" : `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius / scale}px)`;
@@ -12864,15 +12864,17 @@ function StyleOptions({ value, disabled, onChange }) {
   );
 }
 var STYLE_SETTINGS_CSS = `
-.dgui-settings .dgui-style-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
-.dgui-settings .dgui-preview-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
-.dgui-settings .dgui-preview-tabs button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--ui-line,#d4dce5);border-radius:999px;background:transparent;color:inherit;cursor:pointer}
-.dgui-settings .dgui-preview-tabs button[aria-selected=true]{background:var(--du-tint,#eaf2ff);color:var(--du-accent,#244e8d);border-color:var(--du-accent,#a7c3ed)}
-.dgui-settings .dgui-preview-tabs button:focus-visible{outline:3px solid #6da7e8;outline-offset:2px}
-.dgui-settings .dgui-style-option{appearance:none;min-width:0;text-align:left;padding:10px;border:1px solid var(--ui-line,#d4dce5);border-radius:18px;background:transparent;color:inherit;cursor:pointer;font:inherit;overflow:hidden}
-.dgui-settings .dgui-style-option[aria-checked=true]{border-color:#467bd1;box-shadow:0 0 0 1px #467bd1}
-.dgui-settings .dgui-style-option:focus-visible{outline:3px solid #6da7e8;outline-offset:3px}.dgui-settings .dgui-style-option:disabled{cursor:default;opacity:.6}
-.dgui-settings .dgui-style-preview.dgui-root[data-preset][data-visual-style]{--du-style-scale:.72;margin:0;min-height:210px;padding:16px;pointer-events:none;user-select:none;font-size:13px;box-sizing:border-box;overflow:hidden}
+.dgui-settings .dgui-preview-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 12px}
+.dgui-settings .dgui-preview-tabs button{font:inherit;font-size:13px;min-height:36px;padding:6px 13px;border:1px solid var(--dgui-line,#d4dce5);border-radius:999px;background:transparent;color:var(--dgui-muted,#596879);cursor:pointer}
+.dgui-settings .dgui-preview-tabs button:hover{background:var(--dgui-fill,#f0f0f3);color:var(--dgui-ink,#182537)}
+.dgui-settings .dgui-preview-tabs button[aria-selected=true]{background:var(--dgui-fill,#eef1f6);color:var(--dgui-ink,#182537);border-color:color-mix(in srgb,var(--dgui-ink) 20%,var(--dgui-line))}
+.dgui-settings .dgui-preview-tabs button:focus-visible{outline:2px solid var(--dgui-focus,#435ac3);outline-offset:3px}
+.dgui-settings .dgui-style-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.dgui-settings .dgui-style-option{appearance:none;min-width:0;text-align:left;padding:10px;border:1px solid var(--dgui-line,#d4dce5);border-radius:12px;background:var(--dgui-surface,#fdfdfe);color:inherit;cursor:pointer;font:inherit;overflow:hidden;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.dgui-settings .dgui-style-option:hover:not(:disabled){border-color:color-mix(in srgb,var(--dgui-ink) 28%,var(--dgui-line))}
+.dgui-settings .dgui-style-option[aria-checked=true]{border-color:var(--dgui-ink,#182537);box-shadow:inset 0 0 0 1px var(--dgui-ink,#182537);background:var(--dgui-fill,#f7f8fa)}
+.dgui-settings .dgui-style-option:focus-visible{outline:2px solid var(--dgui-focus,#435ac3);outline-offset:3px}.dgui-settings .dgui-style-option:disabled{cursor:default;opacity:.6}
+.dgui-settings .dgui-style-preview.dgui-root[data-preset][data-visual-style]{--du-style-scale:.72;margin:0;min-height:210px;padding:16px;pointer-events:none;user-select:none;font-size:13px;box-sizing:border-box;overflow:hidden;border-radius:8px}
 .dgui-settings .dgui-style-preview.dgui-root[data-preset][data-visual-style] .dgui-header{margin-bottom:14px}
 .dgui-settings .dgui-style-preview.dgui-root[data-preset][data-visual-style] .dgui-row{gap:10px;flex-wrap:nowrap}
 .dgui-settings .dgui-style-preview.dgui-root[data-preset][data-visual-style] .dgui-row>*{flex-basis:0;min-width:0}
@@ -12895,9 +12897,11 @@ var STYLE_SETTINGS_CSS = `
 .dgui-sample-note{color:var(--du-muted)!important}.dgui-style-preview[data-visual-style=soft] .dgui-sample-note{padding-left:10px}.dgui-style-preview[data-visual-style=expressive] .dgui-sample-note{border-left:3px solid var(--du-accent);padding-left:10px}
 .dgui-sample-track{width:100%;height:6px;border-radius:999px;display:block;background:var(--du-line);position:relative;margin:8px 0}.dgui-sample-track i{display:block;width:42%;height:100%;border-radius:inherit;background:var(--du-accent)}.dgui-sample-track i:after{content:'';position:absolute;width:15px;height:15px;left:calc(42% - 7px);top:-4.5px;border-radius:50%;background:var(--du-bg);border:3px solid var(--du-accent)}
 .dgui-sample-options{display:flex;gap:6px}.dgui-sample-options span{flex:1;text-align:center;padding:5px 8px;border:1px solid var(--du-line);border-radius:var(--du-radius-inner);font-size:12px}.dgui-sample-options [data-selected]{background:var(--du-tint);color:var(--du-accent);font-weight:700}
-.dgui-settings .dgui-style-name{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;margin:11px 2px 5px}.dgui-settings .dgui-style-name>span{color:#467bd1}
-.dgui-settings .dgui-style-description{font-size:12px;line-height:1.6;margin:0 2px;opacity:.8}
-@media(max-width:560px){.dgui-settings .dgui-style-options{grid-template-columns:1fr}}
+.dgui-settings .dgui-style-name{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;margin:11px 2px 5px;color:var(--dgui-ink,#182537)}
+.dgui-settings .dgui-style-name>span{color:var(--dgui-success,#157b63)}
+.dgui-settings .dgui-style-description{font-size:12px;line-height:1.6;margin:0 2px;color:var(--dgui-muted,#596879)}
+@container dgui-settings (width < 560px){.dgui-settings .dgui-style-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dgui-settings .dgui-style-option{transition:none}}
 `;
 
 // src/scene-styles.js
@@ -12997,12 +13001,185 @@ var READING_CSS = `
 @media(forced-colors:active){.dgui-root[data-preset] .dgui-button{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
 `;
 
+// src/settings-styles.js
+var SETTINGS_CSS = `
+.dgui-root.dgui-settings{
+ --dgui-paper:var(--dsw-alias-bg-base,#fcfcfd);
+ --dgui-surface:var(--dsw-alias-bg-layer-3,#fdfdfe);
+ --dgui-ink:var(--dsw-alias-label-primary,#17171b);
+ --dgui-muted:var(--dsw-alias-label-secondary,#686871);
+ --dgui-line:var(--dsw-alias-border-l2,#e5e5e9);
+ --dgui-fill:color-mix(in srgb,var(--dgui-ink) 5%,var(--dgui-paper));
+ --dgui-hover:color-mix(in srgb,var(--dgui-fill) 92%,var(--dgui-ink));
+ --dgui-focus:var(--dsw-alias-brand-primary,#435ac3);
+ --dgui-primary:var(--dsw-alias-button-primary-fill,#17171b);
+ --dgui-on-primary:var(--dsw-alias-label-primary-inverted,#fcfcfd);
+ --dgui-danger:var(--dsw-alias-state-error-primary,#a92e48);
+ --dgui-success:var(--dsw-alias-state-success-primary,#276544);
+ padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;max-width:none;
+ font-size:15px;line-height:1.55;color:var(--dgui-ink);container:dgui-settings/inline-size;isolation:isolate;
+}
+body[data-ds-dark-theme] .dgui-root.dgui-settings,.dgui-root.dgui-settings[data-theme=dark]{
+ --dgui-paper:var(--dsw-alias-bg-base,#18181c);--dgui-surface:var(--dsw-alias-bg-layer-3,#202025);
+ --dgui-ink:var(--dsw-alias-label-primary,#f1f1f4);--dgui-muted:var(--dsw-alias-label-secondary,#aaaab4);
+ --dgui-line:var(--dsw-alias-border-l2,#343439);
+ --dgui-focus:var(--dsw-alias-brand-primary,#a6b6ff);
+ --dgui-primary:var(--dsw-alias-button-primary-fill,#f1f1f4);
+ --dgui-on-primary:var(--dsw-alias-label-primary-inverted,#18181c);
+ --dgui-danger:var(--dsw-alias-state-error-primary,#ffa0ac);
+ --dgui-success:var(--dsw-alias-state-success-primary,#8cdbac);
+}
+.dgui-settings,.dgui-settings *{box-sizing:border-box}
+.dgui-settings [hidden]{display:none!important}
+.dgui-settings :is(button,input,select,textarea){font:inherit}
+.dgui-settings :is(button,input,select,textarea):focus-visible,.dgui-settings [tabindex]:focus-visible{outline:2px solid var(--dgui-focus);outline-offset:3px}
+.dgui-settings button{cursor:pointer}
+.dgui-settings :is(button,input,select,textarea):disabled{cursor:default;opacity:.55}
+.dgui-settings :is(h1,h2,h3,p,ul){margin:0}
+
+.dgui-settings-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;min-height:100%;max-width:1280px;margin-inline:auto}
+.dgui-main-column{width:100%;max-width:825px;margin-inline:auto;padding-inline:clamp(18px,5.5cqi,84px);min-width:0}
+.dgui-settings-head{padding-block:clamp(22px,4.1cqi,54px) 10px}
+.dgui-settings-eyebrow{display:flex;align-items:center;gap:7px;color:var(--dgui-muted);font-size:12px;font-weight:650;letter-spacing:.02em}
+.dgui-settings-eyebrow:before{content:"";width:16px;height:2px;border-radius:999px;background:var(--dgui-line)}
+.dgui-page-title{font-size:clamp(34px,5.2cqi,56px);font-weight:800;letter-spacing:-.045em;line-height:1.08;margin-block-start:10px!important;overflow-wrap:anywhere;text-wrap:pretty}
+.dgui-settings-lede{margin-block-start:12px!important;max-width:56ch;color:var(--dgui-muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.dgui-settings-picker{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;color:var(--dgui-muted);font-size:13px;margin-block:2px 22px;padding-block-start:4px}
+.dgui-settings-picker select{width:auto;max-width:100%;min-width:min(100%,170px);min-height:41px;padding:8px 10px;background:var(--dgui-surface);color:var(--dgui-ink);border:1px solid var(--dgui-line);border-radius:8px;font-weight:650}
+
+.dgui-settings-fields{border:0;margin-block:0;min-inline-size:0;width:100%;max-width:825px;margin-inline:auto;padding:3px 0 40px;padding-inline:clamp(18px,5.5cqi,84px)}
+.dgui-settings-content{margin-block-end:20px}
+.dgui-settings-content[data-active=true]{animation:dgui-settings-enter .2s ease-out}
+.dgui-settings-content:focus{outline:none}
+.dgui-setting-group + .dgui-setting-group{margin-block-start:34px}
+.dgui-setting-group>h2{font-size:22px;font-weight:750;line-height:1.25;letter-spacing:-.02em;margin-block-end:12px;overflow-wrap:anywhere}
+.dgui-setting-group-hint{margin-block-end:13px!important;max-width:66ch;color:var(--dgui-muted);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.dgui-setting-group-note{margin-block-start:12px!important;max-width:66ch;color:var(--dgui-muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.dgui-setting-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:9px 22px;min-width:0;padding:16px 0;border-bottom:1px solid var(--dgui-line)}
+.dgui-setting-group>.dgui-setting-row:first-of-type{border-top:1px solid var(--dgui-line)}
+.dgui-setting-row.is-switch{flex-wrap:nowrap;cursor:pointer;min-height:61px}
+.dgui-setting-copy{display:grid;gap:4px;flex:1 1 185px;min-width:0;overflow-wrap:anywhere}
+.dgui-setting-label{font-size:14px;font-weight:700;line-height:1.4}
+.dgui-setting-hint{font-size:13px;color:var(--dgui-muted);line-height:1.55;overflow-wrap:anywhere}
+.dgui-setting-control{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+.dgui-setting-control select{width:min(100%,205px);min-height:41px;padding:9px 12px;background:var(--dgui-surface);color:var(--dgui-ink);border:1px solid var(--dgui-line);border-radius:8px;font-size:14px;font-weight:400;cursor:pointer;color-scheme:light}
+.dgui-root.dgui-settings[data-theme=dark] .dgui-setting-control select,body[data-ds-dark-theme] .dgui-settings .dgui-setting-control select{color-scheme:dark}
+.dgui-setting-control select:focus-visible{outline-offset:2px}
+
+.dgui-switch{appearance:none;-webkit-appearance:none;width:38px;height:22px;margin:0;border:1px solid var(--dgui-line);border-radius:999px;background:var(--dgui-fill);position:relative;cursor:pointer;flex:none;transition:background-color .15s,border-color .15s}
+.dgui-switch::before{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--dgui-muted);transition:transform .15s,background-color .15s}
+.dgui-switch:checked{background:var(--dgui-ink);border-color:var(--dgui-ink)}
+.dgui-switch:checked::before{transform:translateX(16px);background:var(--dgui-paper)}
+.dgui-setting-row.is-switch:focus-within .dgui-switch{outline:2px solid var(--dgui-focus);outline-offset:3px}
+.dgui-setting-row.is-switch:has(.dgui-switch:disabled){cursor:default;opacity:.65}
+
+.dgui-settings-rail{display:none}
+.dgui-settings-nav{position:sticky;top:24px}
+.dgui-settings-nav h2{font-size:21px;line-height:1.25;font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dgui-settings-nav ul{list-style:none;padding:0;display:grid;gap:4px;margin-block-start:16px}
+.dgui-category{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:61px;padding:10px 12px;text-align:start;border:0;border-radius:14px;background:none;color:var(--dgui-ink)}
+.dgui-category:hover{background:var(--dgui-fill)}
+.dgui-category[aria-current=true]{background:var(--dgui-fill);box-shadow:inset 0 0 0 1px var(--dgui-line)}
+.dgui-category>svg{color:var(--dgui-icon-ink,var(--dgui-ink))}
+.dgui-category>svg .dgui-icon-layer{color:var(--dgui-icon-layer,currentColor)}
+.dgui-category>svg .dgui-icon-ink{color:var(--dgui-icon-ink,currentColor)}
+.dgui-category>span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.dgui-category-name{font-size:15px;font-weight:750;line-height:1.25}
+.dgui-category-hint{font-size:12px;line-height:1.45;color:var(--dgui-muted);overflow-wrap:anywhere}
+.dgui-category[data-category=guide]{--dgui-icon-ink:#5b4a8f;--dgui-icon-layer:#b9a9d9}
+.dgui-category[data-category=style]{--dgui-icon-ink:#9d4765;--dgui-icon-layer:#d990a0}
+.dgui-category[data-category=display]{--dgui-icon-ink:#315e99;--dgui-icon-layer:#81add9}
+.dgui-category[data-category=examples]{--dgui-icon-ink:#306d6a;--dgui-icon-layer:#78b5ac}
+.dgui-category[data-category=health]{--dgui-icon-ink:#8f5b2b;--dgui-icon-layer:#d4a45f}
+body[data-ds-dark-theme] .dgui-category[data-category=guide],.dgui-root.dgui-settings[data-theme=dark] .dgui-category[data-category=guide]{--dgui-icon-ink:#dab3f4;--dgui-icon-layer:#8f6bab}
+body[data-ds-dark-theme] .dgui-category[data-category=style],.dgui-root.dgui-settings[data-theme=dark] .dgui-category[data-category=style]{--dgui-icon-ink:#f8b3c3;--dgui-icon-layer:#ae687f}
+body[data-ds-dark-theme] .dgui-category[data-category=display],.dgui-root.dgui-settings[data-theme=dark] .dgui-category[data-category=display]{--dgui-icon-ink:#adcbf7;--dgui-icon-layer:#587fab}
+body[data-ds-dark-theme] .dgui-category[data-category=examples],.dgui-root.dgui-settings[data-theme=dark] .dgui-category[data-category=examples]{--dgui-icon-ink:#99e0d6;--dgui-icon-layer:#4f8a83}
+body[data-ds-dark-theme] .dgui-category[data-category=health],.dgui-root.dgui-settings[data-theme=dark] .dgui-category[data-category=health]{--dgui-icon-ink:#f5ce8e;--dgui-icon-layer:#ae7d43}
+
+.dgui-settings-footer{position:sticky;z-index:2;bottom:0;background:transparent;padding-block:0;margin-block-start:0;display:grid;gap:0;border-top:1px solid transparent}
+.dgui-settings-footer[data-active=true]{background:var(--dgui-paper);padding-block:12px;margin-block-start:22px;border-top-color:var(--dgui-line)}
+.dgui-settings-footer:not([data-active=true]) .dgui-save-state{min-height:0;height:0;overflow:hidden}
+.dgui-settings-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:44px}
+.dgui-settings-actions:empty{display:none;min-height:0}
+.dgui-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 18px;border:1px solid transparent;border-radius:999px;background:var(--dgui-fill);color:var(--dgui-ink);font-size:13px;font-weight:650;line-height:1.2;text-align:center;transition:background-color .15s,color .15s,border-color .15s}
+.dgui-action:hover:not(:disabled){background:var(--dgui-hover)}
+.dgui-action.is-primary{min-width:120px;background:var(--dgui-primary);color:var(--dgui-on-primary)}
+.dgui-action.is-primary:hover:not(:disabled){background:color-mix(in srgb,var(--dgui-primary) 92%,var(--dgui-paper))}
+.dgui-action.is-quiet{background:transparent;border-color:var(--dgui-line)}
+.dgui-action.is-quiet:hover:not(:disabled){background:var(--dgui-fill)}
+.dgui-action.is-danger{background:transparent;border-color:color-mix(in srgb,var(--dgui-danger) 42%,var(--dgui-line));color:var(--dgui-danger)}
+.dgui-action.is-danger:hover:not(:disabled){background:color-mix(in srgb,var(--dgui-danger) 8%,var(--dgui-paper))}
+.dgui-action[aria-busy=true]{cursor:progress}
+.dgui-save-state{display:flex;align-items:center;gap:6px;min-height:20px;line-height:20px;font-size:12px;color:var(--dgui-muted);overflow-wrap:anywhere}
+.dgui-save-state[data-state=saved]{color:var(--dgui-success)}
+.dgui-save-state:is([data-state=failed],[data-state=conflict]){color:var(--dgui-danger)}
+.dgui-save-state:focus-visible{outline-offset:2px}
+.dgui-save-state svg{flex:none;width:14px;height:14px}
+.dgui-save-detail{color:inherit;opacity:.85}
+.dgui-save-spin{width:12px;height:12px;border:2px solid var(--dgui-line);border-top-color:currentColor;border-radius:50%;animation:dgui-settings-spin .65s linear infinite;flex:none}
+.dgui-save-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.dgui-reset-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dgui-danger) 34%,var(--dgui-line));border-radius:10px;background:color-mix(in srgb,var(--dgui-danger) 5%,var(--dgui-paper));font-size:13px;line-height:1.5}
+.dgui-reset-confirm p{flex:1 1 210px;min-width:0;overflow-wrap:anywhere}
+.dgui-reset-confirm .dgui-action{min-height:36px;padding:5px 12px}
+
+.dgui-setting-group .dgui-embedded-section{display:grid;gap:10px;min-width:0;padding-block:16px;border-bottom:1px solid var(--dgui-line)}
+.dgui-setting-group .dgui-embedded-section:first-of-type{border-top:1px solid var(--dgui-line)}
+.dgui-setting-group .dgui-embedded-section h3{font-size:16px;font-weight:750;line-height:1.3;letter-spacing:-.01em}
+.dgui-setting-group .dgui-embedded-section>p{color:var(--dgui-muted);font-size:13px;line-height:1.55;max-width:66ch;overflow-wrap:anywhere}
+.dgui-setting-group .dgui-embedded-section .dgui-secondary{justify-self:start;min-height:40px;padding:7px 13px;border:1px solid var(--dgui-line);border-radius:999px;background:transparent;color:var(--dgui-ink);font-size:13px;font-weight:650}
+.dgui-setting-group .dgui-embedded-section .dgui-secondary:hover:not(:disabled){background:var(--dgui-fill)}
+.dgui-setting-group .dgui-embedded-section .dgui-root{margin-block:6px 0;max-width:100%}
+
+@keyframes dgui-settings-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dgui-settings-spin{to{transform:rotate(1turn)}}
+
+@container dgui-settings (min-width:820px){
+ .dgui-settings-inner{--dgui-rail-width:clamp(240px,27cqi,340px);grid-template-columns:minmax(0,1fr) var(--dgui-rail-width)}
+ .dgui-settings-inner:before{content:"";position:absolute;inset-block:0;inset-inline-end:var(--dgui-rail-width);border-inline-start:1px solid var(--dgui-line);pointer-events:none}
+ .dgui-settings-head,.dgui-settings-fields{grid-column:1}
+ .dgui-settings-rail{display:block;grid-column:2;grid-row:1/span 3;min-width:0;padding:clamp(27px,4.5cqi,60px) clamp(22px,2.6cqi,38px) 32px}
+ .dgui-settings-nav{display:block}
+ .dgui-settings-picker{display:none}
+}
+@container dgui-settings (width < 820px){
+ .dgui-settings-head .dgui-settings-lede{max-width:55ch}
+}
+@container dgui-settings (width < 560px){
+ .dgui-page-title{font-size:clamp(32px,7.4cqi,42px)}
+ .dgui-setting-group>h2{font-size:20px}
+}
+@container dgui-settings (width < 430px){
+ .dgui-settings-head{padding-block-end:6px}
+ .dgui-settings-picker{margin-block-end:18px}
+ .dgui-settings-picker select{width:100%}
+ .dgui-setting-row{gap:10px}
+ .dgui-setting-control{width:100%}
+ .dgui-setting-control select{width:100%;max-width:none}
+ .dgui-setting-row.is-switch .dgui-setting-control{width:auto;flex:none}
+ .dgui-settings-actions .dgui-action{flex:1 1 auto}
+ .dgui-settings-actions .dgui-action.is-primary{flex:1 1 100%}
+ .dgui-reset-confirm .dgui-action{flex:1}
+}
+@media(prefers-contrast:more){
+ .dgui-root.dgui-settings{--dgui-line:color-mix(in srgb,var(--dgui-ink) 48%,transparent);--dgui-muted:color-mix(in srgb,var(--dgui-ink) 78%,var(--dgui-paper))}
+ .dgui-settings :focus-visible{outline-width:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dgui-settings *{transition:none!important;animation:none!important}
+ .dgui-settings .dgui-switch::before{transition:none}
+}
+@media(forced-colors:active){
+ .dgui-settings .dgui-switch{appearance:auto;-webkit-appearance:auto}
+ .dgui-settings .dgui-switch::before{display:none}
+ .dgui-category[aria-current=true]{outline:1px solid Highlight}
+ .dgui-action{border:1px solid ButtonText}
+}
+`;
+
 // src/styles.js
 var CSS2 = nativeGeometryCss(`
 .dgui-chart-data-button{margin-left:auto;border:0;background:transparent;color:var(--du-muted);font:inherit;cursor:pointer;padding:4px 8px}.dgui-chart-data-button:hover{color:var(--du-accent)}.dgui-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}.dgui-canvas{position:relative}.dgui-action-menu{position:absolute;top:6px;right:6px;z-index:2}.dgui-menu-trigger{width:32px;height:32px;border:1px solid var(--du-line);border-radius:8px;background:var(--du-bg);color:var(--du-muted);font-size:24px;line-height:1;cursor:pointer}.dgui-menu-content{position:absolute;top:38px;right:0;display:grid;min-width:156px;padding:5px;border:1px solid var(--du-line);border-radius:10px;background:var(--du-bg);box-shadow:0 6px 20px #0002}.dgui-menu-content button{border:0;border-radius:6px;background:transparent;color:var(--du-ink);padding:9px 12px;text-align:left;font:inherit;white-space:nowrap;cursor:pointer}.dgui-menu-content button:hover{background:var(--du-soft)}.dgui-menu-content button:disabled{opacity:.45;cursor:default}.dgui-action-menu button:focus-visible{outline:2px solid var(--du-accent);outline-offset:2px}
-.dgui-root.dgui-settings{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;margin:0;max-width:720px;display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.65}
-.dgui-settings h3{font-size:14px;font-weight:600;margin:0}.dgui-settings label{font-weight:500}.dgui-settings p{color:var(--du-muted)}
-.dgui-settings select{width:100%;max-width:420px;min-height:40px;border:1px solid var(--du-line);border-radius:6px;padding:9px 12px;background:var(--dsw-alias-bg-layer-3,var(--du-bg));color:inherit;font:inherit}.dgui-settings select:focus-visible{outline:2px solid var(--du-accent);outline-offset:3px}.dgui-settings select:disabled{opacity:.5}
 .dgui-root{--du-bg:var(--dsw-alias-bg-layer-1,#fff);--du-soft:var(--dsw-alias-bg-layer-2,#f7f9fc);--du-ink:var(--dsw-alias-label-primary,#182537);--du-muted:var(--dsw-alias-label-secondary,#596879);--du-line:var(--dsw-alias-border-l2,#dfe5ed);--du-accent:#3e60d3;--du-green:#157b63;--du-amber:#936013;--du-red:#bc3e51;--du-violet:#7b57ba;--du-tint:color-mix(in srgb,var(--du-accent) 7%,var(--du-bg));--du-tone:var(--du-accent);font-family:var(--dsw-font-family,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--du-ink);background:var(--du-bg);border:1px solid var(--du-line);border-radius:18px;padding:24px;margin:16px 0;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;box-shadow:0 4px 20px #18253705}
 body[data-ds-dark-theme] .dgui-root,.dgui-root[data-preview-theme=dark]{--du-accent:#91a9ff;--du-green:#6bcdb0;--du-amber:#e4bb72;--du-red:#f695a2;--du-violet:#c3a4f4;box-shadow:none}
 .dgui-root *{box-sizing:border-box}.dgui-icon{display:inline-block;vertical-align:middle;flex:none;width:18px;height:18px}.dgui-root .dgui-header{display:flex;align-items:center;gap:12px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--du-line)}.dgui-heading-icon{display:grid;place-items:center;width:38px;height:38px;background:var(--du-tint);color:var(--du-accent);border:1px solid color-mix(in srgb,var(--du-accent) 16%,transparent);border-radius:12px;flex:none}.dgui-header-title{font-size:17px;line-height:1.45;letter-spacing:-.3px;font-weight:650;flex:1;min-width:0}.dgui-badge{display:inline-flex;align-items:center;gap:5px;color:var(--du-muted);font-size:12px;white-space:nowrap;background:var(--du-soft);border-radius:6px;padding:4px 7px}.dgui-badge .dgui-icon{width:12px;height:12px}
@@ -13022,7 +13199,7 @@ body[data-ds-dark-theme] .dgui-root,.dgui-root[data-preview-theme=dark]{--du-acc
 .dgui-panel{padding:16px;min-width:0;overflow:auto;height:100%;box-sizing:border-box}.dgui-panel>.dgui-root{margin-bottom:16px}.dgui-panel label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.dgui-panel select{max-width:100%;flex:1;min-width:120px;border:1px solid var(--du-line);border-radius:8px;padding:8px;background:var(--du-bg);color:var(--du-ink)}
 .dgui-history-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--du-line)}.dgui-history-row>span{flex:1;min-width:140px}.dgui-version-preview{margin-top:14px;border:1px solid var(--du-line);border-radius:12px;padding:12px}.dgui-version-preview .dgui-root{margin-top:12px}
 [data-dgui-presentation]>.dgui-secondary{margin:8px 0}[data-dgui-marker]{min-width:0}
-` + SOFT_CSS + READING_CSS + NATIVE_STYLE_CSS + MOTION_CSS + EXPRESSIVE_CSS + STYLE_SETTINGS_CSS) + HOST_BOUNDARY_CSS;
+` + SOFT_CSS + READING_CSS + NATIVE_STYLE_CSS + MOTION_CSS + EXPRESSIVE_CSS + STYLE_SETTINGS_CSS + SETTINGS_CSS) + HOST_BOUNDARY_CSS;
 
 // src/motion-library.js
 var import_react22 = __toESM(require("react"), 1);
@@ -13030,7 +13207,7 @@ var h15 = import_react22.default.createElement;
 function MotionLibrary() {
   const [open, setOpen] = (0, import_react22.useState)(false), [months, setMonths] = (0, import_react22.useState)(1), [seats, setSeats] = (0, import_react22.useState)(2), [checks, setChecks] = (0, import_react22.useState)([false, false, false]), style = useNativeStyle();
   const total = 29 * months * seats, done = checks.filter(Boolean).length;
-  return h15("section", { "aria-label": "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B" }, h15("h4", null, "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B"), h15("p", null, "\u53EF\u76F4\u63A5\u64CD\u4F5C\u7684\u672C\u5730\u6F14\u793A\u3002\u793A\u4F8B\u4EF7\u683C\u4E0D\u662F\u62A5\u4EF7\uFF0C\u52FE\u9009\u4E0D\u4EE3\u8868\u5DF2\u6267\u884C\u68C0\u67E5\uFF1B\u64CD\u4F5C\u4E0D\u4F1A\u8C03\u7528\u6A21\u578B\u6216\u6539\u52A8\u8BBE\u7F6E\u3002"), h15("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u4EA4\u4E92\u6F14\u793A" : "\u4F53\u9A8C\u4EA4\u4E92\u6F14\u793A"), open && h15(
+  return h15("section", { className: "dgui-embedded-section", "aria-label": "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B" }, h15("h3", null, "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B"), h15("p", null, "\u53EF\u76F4\u63A5\u64CD\u4F5C\u7684\u672C\u5730\u6F14\u793A\u3002\u793A\u4F8B\u4EF7\u683C\u4E0D\u662F\u62A5\u4EF7\uFF0C\u52FE\u9009\u4E0D\u4EE3\u8868\u5DF2\u6267\u884C\u68C0\u67E5\uFF1B\u64CD\u4F5C\u4E0D\u4F1A\u8C03\u7528\u6A21\u578B\u6216\u6539\u52A8\u8BBE\u7F6E\u3002"), h15("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u4EA4\u4E92\u6F14\u793A" : "\u4F53\u9A8C\u4EA4\u4E92\u6F14\u793A"), open && h15(
     "section",
     { className: "dgui-root", "data-preset": "brief", "data-visual-style": style, "data-motion-demo": true },
     h15("h4", null, "\u65B9\u6848\u5207\u6362\u4E0E\u9884\u7B97\u8054\u52A8"),
@@ -13071,11 +13248,11 @@ function VideoCapabilities() {
       setBusy(false);
     }
   };
-  return h16("section", { "aria-label": "\u89C6\u9891\u5236\u4F5C\u73AF\u5883" }, h16("h4", null, "\u89C6\u9891\u5236\u4F5C"), h16("p", null, "\u53EF\u4EE5\u8BA9\u6A21\u578B\u5236\u4F5C\u53EF\u7F16\u8F91\u52A8\u6548\u5E76\u5BFC\u51FA MP4\uFF0C\u4E5F\u80FD\u68C0\u67E5\u3001\u622A\u53D6\u548C\u62FC\u63A5\u672C\u5730\u89C6\u9891\uFF0C\u6DFB\u52A0\u914D\u97F3\u3001\u591A\u8F68\u914D\u4E50\u4E0E\u5B9A\u65F6\u5B57\u5E55\u3002\u666E\u901A UI \u4E0D\u4F1A\u81EA\u52A8\u5BFC\u51FA\u89C6\u9891\u3002"), h16("button", { type: "button", className: "dgui-secondary", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u89C6\u9891\u73AF\u5883"), report && h16(import_react23.default.Fragment, null, h16("p", { role: "status" }, "\u6D4F\u89C8\u5668\uFF1A" + (report.browser ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFmpeg\uFF1A" + (report.ffmpeg ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFprobe\uFF1A" + (report.ffprobe ? "\u53EF\u7528" : "\u7F3A\u5931")), h16("p", null, "\u914D\u97F3\uFF1A" + (report.voice?.configured ? "MiniMax \u5DF2\u914D\u7F6E" : "\u672A\u914D\u7F6E") + "\u3002\u914D\u97F3\u4F1A\u8C03\u7528\u4ED8\u8D39 API\uFF1B\u4F7F\u7528\u5B98\u65B9 mmx \u8BA4\u8BC1\u6216 MINIMAX_API_KEY\uFF0C\u4E0D\u590D\u5236 DSH \u6A21\u578B\u5BC6\u94A5\u3002"), (!report.browser || !report.ffmpeg || !report.ffprobe) && h16("p", null, "\u9700\u8981\u672C\u673A Chrome/Edge \u6216 Chromium\uFF0C\u4EE5\u53CA FFmpeg/FFprobe\u3002\u53EF\u7528 DSH_MOTION_BROWSER\u3001DSH_MOTION_FFMPEG\u3001DSH_MOTION_FFPROBE \u914D\u7F6E\u8DEF\u5F84\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u4E0B\u8F7D\u5927\u578B\u8FD0\u884C\u65F6\u3002")), error && h16("p", { role: "alert" }, error));
+  return h16("section", { className: "dgui-embedded-section", "aria-label": "\u89C6\u9891\u5236\u4F5C\u73AF\u5883" }, h16("h3", null, "\u89C6\u9891\u5236\u4F5C"), h16("p", null, "\u53EF\u4EE5\u8BA9\u6A21\u578B\u5236\u4F5C\u53EF\u7F16\u8F91\u52A8\u6548\u5E76\u5BFC\u51FA MP4\uFF0C\u4E5F\u80FD\u68C0\u67E5\u3001\u622A\u53D6\u548C\u62FC\u63A5\u672C\u5730\u89C6\u9891\uFF0C\u6DFB\u52A0\u914D\u97F3\u3001\u591A\u8F68\u914D\u4E50\u4E0E\u5B9A\u65F6\u5B57\u5E55\u3002\u666E\u901A UI \u4E0D\u4F1A\u81EA\u52A8\u5BFC\u51FA\u89C6\u9891\u3002"), h16("button", { type: "button", className: "dgui-secondary", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u89C6\u9891\u73AF\u5883"), report && h16(import_react23.default.Fragment, null, h16("p", { role: "status" }, "\u6D4F\u89C8\u5668\uFF1A" + (report.browser ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFmpeg\uFF1A" + (report.ffmpeg ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFprobe\uFF1A" + (report.ffprobe ? "\u53EF\u7528" : "\u7F3A\u5931")), h16("p", null, "\u914D\u97F3\uFF1A" + (report.voice?.configured ? "MiniMax \u5DF2\u914D\u7F6E" : "\u672A\u914D\u7F6E") + "\u3002\u914D\u97F3\u4F1A\u8C03\u7528\u4ED8\u8D39 API\uFF1B\u4F7F\u7528\u5B98\u65B9 mmx \u8BA4\u8BC1\u6216 MINIMAX_API_KEY\uFF0C\u4E0D\u590D\u5236 DSH \u6A21\u578B\u5BC6\u94A5\u3002"), (!report.browser || !report.ffmpeg || !report.ffprobe) && h16("p", null, "\u9700\u8981\u672C\u673A Chrome/Edge \u6216 Chromium\uFF0C\u4EE5\u53CA FFmpeg/FFprobe\u3002\u53EF\u7528 DSH_MOTION_BROWSER\u3001DSH_MOTION_FFMPEG\u3001DSH_MOTION_FFPROBE \u914D\u7F6E\u8DEF\u5F84\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u4E0B\u8F7D\u5927\u578B\u8FD0\u884C\u65F6\u3002")), error && h16("p", { role: "alert" }, error));
 }
 
 // src/settings.js
-var import_react26 = __toESM(require("react"), 1);
+var import_react27 = __toESM(require("react"), 1);
 
 // src/runtime-diagnostics.js
 var import_react24 = __toESM(require("react"), 1);
@@ -13102,7 +13279,7 @@ function RuntimeDiagnostics() {
       setBusy(false);
     }
   };
-  return h17("section", { "aria-label": "\u8FD0\u884C\u72B6\u6001" }, h17("h4", null, "\u8FD0\u884C\u72B6\u6001"), h17("p", null, "\u5BA2\u6237\u7AEF\uFF1A" + (activation.active ? "\u5DF2\u6FC0\u6D3B" : "\u6B63\u5728\u6FC0\u6D3B") + " \xB7 " + activation.channel), h17("button", { className: "dgui-secondary", type: "button", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u8FD0\u884C\u72B6\u6001"), report && h17(import_react24.default.Fragment, null, h17("p", null, "\u6784\u5EFA\uFF1A" + report.build.id + (report.build.id === BUILD_INFO.id ? " \xB7 \u524D\u540E\u7AEF\u4E00\u81F4" : " \xB7 \u524D\u540E\u7AEF\u4E0D\u540C\uFF0C\u8BF7\u91CD\u542F\u5BBF\u4E3B\u5E76\u5237\u65B0")), h17("p", null, "\u672C\u5730\u8D44\u6E90\uFF1A" + (report.assets.every((a) => a.available) && report.assetRouteOK ? "\u6B63\u5E38" : "\u6709\u7F3A\u5931\u6216\u8DEF\u7531\u4E0D\u53EF\u7528")), h17("p", null, "\u540C\u8F6E\u4FEE\u590D\u63A5\u53E3\uFF1A" + (report.feedbackHookRegistered ? "\u5DF2\u6CE8\u518C" : "\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528") + " \xB7 \u539F\u751F\u4FA7\u680F\uFF1A" + (activation.sidebar ? "\u5DF2\u63A5\u5165" : "\u5F53\u524D\u5BBF\u4E3B\u672A\u63D0\u4F9B")), h17("p", null, "\u63A7\u4EF6\u4E0E\u6A21\u578B\u811A\u672C\u5728\u6574\u8F6E\u7ED3\u675F\u540E\u542F\u7528\uFF1B\u4E0D\u6539\u53D8\u5BBF\u4E3B\u6743\u9650\u3002")), error && h17("p", { role: "alert" }, error));
+  return h17("section", { className: "dgui-embedded-section", "aria-label": "\u8FD0\u884C\u72B6\u6001" }, h17("h3", null, "\u8FD0\u884C\u72B6\u6001"), h17("p", null, "\u5BA2\u6237\u7AEF\uFF1A" + (activation.active ? "\u5DF2\u6FC0\u6D3B" : "\u6B63\u5728\u6FC0\u6D3B") + " \xB7 " + activation.channel), h17("button", { className: "dgui-secondary", type: "button", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u8FD0\u884C\u72B6\u6001"), report && h17(import_react24.default.Fragment, null, h17("p", null, "\u6784\u5EFA\uFF1A" + report.build.id + (report.build.id === BUILD_INFO.id ? " \xB7 \u524D\u540E\u7AEF\u4E00\u81F4" : " \xB7 \u524D\u540E\u7AEF\u4E0D\u540C\uFF0C\u8BF7\u91CD\u542F\u5BBF\u4E3B\u5E76\u5237\u65B0")), h17("p", null, "\u672C\u5730\u8D44\u6E90\uFF1A" + (report.assets.every((a) => a.available) && report.assetRouteOK ? "\u6B63\u5E38" : "\u6709\u7F3A\u5931\u6216\u8DEF\u7531\u4E0D\u53EF\u7528")), h17("p", null, "\u540C\u8F6E\u4FEE\u590D\u63A5\u53E3\uFF1A" + (report.feedbackHookRegistered ? "\u5DF2\u6CE8\u518C" : "\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528") + " \xB7 \u539F\u751F\u4FA7\u680F\uFF1A" + (activation.sidebar ? "\u5DF2\u63A5\u5165" : "\u5F53\u524D\u5BBF\u4E3B\u672A\u63D0\u4F9B")), h17("p", null, "\u63A7\u4EF6\u4E0E\u6A21\u578B\u811A\u672C\u5728\u6574\u8F6E\u7ED3\u675F\u540E\u542F\u7528\uFF1B\u4E0D\u6539\u53D8\u5BBF\u4E3B\u6743\u9650\u3002")), error && h17("p", { role: "alert" }, error));
 }
 
 // src/scene-library.js
@@ -13125,7 +13302,7 @@ var h18 = import_react25.default.createElement;
 function SceneLibrary() {
   const [open, setOpen] = (0, import_react25.useState)(false), [selected, select] = (0, import_react25.useState)("brief"), [status, setStatus] = (0, import_react25.useState)("");
   const scene2 = SCENES.find((s) => s.id === selected);
-  return h18("section", { "aria-label": "\u573A\u666F\u6848\u4F8B\u5E93" }, h18("h4", null, "\u573A\u666F\u6848\u4F8B\u5E93"), h18("p", null, "\u6309\u7528\u9014\u9884\u89C8\u77ED\u6848\u4F8B\u3002\u6848\u4F8B\u5C55\u793A\u7ED3\u6784\uFF0C\u751F\u6210\u65F6\u4F1A\u9002\u914D\u5F53\u524D\u5F15\u5BFC\u98CE\u683C\uFF1B\u63A7\u4EF6\u5728\u6B64\u5904\u53EA\u4F5C\u9884\u89C8\u3002"), h18("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u6848\u4F8B" : "\u6D4F\u89C8\u6848\u4F8B"), open && h18(import_react25.default.Fragment, null, h18("div", { className: "dgui-row dgui-scene-choices", role: "group", "aria-label": "\u9009\u62E9\u6848\u4F8B" }, SCENES.map((s) => h18("button", { className: "dgui-secondary", key: s.id, type: "button", "aria-pressed": s.id === selected, onClick: () => {
+  return h18("section", { className: "dgui-embedded-section", "aria-label": "\u573A\u666F\u6848\u4F8B\u5E93" }, h18("h3", null, "\u573A\u666F\u6848\u4F8B\u5E93"), h18("p", null, "\u6309\u7528\u9014\u9884\u89C8\u77ED\u6848\u4F8B\u3002\u6848\u4F8B\u5C55\u793A\u7ED3\u6784\uFF0C\u751F\u6210\u65F6\u4F1A\u9002\u914D\u5F53\u524D\u5F15\u5BFC\u98CE\u683C\uFF1B\u63A7\u4EF6\u5728\u6B64\u5904\u53EA\u4F5C\u9884\u89C8\u3002"), h18("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u6848\u4F8B" : "\u6D4F\u89C8\u6848\u4F8B"), open && h18(import_react25.default.Fragment, null, h18("div", { className: "dgui-row dgui-scene-choices", role: "group", "aria-label": "\u9009\u62E9\u6848\u4F8B" }, SCENES.map((s) => h18("button", { className: "dgui-secondary", key: s.id, type: "button", "aria-pressed": s.id === selected, onClick: () => {
     select(s.id);
     setStatus("");
   } }, s.name))), h18(UiView, { key: selected, record: { documentId: "scene-" + selected, document: validateDocument(scene2.spec) }, sessionId: "scene-preview", preview: true }), h18("button", { className: "dgui-secondary", type: "button", onClick: async () => {
@@ -13138,55 +13315,308 @@ function SceneLibrary() {
   } }, "\u590D\u5236\u6848\u4F8B\u9700\u6C42"), h18("p", null, scene2.prompt), status && h18("p", { role: "status" }, status)));
 }
 
-// src/settings.js
+// src/settings-model.js
+var SETTINGS_KEYS = Object.freeze(["designMode", "visualStyle", "showDetails", "autoRepair"]);
+var SETTINGS_DEFAULTS = Object.freeze({
+  designMode: "guided",
+  visualStyle: DEFAULT_VISUAL_STYLE,
+  showDetails: false,
+  autoRepair: true
+});
+var SETTINGS_SECTIONS = Object.freeze([
+  Object.freeze({ key: "guide", label: "\u5F15\u5BFC\u65B9\u5F0F", hint: "\u8BBE\u8BA1\u4E0E\u81EA\u52A8\u4FEE\u590D", icon: "guide" }),
+  Object.freeze({ key: "style", label: "\u89C6\u89C9\u98CE\u683C", hint: "\u5916\u89C2\u4E0E\u6392\u7248\u9884\u89C8", icon: "style" }),
+  Object.freeze({ key: "display", label: "\u754C\u9762\u663E\u793A", hint: "\u6B63\u6587\u8BE6\u60C5\u4E0E\u5165\u53E3", icon: "display" }),
+  Object.freeze({ key: "examples", label: "\u6848\u4F8B\u4E0E\u9884\u89C8", hint: "\u672C\u5730\u6F14\u793A\uFF0C\u4E0D\u8C03\u7528\u6A21\u578B", icon: "examples" }),
+  Object.freeze({ key: "health", label: "\u73AF\u5883\u4E0E\u8BCA\u65AD", hint: "\u89C6\u9891\u3001\u6784\u5EFA\u4E0E\u5BBF\u4E3B", icon: "health" })
+]);
+var SETTINGS_SECTION_KEYS = Object.freeze(SETTINGS_SECTIONS.map((section) => section.key));
+function readSettings(value) {
+  const source = value && typeof value === "object" ? value : {};
+  return {
+    designMode: source.designMode === "free" ? "free" : "guided",
+    visualStyle: VISUAL_STYLE_IDS.includes(source.visualStyle) ? source.visualStyle : DEFAULT_VISUAL_STYLE,
+    showDetails: source.showDetails === true,
+    autoRepair: source.autoRepair !== false
+  };
+}
+function settingsDiff(draft, saved) {
+  const next = readSettings(draft), current2 = readSettings(saved);
+  return SETTINGS_KEYS.filter((key2) => next[key2] !== current2[key2]).map((key2) => ({ op: "set", path: [key2], value: next[key2] }));
+}
+function isDefaultSettings(value) {
+  const current2 = readSettings(value);
+  return SETTINGS_KEYS.every((key2) => current2[key2] === SETTINGS_DEFAULTS[key2]);
+}
+
+// src/settings-icons.js
+var import_react26 = __toESM(require("react"), 1);
 var h19 = import_react26.default.createElement;
+function artwork(name) {
+  if (name === "guide") return [
+    h19("g", { key: "layer", className: "dgui-icon-layer", fill: "none", stroke: "currentColor", strokeWidth: 2 }, h19("circle", { cx: 12, cy: 12, r: 8.5 })),
+    h19("g", { key: "ink", className: "dgui-icon-ink", fill: "currentColor" }, h19("path", { d: "M16 8 13.7 13.7 8 16 10.3 10.3Z" }), h19("circle", { cx: 12, cy: 12, r: 1.15, fill: "var(--dgui-paper, #fcfcfd)" }))
+  ];
+  if (name === "style") return [
+    h19("g", { key: "layer", className: "dgui-icon-layer", fill: "currentColor" }, h19("path", { d: "M12 3a9 9 0 1 0 0 18c1.4 0 2.2-.9 2.2-2 0-.8-.4-1.3-.8-1.8-.4-.5-.8-1-.8-1.7 0-1.2 1-2.2 2.2-2.2H17a4 4 0 0 0 4-4c0-3.5-4-6.3-9-6.3Z" })),
+    h19("g", { key: "ink", className: "dgui-icon-ink", fill: "currentColor" }, h19("circle", { cx: 7.6, cy: 10.4, r: 1.35 }), h19("circle", { cx: 11.8, cy: 7.4, r: 1.35 }), h19("circle", { cx: 6.9, cy: 14.6, r: 1.35 }))
+  ];
+  if (name === "display") return [
+    h19("g", { key: "layer", className: "dgui-icon-layer", fill: "currentColor" }, h19("rect", { x: 3.5, y: 3.5, width: 17, height: 17, rx: 3 })),
+    h19("g", { key: "ink", className: "dgui-icon-ink", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" }, h19("path", { d: "M7.5 8.5h9M7.5 12h6.5M7.5 15.5h4" }))
+  ];
+  if (name === "examples") return [
+    h19("g", { key: "layer", className: "dgui-icon-layer", fill: "currentColor" }, h19("rect", { x: 3.5, y: 3.5, width: 7.5, height: 7.5, rx: 2 }), h19("rect", { x: 13, y: 3.5, width: 7.5, height: 7.5, rx: 2 }), h19("rect", { x: 3.5, y: 13, width: 7.5, height: 7.5, rx: 2 }), h19("rect", { x: 13, y: 13, width: 7.5, height: 7.5, rx: 2 })),
+    h19("g", { key: "ink", className: "dgui-icon-ink", fill: "currentColor" }, h19("rect", { x: 3.5, y: 3.5, width: 7.5, height: 7.5, rx: 2 }), h19("rect", { x: 13, y: 13, width: 7.5, height: 7.5, rx: 2 }))
+  ];
+  return [
+    h19("g", { key: "layer", className: "dgui-icon-layer", fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round" }, h19("path", { d: "M4 17a8 8 0 1 1 16 0" })),
+    h19("g", { key: "ink", className: "dgui-icon-ink", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" }, h19("path", { d: "M12 17l4.3-5.6" }), h19("circle", { cx: 12, cy: 17, r: 1.8, fill: "currentColor", stroke: "none" }))
+  ];
+}
+function CategoryIcon({ name, size = 32 }) {
+  return h19("svg", { viewBox: "2 2 20 20", width: size, height: size, fill: "none", "aria-hidden": true, focusable: false }, artwork(name));
+}
+
+// src/settings.js
+var h20 = import_react27.default.createElement;
+function SettingRow({ id: id3, label, hint, control, toggle }) {
+  const copy2 = h20("span", { className: "dgui-setting-copy" }, h20("span", { className: "dgui-setting-label" }, label), hint ? h20("span", { className: "dgui-setting-hint" }, hint) : null);
+  if (toggle) return h20("label", { className: "dgui-setting-row is-switch" }, copy2, h20("span", { className: "dgui-setting-control" }, control));
+  return h20("div", { className: "dgui-setting-row" }, h20("label", { className: "dgui-setting-copy", htmlFor: id3 }, h20("span", { className: "dgui-setting-label" }, label), hint ? h20("span", { className: "dgui-setting-hint" }, hint) : null), h20("span", { className: "dgui-setting-control" }, control));
+}
+function SettingGroup({ id: id3, title, hint, children }) {
+  return h20(
+    "section",
+    { className: "dgui-setting-group", "aria-labelledby": id3 },
+    h20("h2", { id: id3 }, title),
+    hint ? h20("p", { className: "dgui-setting-group-hint" }, hint) : null,
+    children
+  );
+}
+function Switch3({ id: id3, checked, disabled, onChange }) {
+  return h20("input", { id: id3, type: "checkbox", role: "switch", className: "dgui-switch", checked, disabled, onChange: (e) => onChange(e.target.checked) });
+}
+function saveStateText(status) {
+  if (status.text) return status.text;
+  return { idle: "", dirty: "\u6709\u672A\u4FDD\u5B58\u7684\u6539\u52A8", saving: "\u6B63\u5728\u4FDD\u5B58\u2026", saved: "\u5DF2\u4FDD\u5B58\u3002\u8BBE\u7F6E\u5DF2\u5199\u5165\u5F53\u524D profile\u3002", conflict: "\u8BBE\u7F6E\u672A\u4FDD\u5B58\uFF0C\u53EF\u80FD\u53D1\u751F\u914D\u7F6E\u51B2\u7A81\uFF0C\u8BF7\u91CD\u8BD5\u3002\u8349\u7A3F\u5DF2\u4FDD\u7559\u3002", failed: "\u4FDD\u5B58\u5931\u8D25\uFF0C\u8349\u7A3F\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u91CD\u8BD5\u3002" }[status.kind] ?? "";
+}
 function ModeSettings({ scope: scope2 }) {
-  const [snapshot2, setSnapshot] = (0, import_react26.useState)(() => scope2.getSnapshot()), [busy, setBusy] = (0, import_react26.useState)(false), [message, setMessage] = (0, import_react26.useState)(""), pending2 = (0, import_react26.useRef)(false);
-  (0, import_react26.useEffect)(() => scope2.subscribe(() => setSnapshot(scope2.getSnapshot())), [scope2]);
+  const [snapshot2, setSnapshot] = (0, import_react27.useState)(() => scope2.getSnapshot());
+  const [draft, setDraft] = (0, import_react27.useState)(null);
+  const [busy, setBusy] = (0, import_react27.useState)(false);
+  const [status, setStatus] = (0, import_react27.useState)({ kind: "idle" });
+  const [section, setSection] = (0, import_react27.useState)("guide");
+  const [confirmReset, setConfirmReset] = (0, import_react27.useState)(false);
+  const [focusTarget, setFocusTarget] = (0, import_react27.useState)(null);
+  const pending2 = (0, import_react27.useRef)(false), statusRef = (0, import_react27.useRef)(null), saveRef = (0, import_react27.useRef)(null), uid = (0, import_react27.useId)();
+  (0, import_react27.useEffect)(() => scope2.subscribe(() => setSnapshot(scope2.getSnapshot())), [scope2]);
+  (0, import_react27.useEffect)(() => {
+    if (focusTarget === "save") saveRef.current?.focus({ preventScroll: true });
+    else if (focusTarget === "status") statusRef.current?.focus({ preventScroll: true });
+    if (focusTarget) setFocusTarget(null);
+  }, [focusTarget]);
   const ready = snapshot2.status === "ready" && snapshot2.value !== void 0;
-  async function change(mode, key2 = "designMode") {
+  const saved = readSettings(snapshot2.value), values = draft ?? saved, changes = settingsDiff(values, saved), dirty = changes.length > 0;
+  const atDefaults = isDefaultSettings(values);
+  const ids = { designMode: uid + "-design-mode", showDetails: uid + "-show-details", autoRepair: uid + "-auto-repair" };
+  function change(key2, value) {
     if (pending2.current || !ready) return;
+    const next = { ...readSettings(draft ?? snapshot2.value), [key2]: value };
+    setConfirmReset(false);
+    setDraft(next);
+    setStatus(settingsDiff(next, saved).length ? { kind: "dirty" } : { kind: "idle" });
+  }
+  function discard() {
+    if (pending2.current) return;
+    setDraft(null);
+    setConfirmReset(false);
+    setStatus({ kind: "idle", text: "\u5DF2\u64A4\u9500\u672A\u4FDD\u5B58\u7684\u6539\u52A8\u3002" });
+    setFocusTarget("status");
+  }
+  function restoreDefaults() {
+    if (pending2.current) return;
+    const next = { ...SETTINGS_DEFAULTS }, stillDirty = settingsDiff(next, saved).length > 0;
+    setDraft(next);
+    setConfirmReset(false);
+    setStatus(stillDirty ? { kind: "dirty" } : { kind: "idle", text: "\u5F53\u524D\u5DF2\u662F\u9ED8\u8BA4\u8BBE\u7F6E\u3002" });
+    setFocusTarget(stillDirty ? "save" : "status");
+  }
+  async function save() {
+    if (pending2.current || !ready) return;
+    const ops = changes;
+    if (!ops.length) {
+      setDraft(null);
+      setStatus({ kind: "idle" });
+      return;
+    }
     pending2.current = true;
     setBusy(true);
-    setMessage("");
+    setStatus({ kind: "saving" });
+    const revision3 = scope2.getSnapshot().revision;
     try {
-      await scope2.mutate([{ op: "set", path: [key2], value: mode }], scope2.getSnapshot().revision);
+      await scope2.mutate(ops, revision3);
+      const actual = scope2.getSnapshot(), applied = readSettings(actual.value);
+      setSnapshot(actual);
+      if (actual.status !== "ready" || ops.some((op) => applied[op.path[0]] !== op.value)) throw Object.assign(new Error("\u8BBE\u7F6E\u672A\u4FDD\u5B58\uFF0C\u53EF\u80FD\u53D1\u751F\u914D\u7F6E\u51B2\u7A81\uFF0C\u8BF7\u91CD\u8BD5\u3002"), { conflict: true });
+      setDraft(null);
+      setStatus({ kind: "saved" });
+      setFocusTarget("status");
+    } catch (error) {
       const actual = scope2.getSnapshot();
       setSnapshot(actual);
-      if (actual.status !== "ready" || actual.value?.[key2] !== mode) throw new Error("\u8BBE\u7F6E\u672A\u4FDD\u5B58\uFF0C\u53EF\u80FD\u53D1\u751F\u914D\u7F6E\u51B2\u7A81\uFF0C\u8BF7\u91CD\u8BD5\u3002");
-      setMessage(key2 === "visualStyle" ? "\u89C6\u89C9\u98CE\u683C\u5DF2\u4FDD\u5B58\uFF1B\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002" : key2 === "designMode" ? "\u6A21\u5F0F\u5DF2\u4FDD\u5B58\uFF1B\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002" : "\u5C55\u793A\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF1B\u6B63\u6587\u5B9A\u4F4D\u6307\u5BFC\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002");
-    } catch (e) {
-      setMessage(e.message ?? "\u6A21\u5F0F\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002");
-      setSnapshot(scope2.getSnapshot());
+      const conflict = error?.conflict === true || actual.revision !== revision3 || actual.status !== "ready";
+      setStatus(conflict ? { kind: "conflict" } : { kind: "failed", detail: error?.message });
     } finally {
       pending2.current = false;
       setBusy(false);
     }
   }
-  return h19(
+  const state2 = ready ? status.kind : "idle", statusText = ready ? saveStateText(status) : snapshot2.status === "unavailable" ? "\u63D2\u4EF6\u8BBE\u7F6E\u4E0D\u53EF\u7528\uFF0C\u8BF7\u786E\u8BA4\u5BBF\u4E3B\u5DF2\u52A0\u8F7D\u65B0\u7248\u63D2\u4EF6\u3002" : "\u6B63\u5728\u8BFB\u53D6\u8BBE\u7F6E\u2026";
+  const showActions = ready && (dirty || busy);
+  const footerActive = !ready || dirty || busy || confirmReset || status.kind === "saved" || status.kind === "failed" || status.kind === "conflict" || Boolean(status.text);
+  const controlDisabled = !ready || busy;
+  const styleDisabled = controlDisabled || values.designMode === "free";
+  const modeNote = values.designMode === "free" ? "\u5F53\u524D\u4E3A\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F\uFF1A\u98CE\u683C\u5361\u4EC5\u4F5C\u6BD4\u8F83\uFF0C\u4E0D\u6CE8\u5165\u751F\u6210\u6307\u5BFC\u3002\u6062\u590D\u5F15\u5BFC\u6A21\u5F0F\u540E\u53EF\u4FDD\u5B58\u65B0\u7684\u98CE\u683C\u3002" : "\u9009\u62E9\u4E00\u5F20\u98CE\u683C\u5361\u540E\u518D\u4FDD\u5B58\uFF1B\u5DF2\u4FDD\u5B58\u7684\u98CE\u683C\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002";
+  const stateMark = status.kind === "saving" ? h20("span", { className: "dgui-save-spin", "aria-hidden": true }) : status.kind === "saved" ? h20(Icon, { name: "check" }) : status.kind === "failed" || status.kind === "conflict" ? h20(Icon, { name: "warning" }) : status.kind === "dirty" ? h20("span", { className: "dgui-save-dot", "aria-hidden": true }) : null;
+  const guide = h20(
+    import_react27.default.Fragment,
+    null,
+    h20(
+      SettingGroup,
+      { id: uid + "-guide", title: "\u5F15\u5BFC\u65B9\u5F0F", hint: "\u5F15\u5BFC\u6A21\u5F0F\u63D0\u4F9B\u8BBE\u8BA1\u6280\u80FD\u3001\u7EC4\u4EF6\u534F\u8BAE\u4E0E\u793A\u4F8B\u3002\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F\u53EA\u63D0\u4F9B\u753B\u5E03\u63A5\u53E3\u4E0E\u4EA4\u4E92\u7EA6\u675F\uFF0C\u5E03\u5C40\u3001\u56FE\u5F62\u3001\u914D\u8272\u548C\u52A8\u753B\u7531\u6A21\u578B\u51B3\u5B9A\uFF1B\u4E24\u79CD\u6A21\u5F0F\u7684\u8FD0\u884C\u6743\u9650\u76F8\u540C\u3002" },
+      h20(SettingRow, {
+        id: ids.designMode,
+        label: "\u8BBE\u8BA1\u6A21\u5F0F",
+        hint: "\u4E24\u79CD\u6A21\u5F0F\u90FD\u4F1A\u6307\u5BFC\u6A21\u578B\u5224\u65AD\u4F55\u65F6\u4E3B\u52A8\u4F7F\u7528 UI\uFF0C\u5E76\u4F18\u5148\u4EA4\u4ED8\u5C0F\u800C\u5B8C\u6574\u7684\u754C\u9762\u3002",
+        control: h20("select", { id: ids.designMode, "aria-label": "\u8BBE\u8BA1\u6A21\u5F0F", value: values.designMode, disabled: controlDisabled, onChange: (e) => change("designMode", e.target.value) }, h20("option", { value: "guided" }, "\u5F15\u5BFC\u6A21\u5F0F"), h20("option", { value: "free" }, "\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F"))
+      })
+    ),
+    h20(
+      SettingGroup,
+      { id: uid + "-repair", title: "\u751F\u6210\u53CD\u9988", hint: "\u6A21\u578B\u4EA4\u4ED8\u5931\u8D25\u65F6\uFF0C\u63D2\u4EF6\u53EF\u4EE5\u56DE\u4F20\u4E00\u6B21\u7B80\u77ED\u7684\u4FEE\u590D\u63D0\u793A\u3002" },
+      h20(SettingRow, {
+        id: ids.autoRepair,
+        label: "\u81EA\u52A8\u53CD\u9988\u754C\u9762\u751F\u6210\u95EE\u9898",
+        hint: "\u6700\u591A\u4E24\u6B21\u53BB\u91CD\u63D0\u9192\uFF0C\u4E0D\u9650\u5236\u6A21\u578B\u601D\u8003\u65F6\u957F\uFF1B\u53D6\u6D88\u751F\u6210\u65F6\u4E0D\u518D\u89E6\u53D1\u4FEE\u590D\u3002",
+        toggle: true,
+        control: h20(Switch3, { id: ids.autoRepair, checked: values.autoRepair, disabled: controlDisabled, onChange: (value) => change("autoRepair", value) })
+      })
+    ),
+    h20("p", { className: "dgui-setting-group-note" }, "\u8BBE\u7F6E\u5F71\u54CD\u5F53\u524D profile \u540E\u7EED\u8BF7\u6C42\u3002\u5DF2\u6709\u4E0A\u4E0B\u6587\u53EF\u80FD\u4FDD\u7559\u65E7\u6307\u5BFC\uFF0C\u5BF9\u6BD4\u6A21\u5F0F\u65F6\u8BF7\u65B0\u5EFA\u4F1A\u8BDD\u3002")
+  );
+  const style = h20(
+    SettingGroup,
+    { id: uid + "-style", title: "\u89C6\u89C9\u98CE\u683C", hint: "\u4EC5\u5F15\u5BFC\u6A21\u5F0F\u751F\u6548\u3002\u9009\u62E9\u98CE\u683C\u5E76\u4FDD\u5B58\u540E\uFF0C\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\uFF1B\u81EA\u7531\u6A21\u5F0F\u4E0D\u6CE8\u5165\u98CE\u683C\u6307\u5BFC\u4E0E\u6848\u4F8B\uFF0C\u7531\u6A21\u578B\u81EA\u4E3B\u8BBE\u8BA1\u3002\u4E0B\u65B9\u6807\u7B7E\u53EA\u5207\u6362\u9884\u89C8\u6392\u7248\uFF0C\u4EC5\u4F9B\u6BD4\u8F83\uFF0C\u4E0D\u9650\u5236\u751F\u6210\u6392\u7248\u3002" },
+    h20(StyleOptions, { value: values.visualStyle, disabled: styleDisabled, onChange: (value) => change("visualStyle", value) }),
+    h20("p", { className: "dgui-setting-group-note", "data-mode": values.designMode }, modeNote),
+    h20("p", { className: "dgui-setting-group-note" }, "\u6587\u5B57\u3001\u5BF9\u6BD4\u3001\u5217\u8868\u3001\u6458\u8981\u4E0E\u6D41\u7A0B\u7684\u6392\u7248\u4EA4\u7ED9\u6A21\u578B\u6309\u5185\u5BB9\u81EA\u9009\u3002\u540C\u4E00\u56DE\u590D\u53EF\u7EC4\u5408\u591A\u5757\u4E0D\u540C\u6392\u7248\u7684\u754C\u9762\u3002")
+  );
+  const display2 = h20(
+    import_react27.default.Fragment,
+    null,
+    h20(
+      SettingGroup,
+      { id: uid + "-display", title: "\u754C\u9762\u663E\u793A", hint: "\u754C\u9762\u7EDF\u4E00\u901A\u8FC7\u6B63\u6587\u6807\u8BB0\u5B9A\u4F4D\u3002DSH \u4FA7\u680F\u7684\u201C\u667A\u80FD UI\u201D\u5165\u53E3\u53EF\u67E5\u770B\u5F53\u524D\u4F1A\u8BDD\u7684\u754C\u9762\uFF0C\u6B63\u6587\u548C\u4FA7\u680F\u5171\u4EAB\u5DF2\u4FDD\u5B58\u53C2\u6570\u3002" },
+      h20(SettingRow, {
+        id: ids.showDetails,
+        label: "\u663E\u793A\u754C\u9762\u8BE6\u60C5",
+        hint: "\u9ED8\u8BA4\u9690\u85CF\u5E95\u90E8\u7684\u53C2\u6570\u72B6\u6001\u3001\u539F\u59CB\u8BF4\u660E\u3001\u663E\u793A\u68C0\u67E5\u548C\u7248\u672C\u5386\u53F2\u3002\u5BFC\u51FA\u4E0E\u91CD\u7F6E\u53EF\u901A\u8FC7\u753B\u5E03\u53F3\u4E0A\u89D2\u64CD\u4F5C\u83DC\u5355\u4F7F\u7528\uFF1B\u9519\u8BEF\u63D0\u793A\u59CB\u7EC8\u4FDD\u7559\u3002",
+        toggle: true,
+        control: h20(Switch3, { id: ids.showDetails, checked: values.showDetails, disabled: controlDisabled, onChange: (value) => change("showDetails", value) })
+      })
+    )
+  );
+  const examples = h20(
+    SettingGroup,
+    { id: uid + "-examples", title: "\u672C\u5730\u6F14\u793A", hint: "\u4EE5\u4E0B\u6F14\u793A\u5728\u672C\u5730\u8FD0\u884C\uFF0C\u4E0D\u8C03\u7528\u6A21\u578B\uFF0C\u4E5F\u4E0D\u4F1A\u6539\u52A8\u8BBE\u7F6E\u3002" },
+    h20(SceneLibrary),
+    h20(MotionLibrary)
+  );
+  const health = h20(
+    SettingGroup,
+    { id: uid + "-health", title: "\u73AF\u5883\u4E0E\u8BCA\u65AD", hint: "\u68C0\u67E5\u53EA\u8BFB\u53D6\u672C\u5730\u72B6\u6001\u4E0E\u6784\u5EFA\u4FE1\u606F\uFF0C\u4E0D\u4F1A\u6539\u52A8\u8BBE\u7F6E\u3002" },
+    h20(VideoCapabilities),
+    h20(RuntimeDiagnostics)
+  );
+  const sections = { guide, style, display: display2, examples, health };
+  return h20(
     "section",
     { className: "dgui-root dgui-settings", "aria-label": "DSH Motion UI \u8BBE\u7F6E" },
-    h19("h3", null, "DSH Motion UI"),
-    h19("label", { htmlFor: "dgui-design-mode" }, "\u8BBE\u8BA1\u6A21\u5F0F"),
-    h19("select", { id: "dgui-design-mode", value: snapshot2.value?.designMode ?? "guided", disabled: !ready || busy, onChange: (e) => change(e.target.value) }, h19("option", { value: "guided" }, "\u5F15\u5BFC\u6A21\u5F0F"), h19("option", { value: "free" }, "\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F")),
-    h19("p", null, "\u5F15\u5BFC\u6A21\u5F0F\u63D0\u4F9B\u8BBE\u8BA1\u6280\u80FD\u3001\u7EC4\u4EF6\u534F\u8BAE\u4E0E\u793A\u4F8B\u3002\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F\u53EA\u63D0\u4F9B\u753B\u5E03\u63A5\u53E3\u4E0E\u4EA4\u4E92\u7EA6\u675F\uFF0C\u5E03\u5C40\u3001\u56FE\u5F62\u3001\u914D\u8272\u548C\u52A8\u753B\u7531\u6A21\u578B\u51B3\u5B9A\uFF1B\u4E24\u79CD\u6A21\u5F0F\u7684\u8FD0\u884C\u6743\u9650\u76F8\u540C\u3002"),
-    h19("p", null, "\u4E24\u79CD\u6A21\u5F0F\u90FD\u4F1A\u6307\u5BFC\u6A21\u578B\u5224\u65AD\u4F55\u65F6\u4E3B\u52A8\u4F7F\u7528 UI\uFF0C\u5E76\u4F18\u5148\u4EA4\u4ED8\u5C0F\u800C\u5B8C\u6574\u7684\u754C\u9762\u3002"),
-    h19("h4", null, "\u89C6\u89C9\u98CE\u683C\uFF08\u4EC5\u9650\u5F15\u5BFC\u6A21\u5F0F\uFF09"),
-    h19("p", null, "\u70B9\u51FB\u98CE\u683C\u5361\u7247\u5373\u4FDD\u5B58\uFF0C\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002\u4E0B\u65B9\u53EF\u5207\u6362\u6392\u7248\u9884\u89C8\uFF0C\u4EC5\u4F9B\u6BD4\u8F83\uFF0C\u4E0D\u9650\u5236\u751F\u6210\u6392\u7248\u3002\u81EA\u7531\u6A21\u5F0F\u4E0D\u6CE8\u5165\u98CE\u683C\u6307\u5BFC\u4E0E\u6848\u4F8B\uFF0C\u7531\u6A21\u578B\u81EA\u4E3B\u8BBE\u8BA1\u3002"),
-    h19(StyleOptions, { value: snapshot2.value?.visualStyle ?? DEFAULT_VISUAL_STYLE, disabled: !ready || busy || snapshot2.value?.designMode === "free", onChange: (value) => change(value, "visualStyle") }),
-    h19("p", null, "\u6587\u5B57\u3001\u5BF9\u6BD4\u3001\u5217\u8868\u3001\u6458\u8981\u4E0E\u6D41\u7A0B\u7684\u6392\u7248\u4EA4\u7ED9\u6A21\u578B\u6309\u5185\u5BB9\u81EA\u9009\u3002\u540C\u4E00\u56DE\u590D\u53EF\u7EC4\u5408\u591A\u5757\u4E0D\u540C\u6392\u7248\u7684\u754C\u9762\u3002"),
-    h19("p", null, "\u754C\u9762\u7EDF\u4E00\u901A\u8FC7\u6B63\u6587\u6807\u8BB0\u5B9A\u4F4D\u3002DSH \u4FA7\u680F\u7684\u201C\u667A\u80FD UI\u201D\u5165\u53E3\u53EF\u67E5\u770B\u5F53\u524D\u4F1A\u8BDD\u7684\u754C\u9762\uFF0C\u6B63\u6587\u548C\u4FA7\u680F\u5171\u4EAB\u5DF2\u4FDD\u5B58\u53C2\u6570\u3002"),
-    h19("label", { htmlFor: "dgui-show-details" }, h19("input", { id: "dgui-show-details", type: "checkbox", checked: snapshot2.value?.showDetails === true, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "showDetails") }), " \u663E\u793A\u754C\u9762\u8BE6\u60C5"),
-    h19("p", null, "\u9ED8\u8BA4\u9690\u85CF\u5E95\u90E8\u7684\u53C2\u6570\u72B6\u6001\u3001\u539F\u59CB\u8BF4\u660E\u3001\u663E\u793A\u68C0\u67E5\u548C\u7248\u672C\u5386\u53F2\u3002\u5BFC\u51FA\u4E0E\u91CD\u7F6E\u53EF\u901A\u8FC7\u753B\u5E03\u53F3\u4E0A\u89D2\u64CD\u4F5C\u83DC\u5355\u4F7F\u7528\uFF1B\u9519\u8BEF\u63D0\u793A\u59CB\u7EC8\u4FDD\u7559\u3002"),
-    h19("p", null, "\u6B64\u8BBE\u7F6E\u5F71\u54CD\u5F53\u524D profile \u540E\u7EED\u8BF7\u6C42\u3002\u5DF2\u6709\u4E0A\u4E0B\u6587\u53EF\u80FD\u4FDD\u7559\u65E7\u6307\u5BFC\uFF0C\u5BF9\u6BD4\u6A21\u5F0F\u65F6\u8BF7\u65B0\u5EFA\u4F1A\u8BDD\u3002"),
-    h19("label", null, h19("input", { type: "checkbox", checked: snapshot2.value?.autoRepair !== false, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "autoRepair") }), " \u81EA\u52A8\u53CD\u9988\u754C\u9762\u751F\u6210\u95EE\u9898"),
-    h19("p", null, "\u6700\u591A\u4E24\u6B21\u53BB\u91CD\u63D0\u9192\uFF0C\u4E0D\u9650\u5236\u6A21\u578B\u601D\u8003\u65F6\u957F\uFF1B\u53D6\u6D88\u751F\u6210\u65F6\u4E0D\u518D\u89E6\u53D1\u4FEE\u590D\u3002"),
-    h19(SceneLibrary),
-    h19(MotionLibrary),
-    h19(VideoCapabilities),
-    h19(RuntimeDiagnostics),
-    !ready && h19("p", { role: "status" }, snapshot2.status === "unavailable" ? "\u63D2\u4EF6\u8BBE\u7F6E\u4E0D\u53EF\u7528\uFF0C\u8BF7\u786E\u8BA4\u5BBF\u4E3B\u5DF2\u52A0\u8F7D\u65B0\u7248\u63D2\u4EF6\u3002" : "\u6B63\u5728\u8BFB\u53D6\u8BBE\u7F6E\u2026"),
-    message && h19("p", { role: "status" }, message)
+    h20(
+      "div",
+      { className: "dgui-settings-inner" },
+      h20(
+        "header",
+        { className: "dgui-settings-head dgui-main-column" },
+        h20("p", { className: "dgui-settings-eyebrow" }, "DSH Motion UI"),
+        h20("h1", { className: "dgui-page-title" }, "\u8BBE\u7F6E"),
+        h20("p", { className: "dgui-settings-lede" }, "\u8C03\u6574\u6A21\u578B\u5982\u4F55\u8BBE\u8BA1\u754C\u9762\uFF0C\u4EE5\u53CA\u5F53\u524D\u754C\u9762\u5982\u4F55\u663E\u793A\u3002\u8BBE\u7F6E\u4FDD\u5B58\u5728\u5F53\u524D profile\uFF1B\u751F\u6210\u76F8\u5173\u6539\u52A8\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002")
+      ),
+      h20(
+        "label",
+        { className: "dgui-settings-picker dgui-main-column" },
+        h20("span", null, "\u8BBE\u7F6E\u5206\u7C7B"),
+        h20("select", { value: section, "aria-label": "\u8BBE\u7F6E\u5206\u7C7B", "aria-controls": uid + "-panel-" + section, onChange: (e) => {
+          setSection(e.target.value);
+          setConfirmReset(false);
+        } }, SETTINGS_SECTIONS.map((item) => h20("option", { key: item.key, value: item.key }, item.label)))
+      ),
+      h20(
+        "fieldset",
+        { id: uid + "-panel", className: "dgui-settings-fields dgui-main-column", disabled: !ready, "aria-label": "\u8BBE\u7F6E\u9879" },
+        SETTINGS_SECTIONS.map((item) => h20("div", { key: item.key, id: uid + "-panel-" + item.key, role: "region", className: "dgui-settings-content", hidden: section !== item.key, "data-active": section === item.key ? "true" : void 0, "aria-labelledby": uid + "-" + item.key }, sections[item.key])),
+        h20(
+          "footer",
+          { className: "dgui-settings-footer", "data-active": footerActive ? "true" : void 0, "aria-label": "\u4FDD\u5B58\u8BBE\u7F6E" },
+          confirmReset ? h20(
+            "div",
+            { className: "dgui-reset-confirm", role: "group", "aria-label": "\u6062\u590D\u9ED8\u8BA4\u786E\u8BA4" },
+            h20("p", { role: "alert" }, "\u5C06\u8349\u7A3F\u6062\u590D\u4E3A\u9ED8\u8BA4\u503C\uFF1F\u53EA\u6709\u70B9\u51FB\u201C\u4FDD\u5B58\u201D\u540E\u624D\u4F1A\u5199\u5165\u5F53\u524D profile\u3002"),
+            h20("button", { type: "button", className: "dgui-action is-danger", onClick: restoreDefaults }, "\u6062\u590D\u9ED8\u8BA4\u503C"),
+            h20("button", { type: "button", className: "dgui-action is-quiet", onClick: () => {
+              setConfirmReset(false);
+              setFocusTarget("status");
+            } }, "\u53D6\u6D88")
+          ) : null,
+          h20(
+            "div",
+            { className: "dgui-settings-actions" },
+            showActions ? h20("button", { ref: saveRef, type: "button", className: "dgui-action is-primary", "aria-busy": busy || void 0, onClick: save }, "\u4FDD\u5B58") : null,
+            showActions && !busy ? h20("button", { type: "button", className: "dgui-action is-quiet", onClick: discard }, "\u64A4\u9500\u4FEE\u6539") : null,
+            showActions && !busy && !atDefaults ? h20("button", { type: "button", className: "dgui-action is-danger", "aria-expanded": confirmReset || void 0, onClick: () => setConfirmReset(true) }, "\u6062\u590D\u9ED8\u8BA4") : null
+          ),
+          h20("p", { ref: statusRef, tabIndex: -1, className: "dgui-save-state", "data-state": state2, role: state2 === "failed" || state2 === "conflict" ? "alert" : "status" }, stateMark, h20("span", null, statusText), status.detail ? h20("span", { className: "dgui-save-detail" }, "\uFF08" + status.detail + "\uFF09") : null)
+        )
+      ),
+      h20(
+        "aside",
+        { className: "dgui-settings-rail", "aria-label": "\u8BBE\u7F6E\u5206\u7C7B" },
+        h20(
+          "nav",
+          { className: "dgui-settings-nav", "aria-label": "\u8BBE\u7F6E\u5206\u7C7B" },
+          h20("h2", null, "\u8BBE\u7F6E\u5206\u7C7B"),
+          h20("ul", null, SETTINGS_SECTIONS.map((item) => h20(
+            "li",
+            { key: item.key },
+            h20(
+              "button",
+              { type: "button", className: "dgui-category", "data-category": item.key, "aria-current": section === item.key ? "true" : void 0, "aria-controls": uid + "-panel-" + item.key, onClick: () => {
+                setSection(item.key);
+                setConfirmReset(false);
+              } },
+              h20(CategoryIcon, { name: item.icon, size: 32 }),
+              h20(
+                "span",
+                null,
+                h20("span", { className: "dgui-category-name" }, item.label),
+                h20("span", { className: "dgui-category-hint" }, item.hint)
+              )
+            )
+          )))
+        )
+      )
+    )
   );
 }
 
@@ -13223,7 +13653,7 @@ var fenceUiDefinition = {
 };
 
 // src/fence-view.js
-var import_react27 = __toESM(require("react"), 1);
+var import_react28 = __toESM(require("react"), 1);
 var import_client2 = require("react-dom/client");
 
 // lib/fences.js
@@ -13248,11 +13678,11 @@ function extractUiFences(text4) {
 }
 
 // src/fence-view.js
-var h20 = import_react27.default.createElement;
+var h21 = import_react28.default.createElement;
 var roots3 = /* @__PURE__ */ new WeakMap();
 function FenceContent({ document: document2, sessionId, source, settled, sendPrompt }) {
-  const [record, setRecord] = (0, import_react27.useState)(), [error, setError] = (0, import_react27.useState)("");
-  (0, import_react27.useEffect)(() => {
+  const [record, setRecord] = (0, import_react28.useState)(), [error, setError] = (0, import_react28.useState)("");
+  (0, import_react28.useEffect)(() => {
     if (!settled) return;
     let active = true;
     fetch("/api/plugins/dsh-generative-ui/fence", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ document: document2, sessionId, source }) }).then(async (r) => {
@@ -13269,7 +13699,7 @@ function FenceContent({ document: document2, sessionId, source, settled, sendPro
       active = false;
     };
   }, [document2, sessionId, source, settled]);
-  return h20(UiBoundary, { fallback: document2.fallback }, h20(UiView, { record: record ?? { document: document2, documentId: "fence-preview-" + source }, sessionId, sendPrompt, preview: !record, replaceExportedCanvases: true }), error && h20("p", { role: "alert" }, error));
+  return h21(UiBoundary, { fallback: document2.fallback }, h21(UiView, { record: record ?? { document: document2, documentId: "fence-preview-" + source }, sessionId, sendPrompt, preview: !record, replaceExportedCanvases: true }), error && h21("p", { role: "alert" }, error));
 }
 function candidates(state2) {
   const steps = /* @__PURE__ */ new Map();
@@ -13313,8 +13743,8 @@ function dispose2(e) {
   e.entries.delete(e.key);
 }
 function FenceNodeView({ node, sessionId, sendPrompt }) {
-  const anchor = (0, import_react27.useRef)(null), state2 = node.data;
-  (0, import_react27.useLayoutEffect)(() => {
+  const anchor = (0, import_react28.useRef)(null), state2 = node.data;
+  (0, import_react28.useLayoutEffect)(() => {
     const scroll = anchor.current?.closest("[data-conversation-scroll]");
     if (!scroll) return;
     let entries = roots3.get(scroll);
@@ -13353,7 +13783,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
           const fingerprint = JSON.stringify(candidate.document) + ":" + candidate.error + ":" + e.state.settled;
           if (v2.fingerprint !== fingerprint) {
             v2.fingerprint = fingerprint;
-            v2.root.render(candidate.error ? h20("p", { className: "dgui-tool-error", role: "alert" }, "\u754C\u9762\u672A\u5B8C\u6210\uFF1A" + candidate.error) : h20(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
+            v2.root.render(candidate.error ? h21("p", { className: "dgui-tool-error", role: "alert" }, "\u754C\u9762\u672A\u5B8C\u6210\uFF1A" + candidate.error) : h21(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
           }
           const block = [...scroll.querySelectorAll("div.md-code-block,.code-block,.code-block-small,pre")].find((b2) => !b2.closest("[data-dsh-generative-ui]") && String(b2.closest("[data-chat-turn]")?.dataset.chatTurn) === String(e.state.turn) && (b2.querySelector("code")?.textContent ?? b2.querySelector("pre")?.textContent ?? (b2.matches("pre") ? b2.textContent : "")).trim() === candidate.raw.trim());
           if (block) {
@@ -13380,7 +13810,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
     e.sendPrompt = sendPrompt;
     e.queue();
   }, [state2, sessionId, sendPrompt]);
-  return h20("span", { ref: anchor, hidden: true });
+  return h21("span", { ref: anchor, hidden: true });
 }
 
 // src/visual-styles.js
@@ -13458,11 +13888,11 @@ var mediaHistoryDefinition = {
 };
 
 // src/media-source.js
-var import_react28 = require("react");
+var import_react29 = require("react");
 function useMediaSource(url) {
   const native = typeof location !== "undefined" && location.protocol === "dsh-app:";
-  const [attempt, setAttempt] = (0, import_react28.useState)(0), [state2, setState] = (0, import_react28.useState)({ src: native ? null : url, loading: native, error: "" });
-  (0, import_react28.useEffect)(() => {
+  const [attempt, setAttempt] = (0, import_react29.useState)(0), [state2, setState] = (0, import_react29.useState)({ src: native ? null : url, loading: native, error: "" });
+  (0, import_react29.useEffect)(() => {
     if (!native) {
       setState({ src: url, loading: false, error: "" });
       return;
@@ -13492,9 +13922,9 @@ function useMediaSource(url) {
 }
 
 // src/media-player.js
-var import_react29 = __toESM(require("react"), 1);
+var import_react30 = __toESM(require("react"), 1);
 var import_client3 = require("react-dom/client");
-var h21 = import_react29.default.createElement;
+var h22 = import_react30.default.createElement;
 var players = /* @__PURE__ */ new Set();
 var preferenceKey = "dsh-motion-ui:video-playback";
 function formatMediaTime(seconds) {
@@ -13516,10 +13946,10 @@ function remember(v2) {
   }
 }
 function VideoPlayer({ record }) {
-  const video = (0, import_react29.useRef)(null), root3 = (0, import_react29.useRef)(null), [prefs] = (0, import_react29.useState)(preferences), [playing, setPlaying] = (0, import_react29.useState)(false), [time, setTime] = (0, import_react29.useState)(0), [duration, setDuration] = (0, import_react29.useState)(record.duration ?? 0), [ready, setReady] = (0, import_react29.useState)(false), [volume, setVolume] = (0, import_react29.useState)(prefs.volume), [muted, setMuted] = (0, import_react29.useState)(prefs.muted), [rate, setRate] = (0, import_react29.useState)(prefs.rate), [fullscreen, setFullscreen] = (0, import_react29.useState)(false), [error, setError] = (0, import_react29.useState)(""), [notice, setNotice] = (0, import_react29.useState)("");
+  const video = (0, import_react30.useRef)(null), root3 = (0, import_react30.useRef)(null), [prefs] = (0, import_react30.useState)(preferences), [playing, setPlaying] = (0, import_react30.useState)(false), [time, setTime] = (0, import_react30.useState)(0), [duration, setDuration] = (0, import_react30.useState)(record.duration ?? 0), [ready, setReady] = (0, import_react30.useState)(false), [volume, setVolume] = (0, import_react30.useState)(prefs.volume), [muted, setMuted] = (0, import_react30.useState)(prefs.muted), [rate, setRate] = (0, import_react30.useState)(prefs.rate), [fullscreen, setFullscreen] = (0, import_react30.useState)(false), [error, setError] = (0, import_react30.useState)(""), [notice, setNotice] = (0, import_react30.useState)("");
   const mediaUrl = mediaAssetUrl(record, "video.mp4"), transport = useMediaSource(mediaUrl), src = transport.src, poster = mediaAssetUrl(record, "poster.jpg"), playbackError = error || transport.error;
-  const lastVolume = (0, import_react29.useRef)(prefs.volume || 0.8);
-  const drag = (0, import_react29.useRef)(null), pendingSeek = (0, import_react29.useRef)(null);
+  const lastVolume = (0, import_react30.useRef)(prefs.volume || 0.8);
+  const drag = (0, import_react30.useRef)(null), pendingSeek = (0, import_react30.useRef)(null);
   function beginSeek(e) {
     const v2 = video.current;
     if (!v2 || !ready) return;
@@ -13542,7 +13972,7 @@ function VideoPlayer({ record }) {
     if (active.resume) video.current.play().catch(() => {
     });
   }
-  (0, import_react29.useEffect)(() => {
+  (0, import_react30.useEffect)(() => {
     const v2 = video.current, container2 = root3.current;
     if (!v2) return;
     players.add(v2);
@@ -13615,11 +14045,11 @@ function VideoPlayer({ record }) {
       else seek((video.current?.currentTime ?? 0) + (k2 === "arrowleft" ? -5 : 5));
     }
   }
-  const button = (name, icon, fn2, extra = {}) => h21("button", { type: "button", "aria-label": name, title: name, onClick: fn2, ...extra }, h21(Icon, { name: icon }));
-  return h21(
+  const button = (name, icon, fn2, extra = {}) => h22("button", { type: "button", "aria-label": name, title: name, onClick: fn2, ...extra }, h22(Icon, { name: icon }));
+  return h22(
     "section",
     { ref: root3, className: "motion-video-player", "data-motion-video": record.id, "aria-label": "\u89C6\u9891\u64AD\u653E\u5668", onKeyDown: key2 },
-    h21("video", {
+    h22("video", {
       ref: video,
       src: src ?? void 0,
       poster: poster ?? void 0,
@@ -13669,37 +14099,37 @@ function VideoPlayer({ record }) {
       onClick: toggle,
       onDoubleClick: full
     }),
-    h21(
+    h22(
       "div",
       { className: "motion-video-controls" },
-      h21("input", { className: "motion-video-seek", type: "range", min: 0, max: duration || 1, step: 0.05, value: Math.min(time, duration || 1), disabled: !ready, "aria-label": "\u64AD\u653E\u8FDB\u5EA6\uFF08\u79D2\uFF09", "aria-valuetext": formatMediaTime(time) + " / " + formatMediaTime(duration), onPointerDown: beginSeek, onPointerUp: () => endSeek(), onPointerCancel: () => endSeek(true), onLostPointerCapture: () => endSeek(true), onChange: (e) => changeSeek(e.currentTarget.value) }),
+      h22("input", { className: "motion-video-seek", type: "range", min: 0, max: duration || 1, step: 0.05, value: Math.min(time, duration || 1), disabled: !ready, "aria-label": "\u64AD\u653E\u8FDB\u5EA6\uFF08\u79D2\uFF09", "aria-valuetext": formatMediaTime(time) + " / " + formatMediaTime(duration), onPointerDown: beginSeek, onPointerUp: () => endSeek(), onPointerCancel: () => endSeek(true), onLostPointerCapture: () => endSeek(true), onChange: (e) => changeSeek(e.currentTarget.value) }),
       button(playing ? "\u6682\u505C\u89C6\u9891" : "\u64AD\u653E\u89C6\u9891", playing ? "pause" : "play", toggle, { disabled: !!playbackError || !src }),
-      h21("output", { className: "motion-video-time", "aria-label": "\u64AD\u653E\u65F6\u95F4" }, formatMediaTime(time) + " / " + formatMediaTime(duration)),
-      h21("div", { className: "motion-video-volume" }, button(muted || volume === 0 ? "\u53D6\u6D88\u9759\u97F3" : "\u9759\u97F3\u89C6\u9891", muted || volume === 0 ? "volumeOff" : "volume", mute, { "aria-pressed": muted || volume === 0 }), h21("input", { type: "range", min: 0, max: 1, step: 0.05, value: muted ? 0 : volume, "aria-label": "\u89C6\u9891\u97F3\u91CF", "aria-valuetext": Math.round((muted ? 0 : volume) * 100) + "%", onChange: (e) => {
+      h22("output", { className: "motion-video-time", "aria-label": "\u64AD\u653E\u65F6\u95F4" }, formatMediaTime(time) + " / " + formatMediaTime(duration)),
+      h22("div", { className: "motion-video-volume" }, button(muted || volume === 0 ? "\u53D6\u6D88\u9759\u97F3" : "\u9759\u97F3\u89C6\u9891", muted || volume === 0 ? "volumeOff" : "volume", mute, { "aria-pressed": muted || volume === 0 }), h22("input", { type: "range", min: 0, max: 1, step: 0.05, value: muted ? 0 : volume, "aria-label": "\u89C6\u9891\u97F3\u91CF", "aria-valuetext": Math.round((muted ? 0 : volume) * 100) + "%", onChange: (e) => {
         const v2 = video.current;
         v2.volume = Number(e.currentTarget.value);
         v2.muted = v2.volume === 0;
       } })),
-      h21("select", { "aria-label": "\u64AD\u653E\u901F\u5EA6", title: "\u64AD\u653E\u901F\u5EA6", value: rate, onChange: (e) => {
+      h22("select", { "aria-label": "\u64AD\u653E\u901F\u5EA6", title: "\u64AD\u653E\u901F\u5EA6", value: rate, onChange: (e) => {
         video.current.playbackRate = Number(e.currentTarget.value);
-      } }, [0.5, 1, 1.25, 1.5, 2].map((v2) => h21("option", { key: v2, value: v2 }, v2 + "\xD7"))),
+      } }, [0.5, 1, 1.25, 1.5, 2].map((v2) => h22("option", { key: v2, value: v2 }, v2 + "\xD7"))),
       button(fullscreen ? "\u9000\u51FA\u5168\u5C4F" : "\u5168\u5C4F\u64AD\u653E", fullscreen ? "minimize" : "fullscreen", full),
-      h21("a", { href: mediaUrl, download: "video.mp4", "aria-label": "\u4E0B\u8F7D\u89C6\u9891", title: "\u4E0B\u8F7D\u89C6\u9891" }, h21(Icon, { name: "download" })),
-      record.files.includes("source.html") && h21("a", { className: "motion-video-source", href: mediaAssetUrl(record, "source.html"), download: "source.html" }, "\u6E90\u7801"),
-      record.files.includes("project.zip") && h21("a", { className: "motion-video-source", href: mediaAssetUrl(record, "project.zip"), download: "project.zip" }, "\u5DE5\u7A0B")
+      h22("a", { href: mediaUrl, download: "video.mp4", "aria-label": "\u4E0B\u8F7D\u89C6\u9891", title: "\u4E0B\u8F7D\u89C6\u9891" }, h22(Icon, { name: "download" })),
+      record.files.includes("source.html") && h22("a", { className: "motion-video-source", href: mediaAssetUrl(record, "source.html"), download: "source.html" }, "\u6E90\u7801"),
+      record.files.includes("project.zip") && h22("a", { className: "motion-video-source", href: mediaAssetUrl(record, "project.zip"), download: "project.zip" }, "\u5DE5\u7A0B")
     ),
-    transport.loading && h21("p", { className: "motion-video-message", role: "status" }, "\u6B63\u5728\u8F7D\u5165\u89C6\u9891\uFF0C\u5B8C\u6210\u540E\u53EF\u62D6\u52A8\u5B9A\u4F4D\u2026"),
-    playbackError && h21("div", { className: "motion-video-message", role: "alert" }, h21("span", null, playbackError), h21("button", { type: "button", onClick: () => {
+    transport.loading && h22("p", { className: "motion-video-message", role: "status" }, "\u6B63\u5728\u8F7D\u5165\u89C6\u9891\uFF0C\u5B8C\u6210\u540E\u53EF\u62D6\u52A8\u5B9A\u4F4D\u2026"),
+    playbackError && h22("div", { className: "motion-video-message", role: "alert" }, h22("span", null, playbackError), h22("button", { type: "button", onClick: () => {
       setError("");
       transport.native ? transport.retry() : video.current.load();
     } }, "\u91CD\u65B0\u52A0\u8F7D")),
-    notice && h21("p", { className: "motion-video-message", role: "status" }, notice)
+    notice && h22("p", { className: "motion-video-message", role: "status" }, notice)
   );
 }
 function MediaRecords({ records: records2, sessionId }) {
-  const owner = (0, import_react29.useRef)({});
-  (0, import_react29.useLayoutEffect)(() => presentMedia(owner.current, sessionId, records2), [records2, sessionId]);
-  return h21(import_react29.default.Fragment, null, visibleMediaRecords(records2.filter((r) => r.sessionId === sessionId)).map((record) => h21(VideoPlayer, { key: record.id, record })));
+  const owner = (0, import_react30.useRef)({});
+  (0, import_react30.useLayoutEffect)(() => presentMedia(owner.current, sessionId, records2), [records2, sessionId]);
+  return h22(import_react30.default.Fragment, null, visibleMediaRecords(records2.filter((r) => r.sessionId === sessionId)).map((record) => h22(VideoPlayer, { key: record.id, record })));
 }
 var mediaRoots = /* @__PURE__ */ new WeakMap();
 var allMediaRoots = /* @__PURE__ */ new Set();
@@ -13743,8 +14173,8 @@ function placeOutsideFold(entry) {
   });
 }
 function MediaNodeView({ node, sessionId }) {
-  const anchor = (0, import_react29.useRef)(null), [inline, setInline] = (0, import_react29.useState)(false), state2 = node.data;
-  (0, import_react29.useLayoutEffect)(() => {
+  const anchor = (0, import_react30.useRef)(null), [inline, setInline] = (0, import_react30.useState)(false), state2 = node.data;
+  (0, import_react30.useLayoutEffect)(() => {
     const scroll = anchor.current?.closest("[data-conversation-scroll]");
     if (!scroll) {
       setInline(true);
@@ -13782,14 +14212,14 @@ function MediaNodeView({ node, sessionId }) {
     const fingerprint = JSON.stringify(state2.records);
     if (entry.fingerprint !== fingerprint) {
       entry.fingerprint = fingerprint;
-      entry.root.render(h21(MediaRecords, { records: state2.records ?? [], sessionId }));
+      entry.root.render(h22(MediaRecords, { records: state2.records ?? [], sessionId }));
     }
   }, [state2, sessionId]);
-  return h21(import_react29.default.Fragment, null, h21("span", { ref: anchor, hidden: true }), inline && h21(MediaRecords, { records: state2.records ?? [], sessionId }));
+  return h22(import_react30.default.Fragment, null, h22("span", { ref: anchor, hidden: true }), inline && h22(MediaRecords, { records: state2.records ?? [], sessionId }));
 }
 function MediaToolView({ block, phase }) {
-  if (block?.isError) return h21("p", { className: "dgui-tool-error", role: "alert" }, (block.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n"));
-  return h21("p", { className: "dgui-pending", role: "status" }, phase === "preparing" || phase === "start" || typeof block?.argsRaw === "string" ? "\u6B63\u5728\u5236\u4F5C\u89C6\u9891\u2026" : "\u89C6\u9891\u5DF2\u751F\u6210\uFF0C\u53EF\u5728\u5BF9\u8BDD\u4E2D\u64AD\u653E\u3002");
+  if (block?.isError) return h22("p", { className: "dgui-tool-error", role: "alert" }, (block.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n"));
+  return h22("p", { className: "dgui-pending", role: "status" }, phase === "preparing" || phase === "start" || typeof block?.argsRaw === "string" ? "\u6B63\u5728\u5236\u4F5C\u89C6\u9891\u2026" : "\u89C6\u9891\u5DF2\u751F\u6210\uFF0C\u53EF\u5728\u5BF9\u8BDD\u4E2D\u64AD\u653E\u3002");
 }
 var MEDIA_PLAYER_CSS = `
 .motion-video-player{position:relative;min-width:0;width:100%;margin:16px 0;border:1px solid #34363d;border-radius:22px;overflow:hidden;background:#101114;color:#f5f6f8;box-shadow:0 10px 26px -20px #0009;color-scheme:dark}
@@ -13824,7 +14254,7 @@ function apply(ctx) {
   console.info("[motion-ui] client active; channel=conversation-events/fence-dom");
   const scope2 = ctx.configForms.get("motion-ui");
   configureViewSettings(scope2);
-  ctx.slots.inject("plugins.bundle.config", () => ctx.slots.register({ name: "plugins.bundle.config", key: "dsh-motion-ui" }, (props) => import_react30.default.createElement(ModeSettings, { ...props, scope: scope2 })));
+  ctx.slots.inject("plugins.bundle.config", () => ctx.slots.register({ name: "plugins.bundle.config", key: "dsh-motion-ui" }, (props) => import_react31.default.createElement(ModeSettings, { ...props, scope: scope2 })));
   ctx.uiConversation.events.register(turnUiDefinition);
   ctx.uiConversation.events.register(streamUiDefinition);
   ctx.uiConversation.events.register(fenceUiDefinition);

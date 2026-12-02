@@ -1,4 +1,18 @@
-# DSH Motion UI
+## 未发布 — 设置页改版
+
+### 设置页
+
+- 参考 Soul MD 0.14.0 的设置页层级：大标题、按用户任务分组的设置行、右侧“设置分类”双层双色图标目录、吸底保存区与窄屏原生分类选择器。
+- 保留 `designMode` / `visualStyle` / `showDetails` / `autoRepair` 四个设置键与默认值；`defaultPreset` / `displayMode` 继续作为兼容字段保留，不做迁移。
+- 修改改为本地草稿 + 显式保存；冲突与失败保留草稿；新增撤销修改和两步恢复默认；保存后焦点留在状态行。
+- 820px 以下隐藏右栏改用原生选择器，430px 以下控件整行；支持 reduced motion、`prefers-contrast`、forced-colors 与宿主深色。
+- 新增 `src/settings-model.js`、`src/settings-icons.js`、`src/settings-styles.js` 和 `tests/settings.test.mjs`；更新设置页与 freeform 验证。
+
+### 验证
+
+- `npm test` 169 项通过；`npm run build`、`npm run check` 通过。
+- `tests/verify-style-settings.mjs`、`tests/verify-freeform.mjs`、`tests/verify-motion.mjs` 通过。
+- 隔离 DSH Web 0.2.2-rc.5 实测 1440×900 亮/暗、390×844、分类切换、保存、重载回读与恢复默认；证据见 `evidence/settings-redesign/`。
 
 ## 0.8.13 — 2026-12-02
 

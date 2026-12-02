@@ -1,4 +1,32 @@
-# 验证记录
+## 设置页改版验证（未发布，2026-12-02）
+
+### 本次覆盖
+
+- 设置页从单列长表单改为中央阅读列 + 右侧分类目录；新增 `tests/settings.test.mjs` 固定四个可编辑键、默认值与分类。
+- 修改改为草稿 + 显式保存；覆盖保存成功、拒绝写入冲突、模拟写入失败、撤销、两步恢复默认和保存后焦点。
+- 覆盖 1440×900 亮色、宿主深色、390×844、750px 内容区、reduced motion、`prefers-contrast: more` 与 `forced-colors: active`。
+
+### 执行结果
+
+| 命令 | 结果 |
+| --- | --- |
+| `npm test` | 通过，169 项，0 失败 |
+| `npm run build` | 通过 |
+| `npm run check` | 通过 |
+| `node tests/verify-style-settings.mjs` | 通过：结构、6 风格、6 预览、草稿/保存/冲突/失败、恢复默认、键盘、sticky、对比度、forced colors、reduced motion、8 场景、动态演示、视频/运行诊断、1440 亮/暗、390 与 750 内容区 |
+| `DSH_PLAYWRIGHT=playwright-core node tests/verify-freeform.mjs` | 通过：模式设置草稿保存、拒绝写入与重试 |
+| `DSH_PLAYWRIGHT=playwright-core node tests/verify-motion.mjs` | 通过：动态交互案例独立渲染 |
+| `DSH_WEB_LOG=<隔离 profile>/web.log node tests/verify-settings-host.mjs` | 通过：隔离 DSH Web 0.2.2-rc.5 的分类切换、显示开关保存、焦点、重载回读、自由模式、恢复默认、宿主深色与 390×844 |
+
+### 环境
+
+- 隔离 `DSH_HOME`：`%LOCALAPPDATA%\Temp\motion-ui-settings-qa`，安装 `dsh-motion-ui@0.8.13` 打包产物。
+- 浏览器：本机 Edge，Playwright Core 1.64.1；项目 `node_modules` 未安装 `playwright` 包。
+- 证据：`evidence/settings-redesign/`（报告、截图与 JSON）。
+
+### 未覆盖
+
+- DSH Desktop 原生窗口、Firefox/Safari、真实 Windows 高对比度模式与读屏软件朗读会话未验证；Web/Chromium 已覆盖。
 
 ## v0.8.13 验证（2026-12-02）
 

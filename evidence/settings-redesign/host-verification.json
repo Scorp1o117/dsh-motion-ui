@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:51822/?token=<redacted>",
+  "checks": [
+    "real DSH Web: five-category rail, defaults and no horizontal overflow at 1440x900",
+    "real DSH Web: visual style category keeps all six editable cards",
+    "real DSH Web: display switch saves, focus stays on the status line and reload reads the value back",
+    "real DSH Web: free mode saves, survives reload and disables visual style cards",
+    "real DSH Web: confirmed restore defaults returns mode/details to their defaults after reload",
+    "real DSH Web: host dark theme follows without inline color overrides",
+    "real DSH Web: 390x844 swaps the rail for the picker and keeps the save action visible"
+  ],
+  "errors": []
+}

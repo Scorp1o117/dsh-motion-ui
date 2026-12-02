@@ -1,6 +1,6 @@
 import {ExpressiveAction,ElasticToggle,Stepper} from './expressive-controls.js';
 import {SegmentedControl,MetricValue} from './motion-controls.js';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { evaluate, initialState, validateDocument, validateState, followupPrompt } from '../lib/protocol.js';
 import { Icon } from './icons.js';
 const h = React.createElement;
@@ -27,7 +27,7 @@ import {GlassPanel} from './glass-view.js';
 const display = value => value === undefined || value === null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value);
 function NumericInput({ id, spec, value, onChange, invalidChanged, disabled }) {
   const [draft, setDraft] = useState(String(value)), [invalid, setInvalid] = useState(false);
-  useEffect(() => { setDraft(String(value)); setInvalid(false); invalidChanged(id, false); }, [value, id, invalidChanged]);
+  useLayoutEffect(() => { setDraft(String(value)); setInvalid(false); invalidChanged(id, false); }, [value, id, invalidChanged]);
   return h('input', {
     id, type: 'number', value: draft, min: spec.min, max: spec.max, step: spec.step, disabled,
     'aria-invalid': invalid,

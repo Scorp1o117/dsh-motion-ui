@@ -67,6 +67,7 @@
     "echarts": "^6.1.0",
     "echarts-wordcloud": "^2.1.0",
     "esbuild": "^0.25.0",
+    "glisse": "1.0.2",
     "katex": "^0.19.0",
     "mdast-util-from-markdown": "^2.0.3",
     "mermaid": "^11.16.1",
@@ -76,7 +77,6 @@
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.18.4",
-    "glisse": "1.0.2",
     "playwright-core": "1.64.1"
   },
   "license": "MIT",

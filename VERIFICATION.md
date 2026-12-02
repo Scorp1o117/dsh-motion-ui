@@ -1,5 +1,32 @@
 # 验证记录
 
+## v0.8.13 验证（2026-12-02）
+
+### 本次覆盖
+
+- Issue #7：`resolveSettledFence` 对未闭合的 dsh-ui / motion-ui / svg 围栏跳过解析；交付契约禁止占位符、计划与半截 JSON；新增 `tests/fence-delivery.test.mjs`。
+- Issue #8：五个 render 工具共用 `assertArguments` 和迁移提示；新增 `tests/tool-arguments.test.mjs`，覆盖 `fallback` 归属、真正未知键和合法调用。
+- Glisse 1.0.2（MIT）：构建期打包进 `client.js`；新增可选 `glass` 节点、`ui_catalog` topic `glass`、`tests/glass.test.mjs` 与浏览器控件检查。
+- 20 种图表/数据动效：新增 `render_chart`、本地 chart runtime、`ui_catalog` topic `charts`、`examples/chart-showcase.json`、`tests/chart-motion.test.mjs` 与 `tests/verify-charts.mjs`。
+
+### 执行结果
+
+| 命令 | 结果 |
+| --- | --- |
+| `npm test` | 通过，163 项单元/集成测试，0 失败 |
+| `npm run build` | 通过，重建 `client.js`、`lib/build-info.js`、`lib/chart-runtime-bundle.js` |
+| `npm run check` | 通过（`index.js` 与 `client.js` 语法） |
+| `node tests/verify-charts.mjs`（`DSH_PLAYWRIGHT=playwright-core`） | 通过：20 项全部真实挂载；十字浮标、实时波形暂停、排名竞赛、环形图例、热力矩阵、showcase、Glass 控件、样式顺序、深色同步、reduced motion |
+| `node tests/verify-motion.mjs` | 通过（本次复跑；初次串行发布运行暴露了受控数字输入更新的既有测试竞态，已改为在 commit 后同步更新输入草稿） |
+| `node tests/verify-visual.mjs` | 通过：既有视觉、围栏、扩展组件与离线导出检查 |
+| `node scripts/verify-release.mjs` | 单元/构建/check、canvas、scenes、recovery、refinement、presentation、style、motion、mechanism、chart/glass 等已通过；在 `tests/verify-card-layout.mjs` 处 Edge 浏览器进程以 `FATAL:content/browser/site_instance_impl.cc:1856 Check failed: has_site_` 退出 |
+
+### 环境限制与影响
+
+- 本机 `node_modules` 只有 `playwright-core`，没有 `playwright` 包；浏览器脚本通过 `DSH_PLAYWRIGHT=playwright-core` + 本机 Edge 运行。
+- `verify-card-layout.mjs` 的 Edge `FATAL ... has_site_` 在未修改的 `main` 工作区单独执行同样复现，属于本机浏览器/驱动环境崩溃，不是本次改动导致；因此该次串行 release 在它之后停止，后续独立步骤未在同一进程内执行。相关 motion / visual / chart / mechanism 检查已分别单独通过；发布前应在 CI 或另一台 Edge 环境重跑完整 `verify:release`。
+- `speed:0.5` 为主人反馈的舒适调参与验收节奏；运行时默认仍为 `1`，未强制改变默认速度。
+
 ## v0.8.5 发布验证（2026-10-18）
 
 - 149 项单元／集成测试、28 组构建与浏览器回归，保留 20 项播放器检查及多轮定位循环回归。

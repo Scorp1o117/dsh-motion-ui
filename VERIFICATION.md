@@ -19,7 +19,7 @@
 | `node tests/verify-charts.mjs`（`DSH_PLAYWRIGHT=playwright-core`） | 通过：20 项全部真实挂载；十字浮标、实时波形暂停、排名竞赛、环形图例、热力矩阵、showcase、Glass 控件、样式顺序、深色同步、reduced motion |
 | `node tests/verify-motion.mjs` | 通过（本次复跑；初次串行发布运行暴露了受控数字输入更新的既有测试竞态，已改为在 commit 后同步更新输入草稿） |
 | `node tests/verify-visual.mjs` | 通过：既有视觉、围栏、扩展组件与离线导出检查 |
-| `node scripts/verify-release.mjs` | 单元/构建/check、canvas、scenes、recovery、refinement、presentation、style、motion、mechanism、chart/glass 等已通过；在 `tests/verify-card-layout.mjs` 处 Edge 浏览器进程以 `FATAL:content/browser/site_instance_impl.cc:1856 Check failed: has_site_` 退出 |
+| `node scripts/verify-release.mjs` | 单元/构建/check、canvas、scenes、recovery、refinement、presentation、style、motion、mechanism、chart/glass 等已通过；在 `tests/verify-card-layout.mjs` 处 Edge 浏览器进程以 `FATAL:content/browser/site_instance_impl.cc:1756 Check failed: has_site_` 退出 |
 
 ### 环境限制与影响
 

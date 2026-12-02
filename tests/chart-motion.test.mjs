@@ -61,6 +61,7 @@ test('showcase is a complete 20-item acceptance scene, not a twenty-first data p
   assert.match(catalog.guide, /0\.5/);
   assert.equal(chartCatalog('crosshair-tooltip').dataKeys.includes('series'), true);
   assert.equal(chartCatalog('showcase').example.args.speed, 0.5);
+  for (const id of CHART_PRESET_IDS) assert.doesNotThrow(() => chartDocument(chartCatalog(id).example.args), id + ' catalog example');
   assert.doesNotThrow(() => validateDocument(chartCatalog('waterfall').document));
   assert.throws(() => chartCatalog('nope'), /Unknown chart preset/);
 });

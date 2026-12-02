@@ -36,7 +36,7 @@ __export(client_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var import_react28 = __toESM(require("react"), 1);
+var import_react30 = __toESM(require("react"), 1);
 
 // src/expressive-controls.js
 var import_react2 = __toESM(require("react"), 1);
@@ -79,7 +79,7 @@ function Icon({ name = "info", className = "" }) {
 
 // src/expressive-controls.js
 var h2 = import_react2.default.createElement;
-function ExpressiveAction({ tag = "button", text: text3, icon = "arrow", ...props }) {
+function ExpressiveAction({ tag = "button", text: text4, icon = "arrow", ...props }) {
   const ref = (0, import_react2.useRef)(null);
   function move(e) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || props.disabled) return;
@@ -91,9 +91,9 @@ function ExpressiveAction({ tag = "button", text: text3, icon = "arrow", ...prop
     e.currentTarget.style.setProperty("--du-mx", "0px");
     e.currentTarget.style.setProperty("--du-my", "0px");
   }
-  return h2(tag, { ...props, ref, "aria-label": text3, className: (props.className ?? "") + " dgui-expressive-action", onPointerMove: move, onPointerLeave: leave }, h2("span", { className: "dgui-action-fill", "aria-hidden": true }), h2("span", { className: "dgui-action-label", "aria-hidden": true }, h2("span", null, text3), h2("span", null, text3)), h2("span", { className: "dgui-action-orb", "aria-hidden": true }, h2(Icon, { name: icon })));
+  return h2(tag, { ...props, ref, "aria-label": text4, className: (props.className ?? "") + " dgui-expressive-action", onPointerMove: move, onPointerLeave: leave }, h2("span", { className: "dgui-action-fill", "aria-hidden": true }), h2("span", { className: "dgui-action-label", "aria-hidden": true }, h2("span", null, text4), h2("span", null, text4)), h2("span", { className: "dgui-action-orb", "aria-hidden": true }, h2(Icon, { name: icon })));
 }
-function ElasticToggle({ id: id2, checked, disabled, onChange }) {
+function ElasticToggle({ id: id3, checked, disabled, onChange }) {
   const [stretch, setStretch] = (0, import_react2.useState)(false), timer = (0, import_react2.useRef)(), drag = (0, import_react2.useRef)(null), skip = (0, import_react2.useRef)(false);
   (0, import_react2.useEffect)(() => () => clearTimeout(timer.current), []);
   function change(value) {
@@ -116,7 +116,7 @@ function ElasticToggle({ id: id2, checked, disabled, onChange }) {
     }
     setStretch(false);
   }
-  return h2("input", { id: id2, type: "checkbox", checked, disabled, className: "dgui-toggle dgui-elastic" + (stretch ? " is-stretch" : ""), onChange: (e) => {
+  return h2("input", { id: id3, type: "checkbox", checked, disabled, className: "dgui-toggle dgui-elastic" + (stretch ? " is-stretch" : ""), onChange: (e) => {
     if (skip.current) {
       skip.current = false;
       return;
@@ -168,7 +168,7 @@ var EXPRESSIVE_CSS = `
 // src/motion-controls.js
 var import_react3 = __toESM(require("react"), 1);
 var h3 = import_react3.default.createElement;
-function SegmentedControl({ id: id2, label, options, value, disabled, onChange }) {
+function SegmentedControl({ id: id3, label, options, value, disabled, onChange }) {
   const selected = Math.max(0, options.indexOf(value)), buttons = (0, import_react3.useRef)([]);
   function move(event, index) {
     const key2 = event.key;
@@ -182,7 +182,7 @@ function SegmentedControl({ id: id2, label, options, value, disabled, onChange }
     onChange(options[next]);
     buttons.current[next]?.focus();
   }
-  return h3("div", { id: id2, role: "radiogroup", "aria-label": label, className: "dgui-segmented", style: { "--segment-count": options.length, "--segment-index": selected }, "data-disabled": disabled || void 0 }, h3("span", { className: "dgui-segment-indicator", "aria-hidden": true }), options.map((option, i) => h3("button", { key: i, ref: (el) => {
+  return h3("div", { id: id3, role: "radiogroup", "aria-label": label, className: "dgui-segmented", style: { "--segment-count": options.length, "--segment-index": selected }, "data-disabled": disabled || void 0 }, h3("span", { className: "dgui-segment-indicator", "aria-hidden": true }), options.map((option, i) => h3("button", { key: i, ref: (el) => {
     buttons.current[i] = el;
   }, type: "button", role: "radio", "aria-checked": i === selected, tabIndex: i === selected ? 0 : -1, disabled, onClick: () => onChange(option), onKeyDown: (e) => move(e, i) }, String(option))));
 }
@@ -218,7 +218,7 @@ var MOTION_CSS = `
 `;
 
 // src/view.js
-var import_react18 = __toESM(require("react"), 1);
+var import_react20 = __toESM(require("react"), 1);
 
 // lib/presentation.js
 var UI_ICONS = Object.freeze(["sparkles", "sliders", "layers", "chart", "gauge", "cpu", "database", "info", "check", "warning", "arrow", "target", "external", "file", "globe"]);
@@ -240,7 +240,7 @@ function normalizeCanvasHtml(html) {
   });
 }
 function normalizeCanvasCss(css) {
-  let out = "", quote = "", comment = false, last = "";
+  let out = "", quote = "", comment = false, last2 = "";
   for (let i = 0; i < css.length; i++) {
     const c = css[i], next = css[i + 1];
     if (comment) {
@@ -269,16 +269,16 @@ function normalizeCanvasCss(css) {
     if (c === '"' || c === "'") {
       quote = c;
       out += c;
-      last = c;
+      last2 = c;
       continue;
     }
-    if (c === "\\" && /[rn]/.test(next ?? "") && /[{};]/.test(last)) {
+    if (c === "\\" && /[rn]/.test(next ?? "") && /[{};]/.test(last2)) {
       out += "\n";
       i++;
       continue;
     }
     out += c;
-    if (!/\s/.test(c)) last = c;
+    if (!/\s/.test(c)) last2 = c;
   }
   return out;
 }
@@ -300,17 +300,17 @@ function measureVisual(root3, nodeId = "", inspectCards = () => []) {
   };
   const target = (el2) => {
     if (!el2) return void 0;
-    const tag = el2.tagName.toLowerCase(), id2 = el2.id;
-    return { selector: id2 && id2.length <= 64 ? "#" + CSS.escape(id2) : tag, text: (el2.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120), tag };
+    const tag = el2.tagName.toLowerCase(), id3 = el2.id;
+    return { selector: id3 && id3.length <= 64 ? "#" + CSS.escape(id3) : tag, text: (el2.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120), tag };
   };
   const add2 = (code, value, el2) => {
     if (issues.length >= 40) return;
-    const id2 = el2?.closest("[data-ui-node]")?.getAttribute("data-ui-node") ?? nodeId;
+    const id3 = el2?.closest("[data-ui-node]")?.getAttribute("data-ui-node") ?? nodeId;
     const location2 = target(el2);
-    const k2 = id2 + ":" + code + ":" + (location2?.selector ?? "") + ":" + (location2?.text ?? "") + ":" + Math.round(value ?? 0);
+    const k2 = id3 + ":" + code + ":" + (location2?.selector ?? "") + ":" + (location2?.text ?? "") + ":" + Math.round(value ?? 0);
     if (!seen.has(k2) && issues.length < 40) {
       seen.add(k2);
-      issues.push({ code, nodeId: id2, ...location2 ? { target: location2 } : {}, ...value === void 0 ? {} : { value: Number(value.toFixed(2)) } });
+      issues.push({ code, nodeId: id3, ...location2 ? { target: location2 } : {}, ...value === void 0 ? {} : { value: Number(value.toFixed(2)) } });
     }
   };
   const color = (s) => {
@@ -359,8 +359,8 @@ function measureVisual(root3, nodeId = "", inspectCards = () => []) {
     if (el.matches("[data-canvas-phase=error]")) add2("runtimeError", void 0, el);
     const css = styleOf(el), box2 = el.getBoundingClientRect();
     if (!box2.width || !box2.height || css.visibility === "hidden" || css.display === "none") continue;
-    const text3 = [...el.childNodes].some((n2) => n2.nodeType === 3 && n2.textContent.trim());
-    if (text3) {
+    const text4 = [...el.childNodes].some((n2) => n2.nodeType === 3 && n2.textContent.trim());
+    if (text4) {
       let size = parseFloat(css.fontSize);
       if (el instanceof SVGElement && el.getScreenCTM) {
         const m2 = el.getScreenCTM();
@@ -404,7 +404,7 @@ function measureVisual(root3, nodeId = "", inspectCards = () => []) {
           for (const background2 of backgrounds) {
             const c = styleOf(background2), rect2 = background2.getBoundingClientRect();
             if (c.fill === "none" || parseFloat(c.fillOpacity) === 0 || !parseFloat(background2.getAttribute("rx")) || rect2.width < box2.width * 0.5 || rect2.height < box2.height * 2) continue;
-            const matrix = background2.getScreenCTM(), radius = Math.min(parseFloat(background2.getAttribute("rx")) * (matrix ? Math.hypot(matrix.a, matrix.b) : 1), rect2.height / 2, rect2.width / 2);
+            const matrix2 = background2.getScreenCTM(), radius = Math.min(parseFloat(background2.getAttribute("rx")) * (matrix2 ? Math.hypot(matrix2.a, matrix2.b) : 1), rect2.height / 2, rect2.width / 2);
             const progress = radius ? Math.max(0, Math.min(1, (box2.bottom - (rect2.bottom - radius)) / radius)) : 0, inset = radius * (1 - Math.sqrt(1 - progress * progress));
             const corner = progress > 0 && (box2.left < rect2.left + inset - 1 || box2.right > rect2.right - inset + 1);
             if (box2.left >= rect2.left - 1 && box2.left < rect2.right && box2.top >= rect2.top && box2.top <= rect2.bottom && (box2.bottom > rect2.bottom + 1 || corner)) {
@@ -415,7 +415,7 @@ function measureVisual(root3, nodeId = "", inspectCards = () => []) {
         }
       }
     }
-    if (text3 || el.matches("svg,canvas,img,video,input,select,textarea,button")) contentBottom = Math.max(contentBottom, box2.bottom);
+    if (text4 || el.matches("svg,canvas,img,video,input,select,textarea,button")) contentBottom = Math.max(contentBottom, box2.bottom);
     if (el.matches("input:not([type=hidden]),select,textarea,button,[role=button]") && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.labels?.length && !el.textContent.trim() && !el.getAttribute("title")) add2("missingLabel", void 0, el);
   }
   for (const issue of inspectCards(root3)) add2("cardTextOverflow", Math.max(0, issue.excess), issue.target);
@@ -449,14 +449,14 @@ function createTimelineAPI(animate, capture = false, notify = () => {
 }) {
   const timelines = /* @__PURE__ */ new Map();
   function timeline(options) {
-    const { id: id2 = "main", duration, draw, loop = false, autoplay = true, chapters = [] } = options ?? {};
-    if (typeof id2 !== "string" || !/^[A-Za-z_][\w-]{0,63}$/.test(id2) || timelines.has(id2)) throw Error("Timeline id must be unique");
+    const { id: id3 = "main", duration, draw, loop = false, autoplay = true, chapters = [] } = options ?? {};
+    if (typeof id3 !== "string" || !/^[A-Za-z_][\w-]{0,63}$/.test(id3) || timelines.has(id3)) throw Error("Timeline id must be unique");
     if (!Number.isFinite(duration) || duration <= 0 || duration > 86400 || typeof draw !== "function") throw Error("Timeline requires positive duration and draw(time, info)");
     if (!Array.isArray(chapters) || chapters.length > 100 || chapters.some((c) => !c || typeof c.label !== "string" || !Number.isFinite(c.time) || c.time < 0 || c.time >= duration)) throw Error("Invalid timeline chapters");
     let time = 0, playing = !!autoplay && !capture, disposed = false, reduced = false, visible = true;
     const listeners5 = /* @__PURE__ */ new Set();
-    const state2 = () => ({ id: id2, time, duration, playing, loop: !!loop, reducedMotion: reduced, visible, chapters: chapters.map((c) => ({ time: c.time, label: c.label })) });
-    const render = () => {
+    const state2 = () => ({ id: id3, time, duration, playing, loop: !!loop, reducedMotion: reduced, visible, chapters: chapters.map((c) => ({ time: c.time, label: c.label })) });
+    const render2 = () => {
       draw(time, state2());
       notify(state2());
       for (const fn2 of listeners5) fn2(state2());
@@ -465,16 +465,16 @@ function createTimelineAPI(animate, capture = false, notify = () => {
       if (disposed) throw Error("Timeline disposed");
       if (!Number.isFinite(value)) throw Error("Timeline seek requires finite seconds");
       time = Math.max(0, Math.min(duration, value));
-      render();
+      render2();
       return state2();
     };
     const api = Object.freeze({ state: state2, seek, play() {
       if (disposed) throw Error("Timeline disposed");
       playing = true;
-      render();
+      render2();
     }, pause() {
       playing = false;
-      render();
+      render2();
     }, replay() {
       playing = !capture;
       seek(0);
@@ -492,9 +492,9 @@ function createTimelineAPI(animate, capture = false, notify = () => {
       disposed = true;
       stop();
       listeners5.clear();
-      timelines.delete(id2);
+      timelines.delete(id3);
     } });
-    timelines.set(id2, api);
+    timelines.set(id3, api);
     const stop = animate((info) => {
       reduced = !!info.reducedMotion;
       visible = info.visible !== false;
@@ -503,13 +503,13 @@ function createTimelineAPI(animate, capture = false, notify = () => {
         time = loop ? next % duration : Math.min(duration, next);
         if (!loop && time === duration) playing = false;
       }
-      render();
+      render2();
     });
     return api;
   }
-  return { timeline, capture: Object.freeze({ list: () => [...timelines.values()].map((t) => t.state()), seek: (id2, time) => {
-    const t = timelines.get(id2);
-    if (!t) throw Error("Timeline not found: " + id2);
+  return { timeline, capture: Object.freeze({ list: () => [...timelines.values()].map((t) => t.state()), seek: (id3, time) => {
+    const t = timelines.get(id3);
+    if (!t) throw Error("Timeline not found: " + id3);
     t.seek(time);
     t.pause();
     return t.state();
@@ -519,23 +519,23 @@ function createTimelineAPI(animate, capture = false, notify = () => {
 // lib/canvas-controls.js
 function createTimelineControlRepair() {
   const originals = /* @__PURE__ */ new WeakMap();
-  const rgb = (text3) => {
-    const match = text3.match(/^rgba?\(([^)]+)\)$/);
+  const rgb = (text4) => {
+    const match = text4.match(/^rgba?\(([^)]+)\)$/);
     if (!match) return null;
     const values = match[1].split(/[,\s/]+/).filter(Boolean).map(Number);
     return values.length >= 3 ? [...values.slice(0, 3), values[3] ?? 1] : null;
   };
-  const over = (a, b2) => a.slice(0, 3).map((v2, i) => v2 * a[3] + b2[i] * (1 - a[3]));
+  const over2 = (a, b2) => a.slice(0, 3).map((v2, i) => v2 * a[3] + b2[i] * (1 - a[3]));
   const luminance = (c) => c.slice(0, 3).map((v2) => v2 / 255).map((v2) => v2 <= 0.04045 ? v2 / 12.92 : ((v2 + 0.055) / 1.055) ** 2.4).reduce((n2, v2, i) => n2 + v2 * [0.2126, 0.7152, 0.0722][i], 0);
   const contrast = (a, b2) => {
     const x = luminance(a), y2 = luminance(b2);
     return (Math.max(x, y2) + 0.05) / (Math.min(x, y2) + 0.05);
   };
   return () => {
-    const stage = document.getElementById("stage"), root3 = document.getElementById("canvas");
-    if (!stage || !root3) return;
+    const stage2 = document.getElementById("stage"), root3 = document.getElementById("canvas");
+    if (!stage2 || !root3) return;
     for (const el of root3.querySelectorAll("button,output,select,input:not([type=range]):not([type=checkbox]):not([type=radio])")) {
-      if (stage.contains(el)) continue;
+      if (stage2.contains(el)) continue;
       let saved = originals.get(el);
       if (saved) for (const [key2, value, priority] of saved) value ? el.style.setProperty(key2, value, priority) : el.style.removeProperty(key2);
       const style = getComputedStyle(el);
@@ -553,9 +553,9 @@ function createTimelineControlRepair() {
         if (color?.[3] === 1) break;
       }
       if (uncertain) continue;
-      const background = layers.reverse().reduce((color, layer) => over(layer, color), [255, 255, 255]);
+      const background = layers.reverse().reduce((color, layer) => over2(layer, color), [255, 255, 255]);
       const foreground = rgb(style.color);
-      if (!foreground || contrast(over(foreground, background), background) >= 4.5) continue;
+      if (!foreground || contrast(over2(foreground, background), background) >= 4.5) continue;
       if (!saved) {
         saved = ["color", "border-color"].map((key2) => [key2, el.style.getPropertyValue(key2), el.style.getPropertyPriority(key2)]);
         originals.set(el, saved);
@@ -563,7 +563,7 @@ function createTimelineControlRepair() {
       const light = [248, 250, 252], dark = [17, 24, 39];
       el.style.setProperty("color", contrast(light, background) > contrast(dark, background) ? "#f8fafc" : "#111827", "important");
       const border = rgb(style.borderTopColor);
-      if (parseFloat(style.borderTopWidth) > 0 && border && contrast(over(border, background), background) < 1.5) el.style.setProperty("border-color", "#64748b", "important");
+      if (parseFloat(style.borderTopWidth) > 0 && border && contrast(over2(border, background), background) < 1.5) el.style.setProperty("border-color", "#64748b", "important");
     }
   };
 }
@@ -590,10 +590,10 @@ function inspectTextCards(root3, cards) {
     const bottom = box2.bottom - padding - border;
     let excess = 0, corner = false, target, flow = !["absolute", "fixed"].includes(css.position) && css.transform === "none" && !/auto|scroll/.test(css.overflowY) && !/size/.test(css.contain) && !css.borderBottomLeftRadius.includes("%") && !css.borderBottomRightRadius.includes("%") && !(css.transitionDuration.split(",").some((v2) => parseFloat(v2) > 0) && /(^|,|\s)(height|max-height|all)(,|\s|$)/.test(css.transitionProperty));
     const walker = document.createTreeWalker(card2, NodeFilter.SHOW_TEXT);
-    let text3, count = 0;
-    while ((text3 = walker.nextNode()) && ++count <= 128) {
-      if (!text3.textContent.trim()) continue;
-      const el = text3.parentElement;
+    let text4, count = 0;
+    while ((text4 = walker.nextNode()) && ++count <= 128) {
+      if (!text4.textContent.trim()) continue;
+      const el = text4.parentElement;
       if (el.closest("svg,pre,code,script,style,textarea,[role=img]")) continue;
       const style = styleOf(el);
       if (style.visibility === "hidden" || style.display === "none") continue;
@@ -608,7 +608,7 @@ function inspectTextCards(root3, cards) {
       }
       if (intentional) continue;
       const range = document.createRange();
-      range.selectNode(text3);
+      range.selectNode(text4);
       for (const rect of range.getClientRects()) {
         if (!rect.width || !rect.height) continue;
         const amount = rect.bottom - bottom;
@@ -646,13 +646,13 @@ function fitTextCards(root3, inspect) {
 // lib/sandbox.js
 var SANDBOX_LIMITS = Object.freeze({ source: 49152, height: 1e3, message: 16384, rate: 30 });
 function canvasSnapshot(node, state2, data, derived, disabled, theme) {
-  const pick = (keys, values) => Object.fromEntries((keys ?? []).map((k2) => [k2, values[k2]]));
+  const pick = (keys2, values) => Object.fromEntries((keys2 ?? []).map((k2) => [k2, values[k2]]));
   return { state: pick(node.stateKeys, state2), data: pick(node.dataKeys, data), derived: pick(node.derivedKeys, derived), disabled, theme };
 }
 function canvasPatch(message, node) {
   if (!message || typeof message !== "object" || Array.isArray(message)) throw new Error("Invalid canvas patch");
-  const keys = Object.keys(message);
-  if (!keys.length || keys.length > 64 || keys.some((k2) => !(node.stateKeys ?? []).includes(k2))) throw new Error("Canvas state key is not declared");
+  const keys2 = Object.keys(message);
+  if (!keys2.length || keys2.length > 64 || keys2.some((k2) => !(node.stateKeys ?? []).includes(k2))) throw new Error("Canvas state key is not declared");
   if (JSON.stringify(message).length > SANDBOX_LIMITS.message) throw new Error("Canvas patch is too large");
   return message;
 }
@@ -701,7 +701,7 @@ function sandboxDocument(node, channel, nonce) {
 }
 
 // lib/components.js
-var define = (fields3, purpose, presentation = "") => Object.freeze({ fields: Object.freeze(fields3), purpose, presentation });
+var define = (fields4, purpose, presentation = "") => Object.freeze({ fields: Object.freeze(fields4), purpose, presentation });
 var COMPONENTS = Object.freeze({
   visual: define(["spec", "stateKey", "warnings"], "Extended native charts, tables, plots, quiz, forms, diagrams, media and 3D"),
   heading: define(["text", "spans", "size", "weight", "color", "align", "lineHeight"], "Section heading", "tone"),
@@ -725,6 +725,7 @@ var COMPONENTS = Object.freeze({
   divider: define(["label"], "Quiet section divider"),
   table: define(["label", "rows", "columns"], "Supplied or derived values; inline rows or data/derived reference"),
   chart: define(["kind", "rows", "labelKey", "valueKey", "label", "unit", "xScale"], "Bar/line comparison with accessible data"),
+  glass: define(["title", "text", "variant", "tint", "controls"], "Optional Liquid Glass surface with Glisse Button/Switch/Slider/SegmentedControl/TabBar/Toolbar/Dialog controls", "tone"),
   sandbox: define(["title", "html", "css", "script", "fallback", "height", "libraries", "stateKeys", "dataKeys", "derivedKeys"], "Freeform isolated HTML/SVG/CSS/JavaScript visualization")
 });
 function componentFields(type) {
@@ -760,25 +761,25 @@ function compileExpression(source) {
   const take = (t) => {
     if (tokens[pos++] !== t) fail4();
   };
-  function parse(min = 0, depth = 0) {
+  function parse2(min = 0, depth = 0) {
     if (depth > 12) fail4();
     const t = tokens[pos++];
     let out;
     if (t && typeof t === "object") out = { const: Object.hasOwn(t, "number") ? t.number : t.string };
     else if (t === "true" || t === "false") out = { const: t === "true" };
     else if (t === "(") {
-      out = parse(0, depth + 1);
+      out = parse2(0, depth + 1);
       take(")");
     } else if (t === "-" || t === "+") {
-      const arg = parse(5, depth + 1);
+      const arg = parse2(5, depth + 1);
       out = t === "-" ? { op: "sub", args: [{ const: 0 }, arg] } : arg;
     } else if (typeof t === "string" && t.split(".").length === 2 && ["state", "data", "derived", "item"].includes(t.split(".")[0]) && validIdentifier(t.split(".")[1])) out = { ref: t };
     else if (["min", "max", "round", "ceil", "floor", "abs"].includes(t)) {
       take("(");
-      const args = [parse(0, depth + 1)];
+      const args = [parse2(0, depth + 1)];
       while (tokens[pos] === ",") {
         pos++;
-        args.push(parse(0, depth + 1));
+        args.push(parse2(0, depth + 1));
         if (args.length > 8) fail4();
       }
       take(")");
@@ -786,17 +787,17 @@ function compileExpression(source) {
     } else fail4();
     while (typeof tokens[pos] === "string" && Object.hasOwn(operators, tokens[pos]) && operators[tokens[pos]][1] >= min) {
       const [op, precedence] = operators[tokens[pos++]];
-      out = { op, args: [out, parse(precedence + 1, depth + 1)] };
+      out = { op, args: [out, parse2(precedence + 1, depth + 1)] };
     }
     if (min === 0 && tokens[pos] === "?") {
       pos++;
-      const yes = parse(0, depth + 1);
+      const yes = parse2(0, depth + 1);
       take(":");
-      out = { op: "if", args: [out, yes, parse(0, depth + 1)] };
+      out = { op: "if", args: [out, yes, parse2(0, depth + 1)] };
     }
     return out;
   }
-  const result = parse();
+  const result = parse2();
   if (pos !== tokens.length) fail4();
   return result;
 }
@@ -2591,8 +2592,8 @@ function normalizeVisual(value, schemas) {
 // lib/visual.js
 var VISUAL_TYPES = Object.freeze([...q]);
 function validateVisual(value) {
-  const encoded = JSON.stringify(value);
-  if (!encoded || new TextEncoder().encode(encoded).length > 131072) throw Error("DSH UI: visual spec exceeds 128 KiB");
+  const encoded2 = JSON.stringify(value);
+  if (!encoded2 || new TextEncoder().encode(encoded2).length > 131072) throw Error("DSH UI: visual spec exceeds 128 KiB");
   const processed = Ze(normalizeVisual(value, T)), spec = Ne(processed) ? processed.spec : at(processed);
   if (!spec || !processed.renderedNativeCount) throw Error("DSH UI: visual spec: " + (processed.errors.slice(0, 4).join("; ") || "requires registered components"));
   const critical = /* @__PURE__ */ new Set(["quiz", "radio", "submit", "input", "textarea", "select", "slider", "checkbox", "switch"]);
@@ -2607,8 +2608,8 @@ function validateVisual(value) {
     }
     return result;
   };
-  const source = normalizeVisual(value, T), before = inventory(source.items), after = inventory(spec.items);
-  const available = [...after], missing = before.filter((v2) => {
+  const source = normalizeVisual(value, T), before = inventory(source.items), after2 = inventory(spec.items);
+  const available = [...after2], missing = before.filter((v2) => {
     const i = available.findIndex((n2) => n2.type === v2.type && n2.id === v2.id);
     if (i < 0) return true;
     available.splice(i, 1);
@@ -2742,15 +2743,15 @@ function normalizeAuthoring(doc) {
         const columns = array(node.columns), rows = array(node.rows), types = array(node.types);
         const allowed = ["id", "type", "label", "columns", "rows", "types"];
         if (Object.keys(node).every((k2) => allowed.includes(k2)) && Array.isArray(columns) && columns.length && columns.every((c) => object(c) && typeof c.key === "string" && typeof c.label === "string" && Object.keys(c).every((k2) => ["key", "label", "unit"].includes(k2))) && new Set(columns.map((c) => c.key)).size === columns.length && Array.isArray(rows) && rows.every(object) && Array.isArray(types) && types.length === columns.length && types.every((t) => ["text", "num", "delta", "bar", "badge"].includes(t))) {
-          const spec = { ...node.label ? { title: node.label } : {}, items: [{ type: "table", columns: columns.map((c) => c.label + (c.unit ? ` (${c.unit})` : "")), rows: rows.map((row) => columns.map((c) => row[c.key] ?? null)), types }] }, id2 = node.id;
+          const spec = { ...node.label ? { title: node.label } : {}, items: [{ type: "table", columns: columns.map((c) => c.label + (c.unit ? ` (${c.unit})` : "")), rows: rows.map((row) => columns.map((c) => row[c.key] ?? null)), types }] }, id3 = node.id;
           for (const k2 of Object.keys(node)) delete node[k2];
-          Object.assign(node, { ...id2 !== void 0 ? { id: id2 } : {}, type: "visual", spec });
+          Object.assign(node, { ...id3 !== void 0 ? { id: id3 } : {}, type: "visual", spec });
         }
       }
       if (typeof node.id === "string" && VISUAL_TYPES.includes(node.type) && !own(COMPONENTS, node.type)) {
-        const spec = { items: [{ ...node }] }, id2 = node.id;
+        const spec = { items: [{ ...node }] }, id3 = node.id;
         for (const k2 of Object.keys(node)) delete node[k2];
-        Object.assign(node, { id: id2, type: "visual", spec });
+        Object.assign(node, { id: id3, type: "visual", spec });
       }
       if (node.type === "table" && Array.isArray(node.columns) && node.columns.length && node.columns.every((c) => object(c) && typeof c.key === "string") && new Set(node.columns.map((c) => c.key)).size === node.columns.length && Array.isArray(node.rows) && node.rows.every((row) => Array.isArray(row) && row.length === node.columns.length)) {
         node.rows = node.rows.map((row) => Object.fromEntries(node.columns.map((c, i) => [c.key, row[i]])));
@@ -3305,6 +3306,45 @@ function validateDocument(input) {
           if (n2.unit !== void 0) text(n2.unit, "chart unit");
           if (n2.xScale !== void 0 && (!["category", "linear"].includes(n2.xScale) || n2.xScale === "linear" && n2.kind !== "line")) fail("invalid xScale");
           break;
+        case "glass": {
+          if (n2.title !== void 0) text(n2.title, `${at2}.title`);
+          if (n2.text !== void 0) text(n2.text, `${at2}.text`);
+          if (n2.variant !== void 0 && !["regular", "clear"].includes(n2.variant)) fail(`${at2}.variant must be regular or clear`);
+          if (n2.tint !== void 0 && (typeof n2.tint !== "string" || n2.tint.length > 64 || !/^(?:#[0-9a-f]{3,8}|rgba?\([^)]{1,64}\)|hsla?\([^)]{1,64}\)|var\(--[\w-]{1,64}\))$/i.test(n2.tint))) fail(`${at2}.tint must be a CSS color or var(--name)`);
+          if (n2.controls !== void 0) {
+            if (!Array.isArray(n2.controls) || n2.controls.length < 1 || n2.controls.length > 8) fail(`${at2}.controls must contain 1..8 controls`);
+            for (const [i, c] of n2.controls.entries()) {
+              const controlAt = `${at2}.controls[${i}]`;
+              if (!object2(c)) fail(`${controlAt} must be an object`);
+              if (!["switch", "slider", "segmented", "tabs", "button", "dialog"].includes(c.kind)) fail(`${controlAt}.kind must be switch, slider, segmented, tabs, button or dialog`);
+              if (c.kind === "button" || c.kind === "dialog") {
+                fields(c, c.kind === "button" ? ["kind", "text", "variant", "action"] : ["kind", "text", "title", "description", "body", "confirm"], controlAt);
+                text(c.text, `${controlAt}.text`);
+                if (!c.text.trim()) fail(`${controlAt}.text must not be empty`);
+                if (c.kind === "button") {
+                  if (!["glass", "filled"].includes(c.variant ?? "glass")) fail(`${controlAt}.variant must be glass or filled`);
+                  if (typeof c.action !== "string" || !own2(doc.actions, c.action)) fail(`${controlAt}.action must name a declared agent.followup action`);
+                } else {
+                  text(c.title, `${controlAt}.title`);
+                  if (!c.title.trim()) fail(`${controlAt}.title names the dialog and must not be empty`);
+                  if (c.description !== void 0) text(c.description, `${controlAt}.description`);
+                  if (c.body !== void 0) text(c.body, `${controlAt}.body`);
+                  if (c.confirm !== void 0) text(c.confirm, `${controlAt}.confirm`);
+                }
+                continue;
+              }
+              fields(c, ["kind", "label", "bind"], controlAt);
+              text(c.label, `${controlAt}.label`);
+              if (!c.label.trim()) fail(`${controlAt}.label must not be empty`);
+              if (typeof c.bind !== "string" || !c.bind.startsWith("state.")) fail(`${controlAt}.bind must be state.key`);
+              const [, stateKey] = reference(doc, c.bind), spec = doc.state[stateKey];
+              if (c.kind === "switch" && spec.type !== "boolean") fail(`${controlAt} requires boolean state at ${c.bind}`);
+              if (c.kind === "slider" && spec.type !== "number") fail(`${controlAt} requires numeric state at ${c.bind}`);
+              if ((c.kind === "segmented" || c.kind === "tabs") && (!spec.options || spec.options.length < 2 || spec.options.length > 8)) fail(`${controlAt} requires state.options with 2..8 scalar choices at ${c.bind}`);
+            }
+          }
+          break;
+        }
         default:
           fail(`unsupported component ${n2.type}`);
       }
@@ -3350,6 +3390,11 @@ function fallbackText(doc) {
       if (["heading", "text", "callout", "badge"].includes(n2.type)) lines.push(n2.spans ? n2.spans.map((s) => s.text).join("") : describe(resolveValue(n2.text)));
       if (n2.type === "link" || n2.type === "button" && (n2.href || n2.path)) lines.push(`${n2.text}: ${n2.href ?? n2.path}`);
       if (n2.type === "sandbox") lines.push(n2.title, n2.fallback);
+      if (n2.type === "glass") {
+        if (n2.title) lines.push(n2.title);
+        if (n2.text) lines.push(n2.text);
+        for (const control of n2.controls ?? []) lines.push(control.label ? `${control.label}: ${control.kind}` : `${control.text}: ${control.kind}`);
+      }
       if ((n2.type === "card" || n2.type === "details") && n2.title) lines.push(n2.title);
       if (n2.type === "progress") lines.push(`${n2.label}: ${resolveValue(n2.value)} / ${resolveValue(n2.max)} ${n2.unit ?? ""}`);
       if (n2.type === "steps") {
@@ -3383,9 +3428,9 @@ var import_react4 = require("react");
 
 // src/state-channel.js
 var listeners = /* @__PURE__ */ new Map();
-var key = (id2, sessionId) => id2 + "\0" + sessionId;
-function subscribeState(id2, sessionId, fn2) {
-  const k2 = key(id2, sessionId), set = listeners.get(k2) ?? /* @__PURE__ */ new Set();
+var key = (id3, sessionId) => id3 + "\0" + sessionId;
+function subscribeState(id3, sessionId, fn2) {
+  const k2 = key(id3, sessionId), set = listeners.get(k2) ?? /* @__PURE__ */ new Set();
   listeners.set(k2, set);
   set.add(fn2);
   return () => {
@@ -3393,8 +3438,8 @@ function subscribeState(id2, sessionId, fn2) {
     if (!set.size) listeners.delete(k2);
   };
 }
-function broadcastState(id2, sessionId, saved, origin) {
-  for (const fn2 of listeners.get(key(id2, sessionId)) ?? []) if (fn2 !== origin) fn2(saved);
+function broadcastState(id3, sessionId, saved, origin) {
+  for (const fn2 of listeners.get(key(id3, sessionId)) ?? []) if (fn2 !== origin) fn2(saved);
 }
 
 // src/saved-state.js
@@ -3414,7 +3459,7 @@ function useSavedState(record, sessionId, preview = false) {
   const schemaKey = JSON.stringify(doc.state);
   const [state2, setState] = (0, import_react4.useState)(() => initialState(doc));
   const [ready, setReady] = (0, import_react4.useState)(false), [status, setStatus] = (0, import_react4.useState)("\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026");
-  const [issue, setIssue] = (0, import_react4.useState)(null), [epoch, setEpoch] = (0, import_react4.useState)(0), [tick, wake] = (0, import_react4.useState)(0);
+  const [issue, setIssue] = (0, import_react4.useState)(null), [epoch, setEpoch] = (0, import_react4.useState)(0), [tick2, wake] = (0, import_react4.useState)(0);
   const refs = (0, import_react4.useRef)({ revision: 0, saved: "", saving: false, blocked: true, alive: true, generation: 0, loading: false });
   const liveState = (0, import_react4.useRef)(state2);
   liveState.current = state2;
@@ -3526,7 +3571,7 @@ function useSavedState(record, sessionId, preview = false) {
       }
     }, 350);
     return () => clearTimeout(timer);
-  }, [state2, ready, tick, record.documentId, sessionId]);
+  }, [state2, ready, tick2, record.documentId, sessionId]);
   function retry() {
     const r = refs.current;
     if (r.loading || r.saving) return;
@@ -3580,14 +3625,14 @@ function toolJson(value, field, maxBytes = 131072) {
 // lib/text-document.js
 function textDocument({ title = "\u5185\u5BB9", preset = "reading", accent, blocks }) {
   if (!Array.isArray(blocks) || !blocks.length) throw Error("DSH UI: blocks must be a non-empty array of text strings or registered nodes");
-  let encoded;
+  let encoded2;
   try {
-    encoded = JSON.stringify(blocks);
+    encoded2 = JSON.stringify(blocks);
   } catch {
     throw Error("DSH UI: blocks must contain serializable JSON");
   }
-  if (new TextEncoder().encode(encoded).length > LIMITS.bytes) throw Error("DSH UI: blocks exceed document size limit");
-  const parsed = JSON.parse(encoded), pending2 = [[parsed, 0]];
+  if (new TextEncoder().encode(encoded2).length > LIMITS.bytes) throw Error("DSH UI: blocks exceed document size limit");
+  const parsed = JSON.parse(encoded2), pending2 = [[parsed, 0]];
   while (pending2.length) {
     const [value, depth] = pending2.pop();
     if (depth > 48) throw Error("DSH UI: blocks JSON nesting is too deep");
@@ -3642,7 +3687,7 @@ function parseToolArguments(raw) {
   const ws = () => {
     while (/\s/.test(raw[i] ?? "") && i < raw.length) i++;
   };
-  function parse(depth = 0) {
+  function parse2(depth = 0) {
     if (depth > 48) throw Error("depth");
     ws();
     const start = i, c = raw[i];
@@ -3659,7 +3704,7 @@ function parseToolArguments(raw) {
         if (++count > 500) throw Error("items");
         let k2;
         if (!array2) {
-          const name = parse(depth + 1);
+          const name = parse2(depth + 1);
           if (!name.complete) return { value, complete: false, members };
           if (typeof name.value !== "string" || Object.hasOwn(value, name.value) || ["__proto__", "constructor", "prototype"].includes(name.value)) throw Error("key");
           k2 = name.value;
@@ -3667,7 +3712,7 @@ function parseToolArguments(raw) {
           if (i === raw.length) return { value, complete: false, members };
           if (raw[i++] !== ":") throw Error("colon");
         }
-        const child = parse(depth + 1);
+        const child = parse2(depth + 1);
         if (array2) {
           if (child.complete) value.push(child.value);
         } else {
@@ -3713,7 +3758,7 @@ function parseToolArguments(raw) {
     return { value: JSON.parse(token), complete: true };
   }
   try {
-    const root3 = parse();
+    const root3 = parse2();
     ws();
     if (i !== raw.length) return null;
     return root3;
@@ -3821,7 +3866,7 @@ function previewFrameDocument(channel, nonce) {
 var h5 = import_react5.default.createElement;
 function CanvasPreview({ node }) {
   const [height, setHeight] = (0, import_react5.useState)(node.height ?? 420);
-  const frame2 = (0, import_react5.useRef)(null), latest = (0, import_react5.useRef)(node);
+  const frame3 = (0, import_react5.useRef)(null), latest = (0, import_react5.useRef)(node);
   latest.current = node;
   const config = (0, import_react5.useMemo)(() => {
     const token = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b2) => b2.toString(16).padStart(2, "0")).join("");
@@ -3829,7 +3874,7 @@ function CanvasPreview({ node }) {
   }, []);
   const srcDoc = (0, import_react5.useMemo)(() => previewFrameDocument(config.channel, config.nonce), [config]);
   const publish2 = () => {
-    const el = frame2.current;
+    const el = frame3.current;
     if (!el) return;
     const css = getComputedStyle(el.closest(".dgui-root") ?? el.parentElement);
     const theme = Object.fromEntries(["bg", "soft", "ink", "muted", "line", "accent"].map((k2) => [k2, css.getPropertyValue("--du-" + k2).trim()]));
@@ -3848,19 +3893,19 @@ function CanvasPreview({ node }) {
   (0, import_react5.useEffect)(() => {
     const receive = (event) => {
       const m2 = event.data;
-      if (event.source === frame2.current?.contentWindow && m2?.channel === config.channel && Number.isFinite(m2.previewHeight) && m2.previewHeight >= 0) setHeight(Math.max(32, Math.min(1e3, Math.ceil(m2.previewHeight))));
+      if (event.source === frame3.current?.contentWindow && m2?.channel === config.channel && Number.isFinite(m2.previewHeight) && m2.previewHeight >= 0) setHeight(Math.max(32, Math.min(1e3, Math.ceil(m2.previewHeight))));
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
   }, [config]);
-  return h5("section", { className: "dgui-canvas", "data-canvas-phase": "preview", "aria-label": node.title }, h5("p", { className: "dgui-copy", role: "status" }, "\u751F\u6210\u9884\u89C8 \xB7 \u56DE\u590D\u5B8C\u6210\u540E\u542F\u7528\u4EA4\u4E92"), h5("iframe", { ref: frame2, title: node.title + "\uFF08\u9759\u6001\u9884\u89C8\uFF09", sandbox: "allow-scripts", referrerPolicy: "no-referrer", srcDoc, onLoad: publish2, style: { display: "block", width: "100%", height, border: 0, pointerEvents: "none" } }));
+  return h5("section", { className: "dgui-canvas", "data-canvas-phase": "preview", "aria-label": node.title }, h5("p", { className: "dgui-copy", role: "status" }, "\u751F\u6210\u9884\u89C8 \xB7 \u56DE\u590D\u5B8C\u6210\u540E\u542F\u7528\u4EA4\u4E92"), h5("iframe", { ref: frame3, title: node.title + "\uFF08\u9759\u6001\u9884\u89C8\uFF09", sandbox: "allow-scripts", referrerPolicy: "no-referrer", srcDoc, onLoad: publish2, style: { display: "block", width: "100%", height, border: 0, pointerEvents: "none" } }));
 }
 
 // src/sandbox.js
 var import_react8 = __toESM(require("react"), 1);
 
 // lib/export-runtime-bundle.js
-var EXPORT_RUNTIME = '(() => {\n  // lib/presentation.js\n  var UI_ICONS = Object.freeze(["sparkles", "sliders", "layers", "chart", "gauge", "cpu", "database", "info", "check", "warning", "arrow", "target", "external", "file", "globe"]);\n  var UI_TONES = Object.freeze(["neutral", "accent", "success", "warning", "danger"]);\n  var UI_LAYOUTS = Object.freeze(["dashboard", "workbench", "comparison", "guide", "status", "report"]);\n  var UI_ACCENTS = Object.freeze(["blue", "teal", "violet", "amber", "rose"]);\n  var UI_SURFACES = Object.freeze(["outline", "soft", "featured"]);\n\n  // lib/canvas-source.js\n  function normalizeCanvasHtml(html) {\n    let protectedDepth = 0;\n    return html.replace(/<!--[\\s\\S]*?-->|<(?:"[^"]*"|\'[^\']*\'|[^\'">])*>|[^<]+|</g, (token2) => {\n      if (token2.startsWith("<")) {\n        const tag = token2.match(/^<(\\/)?(pre|code|textarea|script|style)\\b/i);\n        if (tag) protectedDepth = Math.max(0, protectedDepth + (tag[1] ? -1 : 1));\n        return token2;\n      }\n      return !protectedDepth && /^(?:\\s|\\\\[rn])+$/.test(token2) ? token2.replace(/\\\\[rn]/g, "\\n") : token2;\n    });\n  }\n  function normalizeCanvasCss(css) {\n    let out = "", quote = "", comment = false, last = "";\n    for (let i = 0; i < css.length; i++) {\n      const c = css[i], next = css[i + 1];\n      if (comment) {\n        out += c;\n        if (c === "*" && next === "/") {\n          out += next;\n          i++;\n          comment = false;\n        }\n        continue;\n      }\n      if (quote) {\n        out += c;\n        if (c === "\\\\" && next !== void 0) {\n          out += next;\n          i++;\n        } else if (c === quote) quote = "";\n        continue;\n      }\n      if (c === "/" && next === "*") {\n        out += "/*";\n        i++;\n        comment = true;\n        continue;\n      }\n      if (c === \'"\' || c === "\'") {\n        quote = c;\n        out += c;\n        last = c;\n        continue;\n      }\n      if (c === "\\\\" && /[rn]/.test(next ?? "") && /[{};]/.test(last)) {\n        out += "\\n";\n        i++;\n        continue;\n      }\n      out += c;\n      if (!/\\s/.test(c)) last = c;\n    }\n    return out;\n  }\n  var canvasSource = (node2) => ({ html: normalizeCanvasHtml(node2.html), css: normalizeCanvasCss(node2.css ?? ""), script: node2.script ?? "" });\n\n  // lib/mechanism-runtime-bundle.js\n  var MECHANISM_RUNTIME = \'var __MotionMechanism=(()=>{var it=Object.defineProperty;var Ot=Object.getOwnPropertyDescriptor;var Et=Object.getOwnPropertyNames;var It=Object.prototype.hasOwnProperty;var zt=(t,a)=>{for(var n in a)it(t,n,{get:a[n],enumerable:!0})},Pt=(t,a,n,o)=>{if(a&&typeof a=="object"||typeof a=="function")for(let e of Et(a))!It.call(t,e)&&e!==n&&it(t,e,{get:()=>a[e],enumerable:!(o=Ot(a,e))||o.enumerable});return t};var _t=t=>Pt(it({},"__esModule",{value:!0}),t);var Tt={};zt(Tt,{createMechanismAPI:()=>Ft});var st=Math.PI/180,Ct=Math.sqrt(1.6);function yt({scale:t,azimuth:a=45,elevation:n=30}){let o=a*st,e=n*st;return{sinA:Math.sin(o),cosA:Math.cos(o),sinE:Math.sin(e),cosE:Math.cos(e),k:t*Ct}}function q([t,a,n],o){let{origin:e}=o,{sinA:i,cosA:r,sinE:p,cosE:d,k:m}=yt(o);return[e[0]+(t*i-a*r)*m,e[1]+((t*r+a*i)*p-n*d)*m]}function tt([t,a,n],o){let{sinA:e,cosA:i,sinE:r,cosE:p}=yt(o);return(t*i+a*e)*p+n*r}function vt({x:t,y:a,w:n,d:o,r:e},i=8){let r=Math.max(0,Math.min(e,n/2,o/2)),p=[[t+n-r,a+r,-90],[t+n-r,a+o-r,0],[t+r,a+o-r,90],[t+r,a+r,180]],d=[];for(let[m,s,c]of p){let u=r>0?i:0;for(let f=0;f<=u;f++){let g=(c+(u?90*f/u:45))*st;d.push([m+r*Math.cos(g),s+r*Math.sin(g)])}}return d}function lt(t,a,n,o=40){return Array.from({length:o},(e,i)=>{let r=i/o*Math.PI*2;return[t+n*Math.cos(r),a+n*Math.sin(r)]})}function ct(t,a,n,{pad:o=24,headroom:e=0,azimuth:i=45,elevation:r=30}={}){let p={origin:[0,0],scale:1,azimuth:i,elevation:r},d=t.map(M=>q(M,p)),m=d.map(([M])=>M),s=d.map(([,M])=>M),c=Math.min(...m),u=Math.max(...m),f=Math.min(...s),g=Math.max(...s),h=Math.min((a-o*2)/(u-c),(n-o*2-e)/(g-f));return{origin:[a/2-(c+u)/2*h,e+(n-e)/2-(f+g)/2*h],scale:h,azimuth:i,elevation:r}}var Nt=Object.freeze({parts:96,teeth:64,faces:8192}),Ht=t=>typeof t=="number"&&Number.isFinite(t),y=t=>{throw Error("Motion mechanism: "+t)},v=(t,a,n=-1e4,o=1e4)=>((!Ht(t)||t<n||t>o)&&y(a+" must be a finite number in "+n+".."+o),t),U=(t,a)=>((!Array.isArray(t)||t.length!==3)&&y(a+" must be [x,y,z]"),t.map((n,o)=>v(n,a+"["+o+"]"))),et=t=>typeof t=="string"&&/^[\\\\p{L}_][\\\\p{L}\\\\p{M}\\\\p{N}_]{0,63}$/u.test(t)&&!["constructor","prototype","__proto__"].includes(t),kt=["box","cylinder","gear","rod","spring"],I=(t,a)=>t.map((n,o)=>n+a[o]),B=(t,a)=>t.map((n,o)=>n-a[o]),_=(t,a)=>t.map(n=>n*a),dt=(t,a)=>t.reduce((n,o,e)=>n+o*a[e],0),V=(t,a)=>[t[1]*a[2]-t[2]*a[1],t[2]*a[0]-t[0]*a[2],t[0]*a[1]-t[1]*a[0]],J=t=>{let a=Math.hypot(...t);return a<1e-6&&y("zero-length axis"),_(t,1/a)};function Y(t){(!t||typeof t!="object"||Array.isArray(t))&&y("scene must be an object"),(!Array.isArray(t.parts)||!t.parts.length||t.parts.length>Nt.parts)&&y("parts requires 1..96 objects");let a=new Set,n=new Set;for(let[o,e]of t.parts.entries()){let i="parts["+o+"]";(!e||typeof e!="object"||!et(e.id)||a.has(e.id))&&y(i+".id must be a unique identifier"),a.add(e.id),kt.includes(e.type)||y(i+".type must be "+kt.join("/")),e.group!==void 0&&(et(e.group)||y(i+".group must be an identifier"),n.add(e.group));for(let r of["label","description"])e[r]!==void 0&&(typeof e[r]!="string"||e[r].length>1024)&&y(i+"."+r+" must be short text");if(e.cover!==void 0&&typeof e.cover!="boolean"&&y(i+".cover must be boolean"),e.material!==void 0&&!["metal","dark","accent","warm","cool"].includes(e.material)&&y(i+".material must be metal/dark/accent/warm/cool"),e.at!==void 0&&U(e.at,i+".at"),e.explode!==void 0&&U(e.explode,i+".explode"),e.rotation!==void 0&&v(e.rotation,i+".rotation",-1e9,1e9),e.axis!==void 0&&!["x","y","z"].includes(e.axis)&&y(i+".axis must be x/y/z"),e.type==="box"){let r=U(e.size,i+".size");r.some(p=>p<=0||p>2e3)&&y(i+".size must be positive and <=2000"),e.round!==void 0&&v(e.round,i+".round",0,Math.min(r[0],r[1])/2)}if(["cylinder","gear"].includes(e.type)&&(v(e.radius,i+".radius",.1,1e3),v(e.height??8,i+".height",.1,1e3),e.inner!==void 0&&v(e.inner,i+".inner",0,e.radius-.01)),e.type==="gear"){let r=v(e.teeth,i+".teeth",6,64);Number.isInteger(r)||y(i+".teeth must be an integer"),e.module!==void 0&&v(e.module,i+".module",.1,e.radius/3)}if(["rod","spring"].includes(e.type)&&(U(e.from,i+".from"),U(e.to,i+".to"),Math.hypot(...B(e.to,e.from))<.1&&y(i+" endpoints must differ"),v(e.radius??2,i+".radius",.1,200)),e.type==="spring"){let r=v(e.turns??8,i+".turns",2,24);Number.isInteger(r)||y(i+".turns must be integer")}}if(t.groups!==void 0){(!Array.isArray(t.groups)||t.groups.length>12)&&y("groups must be an array of <=12 labels");let o=new Set;for(let e of t.groups)(!e||!et(e.id)||o.has(e.id)||!n.has(e.id)||typeof e.label!="string"||e.label.length>128)&&y("groups must name unique existing part groups"),o.add(e.id)}if(t.bounds!==void 0){(!Array.isArray(t.bounds)||t.bounds.length!==2)&&y("bounds must be [minXYZ,maxXYZ]");let[o,e]=t.bounds.map((i,r)=>U(i,"bounds["+r+"]"));o.some((i,r)=>i>=e[r])&&y("bounds min must be below max on every axis")}if(t.azimuth!==void 0&&v(t.azimuth,"azimuth",10,80),t.elevation!==void 0&&v(t.elevation,"elevation",15,70),t.title!==void 0&&(typeof t.title!="string"||t.title.length>256)&&y("title must be short text"),t.bind!==void 0){(!t.bind||typeof t.bind!="object"||Array.isArray(t.bind))&&y("bind must be an object");for(let[o,e]of Object.entries(t.bind))(!["explode","selected","cutaway"].includes(o)||!et(e))&&y("bind only accepts declared state keys for explode/selected/cutaway")}return t}function Lt(t){return t==="x"?[[0,1,0],[0,0,1],[1,0,0]]:t==="y"?[[0,0,1],[1,0,0],[0,1,0]]:[[1,0,0],[0,1,0],[0,0,1]]}var at=(t,a,n,o)=>I(I(_(t[0],a),_(t[1],n)),_(t[2],o));function Rt(t,a,n,o){let e=t.map(([m,s])=>at(n,m,s,-a/2)),i=t.map(([m,s])=>at(n,m,s,a/2)),r=[],p=o?.map(([m,s])=>at(n,m,s,a/2)),d=o?.map(([m,s])=>at(n,m,s,-a/2));r.push({points:i,holes:p?[p.slice().reverse()]:[],normal:n[2]},{points:e.slice().reverse(),holes:d?[d]:[],normal:_(n[2],-1)});for(let m=0;m<t.length;m++){let s=(m+1)%t.length;Math.hypot(...B(e[s],e[m]))<1e-6||(r.push({points:[e[m],e[s],i[s],i[m]],normal:J(V(B(e[s],e[m]),n[2]))}),o&&r.push({points:[d[s],d[m],p[m],p[s]],normal:J(V(B(d[m],d[s]),n[2]))}))}return r}function ot(t){let a=Lt(t.axis),n,o,e;if(t.type==="box"&&(n=vt({x:-t.size[0]/2,y:-t.size[1]/2,w:t.size[0],d:t.size[1],r:t.round??Math.min(2,t.size[0]/2,t.size[1]/2)},3),o=t.size[2]),t.type==="cylinder"&&(n=lt(0,0,t.radius,24),o=t.height??8),t.type==="gear"){let s=Math.PI*2/t.teeth,c=t.module??t.radius*2/t.teeth;n=[];for(let u=0;u<t.teeth;u++)for(let[f,g]of[[-.5,t.radius-c*.85],[-.32,t.radius-c*.85],[-.17,t.radius+c*.7],[.17,t.radius+c*.7],[.32,t.radius-c*.85]]){let h=(u+f)*s;n.push([Math.cos(h)*g,Math.sin(h)*g])}o=t.height??8}if(t.type==="rod"){let s=J(B(t.to,t.from)),c=J(V(s,Math.abs(s[2])<.9?[0,0,1]:[0,1,0]));a=[c,V(s,c),s],n=lt(0,0,t.radius??2,16),o=Math.hypot(...B(t.to,t.from))}if(t.type==="spring"){let s=J(B(t.to,t.from)),c=J(V(s,Math.abs(s[2])<.9?[0,0,1]:[0,1,0])),u=V(s,c),f=[];for(let g=0;g<=128;g++){let h=g/128,M=h*(t.turns??8)*Math.PI*2,O=Math.min(1,h*12,(1-h)*12);f.push(I(I(t.from,_(B(t.to,t.from),h)),I(_(c,Math.cos(M)*(t.radius??6)*O),_(u,Math.sin(M)*(t.radius??6)*O))))}return{line:f,points:f}}let i=t.rotation??0,r=Math.cos(i),p=Math.sin(i);n=n.map(([s,c])=>[s*r-c*p,s*p+c*r]);let d=t.inner?n.map(([s,c])=>{let u=Math.atan2(c,s);return[Math.cos(u)*t.inner,Math.sin(u)*t.inner]}):void 0;e=Rt(n,o,a,d);let m=t.type==="rod"?_(I(t.from,t.to),.5):t.at??[0,0,0];return e=e.map(s=>({...s,points:s.points.map(c=>I(c,m)),holes:s.holes?.map(c=>c.map(u=>I(u,m)))})),{faces:e,points:e.flatMap(s=>s.points)}}function wt(t){if(t.bounds){let[a,n]=t.bounds;return Array.from({length:8},(o,e)=>[e&1?n[0]:a[0],e&2?n[1]:a[1],e&4?n[2]:a[2]])}return t.parts.flatMap(a=>ot(a).points.flatMap(o=>[o,I(o,a.explode??[0,0,0])]))}function W({driverTeeth:t=16,drivenTeeth:a=32,rpm:n=30,angle:o=0,module:e=2}={}){for(let[i,r]of Object.entries({driverTeeth:t,drivenTeeth:a}))(!Number.isInteger(r)||r<6||r>64)&&y(i+" must be integer 6..64");return v(n,"rpm",-600,600),v(o,"angle",-1e9,1e9),v(e,"module",.1,10),{driverRadius:t*e/2,drivenRadius:a*e/2,centerDistance:(t+a)*e/2,driverAngle:o,drivenAngle:-o*t/a+Math.PI-Math.PI/a,driverRpm:n,drivenRpm:-n*t/a,ratio:a/t}}function X({angle:t=0,radius:a=20,rod:n=70,z:o=20}={}){v(t,"angle",-1e9,1e9),v(a,"radius",.1,200),v(n,"rod",.1,1e3),v(o,"z"),n<=a&&y("connecting rod length must exceed crank radius");let e=[a*Math.cos(t),a*Math.sin(t),o],i=e[0]+Math.sqrt(n*n-e[1]*e[1]);return{crank:e,piston:[i,0,o],position:i,stroke:a*2,angle:t}}function Mt(t,a,n,o=.16){return v(t,"value",-1e9,1e9),v(a,"target",-1e9,1e9),v(n,"delta",0,.1),v(o,"tau",.01,10),t+(a-t)*(1-Math.exp(-n/o))}var $t=Math.PI*2;function nt(t,a){Y(t);let n=a&&!t.bounds?t.parts.filter(o=>!a.cutaway||!o.cover).flatMap(o=>ot(o).points.map(e=>I(e,_(o.explode??[0,0,0],a.explode??0)))):wt(t);return ct(n.length?n:[[0,0,0],[1,1,1]],600,340,{pad:24,azimuth:t.azimuth??45,elevation:t.elevation??30})}var At=t=>t.map(([a,n],o)=>(o?"L":"M")+Math.round(a*10)/10+" "+Math.round(n*10)/10).join("")+"Z";function mt(t,a,{explode:n=0,selected:o="all",cutaway:e=!1,pose:i={}}={},r=new Map){if(typeof n!="number"||!Number.isFinite(n)||n<0||n>1)throw Error("Motion mechanism: explode must be 0..1");if(typeof o!="string"||typeof e!="boolean")throw Error("Motion mechanism: selected must be text and cutaway boolean");if(!i||typeof i!="object"||Array.isArray(i))throw Error("Motion mechanism: pose must be an object");for(let c of Object.keys(i))if(!t.parts.some(u=>u.id===c))throw Error("Motion mechanism: unknown pose part "+c);let p=(a.azimuth??45)*$t/360,d=(a.elevation??30)*$t/360,m=[Math.cos(p)*Math.cos(d),Math.sin(p)*Math.cos(d),Math.sin(d)],s=[];for(let c of t.parts){if(e&&c.cover)continue;let u=i[c.id]??{};for(let $ of Object.keys(u))if(!["at","rotation","from","to"].includes($))throw Error("Motion mechanism: unsupported pose field "+$);let f={...c,...u},g=JSON.stringify(f),h=r.get(c.id);h?.key!==g&&(Y({parts:[f]}),h={key:g,...ot(f)},r.set(c.id,h));let M=_(f.explode??[0,0,0],n),O=Math.min(...h.points.map($=>$[2]))+M[2],N=o==="all"||o===c.id||o===c.group;if(h.line){let $=h.line.map(P=>I(P,M));s.push({floor:O,key:f.id+"_line",part:f.id,group:f.group,d:$.map((P,A)=>(A?"L":"M")+q(P,a).join(" ")).join(""),depth:tt($[Math.floor($.length/2)],a),line:!0,tone:1,material:f.material??"metal",active:N});continue}for(let[$,P]of h.faces.entries()){if(dt(P.normal,m)<=1e-4)continue;let w=P.points.map(S=>I(S,M)),T=P.holes?.map(S=>S.map(H=>I(H,M))),D=_(w.reduce((S,H)=>I(S,H),[0,0,0]),1/w.length),G=dt(P.normal,[-.25,-.4,.88]);s.push({floor:O,key:f.id+"_"+$,part:f.id,group:f.group,d:At(w.map(S=>q(S,a)))+(T??[]).map(S=>At(S.map(H=>q(H,a)))).join(""),depth:tt(D,a),line:!1,tone:G>.5?0:G>.1?1:G>-.4?2:3,material:f.material??"metal",active:N})}}if(s.length>8192)throw Error("Motion mechanism: face budget exceeded");return s.sort((c,u)=>c.floor-u.floor||c.depth-u.depth||c.key.localeCompare(u.key))}var z=(t,a,n,o,e,i={})=>({id:t,type:"box",label:a,at:n,size:o,group:e,...i}),F=(t,a,n,o,e,i,r={})=>({id:t,type:"cylinder",label:a,at:n,radius:o,height:e,group:i,...r});function ut(t,a,n,o,e=3,i=18){return[[-1,-1],[-1,1],[1,-1],[1,1]].map(([r,p],d)=>F(o+"_bolt_"+d,"\\\\u56FA\\\\u5B9A\\\\u87BA\\\\u6813",[t+r*i,a+p*i,n],e,3,o,{material:"dark",explode:[0,0,26]}))}function ft(){return{title:"\\\\u5206\\\\u5C42\\\\u7ED3\\\\u6784 \\\\xB7 \\\\u793A\\\\u610F\\\\u88C5\\\\u914D",groups:[{id:"base",label:"\\\\u5E95\\\\u5EA7",description:"\\\\u652F\\\\u6491\\\\u6574\\\\u4F53\\\\uFF0C\\\\u5E76\\\\u63D0\\\\u4F9B\\\\u5B89\\\\u88C5\\\\u4F4D\\\\u7F6E\\\\u3002"},{id:"board",label:"\\\\u529F\\\\u80FD\\\\u677F",description:"\\\\u8FDE\\\\u63A5\\\\u8F93\\\\u5165\\\\u4E0E\\\\u5904\\\\u7406\\\\u6A21\\\\u5757\\\\uFF1B\\\\u793A\\\\u610F\\\\u7ED3\\\\u6784\\\\uFF0C\\\\u4E0D\\\\u5BF9\\\\u5E94\\\\u7279\\\\u5B9A\\\\u4EA7\\\\u54C1\\\\u3002"},{id:"sink",label:"\\\\u6563\\\\u70ED\\\\u5C42",description:"\\\\u5C06\\\\u70ED\\\\u91CF\\\\u4F20\\\\u5230\\\\u66F4\\\\u5927\\\\u7684\\\\u8868\\\\u9762\\\\u79EF\\\\u3002"},{id:"cover",label:"\\\\u5916\\\\u58F3",description:"\\\\u4FDD\\\\u62A4\\\\u5185\\\\u90E8\\\\uFF1B\\\\u5256\\\\u5F00\\\\u9009\\\\u9879\\\\u901A\\\\u8FC7\\\\u9690\\\\u85CF\\\\u5916\\\\u58F3\\\\u5C55\\\\u793A\\\\u7ED3\\\\u6784\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[0,0,0],[120,85,10],"base",{round:6,material:"metal"}),...[-1,1].flatMap((t,a)=>[-1,1].map((n,o)=>F("foot_"+a+o,"\\\\u9632\\\\u6ED1\\\\u811A",[t*46,n*30,-8],6,7,"base",{material:"dark"}))),z("board","\\\\u529F\\\\u80FD\\\\u677F",[0,0,15],[96,62,4],"board",{round:3,material:"cool",explode:[0,0,35]}),z("chip","\\\\u5904\\\\u7406\\\\u6A21\\\\u5757",[-16,0,22],[25,24,10],"board",{round:2,material:"dark",explode:[0,0,35]}),z("connector","\\\\u8FDE\\\\u63A5\\\\u7AEF\\\\u53E3",[32,0,24],[16,36,14],"board",{round:2,material:"warm",explode:[0,0,35]}),...ut(0,0,20,"board",2,24),z("spreader","\\\\u5BFC\\\\u70ED\\\\u5E95\\\\u677F",[-16,0,32],[44,42,5],"sink",{round:2,material:"metal",explode:[-10,0,65]}),...Array.from({length:7},(t,a)=>z("fin_"+a,"\\\\u6563\\\\u70ED\\\\u9CCD\\\\u7247",[-34+a*6,0,44],[2.4,40,20],"sink",{round:1,material:"metal",explode:[-10,0,65]})),z("top","\\\\u9876\\\\u76D6",[0,0,61],[124,89,5],"cover",{round:6,cover:!0,material:"metal",explode:[12,0,85]}),z("side","\\\\u4FA7\\\\u677F",[0,-44,32],[124,4,58],"cover",{round:2,cover:!0,material:"metal",explode:[12,-22,50]})]}}function pt({driverTeeth:t=16,drivenTeeth:a=32,module:n=1.5}={}){let o=W({driverTeeth:t,drivenTeeth:a,module:n}),e=o.centerDistance;return{title:"\\\\u9F7F\\\\u8F6E\\\\u4F20\\\\u52A8 \\\\xB7 \\\\u7B80\\\\u5316\\\\u76F4\\\\u9F7F\\\\u8F6E\\\\u793A\\\\u610F",azimuth:70,elevation:55,groups:[{id:"frame",label:"\\\\u652F\\\\u67B6",description:"\\\\u56FA\\\\u5B9A\\\\u8F74\\\\u5FC3\\\\u4F4D\\\\u7F6E\\\\uFF1B\\\\u4E24\\\\u8F74\\\\u4E2D\\\\u5FC3\\\\u8DDD\\\\u7531\\\\u9F7F\\\\u6570\\\\u4E0E\\\\u6A21\\\\u6570\\\\u5171\\\\u540C\\\\u786E\\\\u5B9A\\\\u3002"},{id:"driver",label:"\\\\u4E3B\\\\u52A8\\\\u8F6E",description:"\\\\u8F93\\\\u5165\\\\u8F6C\\\\u901F\\\\uFF0C\\\\u7531\\\\u9F7F\\\\u6570\\\\u51B3\\\\u5B9A\\\\u8282\\\\u5706\\\\u534A\\\\u5F84\\\\u3002"},{id:"driven",label:"\\\\u4ECE\\\\u52A8\\\\u8F6E",description:"\\\\u5916\\\\u556E\\\\u5408\\\\u8F6C\\\\u5411\\\\u76F8\\\\u53CD\\\\uFF0C\\\\u8F6C\\\\u901F\\\\u6309\\\\u9F7F\\\\u6570\\\\u6BD4\\\\u53D8\\\\u5316\\\\u3002"},{id:"cover",label:"\\\\u5916\\\\u58F3",description:"\\\\u9690\\\\u85CF\\\\u76D6\\\\u677F\\\\u4EE5\\\\u89C2\\\\u5BDF\\\\u4F20\\\\u52A8\\\\uFF1B\\\\u4E0D\\\\u662F\\\\u52A0\\\\u5DE5\\\\u6216\\\\u53D7\\\\u529B\\\\u4EFF\\\\u771F\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[30,0,-8],[140,90,10],"frame",{round:6,material:"metal"}),...ut(30,0,0,"frame",3,32),...[0,e].flatMap((i,r)=>[F("bearing_"+r,"\\\\u8F74\\\\u627F\\\\u5EA7",[i,0,4],10,12,"frame",{inner:4,material:"dark"}),F("shaft_"+r,"\\\\u4F20\\\\u52A8\\\\u8F74",[i,0,16],3.8,28,r?"driven":"driver",{material:"metal",explode:[r?24:-24,0,20]}),F("hub_"+r,"\\\\u8F6E\\\\u6BC2",[i,0,27],6,6,r?"driven":"driver",{inner:3.8,material:"warm",explode:[r?24:-24,0,20]})]),{id:"driverGear",type:"gear",label:"\\\\u4E3B\\\\u52A8\\\\u9F7F\\\\u8F6E",group:"driver",at:[0,0,20],radius:o.driverRadius,teeth:t,module:n,height:7,inner:4,material:"accent",explode:[-24,0,20]},{id:"drivenGear",type:"gear",label:"\\\\u4ECE\\\\u52A8\\\\u9F7F\\\\u8F6E",group:"driven",at:[e,0,20],radius:o.drivenRadius,teeth:a,module:n,height:7,inner:4,material:"cool",rotation:o.drivenAngle,explode:[24,0,20]},z("cover","\\\\u9632\\\\u62A4\\\\u76D6\\\\u677F",[30,0,36],[140,90,4],"cover",{round:6,cover:!0,material:"metal",explode:[0,0,62]})]}}function ht({radius:t=20,rod:a=70,angle:n=0}={}){let o=X({radius:t,rod:a,angle:n,z:28});return{title:"\\\\u66F2\\\\u67C4\\\\u8FDE\\\\u6746 \\\\xB7 \\\\u65CB\\\\u8F6C\\\\u8F6C\\\\u4E3A\\\\u5F80\\\\u590D",groups:[{id:"frame",label:"\\\\u652F\\\\u67B6\\\\u4E0E\\\\u5BFC\\\\u8F68",description:"\\\\u652F\\\\u6491\\\\u8F74\\\\u5FC3\\\\uFF0C\\\\u9650\\\\u5236\\\\u6ED1\\\\u5757\\\\u6CBF\\\\u540C\\\\u4E00\\\\u65B9\\\\u5411\\\\u8FD0\\\\u52A8\\\\u3002"},{id:"crank",label:"\\\\u66F2\\\\u67C4",description:"\\\\u66F2\\\\u67C4\\\\u7ED5\\\\u56FA\\\\u5B9A\\\\u8F74\\\\u5FC3\\\\u65CB\\\\u8F6C\\\\u3002"},{id:"rod",label:"\\\\u8FDE\\\\u6746",description:"\\\\u8FDE\\\\u63A5\\\\u66F2\\\\u67C4\\\\u9500\\\\u548C\\\\u6ED1\\\\u5757\\\\uFF0C\\\\u957F\\\\u5EA6\\\\u4FDD\\\\u6301\\\\u4E0D\\\\u53D8\\\\u3002"},{id:"piston",label:"\\\\u6ED1\\\\u5757",description:"\\\\u6CBF\\\\u5BFC\\\\u8F68\\\\u5F80\\\\u590D\\\\uFF1B\\\\u5B8C\\\\u6574\\\\u884C\\\\u7A0B\\\\u7B49\\\\u4E8E\\\\u66F2\\\\u67C4\\\\u534A\\\\u5F84\\\\u7684\\\\u4E24\\\\u500D\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[35,0,-6],[175,80,10],"frame",{round:6,material:"metal"}),...ut(35,0,1,"frame",3,30),F("bearing","\\\\u66F2\\\\u8F74\\\\u8F74\\\\u627F",[0,0,7],11,15,"frame",{inner:4,material:"dark"}),F("axle","\\\\u66F2\\\\u8F74",[0,0,15],3.8,26,"crank",{material:"metal",explode:[0,-18,18]}),F("flywheel","\\\\u66F2\\\\u67C4\\\\u76D8",[0,0,20],t+6,6,"crank",{inner:4,material:"accent",explode:[0,-18,18]}),z("railA","\\\\u5BFC\\\\u8F68",[74,-16,13],[85,5,6],"frame",{round:1,material:"dark"}),z("railB","\\\\u5BFC\\\\u8F68",[74,16,13],[85,5,6],"frame",{round:1,material:"dark"}),F("crankPin","\\\\u66F2\\\\u67C4\\\\u9500",o.crank,3,12,"crank",{material:"warm",explode:[0,-18,18]}),{id:"link",type:"rod",label:"\\\\u8FDE\\\\u6746",from:o.crank,to:o.piston,radius:2.4,group:"rod",material:"metal",explode:[0,0,45]},z("piston","\\\\u6ED1\\\\u5757",[o.position,0,22],[18,24,16],"piston",{round:3,material:"cool",explode:[20,0,18]}),F("pistonPin","\\\\u6ED1\\\\u5757\\\\u9500",o.piston,3,10,"piston",{material:"warm",explode:[20,0,18]})]}}var St=`\\n.mui-mechanism{font:15px/1.7 system-ui,sans-serif;color:var(--canvas-ink);background:var(--canvas-bg);border:1px solid var(--canvas-line);border-radius:24px;padding:20px;max-width:100%;box-sizing:border-box}.mui-mechanism *{box-sizing:border-box}.mui-mechanism h2{font-size:22px;line-height:1.35;margin:0 0 8px;font-weight:750}.mui-mechanism p{margin:0;color:var(--canvas-muted)}\\n.mui-mechanism-svg{display:block;width:100%;height:auto;max-height:420px;touch-action:pan-y}.mui-mechanism-svg path{stroke:color-mix(in srgb,var(--canvas-ink) 38%,var(--canvas-bg));stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;fill:var(--mech-base,var(--canvas-soft))}.mui-mechanism-svg [data-material=metal]{--mech-base:color-mix(in srgb,var(--canvas-muted) 32%,var(--canvas-bg))}.mui-mechanism-svg [data-material=dark]{--mech-base:color-mix(in srgb,var(--canvas-ink) 78%,var(--canvas-bg))}.mui-mechanism-svg [data-material=accent]{--mech-base:var(--canvas-accent)}.mui-mechanism-svg [data-material=cool]{--mech-base:color-mix(in srgb,#22998a 70%,var(--canvas-bg))}.mui-mechanism-svg [data-material=warm]{--mech-base:color-mix(in srgb,#dd9c42 75%,var(--canvas-bg))}\\n.mui-mechanism-svg [data-tone="0"]{fill:color-mix(in srgb,var(--mech-base) 74%,var(--canvas-bg))}.mui-mechanism-svg [data-tone="1"]{fill:var(--mech-base)}.mui-mechanism-svg [data-tone="2"]{fill:color-mix(in srgb,var(--mech-base) 85%,var(--canvas-ink))}.mui-mechanism-svg [data-tone="3"]{fill:color-mix(in srgb,var(--mech-base) 68%,var(--canvas-ink))}.mui-mechanism-svg [data-line]{fill:none;stroke:var(--mech-base);stroke-width:2}.mui-mechanism-svg [data-active=false]{opacity:.2}.mui-mechanism-svg [data-active=true]{opacity:1}\\n.mui-mechanism-nav{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.mui-mechanism button{font:inherit;color:var(--canvas-ink);background:var(--canvas-bg);border:1px solid var(--canvas-line);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:36px}.mui-mechanism button[aria-pressed=true]{color:var(--canvas-bg);background:var(--canvas-ink);border-color:var(--canvas-ink)}.mui-mechanism button:focus-visible,.mui-mechanism input:focus-visible{outline:2px solid var(--canvas-accent);outline-offset:3px}.mui-mechanism button:disabled{opacity:.5;cursor:default}\\n.mui-mechanism-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 14px;border-radius:16px;background:var(--canvas-soft);margin:8px 0}.mui-mechanism-controls label{display:flex;align-items:center;gap:9px;flex:1 1 180px;min-width:0}.mui-mechanism-controls input[type=range]{flex:1;min-width:70px;accent-color:var(--canvas-accent)}.mui-mechanism-controls input[type=checkbox]{accent-color:var(--canvas-accent)}.mui-mechanism-controls output{font-variant-numeric:tabular-nums;min-width:40px;text-align:right;font-weight:650}.mui-mechanism-readout{display:block;padding:10px 0;font-weight:700;font-variant-numeric:tabular-nums;color:var(--canvas-ink)}.mui-mechanism-description{min-height:0;font-size:14px}\\n.mui-mechanism[data-style=editorial]{border:0;border-top:1px solid var(--canvas-line);border-radius:0;padding:16px 0}.mui-mechanism[data-style=editorial] h2{font-family:ui-serif,Georgia,serif;font-weight:650}.mui-mechanism[data-style=editorial] .mui-mechanism-controls{border-radius:0;background:transparent;border-block:1px solid var(--canvas-line)}\\n.mui-mechanism[data-style=technical]{border-radius:10px}.mui-mechanism[data-style=technical] button,.mui-mechanism[data-style=technical] .mui-mechanism-controls{border-radius:6px}.mui-mechanism[data-style=technical] .mui-mechanism-readout{font-family:ui-monospace,Consolas,monospace}\\n.mui-mechanism[data-style=soft]{border:0;background:var(--canvas-soft);border-radius:28px 28px 28px 10px}.mui-mechanism[data-style=soft] .mui-mechanism-controls{background:var(--canvas-bg);border-radius:22px}.mui-mechanism[data-style=expressive] h2{font-size:28px;font-weight:850;border-left:5px solid var(--canvas-accent);padding-left:14px}.mui-mechanism[data-style=expressive]{border:0;border-radius:0}.mui-mechanism[data-style=prismframe]{border:1.5px solid var(--canvas-line);box-shadow:4px 5px 0 color-mix(in srgb,var(--canvas-accent) 14%,var(--canvas-bg))}.mui-mechanism[data-style=aurora]{border-radius:28px;box-shadow:0 16px 30px -25px #30204d66}.mui-mechanism[data-style=aurora] .mui-mechanism-controls{border-radius:24px}\\n@media(max-width:500px){.mui-mechanism{padding:14px;border-radius:20px}.mui-mechanism h2{font-size:20px}.mui-mechanism-controls{padding:10px}.mui-mechanism-nav{gap:5px}.mui-mechanism button{padding:6px 10px;font-size:14px}}\\n@media(prefers-reduced-motion:reduce){.mui-mechanism *{animation:none!important;transition:none!important}}\\n@media(forced-colors:active){.mui-mechanism-svg path{fill:Canvas;stroke:CanvasText}.mui-mechanism button[aria-pressed=true]{background:Highlight;color:HighlightText}}\\n`;var xt="http://www.w3.org/2000/svg",C=(t,a,n)=>{let o=document.createElement(t);return a&&(o.className=a),n!==void 0&&(o.textContent=n),o};function Ft(t){function a(o,e){let i=typeof o=="string"?document.querySelector(o):o;if(!i||!i.replaceChildren)throw Error("Motion mechanism: target element not found");Y(e);let r=structuredClone({...e,onSelect:void 0}),p=nt(r),d={explode:0,selected:"all",cutaway:!1,pose:{}},m=!1,s="",c="",u=0,f=new Map,g=new Map,h=new Map,M=[],O=C("section","mui-mechanism"),N=C("h2",null,r.title??"\\\\u7ED3\\\\u6784\\\\u56FE\\\\u89E3"),$=document.createElementNS(xt,"svg"),P=document.createElementNS(xt,"g"),A=C("div","mui-mechanism-nav"),w=C("div","mui-mechanism-controls"),T=C("p","mui-mechanism-description"),D=C("output","mui-mechanism-readout"),G=C("style");G.textContent=St,N.hidden=r.title==="",O.setAttribute("aria-label",r.title??"\\\\u7ED3\\\\u6784\\\\u56FE\\\\u89E3"),$.setAttribute("class","mui-mechanism-svg"),$.setAttribute("viewBox","0 0 600 340"),$.setAttribute("role","img"),$.setAttribute("aria-label","\\\\u53EF\\\\u62C6\\\\u89E3\\\\u7684\\\\u7ED3\\\\u6784\\\\u793A\\\\u610F\\\\u56FE\\\\uFF1B\\\\u4F7F\\\\u7528\\\\u4E0B\\\\u65B9\\\\u6309\\\\u94AE\\\\u9009\\\\u62E9\\\\u90E8\\\\u4EF6"),$.append(P),O.append(G,N,$,A,w,D,T),i.replaceChildren(O);let S=()=>r.groups?.length?r.groups:r.parts.map(l=>({id:l.id,label:l.label??l.id,description:l.description??""}));function H(l){r.bind?.selected?t.setState({[r.bind.selected]:l}):typeof e.onSelect=="function"?e.onSelect(l):Q({selected:l})}function K(){if(A.replaceChildren(),h.clear(),!r.bind?.selected&&typeof e.onSelect!="function"){A.hidden=!0;return}A.hidden=!1;for(let l of[{id:"all",label:"\\\\u5168\\\\u90E8",description:""},...S()]){let b=C("button",null,l.label);b.type="button",b.setAttribute("aria-pressed",String(d.selected===l.id)),b.addEventListener("click",()=>H(l.id)),h.set(l.id,b),A.append(b)}}let x,rt,L;if(r.bind?.explode){let l=C("label",null,"\\\\u62C6\\\\u89E3\\\\u8FDB\\\\u5EA6");x=C("input"),x.type="range",x.min="0",x.max="1",x.step=".01",x.setAttribute("aria-label","\\\\u62C6\\\\u89E3\\\\u8FDB\\\\u5EA6"),rt=C("output"),x.addEventListener("input",()=>t.setState({[r.bind.explode]:Number(x.value)})),l.append(x,rt),w.append(l)}if(r.bind?.cutaway&&r.parts.some(l=>l.cover)){let l=C("label",null,"\\\\u5256\\\\u5F00\\\\u5916\\\\u58F3");L=C("input"),L.type="checkbox",L.setAttribute("aria-label","\\\\u5256\\\\u5F00\\\\u5916\\\\u58F3"),L.addEventListener("change",()=>t.setState({[r.bind.cutaway]:L.checked})),l.prepend(L),w.append(l)}w.hidden=!w.childNodes.length;function jt(l){let b=JSON.stringify([l.explode,l.cutaway]);b!==s&&(p=nt(r,l),s=b);let E=mt(r,p,l,f),k=new Set;for(let j of E){k.add(j.key);let R=g.get(j.key);R||(R=document.createElementNS(xt,"path"),R.setAttribute("fill-rule","evenodd"),g.set(j.key,R));for(let[gt,bt]of Object.entries({d:j.d,"data-part":j.part,"data-material":j.material,"data-tone":j.tone,"data-active":j.active}))R.getAttribute(gt)!==String(bt)&&R.setAttribute(gt,String(bt));j.line?R.setAttribute("data-line",""):R.removeAttribute("data-line")}for(let[j,R]of g)k.has(j)||(R.remove(),g.delete(j));let Z=E.map(j=>j.key).join("|");if(Z!==c){for(let j of E)P.append(g.get(j.key));c=Z}u++}function Q(l={}){if(m)return;for(let k of Object.keys(l))if(!["explode","selected","cutaway","pose","parts","readout"].includes(k))throw Error("Motion mechanism: unknown update field "+k);if(l.parts){let k={...r,parts:l.parts};Y(k);let Z=nt(k);mt(k,Z,{...d,...l},new Map),r=k,p=Z,f.clear(),c="",s=""}let b={...d,...l};l.pose&&(b.pose=l.pose),jt(b),d=b;for(let[k,Z]of h)Z.setAttribute("aria-pressed",String(b.selected===k));let E=S().find(k=>k.id===b.selected)??r.parts.find(k=>k.id===b.selected);T.textContent=E?.description??(b.selected==="all"?"\\\\u9009\\\\u62E9\\\\u4E00\\\\u4E2A\\\\u90E8\\\\u4EF6\\\\uFF0C\\\\u67E5\\\\u770B\\\\u5B83\\\\u7684\\\\u804C\\\\u8D23\\\\uFF1B\\\\u62C6\\\\u89E3\\\\u53EA\\\\u5C55\\\\u793A\\\\u88C5\\\\u914D\\\\u5173\\\\u7CFB\\\\u3002":""),x&&(x.value=String(b.explode),rt.textContent=Math.round(b.explode*100)+"%"),L&&(L.checked=b.cutaway),l.readout!==void 0&&(D.textContent=String(l.readout))}return $.addEventListener("click",l=>{let b=l.target.closest("[data-part]");if(!b)return;let E=r.parts.find(k=>k.id===b.getAttribute("data-part"));E&&H(r.groups?.length?E.group??E.id:E.id)}),K(),M.push(t.subscribe(l=>{if(m)return;let b={};for(let[E,k]of Object.entries(r.bind??{})){if(!Object.hasOwn(l.state,k))throw Error("Motion mechanism: bind."+E+" names undeclared state "+k);b[E]=l.state[k]}O.dataset.style=l.theme?.visualStyle??"";for(let E of h.values())E.disabled=l.disabled;x&&(x.disabled=l.disabled),L&&(L.disabled=l.disabled),Q(b)})),Object.freeze({update:Q,pose:l=>Q({pose:l}),stats:()=>({frames:u,faces:g.size,parts:r.parts.length}),destroy(){m||(m=!0,M.forEach(l=>l()),g.clear(),f.clear(),i.replaceChildren())}})}function n(o,e,i={}){if(!["assembly","gears","crank"].includes(e))throw Error("Motion mechanism: demo must be assembly/gears/crank");let r=i.bind??{},p=()=>t.snapshot.state,d=(A,w)=>Object.hasOwn(r,A)?p()[r[A]]:w;for(let[A,w]of Object.entries(r))if(!["explode","selected","cutaway","rpm","teeth","running","angle","radius"].includes(A)||typeof w!="string"||!Object.hasOwn(p(),w))throw Error("Motion mechanism: invalid demo binding "+A);let m=d("angle",0)*Math.PI/180,s=m,c="",u=!1,f=Object.fromEntries(Object.entries(r).filter(([A])=>["explode","selected","cutaway"].includes(A)));function g(){return e==="assembly"?ft():e==="gears"?pt({driverTeeth:i.driverTeeth??16,drivenTeeth:d("teeth",32),module:i.module??1.5}):ht({radius:d("radius",20),rod:i.rod??70})}let h=a(o,{...g(),...i.title===void 0?{}:{title:i.title},bind:f}),M=!1;function O(A=0,w=!1,T=!0){if(M)return;let D=d("rpm",30),G=d("running",!1),S=d("angle",0)*Math.PI/180,H=s;S!==m?(H=S,m=S):G&&T&&!w&&(H+=D*Math.PI*2/60*A),s=H;let K=JSON.stringify([e,d("teeth",32),d("radius",20)]);if(K!==c&&(h.update({parts:g().parts}),c=K),e==="gears"){let x=W({driverTeeth:i.driverTeeth??16,drivenTeeth:d("teeth",32),rpm:D,angle:s,module:i.module??1.5});h.update({pose:{driverGear:{rotation:x.driverAngle},drivenGear:{rotation:x.drivenAngle}},readout:"\\\\u4E3B\\\\u52A8\\\\u8F6E "+t.formatNumber(x.driverRpm,0)+" rpm \\\\xB7 \\\\u4ECE\\\\u52A8\\\\u8F6E "+t.formatNumber(x.drivenRpm,2)+" rpm \\\\xB7 \\\\u9F7F\\\\u6570\\\\u6BD4 "+t.formatNumber(x.ratio,2)+"\\\\uFF08\\\\u8D1F\\\\u53F7\\\\u8868\\\\u793A\\\\u53CD\\\\u5411\\\\uFF09"})}else if(e==="crank"){let x=X({angle:s,radius:d("radius",20),rod:i.rod??70,z:28});h.update({pose:{crankPin:{at:x.crank},link:{from:x.crank,to:x.piston},piston:{at:[x.position,0,22]},pistonPin:{at:x.piston}},readout:"\\\\u66F2\\\\u67C4\\\\u89D2 "+t.formatNumber((s*180/Math.PI%360+360)%360,1)+"\\\\xB0 \\\\xB7 \\\\u6ED1\\\\u5757\\\\u4F4D\\\\u7F6E "+t.formatNumber(x.position,2)+" \\\\xB7 \\\\u884C\\\\u7A0B "+t.formatNumber(x.stroke,1)+"\\\\uFF08\\\\u793A\\\\u610F\\\\u957F\\\\u5EA6\\\\u5355\\\\u4F4D\\\\uFF09"})}u=w}let N=null,$=()=>{O(0,u,!0),e!=="assembly"&&(d("running",!1)&&!N?N=t.animate(({delta:A,reducedMotion:w,visible:T})=>{T&&!w?O(A,!1,!0):u!==w&&O(0,w,T)}):!d("running",!1)&&N&&(N(),N=null))},P=t.subscribe($);return O(),Object.freeze({...h,destroy(){M||(M=!0,N?.(),P(),h.destroy())}})}return Object.freeze({mount:a,mountDemo:n,gearPair:W,sliderCrank:X,follow:Mt,scenes:Object.freeze({assembly:ft,gears:pt,crank:ht})})}return _t(Tt);})();\\n\';\n\n  // lib/visual-audit.js\n  function measureVisual(root, nodeId = "", inspectCards = () => []) {\n    const issues = [], seen = /* @__PURE__ */ new Set(), coverage = { nodeId, elements: 0, truncated: false, contrastChecked: 0, contrastUncovered: 0 };\n    const styleCache = /* @__PURE__ */ new WeakMap(), styleOf = (el2) => {\n      let css = styleCache.get(el2);\n      if (!css) {\n        css = getComputedStyle(el2);\n        styleCache.set(el2, css);\n      }\n      return css;\n    };\n    const target = (el2) => {\n      if (!el2) return void 0;\n      const tag = el2.tagName.toLowerCase(), id = el2.id;\n      return { selector: id && id.length <= 64 ? "#" + CSS.escape(id) : tag, text: (el2.textContent ?? "").trim().replace(/\\s+/g, " ").slice(0, 120), tag };\n    };\n    const add = (code, value, el2) => {\n      if (issues.length >= 40) return;\n      const id = el2?.closest("[data-ui-node]")?.getAttribute("data-ui-node") ?? nodeId;\n      const location = target(el2);\n      const k2 = id + ":" + code + ":" + (location?.selector ?? "") + ":" + (location?.text ?? "") + ":" + Math.round(value ?? 0);\n      if (!seen.has(k2) && issues.length < 40) {\n        seen.add(k2);\n        issues.push({ code, nodeId: id, ...location ? { target: location } : {}, ...value === void 0 ? {} : { value: Number(value.toFixed(2)) } });\n      }\n    };\n    const color = (s) => {\n      let m2 = s.match(/^rgba?\\(([^)]+)\\)/);\n      if (m2) {\n        const a = m2[1].split(/[\\s,\\/]+/).map(Number);\n        return [a[0] / 255, a[1] / 255, a[2] / 255, a[3] ?? 1];\n      }\n      m2 = s.match(/^color\\(srgb ([^)]+)\\)/);\n      if (m2) {\n        const a = m2[1].split(/[\\s\\/]+/).map(Number);\n        return [a[0], a[1], a[2], a[3] ?? 1];\n      }\n      return null;\n    };\n    const luminance = (c) => c.slice(0, 3).map((v2) => v2 <= 0.04045 ? v2 / 12.92 : ((v2 + 0.055) / 1.055) ** 2.4).reduce((s, v2, i) => s + v2 * [0.2126, 0.7152, 0.0722][i], 0);\n    const blend = (front, back) => front.slice(0, 3).map((v2, i) => v2 * front[3] + back[i] * (1 - front[3])).concat(1);\n    const background = (el2) => {\n      const layers = [];\n      let n = el2;\n      for (let i = 0; n && i < 64; i++, n = n.parentElement) {\n        const c = styleOf(n);\n        if (c.backgroundImage !== "none") return null;\n        const colorValue = color(c.backgroundColor);\n        if (!colorValue) return null;\n        if (colorValue[3] > 0) layers.push(colorValue);\n        if (colorValue[3] === 1) {\n          let out = layers.pop();\n          while (layers.length) out = blend(layers.pop(), out);\n          return out;\n        }\n      }\n      return null;\n    };\n    let contentBottom = root.getBoundingClientRect().top;\n    const widthRoot = root.id === "canvas" ? document.documentElement : root;\n    if (widthRoot.scrollWidth > widthRoot.clientWidth + 2) add("overflow", widthRoot.scrollWidth - widthRoot.clientWidth);\n    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);\n    let el;\n    while (el = walker.nextNode()) {\n      if (coverage.elements >= 2e3) {\n        coverage.truncated = true;\n        break;\n      }\n      coverage.elements++;\n      if (el.matches("[data-canvas-phase=error]")) add("runtimeError", void 0, el);\n      const css = styleOf(el), box = el.getBoundingClientRect();\n      if (!box.width || !box.height || css.visibility === "hidden" || css.display === "none") continue;\n      const text2 = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());\n      if (text2) {\n        let size = parseFloat(css.fontSize);\n        if (el instanceof SVGElement && el.getScreenCTM) {\n          const m2 = el.getScreenCTM();\n          if (m2) size *= Math.hypot(m2.c, m2.d);\n        }\n        if (size < 11.9) add("smallText", size, el);\n        if (!(el instanceof SVGElement)) {\n          const fg = color(css.color), bg = background(el);\n          let opacitySafe = true, opacityDepth = 0;\n          for (let a2 = el; a2; a2 = a2.parentElement) {\n            if (++opacityDepth > 64 || parseFloat(styleOf(a2).opacity) < 1) {\n              opacitySafe = false;\n              break;\n            }\n          }\n          if (fg && bg && opacitySafe) {\n            coverage.contrastChecked++;\n            const a2 = luminance(blend(fg, bg)), b2 = luminance(bg), ratio = (Math.max(a2, b2) + 0.05) / (Math.min(a2, b2) + 0.05);\n            if (ratio < (size >= 24 || size >= 18.66 && parseFloat(css.fontWeight) >= 700 ? 3 : 4.5)) add("contrast", ratio, el);\n          } else coverage.contrastUncovered++;\n          const range = document.createRange();\n          range.selectNodeContents(el);\n          const bounds = range.getBoundingClientRect();\n          let a = el, depth = 0;\n          while (a && a !== root.parentElement && depth++ < 24) {\n            const c = styleOf(a), clip = a.getBoundingClientRect();\n            if (["hidden", "clip"].includes(c.overflowX) && (bounds.left < clip.left - 2 || bounds.right > clip.right + 2) || ["hidden", "clip"].includes(c.overflowY) && (bounds.top < clip.top - 2 || bounds.bottom > clip.bottom + 2)) {\n              add("clippedText", void 0, el);\n              break;\n            }\n            a = a.parentElement;\n          }\n        } else {\n          coverage.contrastUncovered++;\n          if (!el.closest("#stage")) {\n            let parent = el.parentElement, backgrounds = [];\n            for (let depth = 0; parent instanceof SVGElement && depth < 4; parent = parent.parentElement, depth++) {\n              backgrounds = parent.querySelectorAll(":scope > rect");\n              if (backgrounds.length) break;\n            }\n            for (const background2 of backgrounds) {\n              const c = styleOf(background2), rect2 = background2.getBoundingClientRect();\n              if (c.fill === "none" || parseFloat(c.fillOpacity) === 0 || !parseFloat(background2.getAttribute("rx")) || rect2.width < box.width * 0.5 || rect2.height < box.height * 2) continue;\n              const matrix = background2.getScreenCTM(), radius = Math.min(parseFloat(background2.getAttribute("rx")) * (matrix ? Math.hypot(matrix.a, matrix.b) : 1), rect2.height / 2, rect2.width / 2);\n              const progress = radius ? Math.max(0, Math.min(1, (box.bottom - (rect2.bottom - radius)) / radius)) : 0, inset = radius * (1 - Math.sqrt(1 - progress * progress));\n              const corner = progress > 0 && (box.left < rect2.left + inset - 1 || box.right > rect2.right - inset + 1);\n              if (box.left >= rect2.left - 1 && box.left < rect2.right && box.top >= rect2.top && box.top <= rect2.bottom && (box.bottom > rect2.bottom + 1 || corner)) {\n                add("cardTextOverflow", Math.max(0, box.bottom - rect2.bottom), el);\n                break;\n              }\n            }\n          }\n        }\n      }\n      if (text2 || el.matches("svg,canvas,img,video,input,select,textarea,button")) contentBottom = Math.max(contentBottom, box.bottom);\n      if (el.matches("input:not([type=hidden]),select,textarea,button,[role=button]") && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.labels?.length && !el.textContent.trim() && !el.getAttribute("title")) add("missingLabel", void 0, el);\n    }\n    for (const issue of inspectCards(root)) add("cardTextOverflow", Math.max(0, issue.excess), issue.target);\n    const rect = root.getBoundingClientRect(), gap = rect.bottom - contentBottom;\n    if (!coverage.truncated && root.id === "canvas" && rect.height > 320 && gap > Math.max(96, rect.height * 0.25)) add("bottomWhitespace", gap, root);\n    Object.defineProperty(issues, "coverage", { value: coverage });\n    return issues;\n  }\n\n  // lib/format-number.js\n  function formatNumber(value, decimals = 2) {\n    if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("DSH UI: formatNumber requires a finite number");\n    if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) throw new Error("DSH UI: formatNumber decimals must be an integer from 0 to 6");\n    return value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });\n  }\n\n  // lib/canvas-system.js\n  var CANVAS_SYSTEM_CSS = `\n:root{--canvas-radius:16px;--canvas-gap:16px;--canvas-positive:#167456;--canvas-negative:#b13b3b;--canvas-warning:#875b15}\n:root[data-canvas-scheme=dark]{--canvas-positive:#78d9b4;--canvas-negative:#ffaaaa;--canvas-warning:#edc87e}\n#canvas{display:flow-root}html,body{margin:0;min-width:0;background:var(--canvas-bg,#fff);color:var(--canvas-ink,#182537);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}svg{max-width:100%;height:auto}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid var(--canvas-line,#ced4df);border-radius:8px;background:var(--canvas-bg,#fff);padding:8px 12px;max-width:100%}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}input[type=range]{padding:0;accent-color:var(--canvas-accent,#3e60d3)}input[type=checkbox],input[type=radio]{accent-color:var(--canvas-accent,#3e60d3)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--canvas-accent,#3e60d3);outline-offset:3px}\n.ui-stack{display:grid;gap:var(--canvas-gap)}.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--canvas-gap)}.ui-surface{padding:20px;border:1px solid var(--canvas-line,#ced4df);border-radius:var(--canvas-radius);background:var(--canvas-soft,#f3f5f8)}.ui-title{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.3;letter-spacing:-.02em}.ui-caption{color:var(--canvas-muted,#526176);margin:8px 0;font-size:14px}.ui-value{font-size:clamp(24px,4vw,36px);font-variant-numeric:tabular-nums;line-height:1.2}.ui-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ui-field{display:grid;gap:6px;min-width:0}.ui-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.ui-status{min-height:1.6em}.ui-error{color:var(--canvas-negative)}.ui-primary{background:var(--canvas-accent,#3e60d3);color:var(--canvas-accent-ink,#fff);border-color:transparent}\nsvg .ui-node{fill:var(--canvas-soft,#f3f5f8);stroke:var(--canvas-line,#ced4df);stroke-width:1}svg .ui-edge{fill:none;stroke:var(--canvas-muted,#526176);stroke-width:1.5}svg .ui-label{fill:var(--canvas-ink,#182537);font:500 14px system-ui,sans-serif}svg .ui-note{fill:var(--canvas-muted,#526176);font:400 13px system-ui,sans-serif}svg .ui-leader{fill:none;stroke:var(--canvas-muted,#526176);stroke-dasharray:3 4}svg .ui-accent{fill:color-mix(in srgb,var(--canvas-accent,#3e60d3) 12%,var(--canvas-bg,#fff));stroke:var(--canvas-accent,#3e60d3)}\n.ui-flow{display:flex;align-items:center;justify-content:center;gap:16px;padding:24px 8px;flex-wrap:wrap}.ui-step{display:grid;gap:6px;min-width:130px;max-width:240px;padding:16px 20px;border:1px solid var(--canvas-line);border-radius:6px;background:var(--canvas-bg)}.ui-step strong{font-size:16px;font-weight:600}.ui-step span{font-size:14px;color:var(--canvas-muted)}.ui-arrow{color:var(--canvas-muted);font-size:22px}.ui-callout{border-inline-start:3px solid var(--canvas-accent);padding:8px 16px;color:var(--canvas-ink)}\n.ui-surface,.ui-step{border-radius:var(--canvas-radius);background:var(--canvas-bg,#fff)}button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:12px}button{border-radius:999px}.ui-primary{background:var(--canvas-ink,#182537);color:var(--canvas-bg,#fff)}.ui-callout{border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--canvas-accent,#3e60d3) 5%,var(--canvas-bg,#fff))}\n@media(max-width:480px){.ui-flow{flex-direction:column;padding:16px 8px;gap:12px}.ui-step{width:100%;max-width:none}.ui-arrow{transform:rotate(90deg)}}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}`;\n\n  // lib/timeline.js\n  function createTimelineAPI(animate, capture = false, notify = () => {\n  }) {\n    const timelines = /* @__PURE__ */ new Map();\n    function timeline(options) {\n      const { id = "main", duration, draw, loop = false, autoplay = true, chapters = [] } = options ?? {};\n      if (typeof id !== "string" || !/^[A-Za-z_][\\w-]{0,63}$/.test(id) || timelines.has(id)) throw Error("Timeline id must be unique");\n      if (!Number.isFinite(duration) || duration <= 0 || duration > 86400 || typeof draw !== "function") throw Error("Timeline requires positive duration and draw(time, info)");\n      if (!Array.isArray(chapters) || chapters.length > 100 || chapters.some((c) => !c || typeof c.label !== "string" || !Number.isFinite(c.time) || c.time < 0 || c.time >= duration)) throw Error("Invalid timeline chapters");\n      let time = 0, playing = !!autoplay && !capture, disposed = false, reduced = false, visible = true;\n      const listeners = /* @__PURE__ */ new Set();\n      const state2 = () => ({ id, time, duration, playing, loop: !!loop, reducedMotion: reduced, visible, chapters: chapters.map((c) => ({ time: c.time, label: c.label })) });\n      const render = () => {\n        draw(time, state2());\n        notify(state2());\n        for (const fn2 of listeners) fn2(state2());\n      };\n      const seek = (value) => {\n        if (disposed) throw Error("Timeline disposed");\n        if (!Number.isFinite(value)) throw Error("Timeline seek requires finite seconds");\n        time = Math.max(0, Math.min(duration, value));\n        render();\n        return state2();\n      };\n      const api = Object.freeze({ state: state2, seek, play() {\n        if (disposed) throw Error("Timeline disposed");\n        playing = true;\n        render();\n      }, pause() {\n        playing = false;\n        render();\n      }, replay() {\n        playing = !capture;\n        seek(0);\n      }, chapter(index) {\n        if (!Number.isInteger(index) || !chapters[index]) throw Error("Invalid chapter");\n        playing = false;\n        return seek(chapters[index].time);\n      }, subscribe(fn2) {\n        if (typeof fn2 !== "function") throw Error("Timeline listener required");\n        listeners.add(fn2);\n        fn2(state2());\n        return () => listeners.delete(fn2);\n      }, dispose() {\n        if (disposed) return;\n        disposed = true;\n        stop();\n        listeners.clear();\n        timelines.delete(id);\n      } });\n      timelines.set(id, api);\n      const stop = animate((info) => {\n        reduced = !!info.reducedMotion;\n        visible = info.visible !== false;\n        if (!capture && playing && !reduced && visible) {\n          const next = time + info.delta;\n          time = loop ? next % duration : Math.min(duration, next);\n          if (!loop && time === duration) playing = false;\n        }\n        render();\n      });\n      return api;\n    }\n    return { timeline, capture: Object.freeze({ list: () => [...timelines.values()].map((t) => t.state()), seek: (id, time) => {\n      const t = timelines.get(id);\n      if (!t) throw Error("Timeline not found: " + id);\n      t.seek(time);\n      t.pause();\n      return t.state();\n    } }) };\n  }\n\n  // lib/canvas-controls.js\n  function createTimelineControlRepair() {\n    const originals = /* @__PURE__ */ new WeakMap();\n    const rgb = (text2) => {\n      const match = text2.match(/^rgba?\\(([^)]+)\\)$/);\n      if (!match) return null;\n      const values = match[1].split(/[,\\s/]+/).filter(Boolean).map(Number);\n      return values.length >= 3 ? [...values.slice(0, 3), values[3] ?? 1] : null;\n    };\n    const over = (a, b2) => a.slice(0, 3).map((v2, i) => v2 * a[3] + b2[i] * (1 - a[3]));\n    const luminance = (c) => c.slice(0, 3).map((v2) => v2 / 255).map((v2) => v2 <= 0.04045 ? v2 / 12.92 : ((v2 + 0.055) / 1.055) ** 2.4).reduce((n, v2, i) => n + v2 * [0.2126, 0.7152, 0.0722][i], 0);\n    const contrast = (a, b2) => {\n      const x = luminance(a), y2 = luminance(b2);\n      return (Math.max(x, y2) + 0.05) / (Math.min(x, y2) + 0.05);\n    };\n    return () => {\n      const stage = document.getElementById("stage"), root = document.getElementById("canvas");\n      if (!stage || !root) return;\n      for (const el of root.querySelectorAll("button,output,select,input:not([type=range]):not([type=checkbox]):not([type=radio])")) {\n        if (stage.contains(el)) continue;\n        let saved = originals.get(el);\n        if (saved) for (const [key, value, priority] of saved) value ? el.style.setProperty(key, value, priority) : el.style.removeProperty(key);\n        const style = getComputedStyle(el);\n        if (style.display === "none" || style.visibility === "hidden") continue;\n        const layers = [];\n        let uncertain = false;\n        for (let parent = el; parent; parent = parent.parentElement) {\n          const backgroundStyle = getComputedStyle(parent);\n          if (backgroundStyle.backgroundImage !== "none") {\n            uncertain = true;\n            break;\n          }\n          const color = rgb(backgroundStyle.backgroundColor);\n          if (color) layers.push(color);\n          if (color?.[3] === 1) break;\n        }\n        if (uncertain) continue;\n        const background = layers.reverse().reduce((color, layer) => over(layer, color), [255, 255, 255]);\n        const foreground = rgb(style.color);\n        if (!foreground || contrast(over(foreground, background), background) >= 4.5) continue;\n        if (!saved) {\n          saved = ["color", "border-color"].map((key) => [key, el.style.getPropertyValue(key), el.style.getPropertyPriority(key)]);\n          originals.set(el, saved);\n        }\n        const light = [248, 250, 252], dark = [17, 24, 39];\n        el.style.setProperty("color", contrast(light, background) > contrast(dark, background) ? "#f8fafc" : "#111827", "important");\n        const border = rgb(style.borderTopColor);\n        if (parseFloat(style.borderTopWidth) > 0 && border && contrast(over(border, background), background) < 1.5) el.style.setProperty("border-color", "#64748b", "important");\n      }\n    };\n  }\n  function canvasContentHeight(root) {\n    const body = getComputedStyle(document.body);\n    return Math.ceil(root.getBoundingClientRect().bottom + window.scrollY + (parseFloat(body.paddingBottom) || 0) + (parseFloat(body.marginBottom) || 0));\n  }\n\n  // lib/canvas-layout.js\n  function inspectTextCards(root, cards) {\n    const result = [];\n    const cache = /* @__PURE__ */ new WeakMap(), styleOf = (el) => {\n      if (!cache.has(el)) cache.set(el, getComputedStyle(el));\n      return cache.get(el);\n    };\n    for (const card of cards ?? [...root.querySelectorAll("article,section,aside,figure,div")].slice(0, 256).reverse()) {\n      if (card.closest("#stage,svg,pre,code,[role=img],[data-motion-layout=preserve]")) continue;\n      const css = styleOf(card), box = card.getBoundingClientRect();\n      const radius = Math.max(parseFloat(css.borderBottomLeftRadius) || 0, parseFloat(css.borderBottomRightRadius) || 0);\n      if (box.width < 120 || box.height < 24 || css.display === "none" || css.visibility === "hidden") continue;\n      if (/auto|scroll/.test(css.overflowY)) continue;\n      if (!radius && css.boxShadow === "none") continue;\n      const padding = parseFloat(css.paddingBottom) || 0, border = parseFloat(css.borderBottomWidth) || 0;\n      const bottom = box.bottom - padding - border;\n      let excess = 0, corner = false, target, flow = !["absolute", "fixed"].includes(css.position) && css.transform === "none" && !/auto|scroll/.test(css.overflowY) && !/size/.test(css.contain) && !css.borderBottomLeftRadius.includes("%") && !css.borderBottomRightRadius.includes("%") && !(css.transitionDuration.split(",").some((v2) => parseFloat(v2) > 0) && /(^|,|\\s)(height|max-height|all)(,|\\s|$)/.test(css.transitionProperty));\n      const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);\n      let text2, count2 = 0;\n      while ((text2 = walker.nextNode()) && ++count2 <= 128) {\n        if (!text2.textContent.trim()) continue;\n        const el = text2.parentElement;\n        if (el.closest("svg,pre,code,script,style,textarea,[role=img]")) continue;\n        const style = styleOf(el);\n        if (style.visibility === "hidden" || style.display === "none") continue;\n        if (style.webkitLineClamp && style.webkitLineClamp !== "none") continue;\n        let intentional = false;\n        for (let parent = el; parent && parent !== card; parent = parent.parentElement) {\n          const c = styleOf(parent);\n          if (/auto|scroll/.test(c.overflowY) || c.webkitLineClamp && c.webkitLineClamp !== "none") {\n            intentional = true;\n            break;\n          }\n        }\n        if (intentional) continue;\n        const range = document.createRange();\n        range.selectNode(text2);\n        for (const rect of range.getClientRects()) {\n          if (!rect.width || !rect.height) continue;\n          const amount = rect.bottom - bottom;\n          const r = Math.min(radius, box.height / 2, box.width / 2);\n          const progress = r ? Math.max(0, Math.min(1, (rect.bottom - (box.bottom - r)) / r)) : 0;\n          const inset = r * (1 - Math.sqrt(1 - progress * progress));\n          const touchesCorner = progress > 0 && (rect.left < box.left + inset - 1 || rect.right > box.right - inset + 1);\n          if (amount <= 1 && !touchesCorner) continue;\n          target = el;\n          excess = Math.max(excess, amount);\n          corner ||= touchesCorner;\n          for (let parent = el; parent && parent !== card; parent = parent.parentElement) {\n            const c = styleOf(parent);\n            if (["absolute", "fixed"].includes(c.position) || c.transform !== "none" || /auto|scroll/.test(c.overflowY) || c.webkitLineClamp && c.webkitLineClamp !== "none") flow = false;\n          }\n        }\n      }\n      if (target) result.push({ card, target, excess, corner, radius, flow });\n    }\n    return result;\n  }\n  function fitTextCards(root, inspect) {\n    for (const { card } of inspect(root)) {\n      const issue = inspect(root, [card])[0];\n      if (!issue?.flow) continue;\n      const css = getComputedStyle(card), box = card.getBoundingClientRect();\n      if (issue.corner) card.style.setProperty("padding-bottom", Math.max(parseFloat(css.paddingBottom) || 0, Math.min(issue.radius, box.height / 2)) + "px", "important");\n      const inset = css.boxSizing === "border-box" ? 0 : ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((n, key) => n + (parseFloat(css[key]) || 0), 0);\n      card.style.setProperty("min-height", Math.max(parseFloat(css.minHeight) || 0, box.height - inset) + "px", "important");\n      card.style.setProperty("height", "auto", "important");\n      card.style.setProperty("max-height", "none", "important");\n    }\n  }\n\n  // lib/sandbox.js\n  var SANDBOX_LIMITS = Object.freeze({ source: 49152, height: 1e3, message: 16384, rate: 30 });\n  function canvasSnapshot(node2, state2, data, derived, disabled, theme) {\n    const pick = (keys, values) => Object.fromEntries((keys ?? []).map((k2) => [k2, values[k2]]));\n    return { state: pick(node2.stateKeys, state2), data: pick(node2.dataKeys, data), derived: pick(node2.derivedKeys, derived), disabled, theme };\n  }\n  function canvasPatch(message, node2) {\n    if (!message || typeof message !== "object" || Array.isArray(message)) throw new Error("Invalid canvas patch");\n    const keys = Object.keys(message);\n    if (!keys.length || keys.length > 64 || keys.some((k2) => !(node2.stateKeys ?? []).includes(k2))) throw new Error("Canvas state key is not declared");\n    if (JSON.stringify(message).length > SANDBOX_LIMITS.message) throw new Error("Canvas patch is too large");\n    return message;\n  }\n  function sandboxDocument(node2, channel2, nonce2) {\n    const json = (value) => JSON.stringify(value).replace(/</g, "\\\\u003c").replace(/\\u2028/g, "\\\\u2028").replace(/\\u2029/g, "\\\\u2029");\n    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'nonce-${nonce2}\'; style-src \'unsafe-inline\'; img-src data:; font-src \'none\'; connect-src \'none\'; media-src \'none\'; object-src \'none\'; frame-src \'none\'; worker-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CANVAS_SYSTEM_CSS}</style></head><body><main id="canvas"></main><script nonce="${nonce2}">(()=>{\n  const channel=${json(channel2)}, source=${json(canvasSource(node2))};\n  let snapshot={state:{},data:{},derived:{},disabled:true,theme:{}}, started=false;\n  const listeners=new Set(), send=(type,payload)=>parent.postMessage({dshCanvas:1,channel,type,payload},\'*\');\n  const report=e=>send(\'error\',String(e?.message??e).slice(0,1000));\n  const repairTimelineControls=(${createTimelineControlRepair.toString()})();\n  const inspectCards=${inspectTextCards.toString()}, fitCards=${fitTextCards.toString()};\n  const contentHeight=${canvasContentHeight.toString()};\n  const repairControls=()=>{if(!window.__DSHMotionRender&&timelineAPI.capture.list().length)repairTimelineControls()};\n  for(const type of [\'click\',\'input\',\'change\'])document.addEventListener(type,()=>queueMicrotask(repairControls));\n  const audit=${measureVisual.toString()};let auditTimer;const scheduleAudit=()=>{clearTimeout(auditTimer);auditTimer=setTimeout(()=>{repairControls();fitCards(document.getElementById(\'canvas\'),inspectCards);const issues=audit(document.getElementById(\'canvas\'),${json(node2.id ?? "")},inspectCards);send(\'audit\',{issues,coverage:issues.coverage})},400)};\n  addEventListener(\'resize\',scheduleAudit);\n  addEventListener(\'error\',e=>report(e.error??e.message));addEventListener(\'unhandledrejection\',e=>report(e.reason));\n  const animations=new Set(), motion=matchMedia(\'(prefers-reduced-motion: reduce)\');\n  let raf=0,last=0,time=0;\n  const visible=()=>snapshot.visible!==false&&!document.hidden;\n  const canAnimate=()=>visible()&&!snapshot.disabled&&!motion.matches&&!window.__DSHMotionRender;\n  const draw=delta=>{for(const fn of animations)try{fn({time,delta,reducedMotion:motion.matches,visible:visible()})}catch(e){animations.delete(fn);report(e)}};\n  const tick=t=>{raf=0;if(!canAnimate()||!animations.size){last=0;draw(0);return}const delta=last?Math.min(.05,(t-last)/1000):0;last=t;time+=delta;draw(delta);if(animations.size)raf=requestAnimationFrame(tick)};\n  const refresh=()=>{draw(0);if(canAnimate()&&animations.size){if(!raf){last=0;raf=requestAnimationFrame(tick)}}else{cancelAnimationFrame(raf);raf=0;last=0}};\n  motion.addEventListener(\'change\',refresh);document.addEventListener(\'visibilitychange\',refresh);\n  const formatNumber=${formatNumber.toString()};\n  const api={formatNumber,get snapshot(){return structuredClone(snapshot)},subscribe(fn){if(typeof fn!==\'function\')throw Error(\'Listener required\');listeners.add(fn);fn(api.snapshot);return()=>listeners.delete(fn)},setState(patch){if(!snapshot.disabled)send(\'patch\',patch)},animate(fn){if(typeof fn!==\'function\')throw Error(\'Animation callback required\');animations.add(fn);refresh();return()=>{animations.delete(fn);if(!animations.size){cancelAnimationFrame(raf);raf=0;last=0}}}};\n  let soundTick=0,soundPlaying,soundTime,soundVisible;const timelineAPI=(${createTimelineAPI.toString()})(api.animate,!!window.__DSHMotionRender,s=>{if(snapshot.motionSound){const now=performance.now();if(now-soundTick>=100||s.playing!==soundPlaying||s.visible!==soundVisible||(!s.playing&&s.time!==soundTime)){soundTick=now;soundPlaying=s.playing;soundTime=s.time;soundVisible=s.visible;send(\'timeline\',s)}}});api.timeline=timelineAPI.timeline;\n  Object.defineProperty(window,\'__DSHMotionCapture\',{value:timelineAPI.capture,writable:false});\n  ${node2.libraries?.includes("mechanism") ? MECHANISM_RUNTIME.replace(/<\\/script/gi, "<\\\\/script") + ";api.mechanism=__MotionMechanism.createMechanismAPI(api);" : ""}\n  Object.defineProperty(window,\'DSHUI\',{value:Object.freeze(api),writable:false});\n  for(const type of [\'click\',\'input\',\'change\',\'keydown\',\'pointerdown\'])document.addEventListener(type,e=>{if(snapshot.disabled){e.preventDefault();e.stopImmediatePropagation()}},true);\n  addEventListener(\'message\',event=>{\n    const m=event.data;if(event.source!==parent||m?.dshCanvas!==1||m.channel!==channel||m.type!==\'snapshot\')return;\n    snapshot=m.payload;for(const [k,v] of Object.entries(snapshot.theme??{}))document.documentElement.style.setProperty(\'--canvas-\'+k,v);\n    document.documentElement.style.colorScheme=snapshot.theme?.scheme??\'light\';document.documentElement.dataset.canvasScheme=snapshot.theme?.scheme??\'light\';\n    const wasStarted=started;\n    if(!started){started=true;document.getElementById(\'canvas\').innerHTML=source.html;const style=document.createElement(\'style\');style.textContent=source.css;document.head.append(style);const script=document.createElement(\'script\');script.nonce=${json(nonce2)};script.textContent=source.script;document.body.append(script)}\n    if(wasStarted)for(const fn of listeners)try{fn(api.snapshot)}catch(e){report(e)}\n    fitCards(document.getElementById(\'canvas\'),inspectCards);repairControls();refresh();if(!wasStarted)send(\'mounted\');scheduleAudit();\n  });\n  let resizePending=false;new ResizeObserver(()=>{if(!started||resizePending)return;resizePending=true;requestAnimationFrame(()=>{resizePending=false;send(\'height\',contentHeight(document.getElementById(\'canvas\')))})}).observe(document.getElementById(\'canvas\'));\n  send(\'ready\');\n})();<\\/script></body></html>`;\n  }\n\n  // lib/components.js\n  var define = (fields2, purpose, presentation = "") => Object.freeze({ fields: Object.freeze(fields2), purpose, presentation });\n  var COMPONENTS = Object.freeze({\n    visual: define(["spec", "stateKey", "warnings"], "Extended native charts, tables, plots, quiz, forms, diagrams, media and 3D"),\n    heading: define(["text", "spans", "size", "weight", "color", "align", "lineHeight"], "Section heading", "tone"),\n    text: define(["text", "spans", "size", "weight", "color", "align", "lineHeight", "copyable", "title"], "Readable explanation; copyable:true adds a reusable text panel", "tone"),\n    code: define(["code", "lang", "title", "wrap"], "Literal copyable code; displayed only, never executed"),\n    callout: define(["text", "spans", "size", "weight", "color", "align", "lineHeight"], "A short emphasized paragraph", "tone"),\n    row: define(["children", "columns", "gap"], "Wrapping parallel content"),\n    column: define(["children", "gap"], "Ordered vertical content"),\n    card: define(["title", "children", "surface"], "Meaningful grouped section", "tone"),\n    details: define(["title", "children", "open"], "Collapsible supporting content", "tone"),\n    badge: define(["text"], "Short explicit status label", "tone"),\n    progress: define(["label", "value", "max", "unit"], "Declared numeric progress snapshot", "tone"),\n    steps: define(["title", "items"], "Ordered declared steps with an optional heading"),\n    metric: define(["label", "value", "unit", "decimals"], "Number with units, or a literal/bound status string", "tone"),\n    input: define(["label", "bind"], "String or numeric state input"),\n    slider: define(["label", "bind"], "Numeric state control"),\n    select: define(["label", "bind", "variant"], "Selection from declared state options; variant:segmented for 2..8 short options, dropdown otherwise"),\n    toggle: define(["label", "bind"], "Boolean state control"),\n    button: define(["text", "action", "href", "path", "variant"], "Agent follow-up, web link or host file opener", "icon"),\n    link: define(["text", "href", "path", "variant"], "User-clicked webpage or local file button", "icon"),\n    divider: define(["label"], "Quiet section divider"),\n    table: define(["label", "rows", "columns"], "Supplied or derived values; inline rows or data/derived reference"),\n    chart: define(["kind", "rows", "labelKey", "valueKey", "label", "unit", "xScale"], "Bar/line comparison with accessible data"),\n    sandbox: define(["title", "html", "css", "script", "fallback", "height", "libraries", "stateKeys", "dataKeys", "derivedKeys"], "Freeform isolated HTML/SVG/CSS/JavaScript visualization")\n  });\n  function componentFields(type) {\n    const c = Object.hasOwn(COMPONENTS, type) ? COMPONENTS[type] : void 0;\n    return c && ["id", "type", ...c.fields, ...c.presentation ? ["icon"] : [], ...c.presentation === "tone" ? ["tone"] : []];\n  }\n\n  // lib/identifiers.js\n  var IDENTIFIER_SOURCE = "[\\\\p{L}_][\\\\p{L}\\\\p{M}\\\\p{N}_]{0,63}";\n  var pattern = new RegExp(`^${IDENTIFIER_SOURCE}$`, "u");\n  var validIdentifier = (value) => typeof value === "string" && pattern.test(value) && !["constructor", "prototype", "__proto__"].includes(value);\n\n  // lib/author-expression.js\n  function compileExpression(source) {\n    const fail2 = () => {\n      throw new Error("DSH UI: invalid formula; use state.x, data.x, derived.x, item.x, numbers, strings, + - * /, comparisons, ?: and min/max/round/ceil/floor/abs");\n    };\n    if (typeof source !== "string" || !source.trim() || source.length > 2048) fail2();\n    const tokens = [];\n    let offset = 0;\n    const token2 = new RegExp(String.raw`\\s*(?:(\\d+(?:\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?|("(?:[^"\\\\]|\\\\.)*")|(${IDENTIFIER_SOURCE}(?:\\.${IDENTIFIER_SOURCE})?)|(===|!==|<=|>=|==|!=|[+*/()?,:<>-]))`, "uy");\n    while (offset < source.length) {\n      if (!source.slice(offset).trim()) break;\n      token2.lastIndex = offset;\n      const m2 = token2.exec(source);\n      if (!m2) fail2();\n      offset = token2.lastIndex;\n      tokens.push(m2[1] ? { number: Number(m2[1] + (m2[2] ?? "")) } : m2[3] ? { string: JSON.parse(m2[3]) } : m2[4] ?? m2[5]);\n      if (tokens.length > 256) fail2();\n    }\n    let pos = 0;\n    const operators = { "==": ["eq", 1], "===": ["eq", 1], "!=": ["neq", 1], "!==": ["neq", 1], "<": ["lt", 2], "<=": ["lte", 2], ">": ["gt", 2], ">=": ["gte", 2], "+": ["add", 3], "-": ["sub", 3], "*": ["mul", 4], "/": ["div", 4] };\n    const take = (t) => {\n      if (tokens[pos++] !== t) fail2();\n    };\n    function parse(min = 0, depth = 0) {\n      if (depth > 12) fail2();\n      const t = tokens[pos++];\n      let out;\n      if (t && typeof t === "object") out = { const: Object.hasOwn(t, "number") ? t.number : t.string };\n      else if (t === "true" || t === "false") out = { const: t === "true" };\n      else if (t === "(") {\n        out = parse(0, depth + 1);\n        take(")");\n      } else if (t === "-" || t === "+") {\n        const arg = parse(5, depth + 1);\n        out = t === "-" ? { op: "sub", args: [{ const: 0 }, arg] } : arg;\n      } else if (typeof t === "string" && t.split(".").length === 2 && ["state", "data", "derived", "item"].includes(t.split(".")[0]) && validIdentifier(t.split(".")[1])) out = { ref: t };\n      else if (["min", "max", "round", "ceil", "floor", "abs"].includes(t)) {\n        take("(");\n        const args = [parse(0, depth + 1)];\n        while (tokens[pos] === ",") {\n          pos++;\n          args.push(parse(0, depth + 1));\n          if (args.length > 8) fail2();\n        }\n        take(")");\n        out = { op: t, args };\n      } else fail2();\n      while (typeof tokens[pos] === "string" && Object.hasOwn(operators, tokens[pos]) && operators[tokens[pos]][1] >= min) {\n        const [op, precedence] = operators[tokens[pos++]];\n        out = { op, args: [out, parse(precedence + 1, depth + 1)] };\n      }\n      if (min === 0 && tokens[pos] === "?") {\n        pos++;\n        const yes = parse(0, depth + 1);\n        take(":");\n        out = { op: "if", args: [out, yes, parse(0, depth + 1)] };\n      }\n      return out;\n    }\n    const result = parse();\n    if (pos !== tokens.length) fail2();\n    return result;\n  }\n  function expandExpressions(doc2) {\n    const expression2 = (e, at2) => {\n      if (!e || typeof e !== "object" || Array.isArray(e)) return e;\n      if (Object.hasOwn(e, "expr")) {\n        if (Object.keys(e).length !== 1) throw new Error("DSH UI: expr must be the only formula field");\n        try {\n          return compileExpression(e.expr);\n        } catch (error) {\n          error.message = "DSH UI: " + at2 + ": " + error.message.replace(/^DSH UI: /, "");\n          error.path = at2;\n          throw error;\n        }\n      }\n      if (Array.isArray(e.args)) e.args = e.args.map((v2, i) => expression2(v2, at2 + ".args[" + i + "]"));\n      if (e.map?.fields) for (const k2 of Object.keys(e.map.fields)) e.map.fields[k2] = expression2(e.map.fields[k2], at2 + ".map.fields." + k2);\n      return e;\n    };\n    if (doc2.derived && typeof doc2.derived === "object") for (const k2 of Object.keys(doc2.derived)) doc2.derived[k2] = expression2(doc2.derived[k2], "derived." + k2);\n    const walk = (nodes) => {\n      if (!Array.isArray(nodes)) return;\n      for (const node2 of nodes) {\n        if (!node2 || typeof node2 !== "object") continue;\n        for (const field of ["text", "value", "max", "rows"]) if (Object.hasOwn(node2, field)) node2[field] = expression2(node2[field], "node." + node2.id + "." + field);\n        if (["table", "chart"].includes(node2.type) && Array.isArray(node2.rows)) {\n          for (const [rowIndex, row] of node2.rows.entries()) if (row && typeof row === "object" && !Array.isArray(row)) for (const k2 of Object.keys(row)) row[k2] = expression2(row[k2], "node." + node2.id + ".rows[" + rowIndex + "]." + k2);\n        }\n        walk(node2.children);\n      }\n    };\n    walk(doc2.nodes);\n    return doc2;\n  }\n\n  // lib/visual-guard.js\n  var ne = ["h1", "h2", "h3", "body", "muted", "caption"];\n  var te = ["primary", "danger", "success", "ghost"];\n  var ie = ["success", "warn", "danger", "accent"];\n  var re = ["text", "email", "password", "color"];\n  var se = ["info", "success", "warning", "error"];\n  var U = ["bars", "line", "donut"];\n  var oe = ["line", "area", "scatter"];\n  var ae = ["16:9", "4:3", "1:1", "9:16"];\n  var ue = ["box", "sphere", "cone", "cylinder", "torus"];\n  var le = ["file", "dir"];\n  var de = ["architecture", "it-state", "flowchart", "sequence", "state", "er", "timeline", "swimlane", "quadrant", "radar", "loop", "nested", "tree", "org-chart", "layers", "venn", "pyramid", "bar", "line", "gantt", "scatter", "high-level", "process", "medallion", "data-flow", "dp-integration", "dp-security-matrix"];\n  var ce = ["focal", "backend", "store", "external", "input", "optional", "security"];\n  var fe = ["light", "dark", "editorial"];\n  var pe = ["solid", "dashed", "accent", "link"];\n  var me = ["auto", "orthogonal", "straight"];\n  var ge = ["bar", "line", "area", "pie", "scatter", "radar", "gauge", "funnel", "treemap", "sankey", "graph", "heatmap", "bigline", "wordCloud"];\n  var tn = ["hero"];\n  var ye = ["bar", "ring"];\n  var be = ["info", "success", "warning", "danger"];\n  var he = ["accent", "success", "warning", "danger"];\n  var Ee = ["text", "num", "delta", "bar", "badge", "spark", "ring", "index", "group"];\n  var b = (t, i, r = {}, e = {}) => {\n    let s = Object.fromEntries(Object.entries(i).filter(([u]) => u !== "type" && !t.includes(u))), n = e.oneOfRequired ?? [], o = e.conditionalRequired ?? [], a = [...n.map((u) => ({ kind: "one-of-required", fields: u })), ...o];\n    return { required: t, fields: i, optional: s, aliases: r, valueAliases: e.valueAliases ?? {}, oneOfRequired: n, conditionalRequired: o, rules: a, enums: e.enums ?? {}, nested: e.nested ?? {}, ...e.validator === void 0 ? {} : { validator: e.validator } };\n  };\n  var G = (t, i, r = {}, e = {}, s = {}) => ({ required: t, fields: i, enums: e, nested: r, aliases: s });\n  var h = { type: "string", span: "number", id: "string" };\n  var De = G(["label", "value"], { label: "string", value: "number", color: "string" });\n  var rn = G(["label", "data"], { label: "string", color: "string", data: "array" }, { data: De });\n  var sn = G(["title"], { title: "string", desc: "string" });\n  var on = G(["key", "value"], { key: "string", value: "string" }, {}, {}, { label: "key" });\n  var an = G(["title"], { title: "string", desc: "string", time: "string" });\n  var un = G(["path", "newText"], { path: "string", oldText: "string-or-null", newText: "string" });\n  var ln = G(["name", "value"], { name: "string", value: "number", min: "number", max: "number", step: "number", animateTo: "number", durationMs: "number", loop: "boolean" });\n  var dn = G(["expr"], { expr: "string", label: "string", color: "string", kind: "string", params: "array" }, { params: ln }, { kind: oe });\n  var cn = G(["shape"], { shape: "string", color: "string", position: "array", rotation: "array", scale: "unknown", size: "unknown" }, {}, { shape: ue });\n  function Oe(t) {\n    return G(["name"], { name: "string", type: "string", children: "array" }, t > 0 ? { children: Oe(t - 1) } : {}, { type: le }, { label: "name" });\n  }\n  var fn = Oe(6);\n  var pn = G(["label", "items"], { label: "string", items: "nodes", content: "nodes" });\n  var mn = G(["title", "items"], { title: "string", items: "nodes" });\n  var gn = G(["id", "label"], { id: "string", label: "string", sub: "string", type: "string", x: "number", y: "number", w: "number", h: "number", tag: "string" }, {}, { type: ce });\n  var yn = G(["from", "to"], { from: "string", to: "string", label: "string", kind: "string", route: "string" }, {}, { kind: pe, route: me });\n  var bn = G(["label"], { label: "string", x: "number", y: "number", w: "number", h: "number" });\n  var hn = G([], { paper: "string", "paper-2": "string", ink: "string", muted: "string", soft: "string", rule: "string", accent: "string", "accent-tint": "string", link: "string" });\n  var V = b(["items"], { title: "string", gap: "number", panel: "boolean", append: "boolean", items: "nodes" });\n  var T = { accordion: b(["items"], { ...h, items: "array" }, {}, { nested: { items: mn } }), audio: b(["src"], { ...h, src: "string", alt: "string", loop: "boolean" }, { url: "src", link: "src" }), avatar: b(["name"], { ...h, name: "string", color: "string" }), badge: b(["label"], { ...h, label: "string", tone: "string", icon: "string" }, { text: "label", value: "label" }, { enums: { tone: ie } }), breadcrumb: b(["items"], { ...h, items: "array" }), button: b(["label"], { ...h, label: "string", tone: "string", full: "boolean", small: "boolean", icon: "string", action: "string" }, {}, { enums: { tone: te } }), callout: b(["content"], { ...h, title: "string", content: "string", tone: "string" }, { kind: "tone", text: "content", body: "content", desc: "content" }, { enums: { tone: se }, valueAliases: { tone: { danger: "error", warn: "warning" } } }), card: b(["items"], { ...h, title: "string", items: "nodes", tone: "string", accent: "string" }, { label: "title", content: "items" }, { enums: { tone: be } }), chart: b([], { ...h, kind: "string", data: "array", series: "array", horizontal: "boolean", stacked: "boolean", filter: "string", palette: "array" }, {}, { oneOfRequired: [["data", "series"]], conditionalRequired: [{ kind: "required-if", when: { field: "kind", equals: "donut" }, required: ["data"] }], nested: { data: De, series: rn }, enums: { kind: U }, validator: { name: "chart-renderability" } }), checkbox: b(["label"], { ...h, label: "string", checked: "boolean", action: "string", group: "string" }), code: b(["code"], { ...h, lang: "string", code: "string", title: "string", wrap: "boolean" }, { content: "code", text: "code" }), col: b(["items"], { ...h, items: "nodes", gap: "number" }), copy: b(["text"], { ...h, label: "string", text: "string" }, { content: "text", code: "text", value: "text" }), diagram: b(["kind", "nodes"], { ...h, kind: "string", variant: "string", title: "string", nodes: "array", edges: "array", zones: "array", theme: "object" }, {}, { nested: { nodes: gn, edges: yn, zones: bn, theme: hn }, enums: { kind: de, variant: fe } }), diff: b(["diffs"], { ...h, diffs: "array" }, { items: "diffs", files: "diffs" }, { nested: { diffs: un } }), divider: b([], h), echart: b([], { ...h, title: "string", height: "number", preset: "string", data: "array", series: "array", links: "array", palette: "array", option: "object" }, {}, { oneOfRequired: [["option", "data", "series", "links"]], enums: { preset: ge } }), "file-tree": b(["items"], { ...h, items: "array" }, { nodes: "items" }, { nested: { items: fn } }), grid: b(["items"], { ...h, cols: "number", items: "nodes" }), image: b(["src"], { ...h, src: "string", alt: "string" }, { url: "src", link: "src" }), input: b([], { ...h, label: "string", placeholder: "string", value: "string", inputType: "string", action: "string", id: "string" }, {}, { enums: { inputType: re } }), json: b(["value"], { ...h, value: "unknown" }), keyvalue: b(["pairs"], { ...h, pairs: "array" }, { items: "pairs", rows: "pairs", entries: "pairs" }, { nested: { pairs: on } }), link: b(["label"], { ...h, label: "string", href: "string" }), list: b(["items"], { ...h, items: "array", filter: "string" }), mermaid: b(["code"], { ...h, code: "string" }), svg: b(["code"], { ...h, code: "string", title: "string", height: "number" }), plot: b(["series"], { ...h, series: "array", xMin: "number", xMax: "number", yMin: "number", yMax: "number", title: "string" }, {}, { nested: { series: dn } }), progress: b(["value"], { ...h, value: "number", label: "string", valueLabel: "string", variant: "string", target: "number" }, {}, { enums: { variant: ye } }), quiz: b(["question", "options"], { ...h, question: "string", options: "array", explanation: "string", id: "string", action: "string" }, { title: "question", text: "question", choices: "options", items: "options" }), radio: b(["options"], { ...h, label: "string", options: "array", selected: "number", action: "string", group: "string", answer: "unknown", explanation: "string" }, { items: "options" }), row: b(["items"], { ...h, items: "nodes", wrap: "boolean", spacer: "boolean" }), scene3d: b(["meshes"], { ...h, title: "string", meshes: "array", ambient: "number", background: "string" }, {}, { nested: { meshes: cn } }), select: b(["options"], { ...h, label: "string", options: "array", action: "string", selected: "number", id: "string" }, { items: "options" }), slider: b([], { ...h, label: "string", min: "number", max: "number", step: "number", value: "number", action: "string", id: "string" }), spacer: b([], h), hero: b(["title"], { ...h, title: "string", subtitle: "string", value: "string", label: "string", delta: "string", spark: "array", tone: "string" }, {}, { enums: { tone: he } }), stat: b(["label", "value"], { ...h, label: "string", value: "string", delta: "string", spark: "array", size: "string" }, {}, { enums: { size: tn } }), steps: b(["steps"], { ...h, steps: "array", current: "number" }, { items: "steps" }, { nested: { steps: sn } }), submit: b(["label"], { ...h, label: "string", action: "string", resetAction: "string", groups: "array" }), switch: b(["label"], { ...h, label: "string", checked: "boolean", action: "string" }), table: b(["columns", "rows"], { ...h, columns: "array", rows: "array", types: "array", total: "boolean", details: "array", filter: "string", filterColumn: "number", sortField: "string", export: "boolean" }, { headers: "columns", data: "rows", items: "rows" }), tabs: b(["tabs"], { ...h, tabs: "array" }, {}, { nested: { tabs: pn } }), text: b(["content"], { ...h, content: "string", size: "string", center: "boolean", copyable: "boolean", title: "string" }, { text: "content" }, { enums: { size: ne } }), textarea: b([], { ...h, label: "string", placeholder: "string", rows: "number", value: "string", action: "string", id: "string" }), timeline: b(["items"], { ...h, items: "array" }, {}, { nested: { items: an } }), video: b(["src"], { ...h, src: "string", alt: "string", poster: "string", loop: "boolean", muted: "boolean", aspectRatio: "string" }, { url: "src", link: "src" }, { enums: { aspectRatio: ae } }) };\n  var q = new Set(Object.keys(T));\n  function N(t) {\n    if (typeof t != "object" || t === null) return false;\n    let i = t;\n    return typeof i.type != "string" || i.type === "" ? false : Array.isArray(i.items) ? q.has(i.type) : true;\n  }\n  function z(t) {\n    if (typeof t != "object" || t === null) return null;\n    let i = t;\n    if (typeof i.type != "string" || i.type === "") return null;\n    let r = q.has(i.type) ? T[i.type] : void 0, e = typeof i.title == "string" && r !== void 0 && !("title" in r.fields) ? i.title : void 0, s = { ...t };\n    return e !== void 0 && delete s.title, { items: [s], ...e !== void 0 ? { title: e } : {}, ...i.panel === true ? { panel: true } : {}, ...i.append === true ? { append: true } : {} };\n  }\n  var m = { maxDepth: 8, maxNodes: 200, maxString: 2e3, maxCode: 12e3, maxMermaid: 8e3, maxGridCols: 12, maxTabs: 12, maxAccordionItems: 24, maxListItems: 50, maxOptions: 50, maxTableRows: 50, maxTableCols: 12, maxChartPoints: 60, maxPlotSeries: 8, maxPlotParams: 6, maxMeshes: 5, maxQuizOptions: 8, maxSteps: 24, maxTimelineItems: 24, maxBreadcrumbItems: 12, maxKeyValuePairs: 24, maxTreeDepth: 6, maxDiagramNodes: 9, maxDiagramEdges: 12, maxDiagramZones: 3, maxDiagramFocal: 2, maxDiagramLabel: 14, maxEChartOptionDepth: 10, maxEChartArrayLen: 500, maxEChartOptionNodes: 2e3 };\n  function ke(t) {\n    let i = t.columns, r = Array.isArray(i) && i.length > 0, e = r && Array.isArray(i) && typeof i[0] == "object" && i[0] !== null ? i.map($n) : i, s = kn(e), n = t.rows !== void 0 ? t.rows : t.data;\n    if (Array.isArray(n) && n.length > 0 && typeof n[0] == "object" && n[0] !== null && !Array.isArray(n[0])) {\n      let u = Array.isArray(t.columns) && t.columns.length > 0 && typeof t.columns[0] == "object" && t.columns[0] !== null ? t.columns.map(Sn).filter((d) => d !== void 0) : Object.keys(n[0]);\n      n = n.map((d) => u.map((c) => wn(d[c])));\n    }\n    let o = null;\n    if (!r && Array.isArray(n) && n.length > 0 && Array.isArray(n[0])) {\n      let u = xe(n), d = u.length === 0 ? null : An(u);\n      d !== null && xe(d.rows).length === d.rows.length && (o = d, s = d.columns.map((c) => c.slice(0, 128)));\n    }\n    if (s.length === 0 && !Array.isArray(t.columns)) return null;\n    let a = xe(o === null ? n : o.rows);\n    return Array.isArray(n) ? { columns: s.slice(0, m.maxTableCols), rows: a } : null;\n  }\n  function I(t) {\n    return ke(t)?.rows ?? [];\n  }\n  function xn(t, i) {\n    return !Array.isArray(t) || !Array.isArray(i) || i[0] !== "group" ? false : String(t[0] ?? "").trim() !== "" && t.slice(1).every((r) => String(r ?? "").trim() === "");\n  }\n  function C(t, i) {\n    let r = I(t);\n    return i >= 0 && i < r.length && !xn(r[i], t.types);\n  }\n  function kn(t) {\n    if (!Array.isArray(t)) return [];\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxTableCols) break;\n      if (typeof r == "string") i.push(r.slice(0, 128));\n      else if (r !== null && typeof r == "object") {\n        let e = r, s = typeof e.label == "string" ? e.label : typeof e.value == "string" ? e.value : typeof e.title == "string" ? e.title : JSON.stringify(r);\n        i.push(s.slice(0, 128));\n      }\n    }\n    return i;\n  }\n  function xe(t) {\n    if (!Array.isArray(t)) return [];\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxTableRows) break;\n      if (!Array.isArray(r)) continue;\n      let e = [];\n      for (let s of r) {\n        if (e.length >= m.maxTableCols) break;\n        typeof s == "string" ? e.push(s.slice(0, 256)) : typeof s == "number" && Number.isFinite(s) && e.push(s);\n      }\n      e.length > 0 && i.push(e);\n    }\n    return i;\n  }\n  function An(t) {\n    let i = t[0];\n    if (i === void 0 || i.length === 0) return null;\n    let r = t.slice(1);\n    if (r.length === 0) {\n      let e = i.map((s) => String(s).trim());\n      return e.every((s) => s !== "") ? { columns: e, rows: [] } : null;\n    }\n    return r.every((e) => e.length === i.length) ? { columns: i.map((e) => String(e).trim()), rows: r } : { columns: Array.from({ length: i.length }, (e, s) => `\\u5217${s + 1}`), rows: t };\n  }\n  function Sn(t) {\n    if (t === null || typeof t != "object" || Array.isArray(t)) return;\n    let i = t;\n    for (let r of ["key", "dataIndex", "title", "label"]) if (typeof i[r] == "string" && i[r] !== "") return i[r];\n  }\n  function wn(t) {\n    return typeof t == "string" || typeof t == "number" && Number.isFinite(t) ? t : t == null ? "" : JSON.stringify(t);\n  }\n  function $n(t) {\n    if (t === null || typeof t != "object" || Array.isArray(t)) return String(t);\n    let i = t;\n    for (let r of ["title", "label", "key", "dataIndex"]) if (typeof i[r] == "string" && i[r] !== "") return i[r];\n    return JSON.stringify(t);\n  }\n  function O(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function Ae(t) {\n    let i = O(t);\n    return i !== void 0 && typeof i.type == "string";\n  }\n  var Gn = ["label", "value", "delta", "spark", "size"];\n  var Rn = { label: "title", name: "title", description: "desc", content: "desc", text: "desc", body: "desc", detail: "desc" };\n  function Tn(t, i, r) {\n    if (t.length === 0) return null;\n    let e = [];\n    for (let s = 0; s < t.length; s++) {\n      let n = t[s], o = O(n);\n      if (o === void 0) return null;\n      if (Ae(n)) {\n        e.push(r(n, `${i}.items[${s}]`));\n        continue;\n      }\n      if (typeof o.label != "string" && typeof o.value != "string") return null;\n      let a = { type: "stat" };\n      for (let u of Gn) o[u] !== void 0 && (a[u] = o[u]);\n      e.push(a);\n    }\n    return e;\n  }\n  function Cn(t, i, r, e) {\n    let s = T[r];\n    if (s === void 0) return t;\n    let n = { ...t };\n    for (let [o, a] of Object.entries(s.aliases)) {\n      if (!(o in n)) continue;\n      let u = `${i}.${o}`, d = a in n;\n      d || (n[a] = n[o]), delete n[o], e.push({ kind: "alias", path: u, message: d ? `${u} is ignored because canonical field \'${a}\' is present` : `${u} normalized/adopted as \'${a}\'`, type: r, field: o, canonical: a });\n    }\n    for (let [o, a] of Object.entries(s.valueAliases)) {\n      let u = n[o];\n      if (typeof u != "string") continue;\n      let d = a[u];\n      d === void 0 || d === u || (n[o] = d, e.push({ kind: "alias", path: `${i}.${o}`, message: `${i}.${o} \'${u}\' normalized to \'${d}\'`, type: r, field: o, canonical: d }));\n    }\n    return n;\n  }\n  function Se(t, i, r, e, s) {\n    if (Array.isArray(t)) return t.map((a, u) => Se(a, i, `${r}[${u}]`, e, s));\n    let n = O(t);\n    if (n === void 0) return t;\n    let o = { ...n };\n    for (let [a, u] of Object.entries(i.aliases)) !(a in o) || u in o || (o[u] = o[a], delete o[a], s.push({ kind: "alias", path: `${r}.${a}`, message: `${r}.${a} normalized/adopted as \'${u}\'`, type: e, field: a, canonical: u }));\n    for (let [a, u] of Object.entries(i.nested)) o[a] !== void 0 && (o[a] = Se(o[a], u, `${r}.${a}`, e, s));\n    return o;\n  }\n  function we(t) {\n    if (Array.isArray(t)) return t.map(we);\n    let i = O(t);\n    if (i === void 0) return t;\n    let r = { ...i };\n    return r.type === void 0 && Array.isArray(r.children) && (r.type = "dir"), r.children !== void 0 && (r.children = we(r.children)), r;\n  }\n  function $e(t, i, r) {\n    if (!Ae(t)) return t;\n    let e = t.type, s = T[e];\n    if (s === void 0) return t;\n    let n = Cn(t, i, e, r);\n    for (let [u, d] of Object.entries(s.nested)) n[u] !== void 0 && (n[u] = Se(n[u], d, `${i}.${u}`, e, r));\n    let o = (u, d) => $e(u, d, r), a = (u, d) => Array.isArray(u) ? u.map((c, f) => o(c, `${d}[${f}]`)) : u;\n    if (e === "file-tree" && n.items !== void 0 && (n.items = we(n.items)), e === "stat" && Array.isArray(n.items) && n.label === void 0 && n.value === void 0) {\n      let u = Tn(n.items, i, o);\n      if (u !== null) return r.push({ kind: "alias", path: `${i}.items`, message: `${i}.items normalized into a row of \'stat\' nodes`, type: e, field: "items", canonical: "row" }), { type: "row", items: u, ...n.span !== void 0 ? { span: n.span } : {} };\n    }\n    if (e === "row" || e === "col" || e === "grid" || e === "card" || e === "file-tree" || e === "timeline" || e === "breadcrumb") e !== "file-tree" && e !== "timeline" && e !== "breadcrumb" && (n.items = a(n.items, `${i}.items`));\n    else if (e === "list" && Array.isArray(n.items)) n.items = n.items.map((u, d) => {\n      if (Ae(u)) return o(u, `${i}.items[${d}]`);\n      if (Array.isArray(u) && u.length === 1 && typeof u[0] == "string") return u[0];\n      let c = O(u);\n      if (c === void 0) return u;\n      let f = { ...c }, g = `${i}.items[${d}]`;\n      for (let [x, $] of Object.entries(Rn)) {\n        if (!(x in f)) continue;\n        let J = $ in f;\n        J || (f[$] = f[x]), delete f[x], r.push({ kind: "alias", path: `${g}.${x}`, type: e, field: x, canonical: $, message: J ? `${g}.${x} is ignored because canonical field \'${$}\' is present` : `${g}.${x} normalized/adopted as \'${$}\'` });\n      }\n      return !("title" in f) && typeof f.desc == "string" && (f.title = f.desc, delete f.desc, r.push({ kind: "alias", path: `${g}.desc`, type: e, field: "desc", canonical: "title", message: `${g}.desc normalized/adopted as \'title\'` })), f;\n    });\n    else if (e === "keyvalue" && Array.isArray(n.pairs)) n.pairs.length > 0 && n.pairs.every((u) => Array.isArray(u)) && (n.pairs = n.pairs.map((u) => {\n      let d = u;\n      return { key: d[0], value: d.length > 1 ? d[1] : "" };\n    }));\n    else if (e === "tabs" && Array.isArray(n.tabs)) n.tabs = n.tabs.map((u, d) => {\n      let c = O(u);\n      if (c === void 0) return u;\n      let f = { ...c };\n      if ("content" in f) {\n        let g = `${i}.tabs[${d}].content`, x = "items" in f;\n        x || (f.items = f.content), delete f.content, r.push({ kind: "alias", path: g, message: x ? `${g} is ignored because canonical field \'items\' is present` : `${g} normalized/adopted as \'items\'`, type: e, field: "content", canonical: "items" });\n      }\n      return f.items = Array.isArray(f.items) ? f.items.map((g, x) => o(g, `${i}.tabs[${d}].items[${x}]`)) : f.items === void 0 ? [] : [o(f.items, `${i}.tabs[${d}].items[0]`)], f;\n    });\n    else if (e === "accordion" && Array.isArray(n.items)) n.items = n.items.map((u, d) => {\n      let c = O(u);\n      return c === void 0 ? u : { ...c, items: Array.isArray(c.items) ? c.items.map((f, g) => o(f, `${i}.items[${d}].items[${g}]`)) : c.items };\n    });\n    else if (e === "table" && Array.isArray(n.details)) {\n      let u = { columns: n.columns, rows: n.rows, types: n.types };\n      n.details = n.details.map((d, c) => !Array.isArray(d) || !C(u, c) ? d : d.map((f, g) => o(f, `${i}.details[${c}][${g}]`)));\n    }\n    return n;\n  }\n  function Ie(t) {\n    let i = [];\n    if (typeof t == "string") try {\n      let s = JSON.parse(t);\n      (O(s) !== void 0 || Array.isArray(s)) && (t = s, i.push({ kind: "alias", path: "spec", message: "double-encoded JSON string unwrapped into a spec value" }));\n    } catch {\n    }\n    Array.isArray(t) && t.length > 0 && (t = { items: t }, i.push({ kind: "alias", path: "items", message: "root array normalized into an items envelope" }));\n    let r = O(t);\n    if (r === void 0) return { value: t, warnings: i };\n    let e = { ...r };\n    return N(e) ? { value: $e(e, "spec", i), warnings: i } : (Array.isArray(e.items) && (e.items = e.items.map((s, n) => $e(s, `items[${n}]`, i))), { value: e, warnings: i });\n  }\n  function F(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function _e(t) {\n    let i = F(t);\n    return i !== void 0 && typeof i.type == "string";\n  }\n  function Ge(t, i, r) {\n    if (!_e(t)) return;\n    let e = t.type, s = T[e];\n    if (s === void 0) return;\n    r(t, i, s);\n    let n = (o, a) => Ge(o, a, r);\n    if ((e === "row" || e === "col" || e === "grid" || e === "card") && Array.isArray(t.items)) t.items.forEach((o, a) => n(o, `${i}.items[${a}]`));\n    else if (e === "list" && Array.isArray(t.items)) t.items.forEach((o, a) => n(o, `${i}.items[${a}]`));\n    else if (e === "tabs" && Array.isArray(t.tabs)) t.tabs.forEach((o, a) => {\n      let u = F(o);\n      u !== void 0 && (Array.isArray(u.items) ? u.items.forEach((d, c) => n(d, `${i}.tabs[${a}].items[${c}]`)) : n(u.items, `${i}.tabs[${a}].items`));\n    });\n    else if (e === "accordion" && Array.isArray(t.items)) t.items.forEach((o, a) => {\n      let u = F(o);\n      u?.items !== void 0 && Array.isArray(u.items) && u.items.forEach((d, c) => n(d, `${i}.items[${a}].items[${c}]`));\n    });\n    else if (e === "table" && Array.isArray(t.details)) {\n      let o = { columns: t.columns, rows: t.rows, types: t.types };\n      t.details.forEach((a, u) => {\n        Array.isArray(a) && C(o, u) && a.forEach((d, c) => n(d, `${i}.details[${u}][${c}]`));\n      });\n    }\n  }\n  function B(t, i, r, e) {\n    t.push({ kind: "unknown-field", path: `${i}.${r}`, message: `${i}.${r}: unknown field for \'${e}\'`, type: e, field: r });\n  }\n  function Y(t, i, r, e, s) {\n    let n = F(t);\n    if (n !== void 0) {\n      for (let o of Object.keys(n)) o in r.fields || B(s, i, o, e);\n      for (let [o, a] of Object.entries(r.nested)) {\n        let u = n[o];\n        Array.isArray(u) ? u.forEach((d, c) => Y(d, `${i}.${o}[${c}]`, a, e, s)) : u !== void 0 && Y(u, `${i}.${o}`, a, e, s);\n      }\n    }\n  }\n  function Nn(t, i, r, e) {\n    for (let [s, n] of Object.entries(r.nested)) {\n      let o = t[s];\n      Array.isArray(o) ? o.forEach((a, u) => Y(a, `${i}.${s}[${u}]`, n, t.type, e)) : o !== void 0 && Y(o, `${i}.${s}`, n, t.type, e);\n    }\n  }\n  function Pe(t) {\n    let i = [], r = F(t);\n    if (r === void 0) return i;\n    let e = (s, n, o) => {\n      for (let a of Object.keys(s)) a === "type" || a in o.fields || B(i, n, a, s.type);\n      Nn(s, n, o, i), s.type === "list" && Array.isArray(s.items) && s.items.forEach((a, u) => {\n        if (_e(a)) return;\n        let d = F(a);\n        if (d !== void 0) for (let c of Object.keys(d)) {\n          if (c === "title" || c === "desc") continue;\n          let f = `${n}.items[${u}]`;\n          i.push({ kind: "unknown-field", path: `${f}.${c}`, message: `${f}.${c}: list items render \'title\' and \'desc\' only \\u2014 \'${c}\' is dropped`, type: "list", field: c });\n        }\n      });\n    };\n    if (Array.isArray(r.items) && !N(r)) {\n      for (let s of Object.keys(r)) s in V.fields || B(i, "spec", s, "spec");\n      r.items.forEach((s, n) => Ge(s, `items[${n}]`, e));\n    } else if (typeof r.type == "string") Ge(r, "spec", e);\n    else for (let s of Object.keys(r)) s in V.fields || B(i, "spec", s, "spec");\n    return i;\n  }\n  function ve(t, i) {\n    let r = (s, n, o) => {\n      o > m.maxDepth || s.forEach((a, u) => e(a, `${n}[${u}]`, o));\n    }, e = (s, n, o) => {\n      if (!(o > m.maxDepth) && (i(s, n), !(o >= m.maxDepth))) switch (s.type) {\n        case "row":\n        case "col":\n        case "grid":\n        case "card":\n          r(s.items, `${n}.items`, o + 1);\n          break;\n        case "tabs":\n          s.tabs.forEach((a, u) => r(a.items, `${n}.tabs[${u}].items`, o + 1));\n          break;\n        case "accordion":\n          s.items.forEach((a, u) => r(a.items, `${n}.items[${u}].items`, o + 1));\n          break;\n        case "list":\n          s.items.forEach((a, u) => {\n            a !== null && typeof a == "object" && "type" in a && e(a, `${n}.items[${u}]`, o + 1);\n          });\n          break;\n        case "table":\n          s.details?.slice(0, I(s).length).forEach((a, u) => {\n            a !== null && C(s, u) && r(a, `${n}.details[${u}]`, o + 1);\n          });\n          break;\n      }\n    };\n    r(t.items, "items", 0);\n  }\n  function Re(t) {\n    let i = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), e = [], s = [];\n    ve(t, (n, o) => {\n      if (n.type === "submit") {\n        n.groups !== void 0 && s.push({ groups: n.groups, path: o });\n        return;\n      }\n      let a, u;\n      switch (n.type) {\n        case "radio":\n          if (n.group === void 0) return;\n          a = { kind: "radio", key: n.group, label: n.label ?? n.group, options: n.options.slice(0, m.maxOptions), ...n.answer === void 0 ? {} : { answer: n.answer }, ...n.explanation === void 0 ? {} : { explanation: n.explanation } }, u = `${o}.group`;\n          break;\n        case "checkbox":\n          if (n.group === void 0) return;\n          a = { kind: "checkbox", key: n.group }, u = `${o}.group`;\n          break;\n        case "input":\n        case "textarea":\n        case "select":\n        case "slider":\n          if (n.id === void 0) return;\n          a = { kind: "field", key: n.id, fieldType: n.type, secret: n.type === "input" && n.inputType === "password" }, u = `${o}.id`;\n          break;\n        default:\n          return;\n      }\n      if (a === void 0) return;\n      let d = i.get(a.key);\n      if (d !== void 0) {\n        (d.kind !== "checkbox" || a.kind !== "checkbox") && e.push(`${u} conflicts with ${r.get(a.key)}: submission key \'${a.key}\' is already used`);\n        return;\n      }\n      i.set(a.key, a), r.set(a.key, u);\n    });\n    for (let { groups: n, path: o } of s) {\n      let a = /* @__PURE__ */ new Set();\n      n.forEach((u, d) => {\n        let c = `${o}.groups[${d}]`;\n        a.has(u) && e.push(`${c}: duplicate submission member \'${u}\'`), a.add(u);\n        let f = i.get(u);\n        f === void 0 ? e.push(`${c}: submit.groups references unknown submission member \'${u}\'`) : f.kind === "field" && f.secret && e.push(`${c}: submit.groups cannot require secret field \'${u}\'`);\n      });\n    }\n    return { registry: { members: i }, diagnostics: e };\n  }\n  function En(t, i) {\n    return typeof t == "string" && i.includes(t);\n  }\n  function p(t, i) {\n    return typeof t == "string" ? t.slice(0, i) : void 0;\n  }\n  var Dn = /^(?:#[\\da-fA-F]{3,8}|rgba?\\([^)]{0,64}\\)|hsla?\\([^)]{0,64}\\)|var\\(--dsw-[\\w-]+(?:,\\s*#[0-9a-fA-F]{3,8})?\\))$/;\n  function E(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    return i.length <= 64 && Dn.test(i) ? i : void 0;\n  }\n  function qe(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    if (!(i.length > 2048)) return /^https?:\\/\\//i.test(i) || /^mailto:[^@\\s]+@[^@\\s]+$/i.test(i) ? i : void 0;\n  }\n  function K(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    if (!(i === "" || i.length > 2048)) {\n      if (/^https?:\\/\\//i.test(i)) return i;\n      if (!(/^[a-z][a-z0-9+.-]*:/i.test(i) || /^[/\\\\]{2}/.test(i))) return i;\n    }\n  }\n  function k(t, i, r) {\n    return typeof t == "number" && Number.isFinite(t) ? Math.min(r, Math.max(i, t)) : void 0;\n  }\n  function D(t, i, r) {\n    return typeof t == "number" && Number.isFinite(t) ? Math.min(r, Math.max(i, Math.trunc(t))) : void 0;\n  }\n  function w(t, i) {\n    return En(t, i) ? t : void 0;\n  }\n  function y(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function l(t, i) {\n    return i === void 0 ? {} : { [t]: i };\n  }\n  function On(t) {\n    if (t.length > 2048) return;\n    let i = t.indexOf("#"), r = i < 0 ? t : t.slice(0, i);\n    if (r.includes("?")) return;\n    let e;\n    try {\n      e = decodeURIComponent(r);\n    } catch {\n      return;\n    }\n    if (e === "" || /[\\u0000-\\u001f\\u007f]/.test(e) || /^[\\\\/]{2}/.test(e) || /^[a-z][a-z\\d+.-]*:/i.test(e) && !/^[a-z]:[\\\\/]/i.test(e)) return;\n    if (i < 0) return { path: e };\n    let s = /^L([1-9]\\d*)(?:-L([1-9]\\d*))?$/.exec(t.slice(i + 1));\n    if (s === null) return;\n    let n = Number(s[1]), o = s[2] === void 0 ? n : Number(s[2]);\n    if (!(!Number.isSafeInteger(n) || !Number.isSafeInteger(o) || o < n)) return { path: e, line: n };\n  }\n  function ze(t) {\n    let i = qe(t);\n    if (i !== void 0) return { type: "external", href: i };\n    if (typeof t != "string") return { type: "invalid" };\n    let r = On(t.trim());\n    return r === void 0 ? { type: "invalid" } : { type: "file", file: r };\n  }\n  function H(t, i) {\n    switch (i) {\n      case "string":\n        return typeof t == "string";\n      case "string-or-null":\n        return t === null || typeof t == "string";\n      case "number":\n        return typeof t == "number" && Number.isFinite(t);\n      case "boolean":\n        return typeof t == "boolean";\n      case "nodes":\n        return Array.isArray(t);\n      case "array":\n        return Array.isArray(t);\n      case "object":\n        return y(t) !== void 0;\n      case "unknown":\n        return true;\n    }\n  }\n  function j(t) {\n    switch (t) {\n      case "string-or-null":\n        return "a string or null";\n      case "number":\n        return "a finite number";\n      case "boolean":\n        return "a boolean";\n      case "nodes":\n      case "array":\n        return "an array";\n      case "object":\n        return "an object";\n      case "unknown":\n        return "a value";\n      default:\n        return "a string";\n    }\n  }\n  function v(t, i, r) {\n    return t.some((e) => e.startsWith(`${i}.${r} `) || e.includes(`\'${r}\'`) || e.includes(`requires ${r}`));\n  }\n  function Ke(t, i, r, e, s = []) {\n    for (let [n, o] of Object.entries(r.fields)) s.includes(n) || t[n] === void 0 || !H(t[n], o) && !v(e, i, n) && e.push(`${i}.${n} must be ${j(o)}`);\n    for (let [n, o] of Object.entries(r.enums)) s.includes(n) || t[n] === void 0 || !H(t[n], "string") || !o.includes(t[n]) && !v(e, i, n) && e.push(`${i}.${n} must be one of ${o.join(", ")}`);\n  }\n  function W(t, i, r, e) {\n    let s = y(t);\n    if (s === void 0) {\n      e.push(`${i} must be an object`);\n      return;\n    }\n    for (let n of r.required) {\n      let o = r.fields[n];\n      s[n] === void 0 ? v(e, i, n) || e.push(`${i}: requires ${n}${o === void 0 ? "" : ` (${j(o)})`}`) : o !== void 0 && !H(s[n], o) && (v(e, i, n) || e.push(`${i}.${n} must be ${j(o)}`));\n    }\n    for (let [n, o] of Object.entries(r.fields)) s[n] !== void 0 && !H(s[n], o) && (v(e, i, n) || e.push(`${i}.${n} must be ${j(o)}`));\n    for (let [n, o] of Object.entries(r.enums)) s[n] !== void 0 && typeof s[n] == "string" && !o.includes(s[n]) && (v(e, i, n) || e.push(`${i}.${n} must be one of ${o.join(", ")}`));\n    for (let [n, o] of Object.entries(r.nested)) {\n      let a = s[n];\n      a !== void 0 && (Array.isArray(a) ? a.forEach((u, d) => W(u, `${i}.${n}[${d}]`, o, e)) : W(a, `${i}.${n}`, o, e));\n    }\n  }\n  function Mn(t, i, r, e) {\n    for (let [s, n] of Object.entries(r.nested)) {\n      let o = t[s];\n      o !== void 0 && (Array.isArray(o) ? o.forEach((a, u) => W(a, `${i}.${s}[${u}]`, n, e)) : W(o, `${i}.${s}`, n, e));\n    }\n  }\n  function He(t) {\n    let i = t.rows !== void 0 ? t.rows : t.data;\n    return !Array.isArray(i) || i.length === 0 ? false : Array.isArray(i[0]);\n  }\n  function In(t, i, r, e) {\n    let s = String(t.type), n = (a) => v(e, i, a), o = s === "table" && He(t) ? "columns" : null;\n    for (let a of r.required) {\n      let u = r.fields[a];\n      if (u === void 0 || t[a] === void 0) {\n        a !== o && !n(a) && e.push(`${i}: type \'${s}\' requires ${a}${u === void 0 ? "" : ` (${j(u)})`}`);\n        continue;\n      }\n      !H(t[a], u) && !n(a) && e.push(`${i}.${a} must be ${j(u)}`);\n    }\n    Ke(t, i, r, e, ["type"]);\n    for (let a of r.oneOfRequired) !a.some((u) => t[u] !== void 0) && !e.some((u) => u.includes(`requires ${a.join(" or ")}`)) && e.push(`${i}: type \'${s}\' requires one of ${a.join(" or ")}`);\n    for (let a of r.conditionalRequired) if (t[a.when.field] === a.when.equals) for (let u of a.required) t[u] === void 0 && !n(u) && e.push(`${i}: type \'${s}\' requires ${u}${a.message === void 0 ? "" : ` (${a.message})`}`);\n    Mn(t, i, r, e);\n  }\n  function _(t, i, r) {\n    if (!Array.isArray(t)) return [];\n    let e = [];\n    for (let s of t) {\n      if (i.remaining <= 0) break;\n      i.remaining -= 1;\n      let n = Je(s, i, r);\n      n !== null && e.push(n);\n    }\n    return e;\n  }\n  function Fe(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t.slice(0, 12)) {\n      let e = E(r);\n      e !== void 0 && i.push(e);\n    }\n    return i.length > 0 ? i : void 0;\n  }\n  function je(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t.slice(0, 60)) {\n      let e = typeof r == "number" ? r : Number(r);\n      if (!Number.isFinite(e)) return;\n      i.push(e);\n    }\n    return i.length >= 2 ? i : void 0;\n  }\n  function Je(t, i, r) {\n    let e = _n(t, i, r);\n    if (e === null) return null;\n    let s = D(y(t)?.span, 2, 12), n = p(y(t)?.id, 64);\n    return { ...e, ...l("span", s), ...l("id", n) };\n  }\n  function _n(t, i, r) {\n    if (r > m.maxDepth) return null;\n    let e = y(t);\n    if (e === void 0) return null;\n    let s = e.type;\n    if (typeof s != "string") return null;\n    switch (s) {\n      case "text": {\n        let n = p(e.content, m.maxString) ?? p(e.text, m.maxString);\n        return n === void 0 ? null : { type: "text", content: n, ...l("copyable", e.copyable === true ? true : void 0), ...l("title", p(e.title, m.maxString)), ...l("size", w(e.size, ne)), ...l("center", e.center === true ? true : void 0) };\n      }\n      case "row":\n        return { type: "row", items: _(e.items, i, r + 1), ...l("wrap", e.wrap === true ? true : void 0), ...l("spacer", e.spacer === true ? true : void 0) };\n      case "col":\n        return { type: "col", items: _(e.items, i, r + 1), ...l("gap", k(e.gap, 0, 96)) };\n      case "grid":\n        return { type: "grid", cols: D(e.cols, 1, m.maxGridCols) ?? 1, items: _(e.items, i, r + 1) };\n      case "card":\n        return { type: "card", items: _(e.items, i, r + 1), ...l("title", p(e.title, m.maxString)), ...l("tone", w(e.tone, be)), ...l("accent", E(e.accent)) };\n      case "button": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "button", label: n, ...l("tone", w(e.tone, te)), ...l("full", e.full === true ? true : void 0), ...l("small", e.small === true ? true : void 0), ...l("icon", p(e.icon, 64)), ...l("action", p(e.action, 200)) };\n      }\n      case "input":\n        return { type: "input", ...l("label", p(e.label, m.maxString)), ...l("placeholder", p(e.placeholder, m.maxString)), ...l("value", p(e.value, m.maxString)), ...l("inputType", w(e.inputType, re)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      case "select": {\n        let n = Q(e.options, m.maxOptions, m.maxString);\n        return n === void 0 ? null : { type: "select", options: n, ...l("label", p(e.label, m.maxString)), ...l("action", p(e.action, 200)), ...l("selected", D(e.selected, 0, n.length - 1)), ...l("id", p(e.id, 200)) };\n      }\n      case "checkbox": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "checkbox", label: n, ...l("checked", e.checked === true ? true : void 0), ...l("action", p(e.action, 200)), ...l("group", p(e.group, 200)) };\n      }\n      case "link": {\n        let n = p(e.label, m.maxString);\n        if (n === void 0) return null;\n        let o = ze(e.href), a = o.type === "external" ? o.href : o.type === "file" ? String(e.href).trim() : void 0;\n        return { type: "link", label: n, ...l("href", a) };\n      }\n      case "image": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "image", src: n, ...l("alt", p(e.alt, m.maxString)) };\n      }\n      case "audio": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "audio", src: n, ...l("alt", p(e.alt, m.maxString)), ...l("loop", e.loop === true ? true : void 0) };\n      }\n      case "video": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "video", src: n, ...l("alt", p(e.alt, m.maxString)), ...l("poster", K(e.poster)), ...l("loop", e.loop === true ? true : void 0), ...l("muted", e.muted === true ? true : void 0), ...l("aspectRatio", w(e.aspectRatio, ae)) };\n      }\n      case "badge": {\n        let n = p(e.label, m.maxString) ?? p(e.text, m.maxString) ?? p(e.value, m.maxString);\n        return n === void 0 ? null : { type: "badge", label: n, ...l("tone", w(e.tone, ie)), ...l("icon", p(e.icon, 64)) };\n      }\n      case "hero": {\n        let n = p(e.title, m.maxString);\n        return n === void 0 ? null : { type: "hero", title: n, ...l("subtitle", p(e.subtitle, m.maxString)), ...l("value", p(e.value, 128)), ...l("label", p(e.label, m.maxString)), ...l("delta", p(e.delta, 64)), ...l("spark", je(e.spark)), ...l("tone", w(e.tone, he)) };\n      }\n      case "stat": {\n        let n = p(e.label, m.maxString), o = p(e.value, 128);\n        return n === void 0 || o === void 0 ? null : { type: "stat", label: n, value: o, ...l("delta", p(e.delta, 64)), ...l("spark", je(e.spark)), ...l("size", e.size === "hero" ? "hero" : void 0) };\n      }\n      case "progress": {\n        let n = k(e.value, 0, 100);\n        return n === void 0 ? null : { type: "progress", value: n, ...l("label", p(e.label, m.maxString)), ...l("valueLabel", p(e.valueLabel, 64)), ...l("variant", w(e.variant, ye)), ...l("target", k(e.target, 0, 100)) };\n      }\n      case "divider":\n        return { type: "divider" };\n      case "spacer":\n        return { type: "spacer" };\n      case "avatar": {\n        let n = p(e.name, 64);\n        return n === void 0 ? null : { type: "avatar", name: n, ...l("color", E(e.color)) };\n      }\n      case "list": {\n        let n = Pn(e.items, m.maxListItems, i, r + 1);\n        return n === void 0 ? null : { type: "list", items: n, ...l("filter", p(e.filter, 64)) };\n      }\n      case "table": {\n        let n = ke(e);\n        if (n === null) return null;\n        let { columns: o, rows: a } = n, u = Array.isArray(e.types) ? e.types : void 0, d = u === void 0 ? void 0 : o.map((g, x) => {\n          let $ = u[x];\n          return typeof $ == "string" && Ee.includes($) ? $ : "text";\n        }), c = Array.isArray(e.details) ? e.details : void 0, f = c === void 0 ? void 0 : a.map((g, x) => {\n          if (!C({ columns: o, rows: a, types: d }, x)) return null;\n          let $ = _(c[x], i, r + 1);\n          return $.length === 0 ? null : $;\n        });\n        return { type: "table", columns: o, rows: a, ...l("types", d), ...l("total", e.total === true ? true : void 0), ...l("export", e.export === true ? true : void 0), ...l("filter", p(e.filter, 64)), ...l("filterColumn", D(e.filterColumn, 0, m.maxTableCols - 1)), ...l("sortField", p(e.sortField, 64)), ...l("details", f !== void 0 && f.some((g) => g !== null) ? f : void 0) };\n      }\n      case "chart": {\n        let n = Te(e.data, m.maxChartPoints), o = Array.isArray(e.series) ? Le(e.series, m.maxPlotSeries, m.maxChartPoints) : void 0;\n        return n === void 0 && o === void 0 ? null : { type: "chart", data: n ?? [], ...l("kind", w(e.kind, U)), ...l("series", o), ...l("horizontal", e.horizontal === true ? true : void 0), ...l("stacked", e.stacked === true ? true : void 0), ...l("filter", p(e.filter, 64)), ...l("palette", Fe(e.palette)) };\n      }\n      case "tabs": {\n        let n = vn(e.tabs, i, r);\n        return n === void 0 ? null : { type: "tabs", tabs: n };\n      }\n      case "plot": {\n        let n = qn(e.series, m.maxPlotSeries);\n        return n === void 0 ? null : { type: "plot", series: n, ...l("xMin", k(e.xMin, -1e6, 1e6)), ...l("xMax", k(e.xMax, -1e6, 1e6)), ...l("yMin", k(e.yMin, -1e9, 1e9)), ...l("yMax", k(e.yMax, -1e9, 1e9)), ...l("title", p(e.title, m.maxString)) };\n      }\n      case "callout": {\n        let n = p(e.content, m.maxString);\n        return n === void 0 ? null : { type: "callout", content: n, ...l("tone", w(e.tone, se)), ...l("title", p(e.title, m.maxString)) };\n      }\n      case "steps": {\n        let n = zn(e.steps);\n        return n === void 0 ? null : { type: "steps", steps: n, ...l("current", D(e.current, 0, n.length)) };\n      }\n      case "keyvalue": {\n        let n = Fn(e.pairs, m.maxKeyValuePairs);\n        return n === void 0 ? null : { type: "keyvalue", pairs: n };\n      }\n      case "diff": {\n        let n = jn(e.diffs);\n        return n === void 0 ? null : { type: "diff", diffs: n };\n      }\n      case "json":\n        return "value" in e ? { type: "json", value: e.value } : null;\n      case "code": {\n        let n = p(e.code, m.maxCode);\n        return n === void 0 ? null : { type: "code", code: n, ...l("lang", p(e.lang, 64)), ...l("title", p(e.title, m.maxString)), ...l("wrap", e.wrap === true ? true : void 0) };\n      }\n      case "radio": {\n        let n = Q(e.options, m.maxOptions, m.maxString);\n        return n === void 0 ? null : { type: "radio", options: n, ...l("label", p(e.label, m.maxString)), ...l("selected", D(e.selected, 0, n.length - 1)), ...l("action", p(e.action, 200)), ...l("group", p(e.group, 200)), ...l("answer", typeof e.answer == "number" && Number.isFinite(e.answer) && e.answer >= 0 && e.answer < n.length ? Math.trunc(e.answer) : typeof e.answer == "string" ? e.answer.slice(0, 512) : void 0), ...l("explanation", p(e.explanation, m.maxString)) };\n      }\n      case "submit": {\n        let n = p(e.label, m.maxString), o = p(e.action, 200);\n        return n === void 0 ? null : { type: "submit", label: n, ...l("action", o), ...l("resetAction", p(e.resetAction, 200)), ...l("groups", Q(e.groups, m.maxOptions, 200)) };\n      }\n      case "switch": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "switch", label: n, ...l("checked", e.checked === true ? true : void 0), ...l("action", p(e.action, 200)) };\n      }\n      case "slider": {\n        let n = k(e.min, -1e9, 1e9) ?? 0, o = k(e.max, -1e9, 1e9) ?? 100, a = Math.min(n, o), u = Math.max(n, o), d = k(e.step, 1e-9, Math.max(u - a, 1e-9)), c = k(e.value, a, u) ?? a;\n        return { type: "slider", min: a, max: u, ...l("step", d), value: c, ...l("label", p(e.label, m.maxString)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      }\n      case "textarea":\n        return { type: "textarea", ...l("label", p(e.label, m.maxString)), ...l("placeholder", p(e.placeholder, m.maxString)), ...l("rows", D(e.rows, 1, 30)), ...l("value", p(e.value, m.maxString)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      case "accordion": {\n        let n = Ln(e.items, i, r);\n        return n === void 0 ? null : { type: "accordion", items: n };\n      }\n      case "copy": {\n        let n = p(e.text, m.maxCode);\n        return n === void 0 ? null : { type: "copy", text: n, ...l("label", p(e.label, 128)) };\n      }\n      case "svg": {\n        let n = p(e.code, m.maxCode);\n        return n === void 0 ? null : { type: "svg", code: n, ...l("title", p(e.title, m.maxString)), ...l("height", D(e.height, 100, 800)) };\n      }\n      case "mermaid": {\n        let n = p(e.code, m.maxMermaid);\n        return n === void 0 ? null : { type: "mermaid", code: n };\n      }\n      case "scene3d": {\n        let n = Vn(e.meshes);\n        return n === void 0 ? null : { type: "scene3d", meshes: n, ...l("title", p(e.title, m.maxString)), ...l("ambient", k(e.ambient, 0, 2)), ...l("background", E(e.background)) };\n      }\n      case "diagram":\n        return Bn(e);\n      case "timeline": {\n        let n = Yn(e.items, m.maxTimelineItems);\n        return n === void 0 ? null : { type: "timeline", items: n };\n      }\n      case "file-tree": {\n        let n = Qn(e.items, m.maxListItems);\n        return n === void 0 ? null : { type: "file-tree", items: n };\n      }\n      case "breadcrumb": {\n        let n = Q(e.items, m.maxBreadcrumbItems, m.maxString);\n        return n === void 0 ? null : { type: "breadcrumb", items: n };\n      }\n      case "quiz": {\n        let n = p(e.question, m.maxString), o = Zn(e.options, e.answer);\n        return n === void 0 || o === void 0 ? null : { type: "quiz", question: n, options: o, ...l("explanation", p(e.explanation, m.maxString)), ...l("id", p(e.id, 200)), ...l("action", p(e.action, 200)) };\n      }\n      case "echart": {\n        let n = e.data !== void 0 ? Te(e.data, m.maxChartPoints) : void 0, o = e.series !== void 0 && Array.isArray(e.series) ? Le(e.series, m.maxPlotSeries, m.maxChartPoints) : void 0, a = Array.isArray(e.links) ? e.links.slice(0, m.maxChartPoints).flatMap((c) => {\n          let f = y(c), g = f === void 0 ? void 0 : p(f.from, 64), x = f === void 0 ? void 0 : p(f.to, 64);\n          return g === void 0 || x === void 0 ? [] : [{ from: g, to: x, ...l("value", k(f.value, 0, 1e9)) }];\n        }) : void 0, u = e.option !== void 0 ? Ce(e.option, 0, { count: m.maxEChartOptionNodes }) : void 0, d = u === void 0 || typeof u != "object" || u === null || Array.isArray(u) ? void 0 : u;\n        return d === void 0 && n === void 0 && o === void 0 && (a === void 0 || a.length === 0) ? null : { type: "echart", ...l("title", p(e.title, m.maxString)), ...l("height", D(e.height, 100, 800)), ...l("preset", w(e.preset, ge)), ...l("data", n), ...l("series", o), ...l("links", a !== void 0 && a.length > 0 ? a : void 0), ...l("palette", Fe(e.palette)), ...l("option", d) };\n      }\n      default:\n        return t;\n    }\n  }\n  function Q(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      if (typeof s == "string") e.push(s.slice(0, r));\n      else if (s !== null && typeof s == "object") {\n        let n = s, o = typeof n.label == "string" ? n.label : typeof n.value == "string" ? n.value : typeof n.title == "string" ? n.title : JSON.stringify(s);\n        e.push(o.slice(0, r));\n      }\n    }\n    return e;\n  }\n  function Pn(t, i, r, e) {\n    if (!Array.isArray(t)) return;\n    let s = [];\n    for (let n of t) {\n      if (s.length >= i) break;\n      if (typeof n == "string") {\n        s.push(n.slice(0, m.maxString));\n        continue;\n      }\n      let o = y(n);\n      if (o !== void 0 && typeof o.type == "string") {\n        if (r.remaining <= 0) break;\n        r.remaining -= 1;\n        let u = Je(o, r, e);\n        u !== null && s.push(u);\n        continue;\n      }\n      let a = o === void 0 ? void 0 : p(o.title, m.maxString);\n      a !== void 0 && s.push({ title: a, ...l("desc", p(o?.desc, m.maxString)) });\n    }\n    return s;\n  }\n  function Te(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.label, 128), o = s === void 0 ? void 0 : k(s.value, -1e12, 1e12);\n      n === void 0 || o === void 0 || r.push({ label: n, value: o, ...l("color", s === void 0 ? void 0 : E(s.color)) });\n    }\n    return r;\n  }\n  function Le(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.label, 128), a = n === void 0 ? void 0 : Te(n.data, r);\n      o === void 0 || a === void 0 || e.push({ label: o, data: a, ...l("color", n === void 0 ? void 0 : E(n.color)) });\n    }\n    return e;\n  }\n  function vn(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= m.maxTabs) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.label, 128);\n      if (o === void 0 || n === void 0) continue;\n      let a = n.items !== void 0 ? n.items : n.content !== void 0 ? Array.isArray(n.content) ? n.content : [n.content] : void 0;\n      e.push({ label: o, items: _(a, i, r + 1) });\n    }\n    return e;\n  }\n  function qn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.expr, 512);\n      if (n === void 0 || s === void 0) continue;\n      let o = [];\n      if (Array.isArray(s.params)) for (let a of s.params) {\n        if (o.length >= m.maxPlotParams) break;\n        let u = y(a), d = u === void 0 ? void 0 : p(u.name, 64), c = u === void 0 ? void 0 : k(u.value, -1e9, 1e9);\n        d === void 0 || c === void 0 || o.push({ name: d, value: c, ...l("min", u === void 0 ? void 0 : k(u.min, -1e9, 1e9)), ...l("max", u === void 0 ? void 0 : k(u.max, -1e9, 1e9)), ...l("step", u === void 0 ? void 0 : k(u.step, 1e-9, 1e9)), ...l("animateTo", u === void 0 ? void 0 : k(u.animateTo, -1e9, 1e9)), ...l("durationMs", u === void 0 ? void 0 : k(u.durationMs, 1, 12e4)), ...l("loop", u === void 0 ? void 0 : u.loop === true ? true : void 0) });\n      }\n      r.push({ expr: n, ...l("label", p(s.label, 128)), ...l("color", E(s.color)), ...l("kind", w(s.kind, oe)), ...l("params", o.length > 0 ? o : void 0) });\n    }\n    return r;\n  }\n  function zn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxSteps) break;\n      let e = y(r), s = e === void 0 ? void 0 : p(e.title, 256);\n      s !== void 0 && i.push({ title: s, ...l("desc", e === void 0 ? void 0 : p(e.desc, m.maxString)) });\n    }\n    return i;\n  }\n  function Fn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.key, 256), o = s === void 0 ? void 0 : p(s.value, m.maxString);\n      n === void 0 || o === void 0 || r.push({ key: n, value: o });\n    }\n    return r;\n  }\n  function jn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= 24) break;\n      let e = y(r), s = e === void 0 ? void 0 : p(e.path, 1024), n = e === void 0 ? void 0 : p(e.newText, 2e4);\n      if (s === void 0 || n === void 0) continue;\n      let o = e === void 0 ? void 0 : e.oldText;\n      i.push({ path: s, newText: n, oldText: o === null || typeof o != "string" ? null : o.slice(0, 2e4) });\n    }\n    return i;\n  }\n  function Ln(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= m.maxAccordionItems) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.title, 256);\n      o === void 0 || n === void 0 || e.push({ title: o, items: _(n.items, i, r + 1) });\n    }\n    return e;\n  }\n  function Vn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxMeshes) break;\n      let e = y(r), s = e === void 0 ? void 0 : w(e.shape, ue);\n      if (s === void 0) continue;\n      let n = e === void 0 ? void 0 : k(e.scale, -1e6, 1e6) ?? Z(e.scale), o = e === void 0 ? void 0 : k(e.size, -1e6, 1e6) ?? Z(e.size);\n      i.push({ shape: s, ...l("color", e === void 0 ? void 0 : E(e.color)), ...l("position", e === void 0 ? void 0 : Z(e.position)), ...l("rotation", e === void 0 ? void 0 : Z(e.rotation)), ...l("scale", n), ...l("size", o) });\n    }\n    return i;\n  }\n  function Z(t) {\n    if (!Array.isArray(t) || t.length !== 3) return;\n    let [i, r, e] = t;\n    if (!(typeof i != "number" || !Number.isFinite(i) || typeof r != "number" || !Number.isFinite(r) || typeof e != "number" || !Number.isFinite(e))) return [Math.min(1e6, Math.max(-1e6, i)), Math.min(1e6, Math.max(-1e6, r)), Math.min(1e6, Math.max(-1e6, e))];\n  }\n  function P(t, i, r) {\n    return Math.min(r, Math.max(i, Math.round(t / 4) * 4));\n  }\n  function Kn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [], r = /* @__PURE__ */ new Set();\n    for (let e of t) {\n      if (i.length >= m.maxDiagramNodes) break;\n      let s = y(e);\n      if (s === void 0) continue;\n      let n = p(s.id, 128), o = p(s.label, m.maxString);\n      if (n === void 0 || o === void 0 || r.has(n)) continue;\n      r.add(n);\n      let a = w(s.type, ce), u = s.x === void 0 ? void 0 : P(k(s.x, -1e6, 1e6) ?? 0, 0, 1e6), d = s.y === void 0 ? void 0 : P(k(s.y, -1e6, 1e6) ?? 0, 0, 1e6), c = s.w === void 0 ? void 0 : P(k(s.w, -1e6, 1e6) ?? 96, 40, 2e3), f = s.h === void 0 ? void 0 : P(k(s.h, -1e6, 1e6) ?? 48, 24, 1200);\n      i.push({ id: n, label: o, ...l("sub", p(s.sub, 256)), ...l("type", a), ...l("x", u), ...l("y", d), ...l("w", c), ...l("h", f), ...l("tag", p(s.tag, 32)) });\n    }\n    return i;\n  }\n  function Hn(t) {\n    if (t === void 0) return [];\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxDiagramEdges) break;\n      let e = y(r);\n      if (e === void 0) continue;\n      let s = p(e.from, 128), n = p(e.to, 128);\n      s === void 0 || n === void 0 || i.push({ from: s, to: n, ...l("label", p(e.label, m.maxDiagramLabel)), ...l("kind", w(e.kind, pe)), ...l("route", w(e.route, me)) });\n    }\n    return i;\n  }\n  function Jn(t) {\n    let i = y(t);\n    if (i === void 0) return;\n    let r = {};\n    for (let e of ["paper", "paper-2", "ink", "muted", "soft", "rule", "accent", "accent-tint", "link"]) {\n      let s = E(i[e]);\n      s !== void 0 && (r[e] = s);\n    }\n    return Object.keys(r).length === 0 ? void 0 : r;\n  }\n  function Un(t) {\n    if (t === void 0) return [];\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxDiagramZones) break;\n      let e = y(r);\n      if (e === void 0) continue;\n      let s = p(e.label, 64);\n      s !== void 0 && i.push({ label: s, ...l("x", e.x === void 0 ? void 0 : P(k(e.x, -1e6, 1e6) ?? 0, 0, 1e6)), ...l("y", e.y === void 0 ? void 0 : P(k(e.y, -1e6, 1e6) ?? 0, 0, 1e6)), ...l("w", e.w === void 0 ? void 0 : P(k(e.w, -1e6, 1e6) ?? 100, 40, 2e3)), ...l("h", e.h === void 0 ? void 0 : P(k(e.h, -1e6, 1e6) ?? 100, 40, 1200)) });\n    }\n    return i;\n  }\n  function Bn(t) {\n    let i = y(t);\n    if (i === void 0) return null;\n    let r = w(i.kind, de);\n    if (r === void 0) return null;\n    let e = Kn(i.nodes);\n    if (e === void 0) return null;\n    let s = Hn(i.edges);\n    if (s === void 0) return null;\n    let n = Un(i.zones);\n    return n === void 0 ? null : { type: "diagram", kind: r, nodes: e, edges: s, ...l("zones", n.length > 0 ? n : void 0), ...l("variant", w(i.variant, fe)), ...l("title", p(i.title, 256)), ...l("theme", Jn(i.theme)) };\n  }\n  function Yn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.title, 256);\n      n !== void 0 && r.push({ title: n, ...l("desc", s === void 0 ? void 0 : p(s.desc, m.maxString)), ...l("time", s === void 0 ? void 0 : p(s.time, 128)) });\n    }\n    return r;\n  }\n  function Qn(t, i) {\n    return Ue(t, i, m.maxTreeDepth);\n  }\n  function Ue(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.name, 256);\n      if (o === void 0) continue;\n      let a = n !== void 0 && r > 0 && Array.isArray(n.children) ? Ue(n.children, i, r - 1) : void 0;\n      e.push({ name: o, ...l("type", n === void 0 ? void 0 : w(n.type, le)), ...l("children", a) });\n    }\n    return e;\n  }\n  function Zn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let s of t) {\n      if (r.length >= m.maxQuizOptions) break;\n      let n = y(s), o = typeof s == "string" ? p(s, 512) : n === void 0 ? void 0 : p(n.label, 512);\n      o !== void 0 && r.push({ label: o, ...l("correct", n === void 0 ? void 0 : n.correct === true ? true : void 0), ...l("feedback", n === void 0 ? void 0 : p(n.feedback, m.maxString)) });\n    }\n    if (r.length === 0) return;\n    if (r.some((s) => s.correct === true)) return r;\n    let e = typeof i == "number" && Number.isFinite(i) ? Math.trunc(i) : typeof i == "string" ? r.findIndex((s) => s.label === i.slice(0, 512)) : -1;\n    return e < 0 || e >= r.length ? r : r.map((s, n) => n === e ? { ...s, correct: true } : s);\n  }\n  var Wn = /<(?:script|img|svg|iframe|video|audio|object|embed|source)\\b|on[a-z]+\\s*=|javascript:/i;\n  function Ce(t, i, r) {\n    if (r.count <= 0 || (r.count -= 1, i > m.maxEChartOptionDepth)) return;\n    if (typeof t == "string") {\n      let n = t.slice(0, m.maxString);\n      return n.toLowerCase().includes("url(") || Wn.test(n) ? void 0 : n;\n    }\n    if (typeof t == "number" && Number.isFinite(t) || typeof t == "boolean") return t;\n    if (t === null) return null;\n    if (Array.isArray(t)) {\n      let n = Math.min(t.length, m.maxEChartArrayLen), o = [];\n      for (let a = 0; a < n; a++) {\n        let u = Ce(t[a], i + 1, r);\n        u !== void 0 && o.push(u);\n      }\n      return o.length > 0 || t.length === 0 ? o : void 0;\n    }\n    let e = y(t);\n    if (e === void 0) return;\n    let s = {};\n    for (let [n, o] of Object.entries(e)) {\n      let a = Ce(o, i + 1, r);\n      a !== void 0 && (n === "tooltip" && typeof a == "object" && a !== null && !Array.isArray(a) && (a.renderMode = "richText"), s[n] = a);\n    }\n    return Object.keys(s).length > 0 || Object.keys(e).length === 0 ? s : void 0;\n  }\n  function Be(t) {\n    let i = y(t);\n    if (i === void 0) return null;\n    if (N(t)) {\n      let e = z(t);\n      return e === null ? null : Be(e);\n    }\n    if (!Array.isArray(i.items)) return null;\n    let r = { remaining: m.maxNodes };\n    return { ...l("title", p(i.title, m.maxString)), ...l("gap", k(i.gap, 0, 96)), ...l("panel", i.panel === true ? true : void 0), ...l("append", i.append === true ? true : void 0), items: _(i.items, r, 0) };\n  }\n  function Xn(t, i = Number.POSITIVE_INFINITY) {\n    let r = 0, e = (n) => {\n      if (Array.isArray(n)) for (let o of n) {\n        if (r >= i) return;\n        r += 1;\n        let a = y(o);\n        if (a !== void 0) {\n          if (a.type === "tabs" && Array.isArray(a.tabs)) for (let u of a.tabs) {\n            if (r >= i) return;\n            let d = y(u);\n            d !== void 0 && e(d.items);\n          }\n          else if (a.type === "accordion" && Array.isArray(a.items)) for (let u of a.items) {\n            if (r >= i) return;\n            let d = y(u);\n            d !== void 0 && e(d.items);\n          }\n          else if ((a.type === "row" || a.type === "col" || a.type === "grid" || a.type === "card") && Array.isArray(a.items)) e(a.items);\n          else if (a.type !== "file-tree") {\n            if (a.type === "list" && Array.isArray(a.items)) for (let u of a.items) {\n              if (r >= i) return;\n              let d = y(u);\n              d !== void 0 && typeof d.type == "string" && e([d]);\n            }\n            else if (a.type === "table" && Array.isArray(a.details)) {\n              let u = I(a).length;\n              for (let d = 0; d < Math.min(a.details.length, u); d++) {\n                if (r >= i) return;\n                let c = a.details[d];\n                Array.isArray(c) && C(a, d) && e(c);\n              }\n            }\n          }\n        }\n      }\n    }, s = y(t);\n    return e(s === void 0 ? [] : s.items), r;\n  }\n  var et = q;\n  function nt(t, i, r) {\n    let e = 0, s = (d) => {\n      let c = y(d);\n      return c !== void 0 && typeof c.type == "string" && et.has(c.type);\n    };\n    function n(d, c) {\n      if (Array.isArray(d)) {\n        for (let f = 0; f < d.length; f++) if (o(d[f], `${c}[${f}]`), e >= i) return;\n      }\n    }\n    function o(d, c) {\n      if (e >= i || !s(d)) return;\n      let f = y(d);\n      if (f !== void 0) {\n        if (e += 1, r(f, c), f.type === "tabs" && Array.isArray(f.tabs)) for (let g = 0; g < f.tabs.length; g++) a(f.tabs[g], `${c}.tabs[${g}]`);\n        else if (f.type === "accordion" && Array.isArray(f.items)) for (let g = 0; g < f.items.length; g++) a(f.items[g], `${c}.items[${g}]`);\n        else if ((f.type === "row" || f.type === "col" || f.type === "grid" || f.type === "card") && Array.isArray(f.items)) n(f.items, `${c}.items`);\n        else if (f.type === "list" && Array.isArray(f.items)) for (let g = 0; g < f.items.length; g++) o(f.items[g], `${c}.items[${g}]`);\n        else if (f.type === "table" && Array.isArray(f.details)) {\n          let g = I(f).length;\n          for (let x = 0; x < Math.min(f.details.length, g); x++) Array.isArray(f.details[x]) && C(f, x) && n(f.details[x], `${c}.details[${x}]`);\n        }\n      }\n    }\n    function a(d, c) {\n      let f = y(d);\n      if (f === void 0) return;\n      let g = f.items !== void 0 ? f.items : f.content;\n      Array.isArray(g) ? n(g, `${c}.items`) : o(g, `${c}.items`);\n    }\n    let u = y(t);\n    return u === void 0 || (N(u) && s(t) ? o(t, "spec") : n(u.items, "items")), e;\n  }\n  function Ye(t, i = Number.POSITIVE_INFINITY) {\n    return nt(t, i, () => {\n    });\n  }\n  function tt(t, i = Number.POSITIVE_INFINITY) {\n    return Ye(t, i);\n  }\n  function Qe(t) {\n    let i = [], r = y(t);\n    if (r === void 0) return { ok: false, errors: ["spec root must be an object"] };\n    if (N(t)) {\n      let a = z(t);\n      return a !== null ? Qe(a) : { ok: false, errors: ["spec.items must be an array"] };\n    }\n    if (!Array.isArray(r.items)) return { ok: false, errors: ["spec.items must be an array"] };\n    Ke(r, "spec", V, i, ["items"]);\n    let e = 0, s = false, n = (a, u, d) => {\n      if (!s) {\n        if (!Array.isArray(a)) {\n          i.push(`${d} must be an array`);\n          return;\n        }\n        for (let c = 0; c < a.length; c++) {\n          if (s || e >= m.maxNodes) {\n            s || (i.push(`spec exceeds ${m.maxNodes} nodes; tail elided`), s = true);\n            return;\n          }\n          e += 1;\n          let f = `${d}[${c}]`;\n          Xe(a[c], u, f, i, n);\n        }\n      }\n    };\n    n(r.items, 0, "items"), i.length === 0 && i.push(...Re(r).diagnostics);\n    let o = [...new Set(i)];\n    return { ok: o.length === 0, errors: o };\n  }\n  function Ze(t) {\n    let i = Ie(t), r = Be(i.value), e = Qe(i.value), s = Ye(i.value, m.maxNodes + 1), n = r === null ? 0 : tt(r), o = r === null ? 0 : Xn(r), a = e.errors.filter((u) => !u.includes(": unknown type "));\n    return r !== null && a.length === 0 && a.push(...Re(r).diagnostics), s > n && a.push(`repair dropped ${s - n} declared native node(s): declared ${s}, rendered ${n}`), { value: i.value, normalized: i.value, repaired: r, spec: r, errors: [...new Set(a)], warnings: [...i.warnings, ...Pe(i.value)], declaredCount: s, renderedCount: o, declaredNativeCount: s, renderedNativeCount: n, renderedTotalCount: o };\n  }\n  function it(t) {\n    return t.errors.length > 0 && t.errors.every((i) => i.startsWith("spec exceeds ") || i.startsWith("repair dropped ")) && t.renderedNativeCount === m.maxNodes && t.declaredNativeCount === m.maxNodes + 1;\n  }\n  function Ne(t) {\n    return t.spec !== null && (t.errors.length === 0 || it(t));\n  }\n  var rt = /^(items\\[\\d+\\](?:\\.(?:items\\[\\d+\\]|tabs\\[\\d+\\]\\.items\\[\\d+\\]|details\\[\\d+\\](?:\\[\\d+\\])?))*)/;\n  function st(t) {\n    let i = rt.exec(t);\n    return i === null ? null : i[1] ?? null;\n  }\n  function Ve(t, i) {\n    let r = [...i.matchAll(/(?:^|\\.)(items|tabs|details)\\[(\\d+)\\]|\\[(\\d+)\\]/g)];\n    if (r.length === 0 || r[r.length - 1][1] === "tabs") return;\n    let e = t;\n    for (let s = 0; s < r.length; s++) {\n      let n = r[s], o = n[1] === void 0 ? e : y(e)?.[n[1]], a = Number(n[2] ?? n[3]);\n      if (!Array.isArray(o) || a >= o.length) return;\n      if (s === r.length - 1) return { array: o, index: a, preserveIndex: n[1] === "details" };\n      if (e = o[a], e === void 0) return;\n    }\n  }\n  function ot(t) {\n    try {\n      return y(JSON.parse(JSON.stringify(t))) ?? null;\n    } catch {\n      return null;\n    }\n  }\n  function at(t) {\n    if (Ne(t)) return t.spec;\n    if (t.spec === null) return null;\n    let i = y(t.value);\n    if (i === void 0) return null;\n    let r = /* @__PURE__ */ new Set(), e = /* @__PURE__ */ new Set();\n    for (let d of t.errors) {\n      if (d.startsWith("spec exceeds ")) continue;\n      let c = st(d);\n      c !== null && (d === `${c}.details must not contain more entries than rows` ? e.add(c) : r.add(c));\n    }\n    if (r.size === 0 && e.size === 0) return null;\n    let s = ot(N(i) ? z(i) : i);\n    if (s === null) return null;\n    let n = [...r].map((d) => Ve(s, d)).filter((d) => d !== void 0), o = [...e].map((d) => Ve(s, d)).filter((d) => d !== void 0);\n    for (let { array: d, index: c } of o) {\n      let f = y(d[c]);\n      f?.type === "table" && Array.isArray(f.details) && (f.details.length = Math.min(f.details.length, I(f).length));\n    }\n    let a = /* @__PURE__ */ new Map();\n    for (let { array: d, index: c, preserveIndex: f } of n) {\n      if (f) {\n        d[c] = null;\n        continue;\n      }\n      let g = a.get(d);\n      g === void 0 ? a.set(d, [c]) : g.push(c);\n    }\n    for (let [d, c] of a) {\n      c.sort((f, g) => g - f);\n      for (let f of c) d.splice(f, 1);\n    }\n    let u = Ze(s);\n    return !Ne(u) || u.renderedNativeCount === 0 ? null : u.spec;\n  }\n  function We(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = y(t[e]), n = `${i}[${e}]`;\n      if (s === void 0) {\n        r.push(`${n} must be an object`);\n        continue;\n      }\n      typeof s.label != "string" && r.push(`${n}.label must be a string`), (typeof s.value != "number" || !Number.isFinite(s.value)) && r.push(`${n}.value must be a finite number`), s.color !== void 0 && typeof s.color != "string" && r.push(`${n}.color must be a string`);\n    }\n  }\n  function ut(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = y(t[e]), n = `${i}[${e}]`;\n      if (s === void 0) {\n        r.push(`${n} must be an object`);\n        continue;\n      }\n      typeof s.label != "string" && r.push(`${n}.label must be a string`), s.color !== void 0 && typeof s.color != "string" && r.push(`${n}.color must be a string`), Array.isArray(s.data) || r.push(`${n}.data must be an array`), We(s.data, `${n}.data`, r);\n    }\n  }\n  function lt(t, i, r) {\n    !Array.isArray(t.data) && !Array.isArray(t.series) && r.push(`${i}: type \'chart\' requires data or series (array)`), t.variant !== void 0 && r.push(`${i}.variant is unsupported; use kind`), t.data !== void 0 && !Array.isArray(t.data) && r.push(`${i}.data must be an array`), t.series !== void 0 && !Array.isArray(t.series) && r.push(`${i}.series must be an array`), t.kind !== void 0 && (typeof t.kind != "string" || !U.includes(t.kind)) && r.push(`${i}.kind must be bars, line, or donut`);\n    let e = t.kind === void 0 ? "bars" : t.kind, s = Array.isArray(t.series) ? t.series : void 0;\n    if (Array.isArray(t.data) && t.data.length === 0 && (s === void 0 || s.length === 0) && r.push(`${i}.data must not be empty`), s !== void 0) {\n      s.length === 0 && r.push(`${i}.series must not be empty`), e === "donut" && r.push(`${i}.series is only supported for bars and line`);\n      for (let n = 0; n < s.length; n++) {\n        let o = y(s[n]);\n        o !== void 0 && Array.isArray(o.data) && o.data.length === 0 && r.push(`${i}.series[${n}].data must not be empty`);\n      }\n    }\n    e === "donut" && t.data === void 0 && r.push(`${i}.data is required for donut`), e === "line" && t.data === void 0 && (s === void 0 || s.length === 0) && r.push(`${i}.data is required for line (or provide series)`), We(t.data, `${i}.data`, r), ut(t.series, `${i}.series`, r);\n  }\n  function dt(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = t[e];\n      if (y(s) === void 0) {\n        if (!Array.isArray(s)) {\n          r.push(`${i}[${e}] must be an array or object`);\n          continue;\n        }\n        for (let n = 0; n < s.length; n++) {\n          let o = s[n];\n          typeof o != "string" && (typeof o != "number" || !Number.isFinite(o)) && r.push(`${i}[${e}][${n}] must be a string or finite number`);\n        }\n      }\n    }\n  }\n  function Xe(t, i, r, e, s) {\n    if (i > m.maxDepth) {\n      e.push(`${r}: exceeds max depth ${m.maxDepth}`);\n      return;\n    }\n    let n = y(t);\n    if (n === void 0) {\n      e.push(`${r}: must be an object`);\n      return;\n    }\n    let o = n.type;\n    if (typeof o != "string") {\n      e.push(`${r}: missing string \'type\'`);\n      return;\n    }\n    let a = (c) => {\n      n[c] !== void 0 && typeof n[c] != "string" && e.push(`${r}: \'${c}\' must be a string`);\n    }, u = (c) => {\n      n[c] !== void 0 && (typeof n[c] != "number" || !Number.isFinite(n[c])) && e.push(`${r}: \'${c}\' must be a finite number`);\n    };\n    switch (o) {\n      case "text":\n        typeof n.content != "string" && typeof n.text != "string" && e.push(`${r}: type \'text\' requires content or text (string)`), a("content"), a("text");\n        break;\n      case "row":\n      case "col":\n      case "card":\n      case "grid":\n        Array.isArray(n.items) || e.push(`${r}: type \'${o}\' requires items (array)`), s(n.items, i + 1, `${r}.items`), o === "grid" && u("cols");\n        break;\n      case "button":\n      case "checkbox":\n      case "link":\n      case "switch":\n        typeof n.label != "string" && e.push(`${r}: type \'${o}\' requires label (string)`), a("label");\n        break;\n      case "image":\n      case "audio":\n      case "video":\n        typeof n.src != "string" && e.push(`${r}: type \'${o}\' requires src (string)`), a("src"), a("alt"), o === "video" && a("poster");\n        break;\n      case "slider":\n        a("label"), u("min"), u("max"), u("step"), u("value");\n        break;\n      case "input":\n      case "textarea":\n        a("label"), a("placeholder"), a("value");\n        break;\n      case "select":\n      case "radio":\n        Array.isArray(n.options) || e.push(`${r}: type \'${o}\' requires options (array)`);\n        break;\n      case "submit":\n        typeof n.label != "string" && e.push(`${r}: type \'submit\' requires label (string)`);\n        break;\n      case "badge":\n        typeof n.label != "string" && typeof n.text != "string" && typeof n.value != "string" && e.push(`${r}: type \'badge\' requires label, text, or value (string)`), a("label"), a("text"), a("value");\n        break;\n      case "hero":\n        typeof n.title != "string" && e.push(`${r}: type \'hero\' requires title (string)`), a("subtitle");\n        break;\n      case "stat":\n        typeof n.label != "string" && e.push(`${r}: type \'stat\' requires label (string)`), typeof n.value != "string" && e.push(`${r}: type \'stat\' requires value (string)`), a("delta");\n        break;\n      case "progress":\n        (typeof n.value != "number" || !Number.isFinite(n.value) || n.value < 0 || n.value > 100) && e.push(`${r}: type \'progress\' requires value (number 0..100)`), u("value");\n        break;\n      case "avatar":\n        typeof n.name != "string" && e.push(`${r}: type \'avatar\' requires name (string)`);\n        break;\n      case "list":\n        if (Array.isArray(n.items) || e.push(`${r}: type \'list\' requires items (array)`), Array.isArray(n.items)) for (let c = 0; c < n.items.length; c++) {\n          let f = y(n.items[c]);\n          f !== void 0 && typeof f.type == "string" && Xe(f, i + 1, `${r}.items[${c}]`, e, s);\n        }\n        break;\n      case "table":\n        if (!Array.isArray(n.columns) && !He(n) && e.push(`${r}: type \'table\' requires columns (array)`), Array.isArray(n.rows) || e.push(`${r}: type \'table\' requires rows (array)`), n.types !== void 0 && !Array.isArray(n.types) && e.push(`${r}.types must be an array of column cell types`), n.details !== void 0 && !Array.isArray(n.details) && e.push(`${r}.details must be an array aligned with rows`), Array.isArray(n.details)) {\n          let c = { columns: n.columns, rows: n.rows, types: n.types }, f = I(c).length;\n          n.details.length > f && e.push(`${r}.details must not contain more entries than rows`);\n          for (let g = 0; g < Math.min(n.details.length, f); g++) {\n            let x = n.details[g];\n            if (!(x === null || !C(c, g))) {\n              if (!Array.isArray(x)) {\n                e.push(`${r}.details[${g}] must be an array or null`);\n                continue;\n              }\n              s(x, i + 1, `${r}.details[${g}]`);\n            }\n          }\n        }\n        dt(n.rows, `${r}.rows`, e);\n        break;\n      case "chart":\n        lt(n, r, e);\n        break;\n      case "tabs": {\n        if (Array.isArray(n.tabs) || e.push(`${r}: type \'tabs\' requires tabs (array)`), Array.isArray(n.tabs)) for (let c = 0; c < n.tabs.length; c++) {\n          let f = y(n.tabs[c]);\n          if (f === void 0) {\n            e.push(`${r}.tabs[${c}] must be an object`);\n            continue;\n          }\n          typeof f.label != "string" && e.push(`${r}.tabs[${c}].label must be a string`), s(f.items, i + 1, `${r}.tabs[${c}].items`);\n        }\n        break;\n      }\n      case "plot":\n        Array.isArray(n.series) || e.push(`${r}: type \'plot\' requires series (array)`);\n        break;\n      case "callout":\n        typeof n.content != "string" && e.push(`${r}: type \'callout\' requires content (string)`);\n        break;\n      case "steps":\n        Array.isArray(n.steps) || e.push(`${r}: type \'steps\' requires steps (array)`);\n        break;\n      case "keyvalue":\n        Array.isArray(n.pairs) || e.push(`${r}: type \'keyvalue\' requires pairs (array)`);\n        break;\n      case "diff":\n        Array.isArray(n.diffs) || e.push(`${r}: type \'diff\' requires diffs (array)`);\n        break;\n      case "json":\n        "value" in n || e.push(`${r}: type \'json\' requires value`);\n        break;\n      case "code":\n        typeof n.code != "string" && e.push(`${r}: type \'code\' requires code (string)`);\n        break;\n      case "accordion":\n        if (Array.isArray(n.items) || e.push(`${r}: type \'accordion\' requires items (array)`), Array.isArray(n.items)) for (let c = 0; c < n.items.length; c++) {\n          let f = y(n.items[c]);\n          if (f === void 0) {\n            e.push(`${r}.items[${c}] must be an object`);\n            continue;\n          }\n          typeof f.title != "string" && e.push(`${r}.items[${c}].title must be a string`), s(f.items, i + 1, `${r}.items[${c}].items`);\n        }\n        break;\n      case "copy":\n        typeof n.text != "string" && e.push(`${r}: type \'copy\' requires text (string)`);\n        break;\n      case "svg":\n        typeof n.code != "string" && e.push(`${r}: type \'svg\' requires code (string)`), u("height");\n        break;\n      case "mermaid":\n        typeof n.code != "string" && e.push(`${r}: type \'mermaid\' requires code (string)`);\n        break;\n      case "scene3d":\n        Array.isArray(n.meshes) || e.push(`${r}: type \'scene3d\' requires meshes (array)`);\n        break;\n      case "timeline":\n        Array.isArray(n.items) || e.push(`${r}: type \'timeline\' requires items (array)`);\n        break;\n      case "file-tree":\n        Array.isArray(n.items) || e.push(`${r}: type \'file-tree\' requires items (array)`);\n        break;\n      case "breadcrumb":\n        Array.isArray(n.items) || e.push(`${r}: type \'breadcrumb\' requires items (array)`);\n        break;\n      case "quiz":\n        typeof n.question != "string" && e.push(`${r}: type \'quiz\' requires question (string)`), Array.isArray(n.options) || e.push(`${r}: type \'quiz\' requires options (array)`);\n        break;\n      case "diagram":\n        typeof n.kind != "string" && e.push(`${r}: type \'diagram\' requires kind (string)`), Array.isArray(n.nodes) || e.push(`${r}: type \'diagram\' requires nodes (array)`), n.edges !== void 0 && !Array.isArray(n.edges) && e.push(`${r}: type \'diagram\' requires edges (array) when present`);\n        break;\n      case "echart":\n        n.option === void 0 && n.data === void 0 && n.series === void 0 && (!Array.isArray(n.links) || n.links.length === 0) && e.push(`${r}: type \'echart\' requires option, data, series, or links`), u("height");\n        break;\n      default:\n        e.push(`${r}: unknown type \'${o}\' (custom renderer?)`);\n    }\n    let d = T[o];\n    d !== void 0 && In(n, r, d, e);\n  }\n\n  // lib/normalize-visual.js\n  function normalizeVisual(value, schemas) {\n    const unwrap = (v2) => v2 && typeof v2 === "object" && !Array.isArray(v2) && Object.keys(v2).length === 1 && Array.isArray(v2.item) ? v2.item : v2;\n    const scalar2 = (v2, kind) => kind === "number" && typeof v2 === "string" && v2.trim() !== "" && Number.isFinite(Number(v2)) ? Number(v2) : kind === "boolean" && (v2 === "true" || v2 === "false") ? v2 === "true" : v2;\n    function record(input, schema, depth = 0) {\n      if (!input || typeof input !== "object" || Array.isArray(input) || depth > 32) return input;\n      const out2 = { ...input };\n      for (const [key, v2] of Object.entries(input)) {\n        const target = schema.aliases?.[key] ?? key, kind = schema.fields?.[target];\n        if (kind === "array" || kind === "nodes") {\n          let array2 = unwrap(v2);\n          if (Array.isArray(array2)) array2 = array2.map((x) => kind === "nodes" ? node2(x, depth + 1) : schema.nested?.[target] ? record(x, schema.nested[target], depth + 1) : x);\n          out2[key] = array2;\n        } else out2[key] = scalar2(v2, kind);\n      }\n      return out2;\n    }\n    function node2(v2, depth) {\n      if (!v2 || typeof v2 !== "object" || Array.isArray(v2)) return v2;\n      if (v2.type === "heading") {\n        v2 = { ...v2, type: "text", content: v2.content ?? v2.text ?? v2.title, size: v2.size ?? "h3" };\n        delete v2.text;\n        delete v2.title;\n      }\n      if (["card", "row", "col", "grid"].includes(v2.type) && v2.items === void 0 && Array.isArray(unwrap(v2.children))) {\n        v2 = { ...v2, items: unwrap(v2.children) };\n        delete v2.children;\n      }\n      const out2 = record(v2, schemas[v2.type] ?? {}, depth);\n      if (v2.type === "quiz" && Array.isArray(out2.options)) out2.options = out2.options.map((x) => record(x, { fields: { correct: "boolean" } }));\n      if (v2.type === "table") {\n        for (const key of ["rows", "data", "items", "details"]) if (Array.isArray(out2[key])) out2[key] = out2[key].map((row) => {\n          row = unwrap(row);\n          return key === "details" && Array.isArray(row) ? row.map((x) => node2(x, depth + 1)) : row;\n        });\n      }\n      if (v2.type === "echart") {\n        for (const key of ["data", "series", "links"]) if (Array.isArray(out2[key])) out2[key] = out2[key].map((x) => record(x, { fields: { value: "number", data: "array" }, nested: { data: { fields: { value: "number" } } } }));\n      }\n      return out2;\n    }\n    if (Array.isArray(value)) return { items: value.map((x) => node2(x, 0)) };\n    if (!value || typeof value !== "object") return value;\n    const out = { ...value }, items = unwrap(value.items);\n    if (Array.isArray(items)) out.items = items.map((x) => node2(x, 0));\n    return out;\n  }\n\n  // lib/visual.js\n  var VISUAL_TYPES = Object.freeze([...q]);\n  function validateVisual(value) {\n    const encoded = JSON.stringify(value);\n    if (!encoded || new TextEncoder().encode(encoded).length > 131072) throw Error("DSH UI: visual spec exceeds 128 KiB");\n    const processed = Ze(normalizeVisual(value, T)), spec = Ne(processed) ? processed.spec : at(processed);\n    if (!spec || !processed.renderedNativeCount) throw Error("DSH UI: visual spec: " + (processed.errors.slice(0, 4).join("; ") || "requires registered components"));\n    const critical = /* @__PURE__ */ new Set(["quiz", "radio", "submit", "input", "textarea", "select", "slider", "checkbox", "switch"]);\n    const inventory = (items, path = "items", result = []) => {\n      for (const [n, v2] of (Array.isArray(items) ? items : []).entries()) {\n        if (!v2 || typeof v2 !== "object") continue;\n        const at2 = path + "[" + n + "]";\n        if (critical.has(v2.type)) result.push({ type: v2.type, id: v2.id ?? v2.group ?? v2.question ?? v2.label, path: at2 });\n        if (["row", "col", "grid", "card"].includes(v2.type)) inventory(v2.items, at2 + ".items", result);\n        if (v2.type === "tabs") for (const [i, t] of (v2.tabs ?? []).entries()) inventory(t.items, at2 + ".tabs[" + i + "].items", result);\n        if (v2.type === "accordion") for (const [i, t] of (v2.items ?? []).entries()) inventory(t.items, at2 + ".items[" + i + "].items", result);\n      }\n      return result;\n    };\n    const source = normalizeVisual(value, T), before = inventory(source.items), after = inventory(spec.items);\n    const available = [...after], missing = before.filter((v2) => {\n      const i = available.findIndex((n) => n.type === v2.type && n.id === v2.id);\n      if (i < 0) return true;\n      available.splice(i, 1);\n      return false;\n    });\n    if (missing.length) throw Error("DSH UI: critical component was rejected at " + missing.map((v2) => v2.path + " (" + v2.type + ")").join(", ") + ". " + processed.errors.slice(0, 4).join("; "));\n    const stableIds = /* @__PURE__ */ new Set();\n    function walk(items) {\n      for (const n of items) {\n        if (n.id !== void 0) {\n          if (stableIds.has(n.id)) throw Error("DSH UI: duplicate extended component id " + n.id);\n          stableIds.add(n.id);\n        }\n        if (!VISUAL_TYPES.includes(n.type)) throw Error("DSH UI: unsupported visual component " + n.type);\n        if (n.type === "input" && n.inputType === "password") throw Error("DSH UI: do not collect passwords or secrets in a UI");\n        if (n.type !== "file-tree" && Array.isArray(n.items)) walk(n.items.filter((x) => x && typeof x === "object" && "type" in x));\n        for (const t of n.tabs ?? []) walk(t.items ?? []);\n        if (n.type === "table") {\n          for (const d of n.details ?? []) if (d) walk(d);\n        }\n      }\n    }\n    walk(spec.items);\n    delete spec.panel;\n    delete spec.append;\n    return { spec, warnings: processed.errors.slice(0, 12), count: processed.renderedNativeCount };\n  }\n  function visualDocument(value) {\n    if (Array.isArray(value)) value = { items: value };\n    const { spec, warnings } = validateVisual(value), title = spec.title || "\\u53EF\\u89C6\\u5316";\n    const texts = [];\n    function gather(v2) {\n      if (!v2 || typeof v2 !== "object") return;\n      for (const [k2, x] of Object.entries(v2)) {\n        if (["title", "content", "label", "question", "explanation", "alt"].includes(k2) && typeof x === "string") texts.push(x);\n        else if (x && typeof x === "object") Array.isArray(x) ? x.forEach(gather) : gather(x);\n      }\n    }\n    gather(spec);\n    return { version: 1, title, fallback: texts.join("\\n").slice(0, 8192) || title, nodes: [{ id: "visual", type: "visual", spec, warnings }] };\n  }\n\n  // lib/normalize-authoring.js\n  var object = (v2) => v2 !== null && typeof v2 === "object" && !Array.isArray(v2);\n  var own = (v2, k2) => Object.hasOwn(v2, k2);\n  var singleItem = (v2) => object(v2) && Object.keys(v2).length === 1 && own(v2, "item");\n  var array = (v2) => {\n    let candidate = v2;\n    for (let i = 0; i < 8 && singleItem(candidate); i++) candidate = candidate.item;\n    return Array.isArray(candidate) ? candidate : v2;\n  };\n  var numericOps = /* @__PURE__ */ new Set(["add", "sub", "mul", "div", "min", "max", "round", "ceil", "floor", "abs", "lt", "lte", "gt", "gte"]);\n  function number(v2) {\n    if (typeof v2 !== "string" || !/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:e[+-]?\\d+)?$/i.test(v2.trim())) return v2;\n    const n = Number(v2);\n    return Number.isFinite(n) && (!Number.isInteger(n) || Number.isSafeInteger(n)) ? n : v2;\n  }\n  var boolean = (v2) => v2 === "true" ? true : v2 === "false" ? false : v2;\n  function expression(e, numeric = false, logical = false) {\n    if (!object(e)) return e;\n    if (Object.keys(e).length === 1 && own(e, "expr") && typeof e.expr === "number" && Number.isFinite(e.expr)) {\n      e.const = e.expr;\n      delete e.expr;\n    }\n    if (own(e, "const")) {\n      if (numeric) e.const = number(e.const);\n      if (logical) e.const = boolean(e.const);\n    }\n    if (own(e, "args")) e.args = array(e.args);\n    if (Array.isArray(e.args)) e.args.forEach((arg, i) => expression(arg, numericOps.has(e.op) || e.op === "if" && i > 0 && numeric, e.op === "if" && i === 0));\n    if (object(e.map?.fields)) Object.values(e.map.fields).forEach((e2) => expression(e2));\n    return e;\n  }\n  function normalizeAuthoring(doc2) {\n    if (Array.isArray(doc2)) doc2 = visualDocument(doc2);\n    if (object(doc2) && !own(doc2, "nodes") && (own(doc2, "items") || typeof doc2.type === "string")) doc2 = visualDocument(doc2);\n    if (!object(doc2)) return doc2;\n    if (own(doc2, "version")) doc2.version = number(doc2.version);\n    if (object(doc2.presentation) && doc2.presentation.layout === "flow" && (!own(doc2.presentation, "preset") || doc2.presentation.preset === "flow")) {\n      doc2.presentation.layout = "guide";\n      doc2.presentation.preset = "flow";\n    }\n    if (object(doc2.state)) for (const k2 of Object.keys(doc2.state)) {\n      let s = doc2.state[k2];\n      if (typeof s === "string" && s.trim().startsWith("{")) {\n        try {\n          const parsed = JSON.parse(s);\n          if (object(parsed)) s = parsed;\n        } catch {\n        }\n      }\n      if (singleItem(s) && object(s.item)) s = s.item;\n      doc2.state[k2] = s;\n      if (!object(s)) continue;\n      if (own(s, "options")) s.options = array(s.options);\n      if (s.type === "number") {\n        for (const field of ["default", "min", "max", "step"]) if (own(s, field)) s[field] = number(s[field]);\n        if (Array.isArray(s.options)) s.options = s.options.map(number);\n      } else if (s.type === "boolean") {\n        if (own(s, "default")) s.default = boolean(s.default);\n        if (Array.isArray(s.options)) s.options = s.options.map(boolean);\n      }\n    }\n    if (object(doc2.derived)) Object.values(doc2.derived).forEach((e) => expression(e));\n    if (object(doc2.actions)) {\n      for (const action of Object.values(doc2.actions)) if (object(action) && own(action, "stateKeys")) action.stateKeys = array(action.stateKeys);\n    }\n    function nodes(list) {\n      list = array(list);\n      if (!Array.isArray(list)) return list;\n      for (const node2 of list) {\n        if (!object(node2)) continue;\n        if (node2.type === "code" && (node2.copyable === true || node2.copyable === "true")) delete node2.copyable;\n        if (["slider", "input"].includes(node2.type) && typeof node2.bind === "string" && node2.bind.startsWith("state.")) {\n          const spec = doc2.state?.[node2.bind.slice(6)];\n          if (spec?.type === "number") {\n            for (const field of ["min", "max", "step"]) if (own(node2, field) && number(node2[field]) === spec[field]) delete node2[field];\n          }\n        }\n        if (["text", "heading", "callout"].includes(node2.type) && own(node2, "content")) {\n          if (!own(node2, "text")) {\n            node2.text = node2.content;\n            delete node2.content;\n          } else if (node2.text === node2.content) delete node2.content;\n        }\n        if (["text", "heading", "callout"].includes(node2.type) && typeof node2.text === "string") {\n          const spans = array(node2.spans);\n          if (Array.isArray(spans) && spans.every((s) => object(s) && typeof s.text === "string") && spans.map((s) => s.text).join("") === node2.text) delete node2.text;\n        }\n        if (node2.type === "table" && own(node2, "types")) {\n          const columns = array(node2.columns), rows = array(node2.rows), types = array(node2.types);\n          const allowed = ["id", "type", "label", "columns", "rows", "types"];\n          if (Object.keys(node2).every((k2) => allowed.includes(k2)) && Array.isArray(columns) && columns.length && columns.every((c) => object(c) && typeof c.key === "string" && typeof c.label === "string" && Object.keys(c).every((k2) => ["key", "label", "unit"].includes(k2))) && new Set(columns.map((c) => c.key)).size === columns.length && Array.isArray(rows) && rows.every(object) && Array.isArray(types) && types.length === columns.length && types.every((t) => ["text", "num", "delta", "bar", "badge"].includes(t))) {\n            const spec = { ...node2.label ? { title: node2.label } : {}, items: [{ type: "table", columns: columns.map((c) => c.label + (c.unit ? ` (${c.unit})` : "")), rows: rows.map((row) => columns.map((c) => row[c.key] ?? null)), types }] }, id = node2.id;\n            for (const k2 of Object.keys(node2)) delete node2[k2];\n            Object.assign(node2, { ...id !== void 0 ? { id } : {}, type: "visual", spec });\n          }\n        }\n        if (typeof node2.id === "string" && VISUAL_TYPES.includes(node2.type) && !own(COMPONENTS, node2.type)) {\n          const spec = { items: [{ ...node2 }] }, id = node2.id;\n          for (const k2 of Object.keys(node2)) delete node2[k2];\n          Object.assign(node2, { id, type: "visual", spec });\n        }\n        if (node2.type === "table" && Array.isArray(node2.columns) && node2.columns.length && node2.columns.every((c) => object(c) && typeof c.key === "string") && new Set(node2.columns.map((c) => c.key)).size === node2.columns.length && Array.isArray(node2.rows) && node2.rows.every((row) => Array.isArray(row) && row.length === node2.columns.length)) {\n          node2.rows = node2.rows.map((row) => Object.fromEntries(node2.columns.map((c, i) => [c.key, row[i]])));\n        }\n        if (node2.type === "table" && Array.isArray(node2.columns) && node2.columns.length && Array.isArray(node2.rows) && node2.rows.every(Array.isArray) && node2.columns.every((c) => object(c) && Number.isInteger(c.key) && c.key >= 0) && new Set(node2.columns.map((c) => c.key)).size === node2.columns.length) {\n          const columns = node2.columns.map((c) => ({ ...c, key: "col_" + c.key }));\n          node2.rows = node2.rows.map((row) => Object.fromEntries(node2.columns.map((c) => ["col_" + c.key, row[c.key] ?? null])));\n          node2.columns = columns;\n        }\n        if (node2.type === "visual" && typeof node2.id === "string") {\n          node2.stateKey ??= "visual_" + node2.id;\n          doc2.state ??= {};\n          if (!own(doc2.state, node2.stateKey)) doc2.state[node2.stateKey] = { type: "json", default: {} };\n        }\n        if (node2.type === "sandbox") {\n          if (!own(node2, "title")) node2.title = doc2.title;\n          if (!own(node2, "fallback")) node2.fallback = doc2.fallback;\n        }\n        for (const field of ["children", "items", "columns", "libraries", "stateKeys", "dataKeys", "derivedKeys"]) if (own(node2, field)) node2[field] = array(node2[field]);\n        if (["table", "chart"].includes(node2.type) && own(node2, "rows")) node2.rows = array(node2.rows);\n        for (const field of ["decimals", "height"]) if (own(node2, field)) node2[field] = number(node2[field]);\n        if (["row", "column"].includes(node2.type)) {\n          if (own(node2, "gap")) node2.gap = number(node2.gap);\n          if (node2.type === "row" && own(node2, "columns")) node2.columns = number(node2.columns);\n        }\n        if (["text", "heading", "callout"].includes(node2.type)) {\n          for (const field of ["size", "weight", "lineHeight"]) if (own(node2, field)) node2[field] = number(node2[field]);\n          if (own(node2, "spans")) node2.spans = array(node2.spans);\n          if (Array.isArray(node2.spans)) {\n            for (const span of node2.spans) if (object(span)) {\n              for (const field of ["size", "weight", "lineHeight"]) if (own(span, field)) span[field] = number(span[field]);\n            }\n          }\n        }\n        if (node2.type === "details" && own(node2, "open")) node2.open = boolean(node2.open);\n        if (node2.type === "text" && own(node2, "copyable")) node2.copyable = boolean(node2.copyable);\n        if (node2.type === "code" && own(node2, "wrap")) node2.wrap = boolean(node2.wrap);\n        if (["table", "chart"].includes(node2.type) && Array.isArray(node2.rows)) {\n          for (const row of node2.rows) if (object(row)) for (const cell of Object.values(row)) expression(cell);\n        }\n        for (const field of ["text", "value", "max", "rows"]) if (own(node2, field)) expression(node2[field], node2.type === "progress");\n        if (["row", "column", "card", "details"].includes(node2.type) && own(node2, "children")) node2.children = nodes(node2.children);\n      }\n      return list;\n    }\n    if (own(doc2, "nodes")) doc2.nodes = nodes(doc2.nodes);\n    return doc2;\n  }\n\n  // lib/typography.js\n  var TEXT_PRESETS = Object.freeze(["reading", "brief", "comparison", "list", "callout", "scorecard", "flow", "minimal"]);\n  var TYPE_FIELDS = Object.freeze(["size", "weight", "color", "align", "lineHeight"]);\n  var TEXT_SIZES = Object.freeze({ sm: 14, md: 16, lg: 20, xl: 26, hero: 36 });\n  var TEXT_COLORS = Object.freeze({ default: "var(--du-ink)", muted: "var(--du-muted)", accent: "var(--du-accent)", success: "var(--du-green)", warning: "var(--du-amber)", danger: "var(--du-red)", violet: "var(--du-violet)" });\n  function validateTypography(value, at2 = "text") {\n    const fail2 = (message) => {\n      throw Error(`DSH UI: ${at2}.${message}`);\n    };\n    if (value.size !== void 0 && !(typeof value.size === "number" && Number.isFinite(value.size) && value.size >= 12 && value.size <= 48) && !Object.hasOwn(TEXT_SIZES, value.size)) fail2("size must be 12..48 px or sm/md/lg/xl/hero");\n    if (value.weight !== void 0 && ![400, 500, 600, 700, 800].includes(value.weight)) fail2("weight must be 400/500/600/700/800");\n    if (value.color !== void 0 && (typeof value.color !== "string" || !Object.hasOwn(TEXT_COLORS, value.color) && !/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.color))) fail2("color must be default/muted/accent/success/warning/danger/violet or #RGB/#RRGGBB");\n    if (value.align !== void 0 && !["left", "center", "right"].includes(value.align)) fail2("align must be left/center/right");\n    if (value.lineHeight !== void 0 && !(typeof value.lineHeight === "number" && value.lineHeight >= 1.2 && value.lineHeight <= 2.4)) fail2("lineHeight must be 1.2..2.4");\n  }\n\n  // lib/links.js\n  function validateLink(node2) {\n    const fail2 = (message) => {\n      throw Error("DSH UI: " + message);\n    };\n    if ([node2.href, node2.path, node2.action].filter((v2) => v2 !== void 0).length !== 1) fail2(`node.${node2.id}: choose exactly one href (http/https), path (file), or action (Agent follow-up)`);\n    if (node2.variant !== void 0 && !["primary", "secondary", "text"].includes(node2.variant)) fail2("link/button variant must be primary/secondary/text");\n    if (node2.href !== void 0) {\n      if (typeof node2.href !== "string" || node2.href.length > 8192 || /[\\u0000-\\u0020\\u007f]/.test(node2.href) || !/^https?:\\/\\//i.test(node2.href)) fail2("href must be an absolute http/https URL; encode spaces");\n      let url;\n      try {\n        url = new URL(node2.href);\n      } catch {\n        fail2("invalid href URL");\n      }\n      if (!url.hostname || url.username || url.password) fail2("href must have a host and must not contain credentials");\n    }\n    if (node2.path !== void 0) {\n      if (typeof node2.path !== "string" || !node2.path.trim() || node2.path.length > 8192 || /[\\u0000-\\u001f\\u007f]/.test(node2.path) || /^\\s*(?:[a-z][a-z\\d+.-]*:|[\\\\/]{2})/i.test(node2.path) && !/^\\s*[a-z]:[\\\\/]/i.test(node2.path)) fail2("path must be a local file path, not a URL, network path or command");\n    }\n  }\n\n  // lib/protocol.js\n  var LIMITS = Object.freeze({ bytes: 131072, nodes: 160, depth: 12, rows: 500, expressions: 128, steps: 4096 });\n  var own2 = (o, k2) => Object.hasOwn(o, k2);\n  var fail = (message) => {\n    throw new Error(`DSH UI: ${message}`);\n  };\n  var object2 = (x) => x !== null && typeof x === "object" && !Array.isArray(x);\n  var finite = (x) => typeof x === "number" && Number.isFinite(x);\n  var scalar = (x) => typeof x === "string" || typeof x === "boolean" || finite(x);\n  var text = (x, at2) => {\n    if (typeof x !== "string" || x.length > 8192) fail(`${at2} must be a string of at most 8192 characters`);\n  };\n  function fields(value, allowed, at2) {\n    if (!object2(value)) fail(`${at2} must be an object`);\n    for (const k2 of Object.keys(value)) if (!allowed.includes(k2)) {\n      const hint = at2 === "document" ? " Controls and visual components belong in nodes as registered typed nodes, not extra document fields." : "";\n      fail(`unknown field ${at2}.${k2}; allowed fields at ${at2}: ${allowed.join(", ")}.${hint}`);\n    }\n  }\n  function safeJson(value, depth = 0, source = false) {\n    if (depth > 48) fail("JSON nesting is too deep");\n    if (value === null || typeof value === "boolean") return;\n    if (typeof value === "string") {\n      if (source) {\n        if (value.length > SANDBOX_LIMITS.source) fail("canvas source exceeds 48 Ki characters");\n        return;\n      }\n      return text(value, "value");\n    }\n    if (typeof value === "number") {\n      if (!finite(value)) fail("numbers must be finite");\n      return;\n    }\n    if (typeof value !== "object") fail("only JSON values are accepted");\n    if (Array.isArray(value) && value.length > LIMITS.rows) fail("too many array items");\n    for (const k2 of Object.keys(value)) {\n      if (["__proto__", "prototype", "constructor"].includes(k2)) fail("unsafe property name");\n      safeJson(value[k2], depth + 1, value.type === "sandbox" && ["html", "css", "script"].includes(k2));\n    }\n  }\n  function initialState(doc2) {\n    return Object.fromEntries(Object.entries(doc2.state).map(([k2, spec]) => [k2, spec.default]));\n  }\n  function validateState(doc2, state2) {\n    if (!object2(state2) || Object.keys(state2).length !== Object.keys(doc2.state).length) fail("state keys do not match the document");\n    const result = {};\n    for (const [k2, s] of Object.entries(doc2.state)) {\n      if (!own2(state2, k2)) fail(`missing state.${k2}`);\n      const v2 = state2[k2];\n      if (s.type === "number") {\n        if (!finite(v2) || v2 < s.min || v2 > s.max) fail(`state.${k2} is outside its numeric range`);\n        const offset = (v2 - s.min) / s.step;\n        if (Math.abs(offset - Math.round(offset)) > 1e-6) fail(`state.${k2} does not match its step`);\n      } else if (s.type === "json") {\n        if (!object2(v2) && !Array.isArray(v2)) fail(`state.${k2} must be an array or object for type json`);\n        safeJson(v2);\n        if (new TextEncoder().encode(JSON.stringify(v2)).length > 16384) fail(`state.${k2} JSON exceeds 16 KiB`);\n      } else if (s.type === "string") text(v2, `state.${k2}`);\n      else if (typeof v2 !== "boolean") fail(`state.${k2} must be boolean`);\n      if (s.options && !s.options.includes(v2)) fail(`invalid option for state.${k2}`);\n      result[k2] = v2;\n    }\n    return result;\n  }\n  var ARITY = { add: [1, 8], sub: [2, 2], mul: [1, 8], div: [2, 2], min: [1, 8], max: [1, 8], round: [1, 1], ceil: [1, 1], floor: [1, 1], abs: [1, 1], eq: [2, 2], neq: [2, 2], lt: [2, 2], lte: [2, 2], gt: [2, 2], gte: [2, 2], if: [3, 3] };\n  function reference(doc2, ref) {\n    if (typeof ref !== "string" || !["state", "data", "derived"].includes(ref.split(".")[0]) || ref.split(".").length !== 2 || !validIdentifier(ref.split(".")[1])) fail(`invalid reference ${JSON.stringify(ref)}; use state.key, data.key or derived.key with a letter/underscore identifier`);\n    const [group, k2] = ref.split(".");\n    if (!own2(doc2[group], k2)) fail(`unknown reference ${ref}`);\n    return [group, k2];\n  }\n  function evaluate(doc2, state2) {\n    const derived = {}, active = /* @__PURE__ */ new Set();\n    let steps = 0, generatedRows = 0;\n    const budget = () => {\n      if (++steps > LIMITS.steps) fail("calculation budget exceeded");\n    };\n    const resolve = (ref) => {\n      budget();\n      const [group, k2] = reference(doc2, ref);\n      if (group !== "derived") return (group === "state" ? state2 : doc2.data)[k2];\n      if (own2(derived, k2)) return derived[k2];\n      if (active.has(k2)) fail(`cyclic calculation ${k2}`);\n      active.add(k2);\n      const result2 = expression2(doc2.derived[k2]);\n      active.delete(k2);\n      derived[k2] = result2;\n      return result2;\n    };\n    const expression2 = (e, item) => {\n      budget();\n      if (own2(e, "map")) {\n        const rows = resolve(e.map.source);\n        if ((generatedRows += rows.length) > LIMITS.rows) fail("generated row limit exceeded");\n        return rows.map((row) => Object.fromEntries(Object.entries(e.map.fields).map(([k2, value]) => {\n          const out2 = expression2(value, row);\n          if (!scalar(out2)) fail("generated cells must be scalar");\n          return [k2, out2];\n        })));\n      }\n      if (own2(e, "const")) return e.const;\n      if (own2(e, "ref")) {\n        if (e.ref.startsWith("item.")) {\n          const k2 = e.ref.slice(5);\n          if (!item || !own2(item, k2) || !scalar(item[k2])) fail("invalid item reference");\n          return item[k2];\n        }\n        return resolve(e.ref);\n      }\n      if (e.op === "if") {\n        const condition = expression2(e.args[0], item);\n        if (typeof condition !== "boolean") fail("if condition must be boolean");\n        return expression2(e.args[condition ? 1 : 2], item);\n      }\n      const a = e.args.map((arg) => expression2(arg, item));\n      if (e.op === "eq") return a[0] === a[1];\n      if (e.op === "neq") return a[0] !== a[1];\n      if (!a.every(finite)) fail(`operator ${e.op} requires finite numbers`);\n      let out;\n      switch (e.op) {\n        case "add":\n          out = a.reduce((x, y2) => x + y2, 0);\n          break;\n        case "sub":\n          out = a[0] - a[1];\n          break;\n        case "mul":\n          out = a.reduce((x, y2) => x * y2, 1);\n          break;\n        case "div":\n          if (a[1] === 0) fail("division by zero");\n          out = a[0] / a[1];\n          break;\n        case "min":\n          out = Math.min(...a);\n          break;\n        case "max":\n          out = Math.max(...a);\n          break;\n        case "round":\n          out = Math.round(a[0]);\n          break;\n        case "ceil":\n          out = Math.ceil(a[0]);\n          break;\n        case "floor":\n          out = Math.floor(a[0]);\n          break;\n        case "abs":\n          out = Math.abs(a[0]);\n          break;\n        case "lt":\n          return a[0] < a[1];\n        case "lte":\n          return a[0] <= a[1];\n        case "gt":\n          return a[0] > a[1];\n        case "gte":\n          return a[0] >= a[1];\n        default:\n          fail(`unsupported operator ${e.op}`);\n      }\n      if (!finite(out)) fail("non-finite calculation result");\n      return out;\n    };\n    for (const k2 of Object.keys(doc2.derived)) resolve(`derived.${k2}`);\n    if (new TextEncoder().encode(JSON.stringify(derived)).length > LIMITS.bytes) fail("derived output exceeds 128 KiB");\n    const resolveCell = (cell) => {\n      const out = expression2(cell);\n      if (!scalar(out)) fail("inline row formula cells must resolve to a string, boolean or finite number");\n      return out;\n    };\n    const result = { derived, resolveValue: (value) => {\n      if (Array.isArray(value)) return value.map((row) => object2(row) ? Object.fromEntries(Object.entries(row).map(([k2, cell]) => [k2, object2(cell) && ["const", "ref", "op"].some((field) => own2(cell, field)) ? resolveCell(cell) : cell])) : row);\n      if (!object2(value)) return value;\n      return expression2(value);\n    } };\n    checkViewValues(doc2, result);\n    return result;\n  }\n  function checkViewValues(doc2, evaluated) {\n    function walk(list) {\n      for (const n of list) {\n        if (n.type === "table" || n.type === "chart") {\n          const rows = evaluated.resolveValue(n.rows);\n          if (!Array.isArray(rows) || rows.length > LIMITS.rows || !rows.every(object2)) fail("table/chart rows must reference an array of objects");\n          if (n.type === "chart") {\n            const index = rows.findIndex((r) => !own2(r, n.labelKey) || !scalar(r[n.labelKey]) || !own2(r, n.valueKey) || !finite(r[n.valueKey]));\n            if (index >= 0) {\n              const row = rows[index], missing = [n.labelKey, n.valueKey].filter((k2) => !own2(row, k2));\n              fail("chart requires labels and finite numeric values. node." + n.id + ".rows[" + index + "]: " + (missing.length ? "missing field(s) " + missing.join(", ") : n.valueKey + " must resolve to a finite number") + ". Available keys: " + Object.keys(row).slice(0, 16).join(", ") + ". For live values use inline rows:[{" + n.labelKey + \':"\\u9879\\u76EE",\' + n.valueKey + \':{ref:"derived.amount"}}]; static data labels alone contain no amounts. Keep all nodes/state/derived when correcting the document\');\n            }\n          }\n          if (n.type === "chart" && n.xScale === "linear" && rows.some((r) => !finite(r[n.labelKey]))) fail("linear chart requires numeric x values");\n        }\n        if (n.type === "metric" && !scalar(evaluated.resolveValue(n.value))) fail(`node.${n.id}.value must resolve to a number, string or boolean; use table for rows or a canvas for structured data`);\n        if (n.type === "progress") {\n          const v2 = evaluated.resolveValue(n.value), max = evaluated.resolveValue(n.max);\n          if (!finite(v2) || !finite(max) || max <= 0 || v2 < 0 || v2 > max) fail("progress requires 0 <= value <= positive max");\n        }\n        if (n.children) walk(n.children);\n      }\n    }\n    walk(doc2.nodes);\n  }\n  function validateDocument(input) {\n    safeJson(input);\n    const json = JSON.stringify(input);\n    if (new TextEncoder().encode(json).length > LIMITS.bytes) fail("document exceeds 128 KiB");\n    const normalized = normalizeAuthoring(JSON.parse(json));\n    safeJson(normalized);\n    const doc2 = expandExpressions(normalized);\n    fields(doc2, ["version", "title", "fallback", "state", "data", "derived", "nodes", "actions", "presentation"], "document");\n    if (doc2.presentation !== void 0) {\n      fields(doc2.presentation, ["layout", "accent", "density", "preset"], "presentation");\n      if (doc2.presentation.preset !== void 0 && !TEXT_PRESETS.includes(doc2.presentation.preset)) fail("unknown presentation preset; use " + TEXT_PRESETS.join("/"));\n      for (const [k2, allowed] of Object.entries({ layout: UI_LAYOUTS, accent: UI_ACCENTS, density: ["comfortable", "compact"] }))\n        if (doc2.presentation[k2] !== void 0 && !allowed.includes(doc2.presentation[k2])) fail(`unknown presentation ${k2}`);\n    }\n    if (doc2.version !== 1) fail(own2(doc2, "version") ? "document.version must be 1" : "document.version is missing. render_ui creates a complete document, not a partial patch: send {version:1,title,fallback,nodes:[...]} for shared controls/formulas, or {title,items:[...]} for extended visuals. Include all content, not only data/derived");\n    text(doc2.title, "title");\n    text(doc2.fallback, "fallback");\n    if (!doc2.title.trim() || !doc2.fallback.trim()) fail("title and fallback cannot be empty");\n    for (const group of ["state", "data", "derived", "actions"]) {\n      doc2[group] ??= {};\n      if (!object2(doc2[group]) || Object.keys(doc2[group]).length > 64) fail(`invalid ${group}`);\n      for (const k2 of Object.keys(doc2[group])) if (!validIdentifier(k2)) fail(`invalid key in ${group}: ${JSON.stringify(k2)}; use 1..64 letters, numbers or underscores, starting with a letter/underscore (Chinese letters supported); no spaces, dots or hyphens. Put display labels in label/text`);\n    }\n    for (const [k2, s] of Object.entries(doc2.state)) {\n      fields(s, ["type", "default", "min", "max", "step", "options"], `state.${k2}`);\n      if (s.type === "string" && (Array.isArray(s.default) || object2(s.default)) && !own2(s, "options")) s.type = "json";\n      if (!["number", "string", "boolean", "json"].includes(s.type)) fail(`unsupported state type ${k2}; use number, string, boolean or json (arrays/objects)`);\n      if (s.type === "json" && own2(s, "options")) fail(`state.${k2}: json state does not support select options; use scalar options or a canvas`);\n      if (s.type === "number") {\n        for (const field of ["default", "min", "max", "step"]) if (!finite(s[field])) fail(`state.${k2}.${field} must be a finite JSON number; received ${s[field] === null ? "null" : typeof s[field]}. Supply {type:"number",default:2,min:1,max:12,step:1}; do not omit limits or include units in numeric fields`);\n        if (s.min >= s.max || s.step <= 0) fail(`invalid numeric limits for state.${k2}: require min < max and step > 0; received min=${s.min}, max=${s.max}, step=${s.step}`);\n        if ((s.max - s.min) / s.step > 1e9) fail(`numeric step too small for ${k2}`);\n      } else if (["min", "max", "step"].some((p2) => own2(s, p2))) fail(`numeric limits on non-number ${k2}`);\n      if (s.options !== void 0 && (!Array.isArray(s.options) || !s.options.length || s.options.length > 64 || !s.options.every(scalar))) fail(`state.${k2}.options must be a direct array of 1..64 scalar values, e.g. options:["3","5","7"], not {item:[...]}`);\n    }\n    const defaults = validateState(doc2, initialState(doc2));\n    let expressions = 0;\n    const expressionShapes = /* @__PURE__ */ new Set();\n    for (const [k2, spec] of Object.entries(doc2.state))\n      for (const option of spec.options ?? []) validateState(doc2, { ...defaults, [k2]: option });\n    function validateExpression(e, depth = 0, itemRows, at2 = "expression") {\n      if (depth > LIMITS.depth) fail(at2 + ": expression nesting exceeds " + LIMITS.depth);\n      const shape = JSON.stringify(e);\n      if (!expressionShapes.has(shape)) {\n        expressionShapes.add(shape);\n        if (++expressions > LIMITS.expressions) fail(at2 + ": expression limit exceeded (128 distinct expressions). Reuse derived references instead of expanding long formulas; keep the complete document when retrying");\n      }\n      if (!object2(e)) fail(`${at2}: expression must be an object`);\n      if (own2(e, "map")) {\n        if (depth !== 0) fail("map is only allowed at the root of a derived value");\n        fields(e, ["map"], "expression");\n        fields(e.map, ["source", "fields"], "map");\n        if (typeof e.map.source !== "string" || !e.map.source.startsWith("data.")) fail(\'map source must reference static data using a string such as "data.samples"; put object rows in document.data.samples, not inline in map.source\');\n        const [, k2] = reference(doc2, e.map.source), rows = doc2.data[k2];\n        if (!Array.isArray(rows) || rows.length > LIMITS.rows || !rows.every(object2)) fail("map source must be object rows");\n        if (!object2(e.map.fields) || !Object.keys(e.map.fields).length || Object.keys(e.map.fields).length > 16) fail("map requires 1..16 fields");\n        for (const [k3, value2] of Object.entries(e.map.fields)) {\n          if (!validIdentifier(k3)) fail(`invalid map field ${JSON.stringify(k3).slice(0, 100)}; use a letter/underscore identifier such as powerW or \\u529F\\u7387, without spaces, dots or hyphens`);\n          validateExpression(value2, depth + 1, rows, `${at2}.map.fields.${k3}`);\n        }\n        return;\n      }\n      if (own2(e, "const")) {\n        fields(e, ["const"], "expression");\n        if (!scalar(e.const)) fail("constant must be scalar");\n        return;\n      }\n      if (own2(e, "ref")) {\n        fields(e, ["ref"], "expression");\n        if (typeof e.ref === "string" && e.ref.startsWith("item.")) {\n          const k2 = e.ref.slice(5);\n          if (!itemRows || !validIdentifier(k2) || itemRows.some((row) => !own2(row, k2) || !scalar(row[k2]))) fail("invalid or unscoped item reference");\n        } else reference(doc2, e.ref);\n        return;\n      }\n      fields(e, ["op", "args"], "expression");\n      const arity = ARITY[e.op];\n      if (!arity || !Array.isArray(e.args) || e.args.length < arity[0] || e.args.length > arity[1]) fail(`${at2}: invalid operator or argument count for ${JSON.stringify(e.op)}; args must be a direct array${arity ? ` with ${arity[0]}..${arity[1]} expressions` : " and op must be registered"}. Received ${Array.isArray(e.args) ? e.args.length + " arguments" : typeof e.args}. Prefer {expr:"state.people * state.days"} for arithmetic; missing operands cannot be inferred`);\n      e.args.forEach((a, i) => validateExpression(a, depth + 1, itemRows, `${at2}.args[${i}]`));\n    }\n    Object.entries(doc2.derived).forEach(([k2, e]) => validateExpression(e, 0, void 0, `derived.${k2}`));\n    const visited = /* @__PURE__ */ new Set(), active = /* @__PURE__ */ new Set();\n    function visit(k2) {\n      if (active.has(k2)) fail(`cyclic calculation ${k2}`);\n      if (visited.has(k2)) return;\n      active.add(k2);\n      function walk(e) {\n        if (e.ref?.startsWith("derived.")) visit(e.ref.split(".")[1]);\n        for (const a of e.args ?? []) walk(a);\n        for (const value2 of Object.values(e.map?.fields ?? {})) walk(value2);\n      }\n      walk(doc2.derived[k2]);\n      active.delete(k2);\n      visited.add(k2);\n    }\n    Object.keys(doc2.derived).forEach(visit);\n    for (const [k2, a] of Object.entries(doc2.actions)) {\n      fields(a, ["type", "intent", "stateKeys"], `actions.${k2}`);\n      if (a.type !== "agent.followup") fail("only agent.followup actions are supported");\n      text(a.intent, "action intent");\n      if (!a.intent.trim() || !Array.isArray(a.stateKeys) || a.stateKeys.length > 64 || new Set(a.stateKeys).size !== a.stateKeys.length || a.stateKeys.some((s) => !own2(doc2.state, s))) fail("invalid action stateKeys");\n    }\n    const ids = /* @__PURE__ */ new Map();\n    let count2 = 0;\n    const value = (v2, at2) => {\n      if (object2(v2)) {\n        if (own2(v2, "map")) fail("map belongs in derived");\n        validateExpression(v2, 0, void 0, at2);\n      } else if (!scalar(v2)) fail(`invalid value at ${at2}`);\n    };\n    function nodes(list, depth = 0, path = "nodes") {\n      if (!Array.isArray(list)) fail(path === "nodes" ? \'document.nodes is missing or is not an array. State/derived define values but do not create visible UI. Include nodes:[{id:"heading",type:"heading",text:"..."},...] and actual controls in the SAME complete document; do not resend state/data/derived alone. Declared state keys: \' + Object.keys(doc2.state).join(", ") : path + " must be an array of child nodes; use children:[{id,type,...}]");\n      if (depth > LIMITS.depth) fail(path + " exceeds maximum node depth " + LIMITS.depth);\n      for (const [index, n] of list.entries()) {\n        const at2 = `${path}[${index}]`;\n        if (++count2 > LIMITS.nodes) fail("too many nodes");\n        if (!object2(n)) fail(`${at2} must be a node object`);\n        if (!own2(n, "id")) fail(`${at2}.id is missing (type=${JSON.stringify(n.type)}). Every node, including sandbox, needs its own id; add e.g. id:"canvas". JSON field order does not matter`);\n        if (!validIdentifier(n.id)) fail(`${at2}.id is invalid: ${JSON.stringify(n.id)}. Use 1..64 letters/numbers/underscores starting with a letter/underscore`);\n        if (ids.has(n.id)) fail(`${at2}.id duplicates ${JSON.stringify(n.id)} first declared at ${ids.get(n.id)}. Give each node a unique id; state keys and node ids are separate namespaces`);\n        ids.set(n.id, `${at2}.id`);\n        if (!Object.hasOwn(COMPONENTS, n.type)) fail("unsupported component " + n.type);\n        if (["table", "chart"].includes(n.type) && typeof n.rows === "string" && /^(data|derived)\\./.test(n.rows)) n.rows = { ref: n.rows };\n        switch (n.type) {\n          case "visual": {\n            const previous = Array.isArray(n.warnings) ? n.warnings.filter((x) => typeof x === "string").map((x) => x.slice(0, 512)).slice(0, 12) : [];\n            const checked = validateVisual(n.spec);\n            n.spec = checked.spec;\n            n.warnings = [.../* @__PURE__ */ new Set([...previous, ...checked.warnings])].slice(0, 12);\n            count2 += checked.count;\n            if (count2 > LIMITS.nodes) fail("too many nodes, including visual components");\n            if (!validIdentifier(n.stateKey) || doc2.state[n.stateKey]?.type !== "json") fail("visual requires its own json stateKey");\n            break;\n          }\n          case "sandbox": {\n            text(n.title, `${at2}.title (canvas title)`);\n            text(n.fallback, `${at2}.fallback (canvas fallback)`);\n            if (!n.title.trim()) fail(`${at2}.title must not be empty`);\n            if (!n.fallback.trim()) fail(`${at2}.fallback must not be empty`);\n            if (typeof n.html !== "string" || !n.html.trim()) fail(`${at2}.html must be a non-empty HTML string; script/css/fallback belong beside html on the sandbox node, not inside it`);\n            for (const field of ["html", "css", "script"]) if (n[field] !== void 0 && (typeof n[field] !== "string" || n[field].length > SANDBOX_LIMITS.source)) fail("canvas source exceeds 48 Ki characters");\n            if (n.libraries !== void 0 && (!Array.isArray(n.libraries) || n.libraries.length > 1 || n.libraries.some((v2) => v2 !== "mechanism"))) fail(\'canvas libraries supports only ["mechanism"] or []\');\n            if (n.height !== void 0 && (!Number.isInteger(n.height) || n.height < 160 || n.height > SANDBOX_LIMITS.height)) fail("canvas height must be 160..1000");\n            for (const [field, group] of [["stateKeys", "state"], ["dataKeys", "data"], ["derivedKeys", "derived"]]) if (n[field] !== void 0 && (!Array.isArray(n[field]) || n[field].length > 64 || new Set(n[field]).size !== n[field].length || n[field].some((k2) => !own2(doc2[group], k2)))) fail("invalid canvas " + field);\n            break;\n          }\n          case "row":\n          case "column":\n            if (n.gap !== void 0 && !(typeof n.gap === "number" && Number.isFinite(n.gap) && n.gap >= 0 && n.gap <= 40)) fail("gap must be 0..40 pixels");\n            if (n.columns !== void 0 && (!Number.isInteger(n.columns) || n.columns < 1 || n.columns > 4)) fail("columns must be 1..4");\n            break;\n          case "card":\n            if (n.title !== void 0) text(n.title, "card title");\n            if (n.surface !== void 0 && !UI_SURFACES.includes(n.surface)) fail("unknown card surface");\n            break;\n          case "details":\n            text(n.title, "details title");\n            if (n.open === "true" || n.open === "false") n.open = n.open === "true";\n            if (n.open !== void 0 && typeof n.open !== "boolean") fail(`node.${n.id}.open must be boolean true or false`);\n            break;\n          case "badge":\n            value(n.text, "badge text");\n            break;\n          case "progress":\n            text(n.label, "progress label");\n            value(n.value, "progress value");\n            value(n.max, "progress max");\n            if (n.unit !== void 0) text(n.unit, "progress unit");\n            break;\n          case "steps": {\n            if (n.title !== void 0) text(n.title, "steps title");\n            const at3 = `node.${n.id}.items`;\n            if (!Array.isArray(n.items)) fail(`${at3} must be an array of 1..12 step objects, received ${n.items === null ? "null" : typeof n.items}. Use items:[{"title":"First step","description":"One sentence"}], not items:{item:[...]}. status is optional for a static guide`);\n            if (!n.items.length || n.items.length > 12) fail(`${at3} requires 1..12 items; received ${n.items.length}. Split a longer guide into separate steps nodes`);\n            for (const [i, item] of n.items.entries()) {\n              const stepAt = `${at3}[${i}]`;\n              fields(item, ["title", "description", "status"], stepAt);\n              text(item.title, `${stepAt}.title`);\n              if (item.description !== void 0) text(item.description, `${stepAt}.description`);\n              if (item.status !== void 0 && !["pending", "active", "done", "error"].includes(item.status)) fail(`${stepAt}.status must be pending, active, done or error; omit status for a static guide`);\n            }\n            break;\n          }\n          case "heading":\n          case "text":\n          case "callout":\n            if (n.type === "text") {\n              if (n.title !== void 0) text(n.title, "text block title");\n              if (n.copyable !== void 0 && typeof n.copyable !== "boolean") fail("copyable must be boolean");\n            }\n            validateTypography(n, `node.${n.id}`);\n            if (n.spans !== void 0) {\n              if (n.text !== void 0) fail(`node.${n.id}: use text or spans, not both`);\n              if (!Array.isArray(n.spans) || !n.spans.length || n.spans.length > 80) fail("spans must contain 1..80 text fragments");\n              for (const [i, span] of n.spans.entries()) {\n                fields(span, ["text", ...TYPE_FIELDS], `node.${n.id}.spans[${i}]`);\n                text(span.text, "span text");\n                validateTypography(span, `node.${n.id}.spans[${i}]`);\n              }\n            } else value(n.text, "text");\n            break;\n          case "metric":\n            text(n.label, "metric label");\n            value(n.value, "metric value");\n            if (n.unit !== void 0) text(n.unit, "unit");\n            if (n.decimals !== void 0 && (!Number.isInteger(n.decimals) || n.decimals < 0 || n.decimals > 6)) fail("invalid decimals");\n            break;\n          case "input":\n          case "slider":\n          case "select":\n          case "toggle": {\n            text(n.label, "control label");\n            if (typeof n.bind !== "string" || !n.bind.startsWith("state.")) fail("controls must bind state");\n            const [, k2] = reference(doc2, n.bind), spec = doc2.state[k2];\n            if (n.type === "slider" && spec.type !== "number") fail("slider requires numeric state");\n            if (n.type === "toggle" && spec.type !== "boolean") fail("toggle requires boolean state");\n            if (["input", "select"].includes(n.type) && spec.type === "json") fail(`node.${n.id}: structured state requires a sandbox with DSHUI.setState; use separate boolean states and toggle nodes for a native checklist`);\n            if (n.type === "input" && spec.type === "boolean") fail("use toggle for boolean state");\n            if (n.type === "select" && !spec.options) fail("select requires options");\n            if (n.type === "select" && n.variant !== void 0 && !["dropdown", "segmented"].includes(n.variant)) fail(`node.${n.id}.variant must be dropdown or segmented`);\n            break;\n          }\n          case "code":\n            if (typeof n.code !== "string" || n.code.length > SANDBOX_LIMITS.source) fail("code must be a string of at most 48 Ki characters");\n            if (n.lang !== void 0) text(n.lang, "code language");\n            if (n.title !== void 0) text(n.title, "code title");\n            if (n.wrap !== void 0 && typeof n.wrap !== "boolean") fail("code wrap must be boolean");\n            break;\n          case "button":\n          case "link":\n            text(n.text, "button text");\n            validateLink(n);\n            if (n.action !== void 0 && !own2(doc2.actions, n.action)) fail("unknown action");\n            break;\n          case "divider":\n            if (n.label !== void 0) text(n.label, "divider label");\n            break;\n          case "table": {\n            if (n.label !== void 0) text(n.label, "table label");\n            if (!Array.isArray(n.rows)) value(n.rows, "node." + n.id + ".rows");\n            if (!Array.isArray(n.columns) || !n.columns.length || n.columns.length > 16) fail("invalid table columns");\n            const cols = /* @__PURE__ */ new Set();\n            for (const c of n.columns) {\n              fields(c, ["key", "label", "unit"], "column");\n              if (!validIdentifier(c.key) || cols.has(c.key)) fail("invalid or duplicate column key");\n              cols.add(c.key);\n              text(c.label, "column label");\n              if (c.unit !== void 0) text(c.unit, "column unit");\n            }\n            break;\n          }\n          case "chart":\n            if (n.rows === void 0) fail("node." + n.id + \'.rows is missing; supply rows:[{label:"\\u9879\\u76EE",value:123}] or a rows binding, plus labelKey/valueKey matching its fields. Do not invent missing amounts\');\n            if (!Array.isArray(n.rows)) value(n.rows, "node." + n.id + ".rows");\n            if (!["bar", "line"].includes(n.kind) || !validIdentifier(n.labelKey) || !validIdentifier(n.valueKey)) fail("invalid chart");\n            text(n.label, "chart label");\n            if (n.unit !== void 0) text(n.unit, "chart unit");\n            if (n.xScale !== void 0 && (!["category", "linear"].includes(n.xScale) || n.xScale === "linear" && n.kind !== "line")) fail("invalid xScale");\n            break;\n          default:\n            fail(`unsupported component ${n.type}`);\n        }\n        if (["heading", "text", "callout", "card", "metric", "button", "link", "badge", "progress", "details"].includes(n.type)) {\n          if (n.icon !== void 0 && !UI_ICONS.includes(n.icon)) fail("unknown UI icon");\n          if (!["button", "link"].includes(n.type)) {\n            if (n.tone !== void 0 && !UI_TONES.includes(n.tone)) fail("unknown UI tone");\n          }\n        }\n        if (["table", "chart"].includes(n.type) && Array.isArray(n.rows)) {\n          for (const [i, row] of n.rows.entries()) if (object2(row)) {\n            for (const [k2, cell] of Object.entries(row)) if (object2(cell) && ["const", "ref", "op"].some((field) => own2(cell, field))) value(cell, at2 + ".rows[" + i + "]." + k2);\n          }\n        }\n        fields(n, componentFields(n.type), `node.${n.id}`);\n        if (["row", "column", "card", "details"].includes(n.type)) nodes(n.children, depth + 1, `${at2}.children`);\n      }\n    }\n    nodes(doc2.nodes);\n    if (!count2) fail("at least one node is required");\n    evaluate(doc2, defaults);\n    return doc2;\n  }\n\n  // src/export-runtime.js\n  var payload = JSON.parse(document.getElementById("dsh-ui-export").textContent);\n  var doc = validateDocument(payload.document);\n  var node = doc.nodes.flatMap(function flatten(n) {\n    return [n, ...(n.children ?? []).flatMap(flatten)];\n  }).find((n) => n.id === payload.nodeId && n.type === "sandbox");\n  if (!node) throw Error("\\u5BFC\\u51FA\\u7684\\u753B\\u5E03\\u4E0D\\u5B58\\u5728");\n  var state = validateState(doc, payload.state);\n  var connected = false;\n  var start = Date.now();\n  var count = 0;\n  var token = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b2) => b2.toString(16).padStart(2, "0")).join("");\n  var channel = token();\n  var nonce = payload.nonce;\n  var frame = document.createElement("iframe");\n  frame.title = node.title;\n  frame.sandbox = "allow-scripts";\n  frame.referrerPolicy = "no-referrer";\n  frame.style.cssText = "display:block;width:100%;height:" + (node.height ?? 420) + "px;border:0";\n  var status = document.getElementById("status");\n  var sound = payload.soundtrack;\n  var audio;\n  var unlocked = false;\n  var soundState;\n  var caption;\n  if (payload.captions?.length && !window.__DSHMotionRender) {\n    caption = document.createElement("div");\n    caption.setAttribute("aria-live", "off");\n    caption.style.cssText = "position:absolute;bottom:5%;left:10%;right:10%;text-align:center;white-space:pre-line;pointer-events:none;font:600 clamp(14px,2.1vw,28px)/1.4 system-ui;color:white;text-shadow:0 1px 4px black";\n    const surface = document.getElementById("surface");\n    surface.style.position = "relative";\n    surface.append(caption);\n  }\n  var soundAllowed = () => unlocked && soundState?.playing && !soundState.reducedMotion && soundState.visible && !document.hidden;\n  if (sound && !window.__DSHMotionRender && /^[\\w-]+\\.(wav|mp3|m4a|aac|ogg|flac)$/.test(sound.file)) {\n    audio = document.createElement("audio");\n    audio.src = sound.file;\n    audio.preload = "auto";\n    audio.volume = Math.max(0, Math.min(1, sound.volume ?? 0.3));\n    const button = document.createElement("button");\n    button.textContent = "\\u5F00\\u542F\\u914D\\u4E50";\n    button.type = "button";\n    button.addEventListener("click", () => {\n      unlocked = !unlocked;\n      button.textContent = unlocked ? "\\u5173\\u95ED\\u914D\\u4E50" : "\\u5F00\\u542F\\u914D\\u4E50";\n      if (!soundAllowed()) audio.pause();\n      else audio.play().then(() => {\n        if (!soundAllowed()) audio.pause();\n      }).catch(() => {\n        unlocked = false;\n        button.textContent = "\\u70B9\\u51FB\\u91CD\\u8BD5\\u914D\\u4E50";\n      });\n    });\n    status.before(button);\n    status.before(audio);\n  }\n  var publish = () => {\n    try {\n      frame.contentWindow.postMessage({ dshCanvas: 1, channel, type: "snapshot", payload: { ...canvasSnapshot(node, state, doc.data, evaluate(doc, state).derived, false, payload.theme), visible: !document.hidden, motionSound: !!audio || !!caption } }, "*");\n    } catch (e) {\n      status.textContent = "\\u8BA1\\u7B97\\u5931\\u8D25\\uFF1A" + e.message;\n    }\n  };\n  addEventListener("message", (event) => {\n    const m2 = event.data;\n    if (event.source !== frame.contentWindow || m2?.channel !== channel || m2.dshCanvas !== 1) return;\n    if (Date.now() - start > 1e3) {\n      start = Date.now();\n      count = 0;\n    }\n    if (++count > SANDBOX_LIMITS.rate) return;\n    if (m2.type === "ready") {\n      connected = true;\n      publish();\n    } else if (m2.type === "patch" && connected) {\n      try {\n        const next = validateState(doc, { ...state, ...canvasPatch(m2.payload, node) });\n        evaluate(doc, next);\n        state = next;\n        status.textContent = "\\u672C\\u5730\\u53C2\\u6570\\u5DF2\\u66F4\\u65B0\\uFF1B\\u5237\\u65B0\\u6587\\u4EF6\\u4F1A\\u56DE\\u5230\\u5BFC\\u51FA\\u65F6\\u7684\\u53C2\\u6570\\u3002";\n      } catch (e) {\n        status.textContent = "\\u53C2\\u6570\\u65E0\\u6548\\uFF1A" + e.message;\n      }\n      publish();\n    } else if (m2.type === "height" && Number.isFinite(m2.payload) && m2.payload >= 0) frame.style.height = Math.max(32, Math.min(1e3, Math.ceil(m2.payload))) + "px";\n    else if (m2.type === "error") status.textContent = "\\u753B\\u5E03\\u8FD0\\u884C\\u5F02\\u5E38\\uFF1A" + String(m2.payload).slice(0, 1e3);\n    else if (m2.type === "timeline" && m2.payload.id === "main") {\n      soundState = m2.payload;\n      if (caption) caption.textContent = payload.captions.find((c) => m2.payload.time >= c.start && m2.payload.time < c.end)?.text ?? "";\n      if (!audio) return;\n      const t = m2.payload.time;\n      if (Number.isFinite(t) && Math.abs(audio.currentTime - t) > 0.2) audio.currentTime = t;\n      if (!soundAllowed()) audio.pause();\n      else if (audio.paused) audio.play().then(() => {\n        if (!soundAllowed()) audio.pause();\n      }).catch(() => {\n        unlocked = false;\n        status.textContent = "\\u8BF7\\u70B9\\u51FB\\u5F00\\u542F\\u914D\\u4E50\\u4EE5\\u5141\\u8BB8\\u64AD\\u653E\\u58F0\\u97F3\\u3002";\n      });\n    }\n  });\n  document.addEventListener("visibilitychange", () => {\n    if (document.hidden) audio?.pause();\n    if (connected) publish();\n  });\n  addEventListener("pagehide", () => audio?.pause());\n  document.getElementById("surface").append(frame);\n  frame.srcdoc = sandboxDocument(node, channel, nonce);\n})();\n';
+var EXPORT_RUNTIME = '(() => {\n  // lib/presentation.js\n  var UI_ICONS = Object.freeze(["sparkles", "sliders", "layers", "chart", "gauge", "cpu", "database", "info", "check", "warning", "arrow", "target", "external", "file", "globe"]);\n  var UI_TONES = Object.freeze(["neutral", "accent", "success", "warning", "danger"]);\n  var UI_LAYOUTS = Object.freeze(["dashboard", "workbench", "comparison", "guide", "status", "report"]);\n  var UI_ACCENTS = Object.freeze(["blue", "teal", "violet", "amber", "rose"]);\n  var UI_SURFACES = Object.freeze(["outline", "soft", "featured"]);\n\n  // lib/canvas-source.js\n  function normalizeCanvasHtml(html) {\n    let protectedDepth = 0;\n    return html.replace(/<!--[\\s\\S]*?-->|<(?:"[^"]*"|\'[^\']*\'|[^\'">])*>|[^<]+|</g, (token2) => {\n      if (token2.startsWith("<")) {\n        const tag = token2.match(/^<(\\/)?(pre|code|textarea|script|style)\\b/i);\n        if (tag) protectedDepth = Math.max(0, protectedDepth + (tag[1] ? -1 : 1));\n        return token2;\n      }\n      return !protectedDepth && /^(?:\\s|\\\\[rn])+$/.test(token2) ? token2.replace(/\\\\[rn]/g, "\\n") : token2;\n    });\n  }\n  function normalizeCanvasCss(css) {\n    let out = "", quote = "", comment = false, last = "";\n    for (let i = 0; i < css.length; i++) {\n      const c = css[i], next = css[i + 1];\n      if (comment) {\n        out += c;\n        if (c === "*" && next === "/") {\n          out += next;\n          i++;\n          comment = false;\n        }\n        continue;\n      }\n      if (quote) {\n        out += c;\n        if (c === "\\\\" && next !== void 0) {\n          out += next;\n          i++;\n        } else if (c === quote) quote = "";\n        continue;\n      }\n      if (c === "/" && next === "*") {\n        out += "/*";\n        i++;\n        comment = true;\n        continue;\n      }\n      if (c === \'"\' || c === "\'") {\n        quote = c;\n        out += c;\n        last = c;\n        continue;\n      }\n      if (c === "\\\\" && /[rn]/.test(next ?? "") && /[{};]/.test(last)) {\n        out += "\\n";\n        i++;\n        continue;\n      }\n      out += c;\n      if (!/\\s/.test(c)) last = c;\n    }\n    return out;\n  }\n  var canvasSource = (node2) => ({ html: normalizeCanvasHtml(node2.html), css: normalizeCanvasCss(node2.css ?? ""), script: node2.script ?? "" });\n\n  // lib/mechanism-runtime-bundle.js\n  var MECHANISM_RUNTIME = \'var __MotionMechanism=(()=>{var it=Object.defineProperty;var Ot=Object.getOwnPropertyDescriptor;var Et=Object.getOwnPropertyNames;var It=Object.prototype.hasOwnProperty;var zt=(t,a)=>{for(var n in a)it(t,n,{get:a[n],enumerable:!0})},Pt=(t,a,n,o)=>{if(a&&typeof a=="object"||typeof a=="function")for(let e of Et(a))!It.call(t,e)&&e!==n&&it(t,e,{get:()=>a[e],enumerable:!(o=Ot(a,e))||o.enumerable});return t};var _t=t=>Pt(it({},"__esModule",{value:!0}),t);var Tt={};zt(Tt,{createMechanismAPI:()=>Ft});var st=Math.PI/180,Ct=Math.sqrt(1.6);function yt({scale:t,azimuth:a=45,elevation:n=30}){let o=a*st,e=n*st;return{sinA:Math.sin(o),cosA:Math.cos(o),sinE:Math.sin(e),cosE:Math.cos(e),k:t*Ct}}function q([t,a,n],o){let{origin:e}=o,{sinA:i,cosA:r,sinE:p,cosE:d,k:m}=yt(o);return[e[0]+(t*i-a*r)*m,e[1]+((t*r+a*i)*p-n*d)*m]}function tt([t,a,n],o){let{sinA:e,cosA:i,sinE:r,cosE:p}=yt(o);return(t*i+a*e)*p+n*r}function vt({x:t,y:a,w:n,d:o,r:e},i=8){let r=Math.max(0,Math.min(e,n/2,o/2)),p=[[t+n-r,a+r,-90],[t+n-r,a+o-r,0],[t+r,a+o-r,90],[t+r,a+r,180]],d=[];for(let[m,s,c]of p){let u=r>0?i:0;for(let f=0;f<=u;f++){let g=(c+(u?90*f/u:45))*st;d.push([m+r*Math.cos(g),s+r*Math.sin(g)])}}return d}function lt(t,a,n,o=40){return Array.from({length:o},(e,i)=>{let r=i/o*Math.PI*2;return[t+n*Math.cos(r),a+n*Math.sin(r)]})}function ct(t,a,n,{pad:o=24,headroom:e=0,azimuth:i=45,elevation:r=30}={}){let p={origin:[0,0],scale:1,azimuth:i,elevation:r},d=t.map(M=>q(M,p)),m=d.map(([M])=>M),s=d.map(([,M])=>M),c=Math.min(...m),u=Math.max(...m),f=Math.min(...s),g=Math.max(...s),h=Math.min((a-o*2)/(u-c),(n-o*2-e)/(g-f));return{origin:[a/2-(c+u)/2*h,e+(n-e)/2-(f+g)/2*h],scale:h,azimuth:i,elevation:r}}var Nt=Object.freeze({parts:96,teeth:64,faces:8192}),Ht=t=>typeof t=="number"&&Number.isFinite(t),y=t=>{throw Error("Motion mechanism: "+t)},v=(t,a,n=-1e4,o=1e4)=>((!Ht(t)||t<n||t>o)&&y(a+" must be a finite number in "+n+".."+o),t),U=(t,a)=>((!Array.isArray(t)||t.length!==3)&&y(a+" must be [x,y,z]"),t.map((n,o)=>v(n,a+"["+o+"]"))),et=t=>typeof t=="string"&&/^[\\\\p{L}_][\\\\p{L}\\\\p{M}\\\\p{N}_]{0,63}$/u.test(t)&&!["constructor","prototype","__proto__"].includes(t),kt=["box","cylinder","gear","rod","spring"],I=(t,a)=>t.map((n,o)=>n+a[o]),B=(t,a)=>t.map((n,o)=>n-a[o]),_=(t,a)=>t.map(n=>n*a),dt=(t,a)=>t.reduce((n,o,e)=>n+o*a[e],0),V=(t,a)=>[t[1]*a[2]-t[2]*a[1],t[2]*a[0]-t[0]*a[2],t[0]*a[1]-t[1]*a[0]],J=t=>{let a=Math.hypot(...t);return a<1e-6&&y("zero-length axis"),_(t,1/a)};function Y(t){(!t||typeof t!="object"||Array.isArray(t))&&y("scene must be an object"),(!Array.isArray(t.parts)||!t.parts.length||t.parts.length>Nt.parts)&&y("parts requires 1..96 objects");let a=new Set,n=new Set;for(let[o,e]of t.parts.entries()){let i="parts["+o+"]";(!e||typeof e!="object"||!et(e.id)||a.has(e.id))&&y(i+".id must be a unique identifier"),a.add(e.id),kt.includes(e.type)||y(i+".type must be "+kt.join("/")),e.group!==void 0&&(et(e.group)||y(i+".group must be an identifier"),n.add(e.group));for(let r of["label","description"])e[r]!==void 0&&(typeof e[r]!="string"||e[r].length>1024)&&y(i+"."+r+" must be short text");if(e.cover!==void 0&&typeof e.cover!="boolean"&&y(i+".cover must be boolean"),e.material!==void 0&&!["metal","dark","accent","warm","cool"].includes(e.material)&&y(i+".material must be metal/dark/accent/warm/cool"),e.at!==void 0&&U(e.at,i+".at"),e.explode!==void 0&&U(e.explode,i+".explode"),e.rotation!==void 0&&v(e.rotation,i+".rotation",-1e9,1e9),e.axis!==void 0&&!["x","y","z"].includes(e.axis)&&y(i+".axis must be x/y/z"),e.type==="box"){let r=U(e.size,i+".size");r.some(p=>p<=0||p>2e3)&&y(i+".size must be positive and <=2000"),e.round!==void 0&&v(e.round,i+".round",0,Math.min(r[0],r[1])/2)}if(["cylinder","gear"].includes(e.type)&&(v(e.radius,i+".radius",.1,1e3),v(e.height??8,i+".height",.1,1e3),e.inner!==void 0&&v(e.inner,i+".inner",0,e.radius-.01)),e.type==="gear"){let r=v(e.teeth,i+".teeth",6,64);Number.isInteger(r)||y(i+".teeth must be an integer"),e.module!==void 0&&v(e.module,i+".module",.1,e.radius/3)}if(["rod","spring"].includes(e.type)&&(U(e.from,i+".from"),U(e.to,i+".to"),Math.hypot(...B(e.to,e.from))<.1&&y(i+" endpoints must differ"),v(e.radius??2,i+".radius",.1,200)),e.type==="spring"){let r=v(e.turns??8,i+".turns",2,24);Number.isInteger(r)||y(i+".turns must be integer")}}if(t.groups!==void 0){(!Array.isArray(t.groups)||t.groups.length>12)&&y("groups must be an array of <=12 labels");let o=new Set;for(let e of t.groups)(!e||!et(e.id)||o.has(e.id)||!n.has(e.id)||typeof e.label!="string"||e.label.length>128)&&y("groups must name unique existing part groups"),o.add(e.id)}if(t.bounds!==void 0){(!Array.isArray(t.bounds)||t.bounds.length!==2)&&y("bounds must be [minXYZ,maxXYZ]");let[o,e]=t.bounds.map((i,r)=>U(i,"bounds["+r+"]"));o.some((i,r)=>i>=e[r])&&y("bounds min must be below max on every axis")}if(t.azimuth!==void 0&&v(t.azimuth,"azimuth",10,80),t.elevation!==void 0&&v(t.elevation,"elevation",15,70),t.title!==void 0&&(typeof t.title!="string"||t.title.length>256)&&y("title must be short text"),t.bind!==void 0){(!t.bind||typeof t.bind!="object"||Array.isArray(t.bind))&&y("bind must be an object");for(let[o,e]of Object.entries(t.bind))(!["explode","selected","cutaway"].includes(o)||!et(e))&&y("bind only accepts declared state keys for explode/selected/cutaway")}return t}function Lt(t){return t==="x"?[[0,1,0],[0,0,1],[1,0,0]]:t==="y"?[[0,0,1],[1,0,0],[0,1,0]]:[[1,0,0],[0,1,0],[0,0,1]]}var at=(t,a,n,o)=>I(I(_(t[0],a),_(t[1],n)),_(t[2],o));function Rt(t,a,n,o){let e=t.map(([m,s])=>at(n,m,s,-a/2)),i=t.map(([m,s])=>at(n,m,s,a/2)),r=[],p=o?.map(([m,s])=>at(n,m,s,a/2)),d=o?.map(([m,s])=>at(n,m,s,-a/2));r.push({points:i,holes:p?[p.slice().reverse()]:[],normal:n[2]},{points:e.slice().reverse(),holes:d?[d]:[],normal:_(n[2],-1)});for(let m=0;m<t.length;m++){let s=(m+1)%t.length;Math.hypot(...B(e[s],e[m]))<1e-6||(r.push({points:[e[m],e[s],i[s],i[m]],normal:J(V(B(e[s],e[m]),n[2]))}),o&&r.push({points:[d[s],d[m],p[m],p[s]],normal:J(V(B(d[m],d[s]),n[2]))}))}return r}function ot(t){let a=Lt(t.axis),n,o,e;if(t.type==="box"&&(n=vt({x:-t.size[0]/2,y:-t.size[1]/2,w:t.size[0],d:t.size[1],r:t.round??Math.min(2,t.size[0]/2,t.size[1]/2)},3),o=t.size[2]),t.type==="cylinder"&&(n=lt(0,0,t.radius,24),o=t.height??8),t.type==="gear"){let s=Math.PI*2/t.teeth,c=t.module??t.radius*2/t.teeth;n=[];for(let u=0;u<t.teeth;u++)for(let[f,g]of[[-.5,t.radius-c*.85],[-.32,t.radius-c*.85],[-.17,t.radius+c*.7],[.17,t.radius+c*.7],[.32,t.radius-c*.85]]){let h=(u+f)*s;n.push([Math.cos(h)*g,Math.sin(h)*g])}o=t.height??8}if(t.type==="rod"){let s=J(B(t.to,t.from)),c=J(V(s,Math.abs(s[2])<.9?[0,0,1]:[0,1,0]));a=[c,V(s,c),s],n=lt(0,0,t.radius??2,16),o=Math.hypot(...B(t.to,t.from))}if(t.type==="spring"){let s=J(B(t.to,t.from)),c=J(V(s,Math.abs(s[2])<.9?[0,0,1]:[0,1,0])),u=V(s,c),f=[];for(let g=0;g<=128;g++){let h=g/128,M=h*(t.turns??8)*Math.PI*2,O=Math.min(1,h*12,(1-h)*12);f.push(I(I(t.from,_(B(t.to,t.from),h)),I(_(c,Math.cos(M)*(t.radius??6)*O),_(u,Math.sin(M)*(t.radius??6)*O))))}return{line:f,points:f}}let i=t.rotation??0,r=Math.cos(i),p=Math.sin(i);n=n.map(([s,c])=>[s*r-c*p,s*p+c*r]);let d=t.inner?n.map(([s,c])=>{let u=Math.atan2(c,s);return[Math.cos(u)*t.inner,Math.sin(u)*t.inner]}):void 0;e=Rt(n,o,a,d);let m=t.type==="rod"?_(I(t.from,t.to),.5):t.at??[0,0,0];return e=e.map(s=>({...s,points:s.points.map(c=>I(c,m)),holes:s.holes?.map(c=>c.map(u=>I(u,m)))})),{faces:e,points:e.flatMap(s=>s.points)}}function wt(t){if(t.bounds){let[a,n]=t.bounds;return Array.from({length:8},(o,e)=>[e&1?n[0]:a[0],e&2?n[1]:a[1],e&4?n[2]:a[2]])}return t.parts.flatMap(a=>ot(a).points.flatMap(o=>[o,I(o,a.explode??[0,0,0])]))}function W({driverTeeth:t=16,drivenTeeth:a=32,rpm:n=30,angle:o=0,module:e=2}={}){for(let[i,r]of Object.entries({driverTeeth:t,drivenTeeth:a}))(!Number.isInteger(r)||r<6||r>64)&&y(i+" must be integer 6..64");return v(n,"rpm",-600,600),v(o,"angle",-1e9,1e9),v(e,"module",.1,10),{driverRadius:t*e/2,drivenRadius:a*e/2,centerDistance:(t+a)*e/2,driverAngle:o,drivenAngle:-o*t/a+Math.PI-Math.PI/a,driverRpm:n,drivenRpm:-n*t/a,ratio:a/t}}function X({angle:t=0,radius:a=20,rod:n=70,z:o=20}={}){v(t,"angle",-1e9,1e9),v(a,"radius",.1,200),v(n,"rod",.1,1e3),v(o,"z"),n<=a&&y("connecting rod length must exceed crank radius");let e=[a*Math.cos(t),a*Math.sin(t),o],i=e[0]+Math.sqrt(n*n-e[1]*e[1]);return{crank:e,piston:[i,0,o],position:i,stroke:a*2,angle:t}}function Mt(t,a,n,o=.16){return v(t,"value",-1e9,1e9),v(a,"target",-1e9,1e9),v(n,"delta",0,.1),v(o,"tau",.01,10),t+(a-t)*(1-Math.exp(-n/o))}var $t=Math.PI*2;function nt(t,a){Y(t);let n=a&&!t.bounds?t.parts.filter(o=>!a.cutaway||!o.cover).flatMap(o=>ot(o).points.map(e=>I(e,_(o.explode??[0,0,0],a.explode??0)))):wt(t);return ct(n.length?n:[[0,0,0],[1,1,1]],600,340,{pad:24,azimuth:t.azimuth??45,elevation:t.elevation??30})}var At=t=>t.map(([a,n],o)=>(o?"L":"M")+Math.round(a*10)/10+" "+Math.round(n*10)/10).join("")+"Z";function mt(t,a,{explode:n=0,selected:o="all",cutaway:e=!1,pose:i={}}={},r=new Map){if(typeof n!="number"||!Number.isFinite(n)||n<0||n>1)throw Error("Motion mechanism: explode must be 0..1");if(typeof o!="string"||typeof e!="boolean")throw Error("Motion mechanism: selected must be text and cutaway boolean");if(!i||typeof i!="object"||Array.isArray(i))throw Error("Motion mechanism: pose must be an object");for(let c of Object.keys(i))if(!t.parts.some(u=>u.id===c))throw Error("Motion mechanism: unknown pose part "+c);let p=(a.azimuth??45)*$t/360,d=(a.elevation??30)*$t/360,m=[Math.cos(p)*Math.cos(d),Math.sin(p)*Math.cos(d),Math.sin(d)],s=[];for(let c of t.parts){if(e&&c.cover)continue;let u=i[c.id]??{};for(let $ of Object.keys(u))if(!["at","rotation","from","to"].includes($))throw Error("Motion mechanism: unsupported pose field "+$);let f={...c,...u},g=JSON.stringify(f),h=r.get(c.id);h?.key!==g&&(Y({parts:[f]}),h={key:g,...ot(f)},r.set(c.id,h));let M=_(f.explode??[0,0,0],n),O=Math.min(...h.points.map($=>$[2]))+M[2],N=o==="all"||o===c.id||o===c.group;if(h.line){let $=h.line.map(P=>I(P,M));s.push({floor:O,key:f.id+"_line",part:f.id,group:f.group,d:$.map((P,A)=>(A?"L":"M")+q(P,a).join(" ")).join(""),depth:tt($[Math.floor($.length/2)],a),line:!0,tone:1,material:f.material??"metal",active:N});continue}for(let[$,P]of h.faces.entries()){if(dt(P.normal,m)<=1e-4)continue;let w=P.points.map(S=>I(S,M)),T=P.holes?.map(S=>S.map(H=>I(H,M))),D=_(w.reduce((S,H)=>I(S,H),[0,0,0]),1/w.length),G=dt(P.normal,[-.25,-.4,.88]);s.push({floor:O,key:f.id+"_"+$,part:f.id,group:f.group,d:At(w.map(S=>q(S,a)))+(T??[]).map(S=>At(S.map(H=>q(H,a)))).join(""),depth:tt(D,a),line:!1,tone:G>.5?0:G>.1?1:G>-.4?2:3,material:f.material??"metal",active:N})}}if(s.length>8192)throw Error("Motion mechanism: face budget exceeded");return s.sort((c,u)=>c.floor-u.floor||c.depth-u.depth||c.key.localeCompare(u.key))}var z=(t,a,n,o,e,i={})=>({id:t,type:"box",label:a,at:n,size:o,group:e,...i}),F=(t,a,n,o,e,i,r={})=>({id:t,type:"cylinder",label:a,at:n,radius:o,height:e,group:i,...r});function ut(t,a,n,o,e=3,i=18){return[[-1,-1],[-1,1],[1,-1],[1,1]].map(([r,p],d)=>F(o+"_bolt_"+d,"\\\\u56FA\\\\u5B9A\\\\u87BA\\\\u6813",[t+r*i,a+p*i,n],e,3,o,{material:"dark",explode:[0,0,26]}))}function ft(){return{title:"\\\\u5206\\\\u5C42\\\\u7ED3\\\\u6784 \\\\xB7 \\\\u793A\\\\u610F\\\\u88C5\\\\u914D",groups:[{id:"base",label:"\\\\u5E95\\\\u5EA7",description:"\\\\u652F\\\\u6491\\\\u6574\\\\u4F53\\\\uFF0C\\\\u5E76\\\\u63D0\\\\u4F9B\\\\u5B89\\\\u88C5\\\\u4F4D\\\\u7F6E\\\\u3002"},{id:"board",label:"\\\\u529F\\\\u80FD\\\\u677F",description:"\\\\u8FDE\\\\u63A5\\\\u8F93\\\\u5165\\\\u4E0E\\\\u5904\\\\u7406\\\\u6A21\\\\u5757\\\\uFF1B\\\\u793A\\\\u610F\\\\u7ED3\\\\u6784\\\\uFF0C\\\\u4E0D\\\\u5BF9\\\\u5E94\\\\u7279\\\\u5B9A\\\\u4EA7\\\\u54C1\\\\u3002"},{id:"sink",label:"\\\\u6563\\\\u70ED\\\\u5C42",description:"\\\\u5C06\\\\u70ED\\\\u91CF\\\\u4F20\\\\u5230\\\\u66F4\\\\u5927\\\\u7684\\\\u8868\\\\u9762\\\\u79EF\\\\u3002"},{id:"cover",label:"\\\\u5916\\\\u58F3",description:"\\\\u4FDD\\\\u62A4\\\\u5185\\\\u90E8\\\\uFF1B\\\\u5256\\\\u5F00\\\\u9009\\\\u9879\\\\u901A\\\\u8FC7\\\\u9690\\\\u85CF\\\\u5916\\\\u58F3\\\\u5C55\\\\u793A\\\\u7ED3\\\\u6784\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[0,0,0],[120,85,10],"base",{round:6,material:"metal"}),...[-1,1].flatMap((t,a)=>[-1,1].map((n,o)=>F("foot_"+a+o,"\\\\u9632\\\\u6ED1\\\\u811A",[t*46,n*30,-8],6,7,"base",{material:"dark"}))),z("board","\\\\u529F\\\\u80FD\\\\u677F",[0,0,15],[96,62,4],"board",{round:3,material:"cool",explode:[0,0,35]}),z("chip","\\\\u5904\\\\u7406\\\\u6A21\\\\u5757",[-16,0,22],[25,24,10],"board",{round:2,material:"dark",explode:[0,0,35]}),z("connector","\\\\u8FDE\\\\u63A5\\\\u7AEF\\\\u53E3",[32,0,24],[16,36,14],"board",{round:2,material:"warm",explode:[0,0,35]}),...ut(0,0,20,"board",2,24),z("spreader","\\\\u5BFC\\\\u70ED\\\\u5E95\\\\u677F",[-16,0,32],[44,42,5],"sink",{round:2,material:"metal",explode:[-10,0,65]}),...Array.from({length:7},(t,a)=>z("fin_"+a,"\\\\u6563\\\\u70ED\\\\u9CCD\\\\u7247",[-34+a*6,0,44],[2.4,40,20],"sink",{round:1,material:"metal",explode:[-10,0,65]})),z("top","\\\\u9876\\\\u76D6",[0,0,61],[124,89,5],"cover",{round:6,cover:!0,material:"metal",explode:[12,0,85]}),z("side","\\\\u4FA7\\\\u677F",[0,-44,32],[124,4,58],"cover",{round:2,cover:!0,material:"metal",explode:[12,-22,50]})]}}function pt({driverTeeth:t=16,drivenTeeth:a=32,module:n=1.5}={}){let o=W({driverTeeth:t,drivenTeeth:a,module:n}),e=o.centerDistance;return{title:"\\\\u9F7F\\\\u8F6E\\\\u4F20\\\\u52A8 \\\\xB7 \\\\u7B80\\\\u5316\\\\u76F4\\\\u9F7F\\\\u8F6E\\\\u793A\\\\u610F",azimuth:70,elevation:55,groups:[{id:"frame",label:"\\\\u652F\\\\u67B6",description:"\\\\u56FA\\\\u5B9A\\\\u8F74\\\\u5FC3\\\\u4F4D\\\\u7F6E\\\\uFF1B\\\\u4E24\\\\u8F74\\\\u4E2D\\\\u5FC3\\\\u8DDD\\\\u7531\\\\u9F7F\\\\u6570\\\\u4E0E\\\\u6A21\\\\u6570\\\\u5171\\\\u540C\\\\u786E\\\\u5B9A\\\\u3002"},{id:"driver",label:"\\\\u4E3B\\\\u52A8\\\\u8F6E",description:"\\\\u8F93\\\\u5165\\\\u8F6C\\\\u901F\\\\uFF0C\\\\u7531\\\\u9F7F\\\\u6570\\\\u51B3\\\\u5B9A\\\\u8282\\\\u5706\\\\u534A\\\\u5F84\\\\u3002"},{id:"driven",label:"\\\\u4ECE\\\\u52A8\\\\u8F6E",description:"\\\\u5916\\\\u556E\\\\u5408\\\\u8F6C\\\\u5411\\\\u76F8\\\\u53CD\\\\uFF0C\\\\u8F6C\\\\u901F\\\\u6309\\\\u9F7F\\\\u6570\\\\u6BD4\\\\u53D8\\\\u5316\\\\u3002"},{id:"cover",label:"\\\\u5916\\\\u58F3",description:"\\\\u9690\\\\u85CF\\\\u76D6\\\\u677F\\\\u4EE5\\\\u89C2\\\\u5BDF\\\\u4F20\\\\u52A8\\\\uFF1B\\\\u4E0D\\\\u662F\\\\u52A0\\\\u5DE5\\\\u6216\\\\u53D7\\\\u529B\\\\u4EFF\\\\u771F\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[30,0,-8],[140,90,10],"frame",{round:6,material:"metal"}),...ut(30,0,0,"frame",3,32),...[0,e].flatMap((i,r)=>[F("bearing_"+r,"\\\\u8F74\\\\u627F\\\\u5EA7",[i,0,4],10,12,"frame",{inner:4,material:"dark"}),F("shaft_"+r,"\\\\u4F20\\\\u52A8\\\\u8F74",[i,0,16],3.8,28,r?"driven":"driver",{material:"metal",explode:[r?24:-24,0,20]}),F("hub_"+r,"\\\\u8F6E\\\\u6BC2",[i,0,27],6,6,r?"driven":"driver",{inner:3.8,material:"warm",explode:[r?24:-24,0,20]})]),{id:"driverGear",type:"gear",label:"\\\\u4E3B\\\\u52A8\\\\u9F7F\\\\u8F6E",group:"driver",at:[0,0,20],radius:o.driverRadius,teeth:t,module:n,height:7,inner:4,material:"accent",explode:[-24,0,20]},{id:"drivenGear",type:"gear",label:"\\\\u4ECE\\\\u52A8\\\\u9F7F\\\\u8F6E",group:"driven",at:[e,0,20],radius:o.drivenRadius,teeth:a,module:n,height:7,inner:4,material:"cool",rotation:o.drivenAngle,explode:[24,0,20]},z("cover","\\\\u9632\\\\u62A4\\\\u76D6\\\\u677F",[30,0,36],[140,90,4],"cover",{round:6,cover:!0,material:"metal",explode:[0,0,62]})]}}function ht({radius:t=20,rod:a=70,angle:n=0}={}){let o=X({radius:t,rod:a,angle:n,z:28});return{title:"\\\\u66F2\\\\u67C4\\\\u8FDE\\\\u6746 \\\\xB7 \\\\u65CB\\\\u8F6C\\\\u8F6C\\\\u4E3A\\\\u5F80\\\\u590D",groups:[{id:"frame",label:"\\\\u652F\\\\u67B6\\\\u4E0E\\\\u5BFC\\\\u8F68",description:"\\\\u652F\\\\u6491\\\\u8F74\\\\u5FC3\\\\uFF0C\\\\u9650\\\\u5236\\\\u6ED1\\\\u5757\\\\u6CBF\\\\u540C\\\\u4E00\\\\u65B9\\\\u5411\\\\u8FD0\\\\u52A8\\\\u3002"},{id:"crank",label:"\\\\u66F2\\\\u67C4",description:"\\\\u66F2\\\\u67C4\\\\u7ED5\\\\u56FA\\\\u5B9A\\\\u8F74\\\\u5FC3\\\\u65CB\\\\u8F6C\\\\u3002"},{id:"rod",label:"\\\\u8FDE\\\\u6746",description:"\\\\u8FDE\\\\u63A5\\\\u66F2\\\\u67C4\\\\u9500\\\\u548C\\\\u6ED1\\\\u5757\\\\uFF0C\\\\u957F\\\\u5EA6\\\\u4FDD\\\\u6301\\\\u4E0D\\\\u53D8\\\\u3002"},{id:"piston",label:"\\\\u6ED1\\\\u5757",description:"\\\\u6CBF\\\\u5BFC\\\\u8F68\\\\u5F80\\\\u590D\\\\uFF1B\\\\u5B8C\\\\u6574\\\\u884C\\\\u7A0B\\\\u7B49\\\\u4E8E\\\\u66F2\\\\u67C4\\\\u534A\\\\u5F84\\\\u7684\\\\u4E24\\\\u500D\\\\u3002"}],parts:[z("base","\\\\u5B89\\\\u88C5\\\\u5E95\\\\u5EA7",[35,0,-6],[175,80,10],"frame",{round:6,material:"metal"}),...ut(35,0,1,"frame",3,30),F("bearing","\\\\u66F2\\\\u8F74\\\\u8F74\\\\u627F",[0,0,7],11,15,"frame",{inner:4,material:"dark"}),F("axle","\\\\u66F2\\\\u8F74",[0,0,15],3.8,26,"crank",{material:"metal",explode:[0,-18,18]}),F("flywheel","\\\\u66F2\\\\u67C4\\\\u76D8",[0,0,20],t+6,6,"crank",{inner:4,material:"accent",explode:[0,-18,18]}),z("railA","\\\\u5BFC\\\\u8F68",[74,-16,13],[85,5,6],"frame",{round:1,material:"dark"}),z("railB","\\\\u5BFC\\\\u8F68",[74,16,13],[85,5,6],"frame",{round:1,material:"dark"}),F("crankPin","\\\\u66F2\\\\u67C4\\\\u9500",o.crank,3,12,"crank",{material:"warm",explode:[0,-18,18]}),{id:"link",type:"rod",label:"\\\\u8FDE\\\\u6746",from:o.crank,to:o.piston,radius:2.4,group:"rod",material:"metal",explode:[0,0,45]},z("piston","\\\\u6ED1\\\\u5757",[o.position,0,22],[18,24,16],"piston",{round:3,material:"cool",explode:[20,0,18]}),F("pistonPin","\\\\u6ED1\\\\u5757\\\\u9500",o.piston,3,10,"piston",{material:"warm",explode:[20,0,18]})]}}var St=`\\n.mui-mechanism{font:15px/1.7 system-ui,sans-serif;color:var(--canvas-ink);background:var(--canvas-bg);border:1px solid var(--canvas-line);border-radius:24px;padding:20px;max-width:100%;box-sizing:border-box}.mui-mechanism *{box-sizing:border-box}.mui-mechanism h2{font-size:22px;line-height:1.35;margin:0 0 8px;font-weight:750}.mui-mechanism p{margin:0;color:var(--canvas-muted)}\\n.mui-mechanism-svg{display:block;width:100%;height:auto;max-height:420px;touch-action:pan-y}.mui-mechanism-svg path{stroke:color-mix(in srgb,var(--canvas-ink) 38%,var(--canvas-bg));stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;fill:var(--mech-base,var(--canvas-soft))}.mui-mechanism-svg [data-material=metal]{--mech-base:color-mix(in srgb,var(--canvas-muted) 32%,var(--canvas-bg))}.mui-mechanism-svg [data-material=dark]{--mech-base:color-mix(in srgb,var(--canvas-ink) 78%,var(--canvas-bg))}.mui-mechanism-svg [data-material=accent]{--mech-base:var(--canvas-accent)}.mui-mechanism-svg [data-material=cool]{--mech-base:color-mix(in srgb,#22998a 70%,var(--canvas-bg))}.mui-mechanism-svg [data-material=warm]{--mech-base:color-mix(in srgb,#dd9c42 75%,var(--canvas-bg))}\\n.mui-mechanism-svg [data-tone="0"]{fill:color-mix(in srgb,var(--mech-base) 74%,var(--canvas-bg))}.mui-mechanism-svg [data-tone="1"]{fill:var(--mech-base)}.mui-mechanism-svg [data-tone="2"]{fill:color-mix(in srgb,var(--mech-base) 85%,var(--canvas-ink))}.mui-mechanism-svg [data-tone="3"]{fill:color-mix(in srgb,var(--mech-base) 68%,var(--canvas-ink))}.mui-mechanism-svg [data-line]{fill:none;stroke:var(--mech-base);stroke-width:2}.mui-mechanism-svg [data-active=false]{opacity:.2}.mui-mechanism-svg [data-active=true]{opacity:1}\\n.mui-mechanism-nav{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.mui-mechanism button{font:inherit;color:var(--canvas-ink);background:var(--canvas-bg);border:1px solid var(--canvas-line);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:36px}.mui-mechanism button[aria-pressed=true]{color:var(--canvas-bg);background:var(--canvas-ink);border-color:var(--canvas-ink)}.mui-mechanism button:focus-visible,.mui-mechanism input:focus-visible{outline:2px solid var(--canvas-accent);outline-offset:3px}.mui-mechanism button:disabled{opacity:.5;cursor:default}\\n.mui-mechanism-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 14px;border-radius:16px;background:var(--canvas-soft);margin:8px 0}.mui-mechanism-controls label{display:flex;align-items:center;gap:9px;flex:1 1 180px;min-width:0}.mui-mechanism-controls input[type=range]{flex:1;min-width:70px;accent-color:var(--canvas-accent)}.mui-mechanism-controls input[type=checkbox]{accent-color:var(--canvas-accent)}.mui-mechanism-controls output{font-variant-numeric:tabular-nums;min-width:40px;text-align:right;font-weight:650}.mui-mechanism-readout{display:block;padding:10px 0;font-weight:700;font-variant-numeric:tabular-nums;color:var(--canvas-ink)}.mui-mechanism-description{min-height:0;font-size:14px}\\n.mui-mechanism[data-style=editorial]{border:0;border-top:1px solid var(--canvas-line);border-radius:0;padding:16px 0}.mui-mechanism[data-style=editorial] h2{font-family:ui-serif,Georgia,serif;font-weight:650}.mui-mechanism[data-style=editorial] .mui-mechanism-controls{border-radius:0;background:transparent;border-block:1px solid var(--canvas-line)}\\n.mui-mechanism[data-style=technical]{border-radius:10px}.mui-mechanism[data-style=technical] button,.mui-mechanism[data-style=technical] .mui-mechanism-controls{border-radius:6px}.mui-mechanism[data-style=technical] .mui-mechanism-readout{font-family:ui-monospace,Consolas,monospace}\\n.mui-mechanism[data-style=soft]{border:0;background:var(--canvas-soft);border-radius:28px 28px 28px 10px}.mui-mechanism[data-style=soft] .mui-mechanism-controls{background:var(--canvas-bg);border-radius:22px}.mui-mechanism[data-style=expressive] h2{font-size:28px;font-weight:850;border-left:5px solid var(--canvas-accent);padding-left:14px}.mui-mechanism[data-style=expressive]{border:0;border-radius:0}.mui-mechanism[data-style=prismframe]{border:1.5px solid var(--canvas-line);box-shadow:4px 5px 0 color-mix(in srgb,var(--canvas-accent) 14%,var(--canvas-bg))}.mui-mechanism[data-style=aurora]{border-radius:28px;box-shadow:0 16px 30px -25px #30204d66}.mui-mechanism[data-style=aurora] .mui-mechanism-controls{border-radius:24px}\\n@media(max-width:500px){.mui-mechanism{padding:14px;border-radius:20px}.mui-mechanism h2{font-size:20px}.mui-mechanism-controls{padding:10px}.mui-mechanism-nav{gap:5px}.mui-mechanism button{padding:6px 10px;font-size:14px}}\\n@media(prefers-reduced-motion:reduce){.mui-mechanism *{animation:none!important;transition:none!important}}\\n@media(forced-colors:active){.mui-mechanism-svg path{fill:Canvas;stroke:CanvasText}.mui-mechanism button[aria-pressed=true]{background:Highlight;color:HighlightText}}\\n`;var xt="http://www.w3.org/2000/svg",C=(t,a,n)=>{let o=document.createElement(t);return a&&(o.className=a),n!==void 0&&(o.textContent=n),o};function Ft(t){function a(o,e){let i=typeof o=="string"?document.querySelector(o):o;if(!i||!i.replaceChildren)throw Error("Motion mechanism: target element not found");Y(e);let r=structuredClone({...e,onSelect:void 0}),p=nt(r),d={explode:0,selected:"all",cutaway:!1,pose:{}},m=!1,s="",c="",u=0,f=new Map,g=new Map,h=new Map,M=[],O=C("section","mui-mechanism"),N=C("h2",null,r.title??"\\\\u7ED3\\\\u6784\\\\u56FE\\\\u89E3"),$=document.createElementNS(xt,"svg"),P=document.createElementNS(xt,"g"),A=C("div","mui-mechanism-nav"),w=C("div","mui-mechanism-controls"),T=C("p","mui-mechanism-description"),D=C("output","mui-mechanism-readout"),G=C("style");G.textContent=St,N.hidden=r.title==="",O.setAttribute("aria-label",r.title??"\\\\u7ED3\\\\u6784\\\\u56FE\\\\u89E3"),$.setAttribute("class","mui-mechanism-svg"),$.setAttribute("viewBox","0 0 600 340"),$.setAttribute("role","img"),$.setAttribute("aria-label","\\\\u53EF\\\\u62C6\\\\u89E3\\\\u7684\\\\u7ED3\\\\u6784\\\\u793A\\\\u610F\\\\u56FE\\\\uFF1B\\\\u4F7F\\\\u7528\\\\u4E0B\\\\u65B9\\\\u6309\\\\u94AE\\\\u9009\\\\u62E9\\\\u90E8\\\\u4EF6"),$.append(P),O.append(G,N,$,A,w,D,T),i.replaceChildren(O);let S=()=>r.groups?.length?r.groups:r.parts.map(l=>({id:l.id,label:l.label??l.id,description:l.description??""}));function H(l){r.bind?.selected?t.setState({[r.bind.selected]:l}):typeof e.onSelect=="function"?e.onSelect(l):Q({selected:l})}function K(){if(A.replaceChildren(),h.clear(),!r.bind?.selected&&typeof e.onSelect!="function"){A.hidden=!0;return}A.hidden=!1;for(let l of[{id:"all",label:"\\\\u5168\\\\u90E8",description:""},...S()]){let b=C("button",null,l.label);b.type="button",b.setAttribute("aria-pressed",String(d.selected===l.id)),b.addEventListener("click",()=>H(l.id)),h.set(l.id,b),A.append(b)}}let x,rt,L;if(r.bind?.explode){let l=C("label",null,"\\\\u62C6\\\\u89E3\\\\u8FDB\\\\u5EA6");x=C("input"),x.type="range",x.min="0",x.max="1",x.step=".01",x.setAttribute("aria-label","\\\\u62C6\\\\u89E3\\\\u8FDB\\\\u5EA6"),rt=C("output"),x.addEventListener("input",()=>t.setState({[r.bind.explode]:Number(x.value)})),l.append(x,rt),w.append(l)}if(r.bind?.cutaway&&r.parts.some(l=>l.cover)){let l=C("label",null,"\\\\u5256\\\\u5F00\\\\u5916\\\\u58F3");L=C("input"),L.type="checkbox",L.setAttribute("aria-label","\\\\u5256\\\\u5F00\\\\u5916\\\\u58F3"),L.addEventListener("change",()=>t.setState({[r.bind.cutaway]:L.checked})),l.prepend(L),w.append(l)}w.hidden=!w.childNodes.length;function jt(l){let b=JSON.stringify([l.explode,l.cutaway]);b!==s&&(p=nt(r,l),s=b);let E=mt(r,p,l,f),k=new Set;for(let j of E){k.add(j.key);let R=g.get(j.key);R||(R=document.createElementNS(xt,"path"),R.setAttribute("fill-rule","evenodd"),g.set(j.key,R));for(let[gt,bt]of Object.entries({d:j.d,"data-part":j.part,"data-material":j.material,"data-tone":j.tone,"data-active":j.active}))R.getAttribute(gt)!==String(bt)&&R.setAttribute(gt,String(bt));j.line?R.setAttribute("data-line",""):R.removeAttribute("data-line")}for(let[j,R]of g)k.has(j)||(R.remove(),g.delete(j));let Z=E.map(j=>j.key).join("|");if(Z!==c){for(let j of E)P.append(g.get(j.key));c=Z}u++}function Q(l={}){if(m)return;for(let k of Object.keys(l))if(!["explode","selected","cutaway","pose","parts","readout"].includes(k))throw Error("Motion mechanism: unknown update field "+k);if(l.parts){let k={...r,parts:l.parts};Y(k);let Z=nt(k);mt(k,Z,{...d,...l},new Map),r=k,p=Z,f.clear(),c="",s=""}let b={...d,...l};l.pose&&(b.pose=l.pose),jt(b),d=b;for(let[k,Z]of h)Z.setAttribute("aria-pressed",String(b.selected===k));let E=S().find(k=>k.id===b.selected)??r.parts.find(k=>k.id===b.selected);T.textContent=E?.description??(b.selected==="all"?"\\\\u9009\\\\u62E9\\\\u4E00\\\\u4E2A\\\\u90E8\\\\u4EF6\\\\uFF0C\\\\u67E5\\\\u770B\\\\u5B83\\\\u7684\\\\u804C\\\\u8D23\\\\uFF1B\\\\u62C6\\\\u89E3\\\\u53EA\\\\u5C55\\\\u793A\\\\u88C5\\\\u914D\\\\u5173\\\\u7CFB\\\\u3002":""),x&&(x.value=String(b.explode),rt.textContent=Math.round(b.explode*100)+"%"),L&&(L.checked=b.cutaway),l.readout!==void 0&&(D.textContent=String(l.readout))}return $.addEventListener("click",l=>{let b=l.target.closest("[data-part]");if(!b)return;let E=r.parts.find(k=>k.id===b.getAttribute("data-part"));E&&H(r.groups?.length?E.group??E.id:E.id)}),K(),M.push(t.subscribe(l=>{if(m)return;let b={};for(let[E,k]of Object.entries(r.bind??{})){if(!Object.hasOwn(l.state,k))throw Error("Motion mechanism: bind."+E+" names undeclared state "+k);b[E]=l.state[k]}O.dataset.style=l.theme?.visualStyle??"";for(let E of h.values())E.disabled=l.disabled;x&&(x.disabled=l.disabled),L&&(L.disabled=l.disabled),Q(b)})),Object.freeze({update:Q,pose:l=>Q({pose:l}),stats:()=>({frames:u,faces:g.size,parts:r.parts.length}),destroy(){m||(m=!0,M.forEach(l=>l()),g.clear(),f.clear(),i.replaceChildren())}})}function n(o,e,i={}){if(!["assembly","gears","crank"].includes(e))throw Error("Motion mechanism: demo must be assembly/gears/crank");let r=i.bind??{},p=()=>t.snapshot.state,d=(A,w)=>Object.hasOwn(r,A)?p()[r[A]]:w;for(let[A,w]of Object.entries(r))if(!["explode","selected","cutaway","rpm","teeth","running","angle","radius"].includes(A)||typeof w!="string"||!Object.hasOwn(p(),w))throw Error("Motion mechanism: invalid demo binding "+A);let m=d("angle",0)*Math.PI/180,s=m,c="",u=!1,f=Object.fromEntries(Object.entries(r).filter(([A])=>["explode","selected","cutaway"].includes(A)));function g(){return e==="assembly"?ft():e==="gears"?pt({driverTeeth:i.driverTeeth??16,drivenTeeth:d("teeth",32),module:i.module??1.5}):ht({radius:d("radius",20),rod:i.rod??70})}let h=a(o,{...g(),...i.title===void 0?{}:{title:i.title},bind:f}),M=!1;function O(A=0,w=!1,T=!0){if(M)return;let D=d("rpm",30),G=d("running",!1),S=d("angle",0)*Math.PI/180,H=s;S!==m?(H=S,m=S):G&&T&&!w&&(H+=D*Math.PI*2/60*A),s=H;let K=JSON.stringify([e,d("teeth",32),d("radius",20)]);if(K!==c&&(h.update({parts:g().parts}),c=K),e==="gears"){let x=W({driverTeeth:i.driverTeeth??16,drivenTeeth:d("teeth",32),rpm:D,angle:s,module:i.module??1.5});h.update({pose:{driverGear:{rotation:x.driverAngle},drivenGear:{rotation:x.drivenAngle}},readout:"\\\\u4E3B\\\\u52A8\\\\u8F6E "+t.formatNumber(x.driverRpm,0)+" rpm \\\\xB7 \\\\u4ECE\\\\u52A8\\\\u8F6E "+t.formatNumber(x.drivenRpm,2)+" rpm \\\\xB7 \\\\u9F7F\\\\u6570\\\\u6BD4 "+t.formatNumber(x.ratio,2)+"\\\\uFF08\\\\u8D1F\\\\u53F7\\\\u8868\\\\u793A\\\\u53CD\\\\u5411\\\\uFF09"})}else if(e==="crank"){let x=X({angle:s,radius:d("radius",20),rod:i.rod??70,z:28});h.update({pose:{crankPin:{at:x.crank},link:{from:x.crank,to:x.piston},piston:{at:[x.position,0,22]},pistonPin:{at:x.piston}},readout:"\\\\u66F2\\\\u67C4\\\\u89D2 "+t.formatNumber((s*180/Math.PI%360+360)%360,1)+"\\\\xB0 \\\\xB7 \\\\u6ED1\\\\u5757\\\\u4F4D\\\\u7F6E "+t.formatNumber(x.position,2)+" \\\\xB7 \\\\u884C\\\\u7A0B "+t.formatNumber(x.stroke,1)+"\\\\uFF08\\\\u793A\\\\u610F\\\\u957F\\\\u5EA6\\\\u5355\\\\u4F4D\\\\uFF09"})}u=w}let N=null,$=()=>{O(0,u,!0),e!=="assembly"&&(d("running",!1)&&!N?N=t.animate(({delta:A,reducedMotion:w,visible:T})=>{T&&!w?O(A,!1,!0):u!==w&&O(0,w,T)}):!d("running",!1)&&N&&(N(),N=null))},P=t.subscribe($);return O(),Object.freeze({...h,destroy(){M||(M=!0,N?.(),P(),h.destroy())}})}return Object.freeze({mount:a,mountDemo:n,gearPair:W,sliderCrank:X,follow:Mt,scenes:Object.freeze({assembly:ft,gears:pt,crank:ht})})}return _t(Tt);})();\\n\';\n\n  // lib/visual-audit.js\n  function measureVisual(root, nodeId = "", inspectCards = () => []) {\n    const issues = [], seen = /* @__PURE__ */ new Set(), coverage = { nodeId, elements: 0, truncated: false, contrastChecked: 0, contrastUncovered: 0 };\n    const styleCache = /* @__PURE__ */ new WeakMap(), styleOf = (el2) => {\n      let css = styleCache.get(el2);\n      if (!css) {\n        css = getComputedStyle(el2);\n        styleCache.set(el2, css);\n      }\n      return css;\n    };\n    const target = (el2) => {\n      if (!el2) return void 0;\n      const tag = el2.tagName.toLowerCase(), id = el2.id;\n      return { selector: id && id.length <= 64 ? "#" + CSS.escape(id) : tag, text: (el2.textContent ?? "").trim().replace(/\\s+/g, " ").slice(0, 120), tag };\n    };\n    const add = (code, value, el2) => {\n      if (issues.length >= 40) return;\n      const id = el2?.closest("[data-ui-node]")?.getAttribute("data-ui-node") ?? nodeId;\n      const location = target(el2);\n      const k2 = id + ":" + code + ":" + (location?.selector ?? "") + ":" + (location?.text ?? "") + ":" + Math.round(value ?? 0);\n      if (!seen.has(k2) && issues.length < 40) {\n        seen.add(k2);\n        issues.push({ code, nodeId: id, ...location ? { target: location } : {}, ...value === void 0 ? {} : { value: Number(value.toFixed(2)) } });\n      }\n    };\n    const color = (s) => {\n      let m2 = s.match(/^rgba?\\(([^)]+)\\)/);\n      if (m2) {\n        const a = m2[1].split(/[\\s,\\/]+/).map(Number);\n        return [a[0] / 255, a[1] / 255, a[2] / 255, a[3] ?? 1];\n      }\n      m2 = s.match(/^color\\(srgb ([^)]+)\\)/);\n      if (m2) {\n        const a = m2[1].split(/[\\s\\/]+/).map(Number);\n        return [a[0], a[1], a[2], a[3] ?? 1];\n      }\n      return null;\n    };\n    const luminance = (c) => c.slice(0, 3).map((v2) => v2 <= 0.04045 ? v2 / 12.92 : ((v2 + 0.055) / 1.055) ** 2.4).reduce((s, v2, i) => s + v2 * [0.2126, 0.7152, 0.0722][i], 0);\n    const blend = (front, back) => front.slice(0, 3).map((v2, i) => v2 * front[3] + back[i] * (1 - front[3])).concat(1);\n    const background = (el2) => {\n      const layers = [];\n      let n = el2;\n      for (let i = 0; n && i < 64; i++, n = n.parentElement) {\n        const c = styleOf(n);\n        if (c.backgroundImage !== "none") return null;\n        const colorValue = color(c.backgroundColor);\n        if (!colorValue) return null;\n        if (colorValue[3] > 0) layers.push(colorValue);\n        if (colorValue[3] === 1) {\n          let out = layers.pop();\n          while (layers.length) out = blend(layers.pop(), out);\n          return out;\n        }\n      }\n      return null;\n    };\n    let contentBottom = root.getBoundingClientRect().top;\n    const widthRoot = root.id === "canvas" ? document.documentElement : root;\n    if (widthRoot.scrollWidth > widthRoot.clientWidth + 2) add("overflow", widthRoot.scrollWidth - widthRoot.clientWidth);\n    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);\n    let el;\n    while (el = walker.nextNode()) {\n      if (coverage.elements >= 2e3) {\n        coverage.truncated = true;\n        break;\n      }\n      coverage.elements++;\n      if (el.matches("[data-canvas-phase=error]")) add("runtimeError", void 0, el);\n      const css = styleOf(el), box = el.getBoundingClientRect();\n      if (!box.width || !box.height || css.visibility === "hidden" || css.display === "none") continue;\n      const text2 = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());\n      if (text2) {\n        let size = parseFloat(css.fontSize);\n        if (el instanceof SVGElement && el.getScreenCTM) {\n          const m2 = el.getScreenCTM();\n          if (m2) size *= Math.hypot(m2.c, m2.d);\n        }\n        if (size < 11.9) add("smallText", size, el);\n        if (!(el instanceof SVGElement)) {\n          const fg = color(css.color), bg = background(el);\n          let opacitySafe = true, opacityDepth = 0;\n          for (let a2 = el; a2; a2 = a2.parentElement) {\n            if (++opacityDepth > 64 || parseFloat(styleOf(a2).opacity) < 1) {\n              opacitySafe = false;\n              break;\n            }\n          }\n          if (fg && bg && opacitySafe) {\n            coverage.contrastChecked++;\n            const a2 = luminance(blend(fg, bg)), b2 = luminance(bg), ratio = (Math.max(a2, b2) + 0.05) / (Math.min(a2, b2) + 0.05);\n            if (ratio < (size >= 24 || size >= 18.66 && parseFloat(css.fontWeight) >= 700 ? 3 : 4.5)) add("contrast", ratio, el);\n          } else coverage.contrastUncovered++;\n          const range = document.createRange();\n          range.selectNodeContents(el);\n          const bounds = range.getBoundingClientRect();\n          let a = el, depth = 0;\n          while (a && a !== root.parentElement && depth++ < 24) {\n            const c = styleOf(a), clip = a.getBoundingClientRect();\n            if (["hidden", "clip"].includes(c.overflowX) && (bounds.left < clip.left - 2 || bounds.right > clip.right + 2) || ["hidden", "clip"].includes(c.overflowY) && (bounds.top < clip.top - 2 || bounds.bottom > clip.bottom + 2)) {\n              add("clippedText", void 0, el);\n              break;\n            }\n            a = a.parentElement;\n          }\n        } else {\n          coverage.contrastUncovered++;\n          if (!el.closest("#stage")) {\n            let parent = el.parentElement, backgrounds = [];\n            for (let depth = 0; parent instanceof SVGElement && depth < 4; parent = parent.parentElement, depth++) {\n              backgrounds = parent.querySelectorAll(":scope > rect");\n              if (backgrounds.length) break;\n            }\n            for (const background2 of backgrounds) {\n              const c = styleOf(background2), rect2 = background2.getBoundingClientRect();\n              if (c.fill === "none" || parseFloat(c.fillOpacity) === 0 || !parseFloat(background2.getAttribute("rx")) || rect2.width < box.width * 0.5 || rect2.height < box.height * 2) continue;\n              const matrix = background2.getScreenCTM(), radius = Math.min(parseFloat(background2.getAttribute("rx")) * (matrix ? Math.hypot(matrix.a, matrix.b) : 1), rect2.height / 2, rect2.width / 2);\n              const progress = radius ? Math.max(0, Math.min(1, (box.bottom - (rect2.bottom - radius)) / radius)) : 0, inset = radius * (1 - Math.sqrt(1 - progress * progress));\n              const corner = progress > 0 && (box.left < rect2.left + inset - 1 || box.right > rect2.right - inset + 1);\n              if (box.left >= rect2.left - 1 && box.left < rect2.right && box.top >= rect2.top && box.top <= rect2.bottom && (box.bottom > rect2.bottom + 1 || corner)) {\n                add("cardTextOverflow", Math.max(0, box.bottom - rect2.bottom), el);\n                break;\n              }\n            }\n          }\n        }\n      }\n      if (text2 || el.matches("svg,canvas,img,video,input,select,textarea,button")) contentBottom = Math.max(contentBottom, box.bottom);\n      if (el.matches("input:not([type=hidden]),select,textarea,button,[role=button]") && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.labels?.length && !el.textContent.trim() && !el.getAttribute("title")) add("missingLabel", void 0, el);\n    }\n    for (const issue of inspectCards(root)) add("cardTextOverflow", Math.max(0, issue.excess), issue.target);\n    const rect = root.getBoundingClientRect(), gap = rect.bottom - contentBottom;\n    if (!coverage.truncated && root.id === "canvas" && rect.height > 320 && gap > Math.max(96, rect.height * 0.25)) add("bottomWhitespace", gap, root);\n    Object.defineProperty(issues, "coverage", { value: coverage });\n    return issues;\n  }\n\n  // lib/format-number.js\n  function formatNumber(value, decimals = 2) {\n    if (typeof value !== "number" || !Number.isFinite(value)) throw new Error("DSH UI: formatNumber requires a finite number");\n    if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) throw new Error("DSH UI: formatNumber decimals must be an integer from 0 to 6");\n    return value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });\n  }\n\n  // lib/canvas-system.js\n  var CANVAS_SYSTEM_CSS = `\n:root{--canvas-radius:16px;--canvas-gap:16px;--canvas-positive:#167456;--canvas-negative:#b13b3b;--canvas-warning:#875b15}\n:root[data-canvas-scheme=dark]{--canvas-positive:#78d9b4;--canvas-negative:#ffaaaa;--canvas-warning:#edc87e}\n#canvas{display:flow-root}html,body{margin:0;min-width:0;background:var(--canvas-bg,#fff);color:var(--canvas-ink,#182537);font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}svg{max-width:100%;height:auto}button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid var(--canvas-line,#ced4df);border-radius:8px;background:var(--canvas-bg,#fff);padding:8px 12px;max-width:100%}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}input[type=range]{padding:0;accent-color:var(--canvas-accent,#3e60d3)}input[type=checkbox],input[type=radio]{accent-color:var(--canvas-accent,#3e60d3)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--canvas-accent,#3e60d3);outline-offset:3px}\n.ui-stack{display:grid;gap:var(--canvas-gap)}.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--canvas-gap)}.ui-surface{padding:20px;border:1px solid var(--canvas-line,#ced4df);border-radius:var(--canvas-radius);background:var(--canvas-soft,#f3f5f8)}.ui-title{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.3;letter-spacing:-.02em}.ui-caption{color:var(--canvas-muted,#526176);margin:8px 0;font-size:14px}.ui-value{font-size:clamp(24px,4vw,36px);font-variant-numeric:tabular-nums;line-height:1.2}.ui-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ui-field{display:grid;gap:6px;min-width:0}.ui-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.ui-status{min-height:1.6em}.ui-error{color:var(--canvas-negative)}.ui-primary{background:var(--canvas-accent,#3e60d3);color:var(--canvas-accent-ink,#fff);border-color:transparent}\nsvg .ui-node{fill:var(--canvas-soft,#f3f5f8);stroke:var(--canvas-line,#ced4df);stroke-width:1}svg .ui-edge{fill:none;stroke:var(--canvas-muted,#526176);stroke-width:1.5}svg .ui-label{fill:var(--canvas-ink,#182537);font:500 14px system-ui,sans-serif}svg .ui-note{fill:var(--canvas-muted,#526176);font:400 13px system-ui,sans-serif}svg .ui-leader{fill:none;stroke:var(--canvas-muted,#526176);stroke-dasharray:3 4}svg .ui-accent{fill:color-mix(in srgb,var(--canvas-accent,#3e60d3) 12%,var(--canvas-bg,#fff));stroke:var(--canvas-accent,#3e60d3)}\n.ui-flow{display:flex;align-items:center;justify-content:center;gap:16px;padding:24px 8px;flex-wrap:wrap}.ui-step{display:grid;gap:6px;min-width:130px;max-width:240px;padding:16px 20px;border:1px solid var(--canvas-line);border-radius:6px;background:var(--canvas-bg)}.ui-step strong{font-size:16px;font-weight:600}.ui-step span{font-size:14px;color:var(--canvas-muted)}.ui-arrow{color:var(--canvas-muted);font-size:22px}.ui-callout{border-inline-start:3px solid var(--canvas-accent);padding:8px 16px;color:var(--canvas-ink)}\n.ui-surface,.ui-step{border-radius:var(--canvas-radius);background:var(--canvas-bg,#fff)}button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:12px}button{border-radius:999px}.ui-primary{background:var(--canvas-ink,#182537);color:var(--canvas-bg,#fff)}.ui-callout{border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--canvas-accent,#3e60d3) 5%,var(--canvas-bg,#fff))}\n@media(max-width:480px){.ui-flow{flex-direction:column;padding:16px 8px;gap:12px}.ui-step{width:100%;max-width:none}.ui-arrow{transform:rotate(90deg)}}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}`;\n\n  // lib/timeline.js\n  function createTimelineAPI(animate, capture = false, notify = () => {\n  }) {\n    const timelines = /* @__PURE__ */ new Map();\n    function timeline(options) {\n      const { id = "main", duration, draw, loop = false, autoplay = true, chapters = [] } = options ?? {};\n      if (typeof id !== "string" || !/^[A-Za-z_][\\w-]{0,63}$/.test(id) || timelines.has(id)) throw Error("Timeline id must be unique");\n      if (!Number.isFinite(duration) || duration <= 0 || duration > 86400 || typeof draw !== "function") throw Error("Timeline requires positive duration and draw(time, info)");\n      if (!Array.isArray(chapters) || chapters.length > 100 || chapters.some((c) => !c || typeof c.label !== "string" || !Number.isFinite(c.time) || c.time < 0 || c.time >= duration)) throw Error("Invalid timeline chapters");\n      let time = 0, playing = !!autoplay && !capture, disposed = false, reduced = false, visible = true;\n      const listeners = /* @__PURE__ */ new Set();\n      const state2 = () => ({ id, time, duration, playing, loop: !!loop, reducedMotion: reduced, visible, chapters: chapters.map((c) => ({ time: c.time, label: c.label })) });\n      const render = () => {\n        draw(time, state2());\n        notify(state2());\n        for (const fn2 of listeners) fn2(state2());\n      };\n      const seek = (value) => {\n        if (disposed) throw Error("Timeline disposed");\n        if (!Number.isFinite(value)) throw Error("Timeline seek requires finite seconds");\n        time = Math.max(0, Math.min(duration, value));\n        render();\n        return state2();\n      };\n      const api = Object.freeze({ state: state2, seek, play() {\n        if (disposed) throw Error("Timeline disposed");\n        playing = true;\n        render();\n      }, pause() {\n        playing = false;\n        render();\n      }, replay() {\n        playing = !capture;\n        seek(0);\n      }, chapter(index) {\n        if (!Number.isInteger(index) || !chapters[index]) throw Error("Invalid chapter");\n        playing = false;\n        return seek(chapters[index].time);\n      }, subscribe(fn2) {\n        if (typeof fn2 !== "function") throw Error("Timeline listener required");\n        listeners.add(fn2);\n        fn2(state2());\n        return () => listeners.delete(fn2);\n      }, dispose() {\n        if (disposed) return;\n        disposed = true;\n        stop();\n        listeners.clear();\n        timelines.delete(id);\n      } });\n      timelines.set(id, api);\n      const stop = animate((info) => {\n        reduced = !!info.reducedMotion;\n        visible = info.visible !== false;\n        if (!capture && playing && !reduced && visible) {\n          const next = time + info.delta;\n          time = loop ? next % duration : Math.min(duration, next);\n          if (!loop && time === duration) playing = false;\n        }\n        render();\n      });\n      return api;\n    }\n    return { timeline, capture: Object.freeze({ list: () => [...timelines.values()].map((t) => t.state()), seek: (id, time) => {\n      const t = timelines.get(id);\n      if (!t) throw Error("Timeline not found: " + id);\n      t.seek(time);\n      t.pause();\n      return t.state();\n    } }) };\n  }\n\n  // lib/canvas-controls.js\n  function createTimelineControlRepair() {\n    const originals = /* @__PURE__ */ new WeakMap();\n    const rgb = (text2) => {\n      const match = text2.match(/^rgba?\\(([^)]+)\\)$/);\n      if (!match) return null;\n      const values = match[1].split(/[,\\s/]+/).filter(Boolean).map(Number);\n      return values.length >= 3 ? [...values.slice(0, 3), values[3] ?? 1] : null;\n    };\n    const over = (a, b2) => a.slice(0, 3).map((v2, i) => v2 * a[3] + b2[i] * (1 - a[3]));\n    const luminance = (c) => c.slice(0, 3).map((v2) => v2 / 255).map((v2) => v2 <= 0.04045 ? v2 / 12.92 : ((v2 + 0.055) / 1.055) ** 2.4).reduce((n, v2, i) => n + v2 * [0.2126, 0.7152, 0.0722][i], 0);\n    const contrast = (a, b2) => {\n      const x = luminance(a), y2 = luminance(b2);\n      return (Math.max(x, y2) + 0.05) / (Math.min(x, y2) + 0.05);\n    };\n    return () => {\n      const stage = document.getElementById("stage"), root = document.getElementById("canvas");\n      if (!stage || !root) return;\n      for (const el of root.querySelectorAll("button,output,select,input:not([type=range]):not([type=checkbox]):not([type=radio])")) {\n        if (stage.contains(el)) continue;\n        let saved = originals.get(el);\n        if (saved) for (const [key, value, priority] of saved) value ? el.style.setProperty(key, value, priority) : el.style.removeProperty(key);\n        const style = getComputedStyle(el);\n        if (style.display === "none" || style.visibility === "hidden") continue;\n        const layers = [];\n        let uncertain = false;\n        for (let parent = el; parent; parent = parent.parentElement) {\n          const backgroundStyle = getComputedStyle(parent);\n          if (backgroundStyle.backgroundImage !== "none") {\n            uncertain = true;\n            break;\n          }\n          const color = rgb(backgroundStyle.backgroundColor);\n          if (color) layers.push(color);\n          if (color?.[3] === 1) break;\n        }\n        if (uncertain) continue;\n        const background = layers.reverse().reduce((color, layer) => over(layer, color), [255, 255, 255]);\n        const foreground = rgb(style.color);\n        if (!foreground || contrast(over(foreground, background), background) >= 4.5) continue;\n        if (!saved) {\n          saved = ["color", "border-color"].map((key) => [key, el.style.getPropertyValue(key), el.style.getPropertyPriority(key)]);\n          originals.set(el, saved);\n        }\n        const light = [248, 250, 252], dark = [17, 24, 39];\n        el.style.setProperty("color", contrast(light, background) > contrast(dark, background) ? "#f8fafc" : "#111827", "important");\n        const border = rgb(style.borderTopColor);\n        if (parseFloat(style.borderTopWidth) > 0 && border && contrast(over(border, background), background) < 1.5) el.style.setProperty("border-color", "#64748b", "important");\n      }\n    };\n  }\n  function canvasContentHeight(root) {\n    const body = getComputedStyle(document.body);\n    return Math.ceil(root.getBoundingClientRect().bottom + window.scrollY + (parseFloat(body.paddingBottom) || 0) + (parseFloat(body.marginBottom) || 0));\n  }\n\n  // lib/canvas-layout.js\n  function inspectTextCards(root, cards) {\n    const result = [];\n    const cache = /* @__PURE__ */ new WeakMap(), styleOf = (el) => {\n      if (!cache.has(el)) cache.set(el, getComputedStyle(el));\n      return cache.get(el);\n    };\n    for (const card of cards ?? [...root.querySelectorAll("article,section,aside,figure,div")].slice(0, 256).reverse()) {\n      if (card.closest("#stage,svg,pre,code,[role=img],[data-motion-layout=preserve]")) continue;\n      const css = styleOf(card), box = card.getBoundingClientRect();\n      const radius = Math.max(parseFloat(css.borderBottomLeftRadius) || 0, parseFloat(css.borderBottomRightRadius) || 0);\n      if (box.width < 120 || box.height < 24 || css.display === "none" || css.visibility === "hidden") continue;\n      if (/auto|scroll/.test(css.overflowY)) continue;\n      if (!radius && css.boxShadow === "none") continue;\n      const padding = parseFloat(css.paddingBottom) || 0, border = parseFloat(css.borderBottomWidth) || 0;\n      const bottom = box.bottom - padding - border;\n      let excess = 0, corner = false, target, flow = !["absolute", "fixed"].includes(css.position) && css.transform === "none" && !/auto|scroll/.test(css.overflowY) && !/size/.test(css.contain) && !css.borderBottomLeftRadius.includes("%") && !css.borderBottomRightRadius.includes("%") && !(css.transitionDuration.split(",").some((v2) => parseFloat(v2) > 0) && /(^|,|\\s)(height|max-height|all)(,|\\s|$)/.test(css.transitionProperty));\n      const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);\n      let text2, count2 = 0;\n      while ((text2 = walker.nextNode()) && ++count2 <= 128) {\n        if (!text2.textContent.trim()) continue;\n        const el = text2.parentElement;\n        if (el.closest("svg,pre,code,script,style,textarea,[role=img]")) continue;\n        const style = styleOf(el);\n        if (style.visibility === "hidden" || style.display === "none") continue;\n        if (style.webkitLineClamp && style.webkitLineClamp !== "none") continue;\n        let intentional = false;\n        for (let parent = el; parent && parent !== card; parent = parent.parentElement) {\n          const c = styleOf(parent);\n          if (/auto|scroll/.test(c.overflowY) || c.webkitLineClamp && c.webkitLineClamp !== "none") {\n            intentional = true;\n            break;\n          }\n        }\n        if (intentional) continue;\n        const range = document.createRange();\n        range.selectNode(text2);\n        for (const rect of range.getClientRects()) {\n          if (!rect.width || !rect.height) continue;\n          const amount = rect.bottom - bottom;\n          const r = Math.min(radius, box.height / 2, box.width / 2);\n          const progress = r ? Math.max(0, Math.min(1, (rect.bottom - (box.bottom - r)) / r)) : 0;\n          const inset = r * (1 - Math.sqrt(1 - progress * progress));\n          const touchesCorner = progress > 0 && (rect.left < box.left + inset - 1 || rect.right > box.right - inset + 1);\n          if (amount <= 1 && !touchesCorner) continue;\n          target = el;\n          excess = Math.max(excess, amount);\n          corner ||= touchesCorner;\n          for (let parent = el; parent && parent !== card; parent = parent.parentElement) {\n            const c = styleOf(parent);\n            if (["absolute", "fixed"].includes(c.position) || c.transform !== "none" || /auto|scroll/.test(c.overflowY) || c.webkitLineClamp && c.webkitLineClamp !== "none") flow = false;\n          }\n        }\n      }\n      if (target) result.push({ card, target, excess, corner, radius, flow });\n    }\n    return result;\n  }\n  function fitTextCards(root, inspect) {\n    for (const { card } of inspect(root)) {\n      const issue = inspect(root, [card])[0];\n      if (!issue?.flow) continue;\n      const css = getComputedStyle(card), box = card.getBoundingClientRect();\n      if (issue.corner) card.style.setProperty("padding-bottom", Math.max(parseFloat(css.paddingBottom) || 0, Math.min(issue.radius, box.height / 2)) + "px", "important");\n      const inset = css.boxSizing === "border-box" ? 0 : ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((n, key) => n + (parseFloat(css[key]) || 0), 0);\n      card.style.setProperty("min-height", Math.max(parseFloat(css.minHeight) || 0, box.height - inset) + "px", "important");\n      card.style.setProperty("height", "auto", "important");\n      card.style.setProperty("max-height", "none", "important");\n    }\n  }\n\n  // lib/sandbox.js\n  var SANDBOX_LIMITS = Object.freeze({ source: 49152, height: 1e3, message: 16384, rate: 30 });\n  function canvasSnapshot(node2, state2, data, derived, disabled, theme) {\n    const pick = (keys, values) => Object.fromEntries((keys ?? []).map((k2) => [k2, values[k2]]));\n    return { state: pick(node2.stateKeys, state2), data: pick(node2.dataKeys, data), derived: pick(node2.derivedKeys, derived), disabled, theme };\n  }\n  function canvasPatch(message, node2) {\n    if (!message || typeof message !== "object" || Array.isArray(message)) throw new Error("Invalid canvas patch");\n    const keys = Object.keys(message);\n    if (!keys.length || keys.length > 64 || keys.some((k2) => !(node2.stateKeys ?? []).includes(k2))) throw new Error("Canvas state key is not declared");\n    if (JSON.stringify(message).length > SANDBOX_LIMITS.message) throw new Error("Canvas patch is too large");\n    return message;\n  }\n  function sandboxDocument(node2, channel2, nonce2) {\n    const json = (value) => JSON.stringify(value).replace(/</g, "\\\\u003c").replace(/\\u2028/g, "\\\\u2028").replace(/\\u2029/g, "\\\\u2029");\n    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'nonce-${nonce2}\'; style-src \'unsafe-inline\'; img-src data:; font-src \'none\'; connect-src \'none\'; media-src \'none\'; object-src \'none\'; frame-src \'none\'; worker-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CANVAS_SYSTEM_CSS}</style></head><body><main id="canvas"></main><script nonce="${nonce2}">(()=>{\n  const channel=${json(channel2)}, source=${json(canvasSource(node2))};\n  let snapshot={state:{},data:{},derived:{},disabled:true,theme:{}}, started=false;\n  const listeners=new Set(), send=(type,payload)=>parent.postMessage({dshCanvas:1,channel,type,payload},\'*\');\n  const report=e=>send(\'error\',String(e?.message??e).slice(0,1000));\n  const repairTimelineControls=(${createTimelineControlRepair.toString()})();\n  const inspectCards=${inspectTextCards.toString()}, fitCards=${fitTextCards.toString()};\n  const contentHeight=${canvasContentHeight.toString()};\n  const repairControls=()=>{if(!window.__DSHMotionRender&&timelineAPI.capture.list().length)repairTimelineControls()};\n  for(const type of [\'click\',\'input\',\'change\'])document.addEventListener(type,()=>queueMicrotask(repairControls));\n  const audit=${measureVisual.toString()};let auditTimer;const scheduleAudit=()=>{clearTimeout(auditTimer);auditTimer=setTimeout(()=>{repairControls();fitCards(document.getElementById(\'canvas\'),inspectCards);const issues=audit(document.getElementById(\'canvas\'),${json(node2.id ?? "")},inspectCards);send(\'audit\',{issues,coverage:issues.coverage})},400)};\n  addEventListener(\'resize\',scheduleAudit);\n  addEventListener(\'error\',e=>report(e.error??e.message));addEventListener(\'unhandledrejection\',e=>report(e.reason));\n  const animations=new Set(), motion=matchMedia(\'(prefers-reduced-motion: reduce)\');\n  let raf=0,last=0,time=0;\n  const visible=()=>snapshot.visible!==false&&!document.hidden;\n  const canAnimate=()=>visible()&&!snapshot.disabled&&!motion.matches&&!window.__DSHMotionRender;\n  const draw=delta=>{for(const fn of animations)try{fn({time,delta,reducedMotion:motion.matches,visible:visible()})}catch(e){animations.delete(fn);report(e)}};\n  const tick=t=>{raf=0;if(!canAnimate()||!animations.size){last=0;draw(0);return}const delta=last?Math.min(.05,(t-last)/1000):0;last=t;time+=delta;draw(delta);if(animations.size)raf=requestAnimationFrame(tick)};\n  const refresh=()=>{draw(0);if(canAnimate()&&animations.size){if(!raf){last=0;raf=requestAnimationFrame(tick)}}else{cancelAnimationFrame(raf);raf=0;last=0}};\n  motion.addEventListener(\'change\',refresh);document.addEventListener(\'visibilitychange\',refresh);\n  const formatNumber=${formatNumber.toString()};\n  const api={formatNumber,get snapshot(){return structuredClone(snapshot)},subscribe(fn){if(typeof fn!==\'function\')throw Error(\'Listener required\');listeners.add(fn);fn(api.snapshot);return()=>listeners.delete(fn)},setState(patch){if(!snapshot.disabled)send(\'patch\',patch)},animate(fn){if(typeof fn!==\'function\')throw Error(\'Animation callback required\');animations.add(fn);refresh();return()=>{animations.delete(fn);if(!animations.size){cancelAnimationFrame(raf);raf=0;last=0}}}};\n  let soundTick=0,soundPlaying,soundTime,soundVisible;const timelineAPI=(${createTimelineAPI.toString()})(api.animate,!!window.__DSHMotionRender,s=>{if(snapshot.motionSound){const now=performance.now();if(now-soundTick>=100||s.playing!==soundPlaying||s.visible!==soundVisible||(!s.playing&&s.time!==soundTime)){soundTick=now;soundPlaying=s.playing;soundTime=s.time;soundVisible=s.visible;send(\'timeline\',s)}}});api.timeline=timelineAPI.timeline;\n  Object.defineProperty(window,\'__DSHMotionCapture\',{value:timelineAPI.capture,writable:false});\n  ${node2.libraries?.includes("mechanism") ? MECHANISM_RUNTIME.replace(/<\\/script/gi, "<\\\\/script") + ";api.mechanism=__MotionMechanism.createMechanismAPI(api);" : ""}\n  Object.defineProperty(window,\'DSHUI\',{value:Object.freeze(api),writable:false});\n  for(const type of [\'click\',\'input\',\'change\',\'keydown\',\'pointerdown\'])document.addEventListener(type,e=>{if(snapshot.disabled){e.preventDefault();e.stopImmediatePropagation()}},true);\n  addEventListener(\'message\',event=>{\n    const m=event.data;if(event.source!==parent||m?.dshCanvas!==1||m.channel!==channel||m.type!==\'snapshot\')return;\n    snapshot=m.payload;for(const [k,v] of Object.entries(snapshot.theme??{}))document.documentElement.style.setProperty(\'--canvas-\'+k,v);\n    document.documentElement.style.colorScheme=snapshot.theme?.scheme??\'light\';document.documentElement.dataset.canvasScheme=snapshot.theme?.scheme??\'light\';\n    const wasStarted=started;\n    if(!started){started=true;document.getElementById(\'canvas\').innerHTML=source.html;const style=document.createElement(\'style\');style.textContent=source.css;document.head.append(style);const script=document.createElement(\'script\');script.nonce=${json(nonce2)};script.textContent=source.script;document.body.append(script)}\n    if(wasStarted)for(const fn of listeners)try{fn(api.snapshot)}catch(e){report(e)}\n    fitCards(document.getElementById(\'canvas\'),inspectCards);repairControls();refresh();if(!wasStarted)send(\'mounted\');scheduleAudit();\n  });\n  let resizePending=false;new ResizeObserver(()=>{if(!started||resizePending)return;resizePending=true;requestAnimationFrame(()=>{resizePending=false;send(\'height\',contentHeight(document.getElementById(\'canvas\')))})}).observe(document.getElementById(\'canvas\'));\n  send(\'ready\');\n})();<\\/script></body></html>`;\n  }\n\n  // lib/components.js\n  var define = (fields2, purpose, presentation = "") => Object.freeze({ fields: Object.freeze(fields2), purpose, presentation });\n  var COMPONENTS = Object.freeze({\n    visual: define(["spec", "stateKey", "warnings"], "Extended native charts, tables, plots, quiz, forms, diagrams, media and 3D"),\n    heading: define(["text", "spans", "size", "weight", "color", "align", "lineHeight"], "Section heading", "tone"),\n    text: define(["text", "spans", "size", "weight", "color", "align", "lineHeight", "copyable", "title"], "Readable explanation; copyable:true adds a reusable text panel", "tone"),\n    code: define(["code", "lang", "title", "wrap"], "Literal copyable code; displayed only, never executed"),\n    callout: define(["text", "spans", "size", "weight", "color", "align", "lineHeight"], "A short emphasized paragraph", "tone"),\n    row: define(["children", "columns", "gap"], "Wrapping parallel content"),\n    column: define(["children", "gap"], "Ordered vertical content"),\n    card: define(["title", "children", "surface"], "Meaningful grouped section", "tone"),\n    details: define(["title", "children", "open"], "Collapsible supporting content", "tone"),\n    badge: define(["text"], "Short explicit status label", "tone"),\n    progress: define(["label", "value", "max", "unit"], "Declared numeric progress snapshot", "tone"),\n    steps: define(["title", "items"], "Ordered declared steps with an optional heading"),\n    metric: define(["label", "value", "unit", "decimals"], "Number with units, or a literal/bound status string", "tone"),\n    input: define(["label", "bind"], "String or numeric state input"),\n    slider: define(["label", "bind"], "Numeric state control"),\n    select: define(["label", "bind", "variant"], "Selection from declared state options; variant:segmented for 2..8 short options, dropdown otherwise"),\n    toggle: define(["label", "bind"], "Boolean state control"),\n    button: define(["text", "action", "href", "path", "variant"], "Agent follow-up, web link or host file opener", "icon"),\n    link: define(["text", "href", "path", "variant"], "User-clicked webpage or local file button", "icon"),\n    divider: define(["label"], "Quiet section divider"),\n    table: define(["label", "rows", "columns"], "Supplied or derived values; inline rows or data/derived reference"),\n    chart: define(["kind", "rows", "labelKey", "valueKey", "label", "unit", "xScale"], "Bar/line comparison with accessible data"),\n    glass: define(["title", "text", "variant", "tint", "controls"], "Optional Liquid Glass surface with Glisse Button/Switch/Slider/SegmentedControl/TabBar/Toolbar/Dialog controls", "tone"),\n    sandbox: define(["title", "html", "css", "script", "fallback", "height", "libraries", "stateKeys", "dataKeys", "derivedKeys"], "Freeform isolated HTML/SVG/CSS/JavaScript visualization")\n  });\n  function componentFields(type) {\n    const c = Object.hasOwn(COMPONENTS, type) ? COMPONENTS[type] : void 0;\n    return c && ["id", "type", ...c.fields, ...c.presentation ? ["icon"] : [], ...c.presentation === "tone" ? ["tone"] : []];\n  }\n\n  // lib/identifiers.js\n  var IDENTIFIER_SOURCE = "[\\\\p{L}_][\\\\p{L}\\\\p{M}\\\\p{N}_]{0,63}";\n  var pattern = new RegExp(`^${IDENTIFIER_SOURCE}$`, "u");\n  var validIdentifier = (value) => typeof value === "string" && pattern.test(value) && !["constructor", "prototype", "__proto__"].includes(value);\n\n  // lib/author-expression.js\n  function compileExpression(source) {\n    const fail2 = () => {\n      throw new Error("DSH UI: invalid formula; use state.x, data.x, derived.x, item.x, numbers, strings, + - * /, comparisons, ?: and min/max/round/ceil/floor/abs");\n    };\n    if (typeof source !== "string" || !source.trim() || source.length > 2048) fail2();\n    const tokens = [];\n    let offset = 0;\n    const token2 = new RegExp(String.raw`\\s*(?:(\\d+(?:\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?|("(?:[^"\\\\]|\\\\.)*")|(${IDENTIFIER_SOURCE}(?:\\.${IDENTIFIER_SOURCE})?)|(===|!==|<=|>=|==|!=|[+*/()?,:<>-]))`, "uy");\n    while (offset < source.length) {\n      if (!source.slice(offset).trim()) break;\n      token2.lastIndex = offset;\n      const m2 = token2.exec(source);\n      if (!m2) fail2();\n      offset = token2.lastIndex;\n      tokens.push(m2[1] ? { number: Number(m2[1] + (m2[2] ?? "")) } : m2[3] ? { string: JSON.parse(m2[3]) } : m2[4] ?? m2[5]);\n      if (tokens.length > 256) fail2();\n    }\n    let pos = 0;\n    const operators = { "==": ["eq", 1], "===": ["eq", 1], "!=": ["neq", 1], "!==": ["neq", 1], "<": ["lt", 2], "<=": ["lte", 2], ">": ["gt", 2], ">=": ["gte", 2], "+": ["add", 3], "-": ["sub", 3], "*": ["mul", 4], "/": ["div", 4] };\n    const take = (t) => {\n      if (tokens[pos++] !== t) fail2();\n    };\n    function parse(min = 0, depth = 0) {\n      if (depth > 12) fail2();\n      const t = tokens[pos++];\n      let out;\n      if (t && typeof t === "object") out = { const: Object.hasOwn(t, "number") ? t.number : t.string };\n      else if (t === "true" || t === "false") out = { const: t === "true" };\n      else if (t === "(") {\n        out = parse(0, depth + 1);\n        take(")");\n      } else if (t === "-" || t === "+") {\n        const arg = parse(5, depth + 1);\n        out = t === "-" ? { op: "sub", args: [{ const: 0 }, arg] } : arg;\n      } else if (typeof t === "string" && t.split(".").length === 2 && ["state", "data", "derived", "item"].includes(t.split(".")[0]) && validIdentifier(t.split(".")[1])) out = { ref: t };\n      else if (["min", "max", "round", "ceil", "floor", "abs"].includes(t)) {\n        take("(");\n        const args = [parse(0, depth + 1)];\n        while (tokens[pos] === ",") {\n          pos++;\n          args.push(parse(0, depth + 1));\n          if (args.length > 8) fail2();\n        }\n        take(")");\n        out = { op: t, args };\n      } else fail2();\n      while (typeof tokens[pos] === "string" && Object.hasOwn(operators, tokens[pos]) && operators[tokens[pos]][1] >= min) {\n        const [op, precedence] = operators[tokens[pos++]];\n        out = { op, args: [out, parse(precedence + 1, depth + 1)] };\n      }\n      if (min === 0 && tokens[pos] === "?") {\n        pos++;\n        const yes = parse(0, depth + 1);\n        take(":");\n        out = { op: "if", args: [out, yes, parse(0, depth + 1)] };\n      }\n      return out;\n    }\n    const result = parse();\n    if (pos !== tokens.length) fail2();\n    return result;\n  }\n  function expandExpressions(doc2) {\n    const expression2 = (e, at2) => {\n      if (!e || typeof e !== "object" || Array.isArray(e)) return e;\n      if (Object.hasOwn(e, "expr")) {\n        if (Object.keys(e).length !== 1) throw new Error("DSH UI: expr must be the only formula field");\n        try {\n          return compileExpression(e.expr);\n        } catch (error) {\n          error.message = "DSH UI: " + at2 + ": " + error.message.replace(/^DSH UI: /, "");\n          error.path = at2;\n          throw error;\n        }\n      }\n      if (Array.isArray(e.args)) e.args = e.args.map((v2, i) => expression2(v2, at2 + ".args[" + i + "]"));\n      if (e.map?.fields) for (const k2 of Object.keys(e.map.fields)) e.map.fields[k2] = expression2(e.map.fields[k2], at2 + ".map.fields." + k2);\n      return e;\n    };\n    if (doc2.derived && typeof doc2.derived === "object") for (const k2 of Object.keys(doc2.derived)) doc2.derived[k2] = expression2(doc2.derived[k2], "derived." + k2);\n    const walk = (nodes) => {\n      if (!Array.isArray(nodes)) return;\n      for (const node2 of nodes) {\n        if (!node2 || typeof node2 !== "object") continue;\n        for (const field of ["text", "value", "max", "rows"]) if (Object.hasOwn(node2, field)) node2[field] = expression2(node2[field], "node." + node2.id + "." + field);\n        if (["table", "chart"].includes(node2.type) && Array.isArray(node2.rows)) {\n          for (const [rowIndex, row] of node2.rows.entries()) if (row && typeof row === "object" && !Array.isArray(row)) for (const k2 of Object.keys(row)) row[k2] = expression2(row[k2], "node." + node2.id + ".rows[" + rowIndex + "]." + k2);\n        }\n        walk(node2.children);\n      }\n    };\n    walk(doc2.nodes);\n    return doc2;\n  }\n\n  // lib/visual-guard.js\n  var ne = ["h1", "h2", "h3", "body", "muted", "caption"];\n  var te = ["primary", "danger", "success", "ghost"];\n  var ie = ["success", "warn", "danger", "accent"];\n  var re = ["text", "email", "password", "color"];\n  var se = ["info", "success", "warning", "error"];\n  var U = ["bars", "line", "donut"];\n  var oe = ["line", "area", "scatter"];\n  var ae = ["16:9", "4:3", "1:1", "9:16"];\n  var ue = ["box", "sphere", "cone", "cylinder", "torus"];\n  var le = ["file", "dir"];\n  var de = ["architecture", "it-state", "flowchart", "sequence", "state", "er", "timeline", "swimlane", "quadrant", "radar", "loop", "nested", "tree", "org-chart", "layers", "venn", "pyramid", "bar", "line", "gantt", "scatter", "high-level", "process", "medallion", "data-flow", "dp-integration", "dp-security-matrix"];\n  var ce = ["focal", "backend", "store", "external", "input", "optional", "security"];\n  var fe = ["light", "dark", "editorial"];\n  var pe = ["solid", "dashed", "accent", "link"];\n  var me = ["auto", "orthogonal", "straight"];\n  var ge = ["bar", "line", "area", "pie", "scatter", "radar", "gauge", "funnel", "treemap", "sankey", "graph", "heatmap", "bigline", "wordCloud"];\n  var tn = ["hero"];\n  var ye = ["bar", "ring"];\n  var be = ["info", "success", "warning", "danger"];\n  var he = ["accent", "success", "warning", "danger"];\n  var Ee = ["text", "num", "delta", "bar", "badge", "spark", "ring", "index", "group"];\n  var b = (t, i, r = {}, e = {}) => {\n    let s = Object.fromEntries(Object.entries(i).filter(([u]) => u !== "type" && !t.includes(u))), n = e.oneOfRequired ?? [], o = e.conditionalRequired ?? [], a = [...n.map((u) => ({ kind: "one-of-required", fields: u })), ...o];\n    return { required: t, fields: i, optional: s, aliases: r, valueAliases: e.valueAliases ?? {}, oneOfRequired: n, conditionalRequired: o, rules: a, enums: e.enums ?? {}, nested: e.nested ?? {}, ...e.validator === void 0 ? {} : { validator: e.validator } };\n  };\n  var G = (t, i, r = {}, e = {}, s = {}) => ({ required: t, fields: i, enums: e, nested: r, aliases: s });\n  var h = { type: "string", span: "number", id: "string" };\n  var De = G(["label", "value"], { label: "string", value: "number", color: "string" });\n  var rn = G(["label", "data"], { label: "string", color: "string", data: "array" }, { data: De });\n  var sn = G(["title"], { title: "string", desc: "string" });\n  var on = G(["key", "value"], { key: "string", value: "string" }, {}, {}, { label: "key" });\n  var an = G(["title"], { title: "string", desc: "string", time: "string" });\n  var un = G(["path", "newText"], { path: "string", oldText: "string-or-null", newText: "string" });\n  var ln = G(["name", "value"], { name: "string", value: "number", min: "number", max: "number", step: "number", animateTo: "number", durationMs: "number", loop: "boolean" });\n  var dn = G(["expr"], { expr: "string", label: "string", color: "string", kind: "string", params: "array" }, { params: ln }, { kind: oe });\n  var cn = G(["shape"], { shape: "string", color: "string", position: "array", rotation: "array", scale: "unknown", size: "unknown" }, {}, { shape: ue });\n  function Oe(t) {\n    return G(["name"], { name: "string", type: "string", children: "array" }, t > 0 ? { children: Oe(t - 1) } : {}, { type: le }, { label: "name" });\n  }\n  var fn = Oe(6);\n  var pn = G(["label", "items"], { label: "string", items: "nodes", content: "nodes" });\n  var mn = G(["title", "items"], { title: "string", items: "nodes" });\n  var gn = G(["id", "label"], { id: "string", label: "string", sub: "string", type: "string", x: "number", y: "number", w: "number", h: "number", tag: "string" }, {}, { type: ce });\n  var yn = G(["from", "to"], { from: "string", to: "string", label: "string", kind: "string", route: "string" }, {}, { kind: pe, route: me });\n  var bn = G(["label"], { label: "string", x: "number", y: "number", w: "number", h: "number" });\n  var hn = G([], { paper: "string", "paper-2": "string", ink: "string", muted: "string", soft: "string", rule: "string", accent: "string", "accent-tint": "string", link: "string" });\n  var V = b(["items"], { title: "string", gap: "number", panel: "boolean", append: "boolean", items: "nodes" });\n  var T = { accordion: b(["items"], { ...h, items: "array" }, {}, { nested: { items: mn } }), audio: b(["src"], { ...h, src: "string", alt: "string", loop: "boolean" }, { url: "src", link: "src" }), avatar: b(["name"], { ...h, name: "string", color: "string" }), badge: b(["label"], { ...h, label: "string", tone: "string", icon: "string" }, { text: "label", value: "label" }, { enums: { tone: ie } }), breadcrumb: b(["items"], { ...h, items: "array" }), button: b(["label"], { ...h, label: "string", tone: "string", full: "boolean", small: "boolean", icon: "string", action: "string" }, {}, { enums: { tone: te } }), callout: b(["content"], { ...h, title: "string", content: "string", tone: "string" }, { kind: "tone", text: "content", body: "content", desc: "content" }, { enums: { tone: se }, valueAliases: { tone: { danger: "error", warn: "warning" } } }), card: b(["items"], { ...h, title: "string", items: "nodes", tone: "string", accent: "string" }, { label: "title", content: "items" }, { enums: { tone: be } }), chart: b([], { ...h, kind: "string", data: "array", series: "array", horizontal: "boolean", stacked: "boolean", filter: "string", palette: "array" }, {}, { oneOfRequired: [["data", "series"]], conditionalRequired: [{ kind: "required-if", when: { field: "kind", equals: "donut" }, required: ["data"] }], nested: { data: De, series: rn }, enums: { kind: U }, validator: { name: "chart-renderability" } }), checkbox: b(["label"], { ...h, label: "string", checked: "boolean", action: "string", group: "string" }), code: b(["code"], { ...h, lang: "string", code: "string", title: "string", wrap: "boolean" }, { content: "code", text: "code" }), col: b(["items"], { ...h, items: "nodes", gap: "number" }), copy: b(["text"], { ...h, label: "string", text: "string" }, { content: "text", code: "text", value: "text" }), diagram: b(["kind", "nodes"], { ...h, kind: "string", variant: "string", title: "string", nodes: "array", edges: "array", zones: "array", theme: "object" }, {}, { nested: { nodes: gn, edges: yn, zones: bn, theme: hn }, enums: { kind: de, variant: fe } }), diff: b(["diffs"], { ...h, diffs: "array" }, { items: "diffs", files: "diffs" }, { nested: { diffs: un } }), divider: b([], h), echart: b([], { ...h, title: "string", height: "number", preset: "string", data: "array", series: "array", links: "array", palette: "array", option: "object" }, {}, { oneOfRequired: [["option", "data", "series", "links"]], enums: { preset: ge } }), "file-tree": b(["items"], { ...h, items: "array" }, { nodes: "items" }, { nested: { items: fn } }), grid: b(["items"], { ...h, cols: "number", items: "nodes" }), image: b(["src"], { ...h, src: "string", alt: "string" }, { url: "src", link: "src" }), input: b([], { ...h, label: "string", placeholder: "string", value: "string", inputType: "string", action: "string", id: "string" }, {}, { enums: { inputType: re } }), json: b(["value"], { ...h, value: "unknown" }), keyvalue: b(["pairs"], { ...h, pairs: "array" }, { items: "pairs", rows: "pairs", entries: "pairs" }, { nested: { pairs: on } }), link: b(["label"], { ...h, label: "string", href: "string" }), list: b(["items"], { ...h, items: "array", filter: "string" }), mermaid: b(["code"], { ...h, code: "string" }), svg: b(["code"], { ...h, code: "string", title: "string", height: "number" }), plot: b(["series"], { ...h, series: "array", xMin: "number", xMax: "number", yMin: "number", yMax: "number", title: "string" }, {}, { nested: { series: dn } }), progress: b(["value"], { ...h, value: "number", label: "string", valueLabel: "string", variant: "string", target: "number" }, {}, { enums: { variant: ye } }), quiz: b(["question", "options"], { ...h, question: "string", options: "array", explanation: "string", id: "string", action: "string" }, { title: "question", text: "question", choices: "options", items: "options" }), radio: b(["options"], { ...h, label: "string", options: "array", selected: "number", action: "string", group: "string", answer: "unknown", explanation: "string" }, { items: "options" }), row: b(["items"], { ...h, items: "nodes", wrap: "boolean", spacer: "boolean" }), scene3d: b(["meshes"], { ...h, title: "string", meshes: "array", ambient: "number", background: "string" }, {}, { nested: { meshes: cn } }), select: b(["options"], { ...h, label: "string", options: "array", action: "string", selected: "number", id: "string" }, { items: "options" }), slider: b([], { ...h, label: "string", min: "number", max: "number", step: "number", value: "number", action: "string", id: "string" }), spacer: b([], h), hero: b(["title"], { ...h, title: "string", subtitle: "string", value: "string", label: "string", delta: "string", spark: "array", tone: "string" }, {}, { enums: { tone: he } }), stat: b(["label", "value"], { ...h, label: "string", value: "string", delta: "string", spark: "array", size: "string" }, {}, { enums: { size: tn } }), steps: b(["steps"], { ...h, steps: "array", current: "number" }, { items: "steps" }, { nested: { steps: sn } }), submit: b(["label"], { ...h, label: "string", action: "string", resetAction: "string", groups: "array" }), switch: b(["label"], { ...h, label: "string", checked: "boolean", action: "string" }), table: b(["columns", "rows"], { ...h, columns: "array", rows: "array", types: "array", total: "boolean", details: "array", filter: "string", filterColumn: "number", sortField: "string", export: "boolean" }, { headers: "columns", data: "rows", items: "rows" }), tabs: b(["tabs"], { ...h, tabs: "array" }, {}, { nested: { tabs: pn } }), text: b(["content"], { ...h, content: "string", size: "string", center: "boolean", copyable: "boolean", title: "string" }, { text: "content" }, { enums: { size: ne } }), textarea: b([], { ...h, label: "string", placeholder: "string", rows: "number", value: "string", action: "string", id: "string" }), timeline: b(["items"], { ...h, items: "array" }, {}, { nested: { items: an } }), video: b(["src"], { ...h, src: "string", alt: "string", poster: "string", loop: "boolean", muted: "boolean", aspectRatio: "string" }, { url: "src", link: "src" }, { enums: { aspectRatio: ae } }) };\n  var q = new Set(Object.keys(T));\n  function N(t) {\n    if (typeof t != "object" || t === null) return false;\n    let i = t;\n    return typeof i.type != "string" || i.type === "" ? false : Array.isArray(i.items) ? q.has(i.type) : true;\n  }\n  function z(t) {\n    if (typeof t != "object" || t === null) return null;\n    let i = t;\n    if (typeof i.type != "string" || i.type === "") return null;\n    let r = q.has(i.type) ? T[i.type] : void 0, e = typeof i.title == "string" && r !== void 0 && !("title" in r.fields) ? i.title : void 0, s = { ...t };\n    return e !== void 0 && delete s.title, { items: [s], ...e !== void 0 ? { title: e } : {}, ...i.panel === true ? { panel: true } : {}, ...i.append === true ? { append: true } : {} };\n  }\n  var m = { maxDepth: 8, maxNodes: 200, maxString: 2e3, maxCode: 12e3, maxMermaid: 8e3, maxGridCols: 12, maxTabs: 12, maxAccordionItems: 24, maxListItems: 50, maxOptions: 50, maxTableRows: 50, maxTableCols: 12, maxChartPoints: 60, maxPlotSeries: 8, maxPlotParams: 6, maxMeshes: 5, maxQuizOptions: 8, maxSteps: 24, maxTimelineItems: 24, maxBreadcrumbItems: 12, maxKeyValuePairs: 24, maxTreeDepth: 6, maxDiagramNodes: 9, maxDiagramEdges: 12, maxDiagramZones: 3, maxDiagramFocal: 2, maxDiagramLabel: 14, maxEChartOptionDepth: 10, maxEChartArrayLen: 500, maxEChartOptionNodes: 2e3 };\n  function ke(t) {\n    let i = t.columns, r = Array.isArray(i) && i.length > 0, e = r && Array.isArray(i) && typeof i[0] == "object" && i[0] !== null ? i.map($n) : i, s = kn(e), n = t.rows !== void 0 ? t.rows : t.data;\n    if (Array.isArray(n) && n.length > 0 && typeof n[0] == "object" && n[0] !== null && !Array.isArray(n[0])) {\n      let u = Array.isArray(t.columns) && t.columns.length > 0 && typeof t.columns[0] == "object" && t.columns[0] !== null ? t.columns.map(Sn).filter((d) => d !== void 0) : Object.keys(n[0]);\n      n = n.map((d) => u.map((c) => wn(d[c])));\n    }\n    let o = null;\n    if (!r && Array.isArray(n) && n.length > 0 && Array.isArray(n[0])) {\n      let u = xe(n), d = u.length === 0 ? null : An(u);\n      d !== null && xe(d.rows).length === d.rows.length && (o = d, s = d.columns.map((c) => c.slice(0, 128)));\n    }\n    if (s.length === 0 && !Array.isArray(t.columns)) return null;\n    let a = xe(o === null ? n : o.rows);\n    return Array.isArray(n) ? { columns: s.slice(0, m.maxTableCols), rows: a } : null;\n  }\n  function I(t) {\n    return ke(t)?.rows ?? [];\n  }\n  function xn(t, i) {\n    return !Array.isArray(t) || !Array.isArray(i) || i[0] !== "group" ? false : String(t[0] ?? "").trim() !== "" && t.slice(1).every((r) => String(r ?? "").trim() === "");\n  }\n  function C(t, i) {\n    let r = I(t);\n    return i >= 0 && i < r.length && !xn(r[i], t.types);\n  }\n  function kn(t) {\n    if (!Array.isArray(t)) return [];\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxTableCols) break;\n      if (typeof r == "string") i.push(r.slice(0, 128));\n      else if (r !== null && typeof r == "object") {\n        let e = r, s = typeof e.label == "string" ? e.label : typeof e.value == "string" ? e.value : typeof e.title == "string" ? e.title : JSON.stringify(r);\n        i.push(s.slice(0, 128));\n      }\n    }\n    return i;\n  }\n  function xe(t) {\n    if (!Array.isArray(t)) return [];\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxTableRows) break;\n      if (!Array.isArray(r)) continue;\n      let e = [];\n      for (let s of r) {\n        if (e.length >= m.maxTableCols) break;\n        typeof s == "string" ? e.push(s.slice(0, 256)) : typeof s == "number" && Number.isFinite(s) && e.push(s);\n      }\n      e.length > 0 && i.push(e);\n    }\n    return i;\n  }\n  function An(t) {\n    let i = t[0];\n    if (i === void 0 || i.length === 0) return null;\n    let r = t.slice(1);\n    if (r.length === 0) {\n      let e = i.map((s) => String(s).trim());\n      return e.every((s) => s !== "") ? { columns: e, rows: [] } : null;\n    }\n    return r.every((e) => e.length === i.length) ? { columns: i.map((e) => String(e).trim()), rows: r } : { columns: Array.from({ length: i.length }, (e, s) => `\\u5217${s + 1}`), rows: t };\n  }\n  function Sn(t) {\n    if (t === null || typeof t != "object" || Array.isArray(t)) return;\n    let i = t;\n    for (let r of ["key", "dataIndex", "title", "label"]) if (typeof i[r] == "string" && i[r] !== "") return i[r];\n  }\n  function wn(t) {\n    return typeof t == "string" || typeof t == "number" && Number.isFinite(t) ? t : t == null ? "" : JSON.stringify(t);\n  }\n  function $n(t) {\n    if (t === null || typeof t != "object" || Array.isArray(t)) return String(t);\n    let i = t;\n    for (let r of ["title", "label", "key", "dataIndex"]) if (typeof i[r] == "string" && i[r] !== "") return i[r];\n    return JSON.stringify(t);\n  }\n  function O(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function Ae(t) {\n    let i = O(t);\n    return i !== void 0 && typeof i.type == "string";\n  }\n  var Gn = ["label", "value", "delta", "spark", "size"];\n  var Rn = { label: "title", name: "title", description: "desc", content: "desc", text: "desc", body: "desc", detail: "desc" };\n  function Tn(t, i, r) {\n    if (t.length === 0) return null;\n    let e = [];\n    for (let s = 0; s < t.length; s++) {\n      let n = t[s], o = O(n);\n      if (o === void 0) return null;\n      if (Ae(n)) {\n        e.push(r(n, `${i}.items[${s}]`));\n        continue;\n      }\n      if (typeof o.label != "string" && typeof o.value != "string") return null;\n      let a = { type: "stat" };\n      for (let u of Gn) o[u] !== void 0 && (a[u] = o[u]);\n      e.push(a);\n    }\n    return e;\n  }\n  function Cn(t, i, r, e) {\n    let s = T[r];\n    if (s === void 0) return t;\n    let n = { ...t };\n    for (let [o, a] of Object.entries(s.aliases)) {\n      if (!(o in n)) continue;\n      let u = `${i}.${o}`, d = a in n;\n      d || (n[a] = n[o]), delete n[o], e.push({ kind: "alias", path: u, message: d ? `${u} is ignored because canonical field \'${a}\' is present` : `${u} normalized/adopted as \'${a}\'`, type: r, field: o, canonical: a });\n    }\n    for (let [o, a] of Object.entries(s.valueAliases)) {\n      let u = n[o];\n      if (typeof u != "string") continue;\n      let d = a[u];\n      d === void 0 || d === u || (n[o] = d, e.push({ kind: "alias", path: `${i}.${o}`, message: `${i}.${o} \'${u}\' normalized to \'${d}\'`, type: r, field: o, canonical: d }));\n    }\n    return n;\n  }\n  function Se(t, i, r, e, s) {\n    if (Array.isArray(t)) return t.map((a, u) => Se(a, i, `${r}[${u}]`, e, s));\n    let n = O(t);\n    if (n === void 0) return t;\n    let o = { ...n };\n    for (let [a, u] of Object.entries(i.aliases)) !(a in o) || u in o || (o[u] = o[a], delete o[a], s.push({ kind: "alias", path: `${r}.${a}`, message: `${r}.${a} normalized/adopted as \'${u}\'`, type: e, field: a, canonical: u }));\n    for (let [a, u] of Object.entries(i.nested)) o[a] !== void 0 && (o[a] = Se(o[a], u, `${r}.${a}`, e, s));\n    return o;\n  }\n  function we(t) {\n    if (Array.isArray(t)) return t.map(we);\n    let i = O(t);\n    if (i === void 0) return t;\n    let r = { ...i };\n    return r.type === void 0 && Array.isArray(r.children) && (r.type = "dir"), r.children !== void 0 && (r.children = we(r.children)), r;\n  }\n  function $e(t, i, r) {\n    if (!Ae(t)) return t;\n    let e = t.type, s = T[e];\n    if (s === void 0) return t;\n    let n = Cn(t, i, e, r);\n    for (let [u, d] of Object.entries(s.nested)) n[u] !== void 0 && (n[u] = Se(n[u], d, `${i}.${u}`, e, r));\n    let o = (u, d) => $e(u, d, r), a = (u, d) => Array.isArray(u) ? u.map((c, f) => o(c, `${d}[${f}]`)) : u;\n    if (e === "file-tree" && n.items !== void 0 && (n.items = we(n.items)), e === "stat" && Array.isArray(n.items) && n.label === void 0 && n.value === void 0) {\n      let u = Tn(n.items, i, o);\n      if (u !== null) return r.push({ kind: "alias", path: `${i}.items`, message: `${i}.items normalized into a row of \'stat\' nodes`, type: e, field: "items", canonical: "row" }), { type: "row", items: u, ...n.span !== void 0 ? { span: n.span } : {} };\n    }\n    if (e === "row" || e === "col" || e === "grid" || e === "card" || e === "file-tree" || e === "timeline" || e === "breadcrumb") e !== "file-tree" && e !== "timeline" && e !== "breadcrumb" && (n.items = a(n.items, `${i}.items`));\n    else if (e === "list" && Array.isArray(n.items)) n.items = n.items.map((u, d) => {\n      if (Ae(u)) return o(u, `${i}.items[${d}]`);\n      if (Array.isArray(u) && u.length === 1 && typeof u[0] == "string") return u[0];\n      let c = O(u);\n      if (c === void 0) return u;\n      let f = { ...c }, g = `${i}.items[${d}]`;\n      for (let [x, $] of Object.entries(Rn)) {\n        if (!(x in f)) continue;\n        let J = $ in f;\n        J || (f[$] = f[x]), delete f[x], r.push({ kind: "alias", path: `${g}.${x}`, type: e, field: x, canonical: $, message: J ? `${g}.${x} is ignored because canonical field \'${$}\' is present` : `${g}.${x} normalized/adopted as \'${$}\'` });\n      }\n      return !("title" in f) && typeof f.desc == "string" && (f.title = f.desc, delete f.desc, r.push({ kind: "alias", path: `${g}.desc`, type: e, field: "desc", canonical: "title", message: `${g}.desc normalized/adopted as \'title\'` })), f;\n    });\n    else if (e === "keyvalue" && Array.isArray(n.pairs)) n.pairs.length > 0 && n.pairs.every((u) => Array.isArray(u)) && (n.pairs = n.pairs.map((u) => {\n      let d = u;\n      return { key: d[0], value: d.length > 1 ? d[1] : "" };\n    }));\n    else if (e === "tabs" && Array.isArray(n.tabs)) n.tabs = n.tabs.map((u, d) => {\n      let c = O(u);\n      if (c === void 0) return u;\n      let f = { ...c };\n      if ("content" in f) {\n        let g = `${i}.tabs[${d}].content`, x = "items" in f;\n        x || (f.items = f.content), delete f.content, r.push({ kind: "alias", path: g, message: x ? `${g} is ignored because canonical field \'items\' is present` : `${g} normalized/adopted as \'items\'`, type: e, field: "content", canonical: "items" });\n      }\n      return f.items = Array.isArray(f.items) ? f.items.map((g, x) => o(g, `${i}.tabs[${d}].items[${x}]`)) : f.items === void 0 ? [] : [o(f.items, `${i}.tabs[${d}].items[0]`)], f;\n    });\n    else if (e === "accordion" && Array.isArray(n.items)) n.items = n.items.map((u, d) => {\n      let c = O(u);\n      return c === void 0 ? u : { ...c, items: Array.isArray(c.items) ? c.items.map((f, g) => o(f, `${i}.items[${d}].items[${g}]`)) : c.items };\n    });\n    else if (e === "table" && Array.isArray(n.details)) {\n      let u = { columns: n.columns, rows: n.rows, types: n.types };\n      n.details = n.details.map((d, c) => !Array.isArray(d) || !C(u, c) ? d : d.map((f, g) => o(f, `${i}.details[${c}][${g}]`)));\n    }\n    return n;\n  }\n  function Ie(t) {\n    let i = [];\n    if (typeof t == "string") try {\n      let s = JSON.parse(t);\n      (O(s) !== void 0 || Array.isArray(s)) && (t = s, i.push({ kind: "alias", path: "spec", message: "double-encoded JSON string unwrapped into a spec value" }));\n    } catch {\n    }\n    Array.isArray(t) && t.length > 0 && (t = { items: t }, i.push({ kind: "alias", path: "items", message: "root array normalized into an items envelope" }));\n    let r = O(t);\n    if (r === void 0) return { value: t, warnings: i };\n    let e = { ...r };\n    return N(e) ? { value: $e(e, "spec", i), warnings: i } : (Array.isArray(e.items) && (e.items = e.items.map((s, n) => $e(s, `items[${n}]`, i))), { value: e, warnings: i });\n  }\n  function F(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function _e(t) {\n    let i = F(t);\n    return i !== void 0 && typeof i.type == "string";\n  }\n  function Ge(t, i, r) {\n    if (!_e(t)) return;\n    let e = t.type, s = T[e];\n    if (s === void 0) return;\n    r(t, i, s);\n    let n = (o, a) => Ge(o, a, r);\n    if ((e === "row" || e === "col" || e === "grid" || e === "card") && Array.isArray(t.items)) t.items.forEach((o, a) => n(o, `${i}.items[${a}]`));\n    else if (e === "list" && Array.isArray(t.items)) t.items.forEach((o, a) => n(o, `${i}.items[${a}]`));\n    else if (e === "tabs" && Array.isArray(t.tabs)) t.tabs.forEach((o, a) => {\n      let u = F(o);\n      u !== void 0 && (Array.isArray(u.items) ? u.items.forEach((d, c) => n(d, `${i}.tabs[${a}].items[${c}]`)) : n(u.items, `${i}.tabs[${a}].items`));\n    });\n    else if (e === "accordion" && Array.isArray(t.items)) t.items.forEach((o, a) => {\n      let u = F(o);\n      u?.items !== void 0 && Array.isArray(u.items) && u.items.forEach((d, c) => n(d, `${i}.items[${a}].items[${c}]`));\n    });\n    else if (e === "table" && Array.isArray(t.details)) {\n      let o = { columns: t.columns, rows: t.rows, types: t.types };\n      t.details.forEach((a, u) => {\n        Array.isArray(a) && C(o, u) && a.forEach((d, c) => n(d, `${i}.details[${u}][${c}]`));\n      });\n    }\n  }\n  function B(t, i, r, e) {\n    t.push({ kind: "unknown-field", path: `${i}.${r}`, message: `${i}.${r}: unknown field for \'${e}\'`, type: e, field: r });\n  }\n  function Y(t, i, r, e, s) {\n    let n = F(t);\n    if (n !== void 0) {\n      for (let o of Object.keys(n)) o in r.fields || B(s, i, o, e);\n      for (let [o, a] of Object.entries(r.nested)) {\n        let u = n[o];\n        Array.isArray(u) ? u.forEach((d, c) => Y(d, `${i}.${o}[${c}]`, a, e, s)) : u !== void 0 && Y(u, `${i}.${o}`, a, e, s);\n      }\n    }\n  }\n  function Nn(t, i, r, e) {\n    for (let [s, n] of Object.entries(r.nested)) {\n      let o = t[s];\n      Array.isArray(o) ? o.forEach((a, u) => Y(a, `${i}.${s}[${u}]`, n, t.type, e)) : o !== void 0 && Y(o, `${i}.${s}`, n, t.type, e);\n    }\n  }\n  function Pe(t) {\n    let i = [], r = F(t);\n    if (r === void 0) return i;\n    let e = (s, n, o) => {\n      for (let a of Object.keys(s)) a === "type" || a in o.fields || B(i, n, a, s.type);\n      Nn(s, n, o, i), s.type === "list" && Array.isArray(s.items) && s.items.forEach((a, u) => {\n        if (_e(a)) return;\n        let d = F(a);\n        if (d !== void 0) for (let c of Object.keys(d)) {\n          if (c === "title" || c === "desc") continue;\n          let f = `${n}.items[${u}]`;\n          i.push({ kind: "unknown-field", path: `${f}.${c}`, message: `${f}.${c}: list items render \'title\' and \'desc\' only \\u2014 \'${c}\' is dropped`, type: "list", field: c });\n        }\n      });\n    };\n    if (Array.isArray(r.items) && !N(r)) {\n      for (let s of Object.keys(r)) s in V.fields || B(i, "spec", s, "spec");\n      r.items.forEach((s, n) => Ge(s, `items[${n}]`, e));\n    } else if (typeof r.type == "string") Ge(r, "spec", e);\n    else for (let s of Object.keys(r)) s in V.fields || B(i, "spec", s, "spec");\n    return i;\n  }\n  function ve(t, i) {\n    let r = (s, n, o) => {\n      o > m.maxDepth || s.forEach((a, u) => e(a, `${n}[${u}]`, o));\n    }, e = (s, n, o) => {\n      if (!(o > m.maxDepth) && (i(s, n), !(o >= m.maxDepth))) switch (s.type) {\n        case "row":\n        case "col":\n        case "grid":\n        case "card":\n          r(s.items, `${n}.items`, o + 1);\n          break;\n        case "tabs":\n          s.tabs.forEach((a, u) => r(a.items, `${n}.tabs[${u}].items`, o + 1));\n          break;\n        case "accordion":\n          s.items.forEach((a, u) => r(a.items, `${n}.items[${u}].items`, o + 1));\n          break;\n        case "list":\n          s.items.forEach((a, u) => {\n            a !== null && typeof a == "object" && "type" in a && e(a, `${n}.items[${u}]`, o + 1);\n          });\n          break;\n        case "table":\n          s.details?.slice(0, I(s).length).forEach((a, u) => {\n            a !== null && C(s, u) && r(a, `${n}.details[${u}]`, o + 1);\n          });\n          break;\n      }\n    };\n    r(t.items, "items", 0);\n  }\n  function Re(t) {\n    let i = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), e = [], s = [];\n    ve(t, (n, o) => {\n      if (n.type === "submit") {\n        n.groups !== void 0 && s.push({ groups: n.groups, path: o });\n        return;\n      }\n      let a, u;\n      switch (n.type) {\n        case "radio":\n          if (n.group === void 0) return;\n          a = { kind: "radio", key: n.group, label: n.label ?? n.group, options: n.options.slice(0, m.maxOptions), ...n.answer === void 0 ? {} : { answer: n.answer }, ...n.explanation === void 0 ? {} : { explanation: n.explanation } }, u = `${o}.group`;\n          break;\n        case "checkbox":\n          if (n.group === void 0) return;\n          a = { kind: "checkbox", key: n.group }, u = `${o}.group`;\n          break;\n        case "input":\n        case "textarea":\n        case "select":\n        case "slider":\n          if (n.id === void 0) return;\n          a = { kind: "field", key: n.id, fieldType: n.type, secret: n.type === "input" && n.inputType === "password" }, u = `${o}.id`;\n          break;\n        default:\n          return;\n      }\n      if (a === void 0) return;\n      let d = i.get(a.key);\n      if (d !== void 0) {\n        (d.kind !== "checkbox" || a.kind !== "checkbox") && e.push(`${u} conflicts with ${r.get(a.key)}: submission key \'${a.key}\' is already used`);\n        return;\n      }\n      i.set(a.key, a), r.set(a.key, u);\n    });\n    for (let { groups: n, path: o } of s) {\n      let a = /* @__PURE__ */ new Set();\n      n.forEach((u, d) => {\n        let c = `${o}.groups[${d}]`;\n        a.has(u) && e.push(`${c}: duplicate submission member \'${u}\'`), a.add(u);\n        let f = i.get(u);\n        f === void 0 ? e.push(`${c}: submit.groups references unknown submission member \'${u}\'`) : f.kind === "field" && f.secret && e.push(`${c}: submit.groups cannot require secret field \'${u}\'`);\n      });\n    }\n    return { registry: { members: i }, diagnostics: e };\n  }\n  function En(t, i) {\n    return typeof t == "string" && i.includes(t);\n  }\n  function p(t, i) {\n    return typeof t == "string" ? t.slice(0, i) : void 0;\n  }\n  var Dn = /^(?:#[\\da-fA-F]{3,8}|rgba?\\([^)]{0,64}\\)|hsla?\\([^)]{0,64}\\)|var\\(--dsw-[\\w-]+(?:,\\s*#[0-9a-fA-F]{3,8})?\\))$/;\n  function E(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    return i.length <= 64 && Dn.test(i) ? i : void 0;\n  }\n  function qe(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    if (!(i.length > 2048)) return /^https?:\\/\\//i.test(i) || /^mailto:[^@\\s]+@[^@\\s]+$/i.test(i) ? i : void 0;\n  }\n  function K(t) {\n    if (typeof t != "string") return;\n    let i = t.trim();\n    if (!(i === "" || i.length > 2048)) {\n      if (/^https?:\\/\\//i.test(i)) return i;\n      if (!(/^[a-z][a-z0-9+.-]*:/i.test(i) || /^[/\\\\]{2}/.test(i))) return i;\n    }\n  }\n  function k(t, i, r) {\n    return typeof t == "number" && Number.isFinite(t) ? Math.min(r, Math.max(i, t)) : void 0;\n  }\n  function D(t, i, r) {\n    return typeof t == "number" && Number.isFinite(t) ? Math.min(r, Math.max(i, Math.trunc(t))) : void 0;\n  }\n  function w(t, i) {\n    return En(t, i) ? t : void 0;\n  }\n  function y(t) {\n    return typeof t == "object" && t !== null && !Array.isArray(t) ? t : void 0;\n  }\n  function l(t, i) {\n    return i === void 0 ? {} : { [t]: i };\n  }\n  function On(t) {\n    if (t.length > 2048) return;\n    let i = t.indexOf("#"), r = i < 0 ? t : t.slice(0, i);\n    if (r.includes("?")) return;\n    let e;\n    try {\n      e = decodeURIComponent(r);\n    } catch {\n      return;\n    }\n    if (e === "" || /[\\u0000-\\u001f\\u007f]/.test(e) || /^[\\\\/]{2}/.test(e) || /^[a-z][a-z\\d+.-]*:/i.test(e) && !/^[a-z]:[\\\\/]/i.test(e)) return;\n    if (i < 0) return { path: e };\n    let s = /^L([1-9]\\d*)(?:-L([1-9]\\d*))?$/.exec(t.slice(i + 1));\n    if (s === null) return;\n    let n = Number(s[1]), o = s[2] === void 0 ? n : Number(s[2]);\n    if (!(!Number.isSafeInteger(n) || !Number.isSafeInteger(o) || o < n)) return { path: e, line: n };\n  }\n  function ze(t) {\n    let i = qe(t);\n    if (i !== void 0) return { type: "external", href: i };\n    if (typeof t != "string") return { type: "invalid" };\n    let r = On(t.trim());\n    return r === void 0 ? { type: "invalid" } : { type: "file", file: r };\n  }\n  function H(t, i) {\n    switch (i) {\n      case "string":\n        return typeof t == "string";\n      case "string-or-null":\n        return t === null || typeof t == "string";\n      case "number":\n        return typeof t == "number" && Number.isFinite(t);\n      case "boolean":\n        return typeof t == "boolean";\n      case "nodes":\n        return Array.isArray(t);\n      case "array":\n        return Array.isArray(t);\n      case "object":\n        return y(t) !== void 0;\n      case "unknown":\n        return true;\n    }\n  }\n  function j(t) {\n    switch (t) {\n      case "string-or-null":\n        return "a string or null";\n      case "number":\n        return "a finite number";\n      case "boolean":\n        return "a boolean";\n      case "nodes":\n      case "array":\n        return "an array";\n      case "object":\n        return "an object";\n      case "unknown":\n        return "a value";\n      default:\n        return "a string";\n    }\n  }\n  function v(t, i, r) {\n    return t.some((e) => e.startsWith(`${i}.${r} `) || e.includes(`\'${r}\'`) || e.includes(`requires ${r}`));\n  }\n  function Ke(t, i, r, e, s = []) {\n    for (let [n, o] of Object.entries(r.fields)) s.includes(n) || t[n] === void 0 || !H(t[n], o) && !v(e, i, n) && e.push(`${i}.${n} must be ${j(o)}`);\n    for (let [n, o] of Object.entries(r.enums)) s.includes(n) || t[n] === void 0 || !H(t[n], "string") || !o.includes(t[n]) && !v(e, i, n) && e.push(`${i}.${n} must be one of ${o.join(", ")}`);\n  }\n  function W(t, i, r, e) {\n    let s = y(t);\n    if (s === void 0) {\n      e.push(`${i} must be an object`);\n      return;\n    }\n    for (let n of r.required) {\n      let o = r.fields[n];\n      s[n] === void 0 ? v(e, i, n) || e.push(`${i}: requires ${n}${o === void 0 ? "" : ` (${j(o)})`}`) : o !== void 0 && !H(s[n], o) && (v(e, i, n) || e.push(`${i}.${n} must be ${j(o)}`));\n    }\n    for (let [n, o] of Object.entries(r.fields)) s[n] !== void 0 && !H(s[n], o) && (v(e, i, n) || e.push(`${i}.${n} must be ${j(o)}`));\n    for (let [n, o] of Object.entries(r.enums)) s[n] !== void 0 && typeof s[n] == "string" && !o.includes(s[n]) && (v(e, i, n) || e.push(`${i}.${n} must be one of ${o.join(", ")}`));\n    for (let [n, o] of Object.entries(r.nested)) {\n      let a = s[n];\n      a !== void 0 && (Array.isArray(a) ? a.forEach((u, d) => W(u, `${i}.${n}[${d}]`, o, e)) : W(a, `${i}.${n}`, o, e));\n    }\n  }\n  function Mn(t, i, r, e) {\n    for (let [s, n] of Object.entries(r.nested)) {\n      let o = t[s];\n      o !== void 0 && (Array.isArray(o) ? o.forEach((a, u) => W(a, `${i}.${s}[${u}]`, n, e)) : W(o, `${i}.${s}`, n, e));\n    }\n  }\n  function He(t) {\n    let i = t.rows !== void 0 ? t.rows : t.data;\n    return !Array.isArray(i) || i.length === 0 ? false : Array.isArray(i[0]);\n  }\n  function In(t, i, r, e) {\n    let s = String(t.type), n = (a) => v(e, i, a), o = s === "table" && He(t) ? "columns" : null;\n    for (let a of r.required) {\n      let u = r.fields[a];\n      if (u === void 0 || t[a] === void 0) {\n        a !== o && !n(a) && e.push(`${i}: type \'${s}\' requires ${a}${u === void 0 ? "" : ` (${j(u)})`}`);\n        continue;\n      }\n      !H(t[a], u) && !n(a) && e.push(`${i}.${a} must be ${j(u)}`);\n    }\n    Ke(t, i, r, e, ["type"]);\n    for (let a of r.oneOfRequired) !a.some((u) => t[u] !== void 0) && !e.some((u) => u.includes(`requires ${a.join(" or ")}`)) && e.push(`${i}: type \'${s}\' requires one of ${a.join(" or ")}`);\n    for (let a of r.conditionalRequired) if (t[a.when.field] === a.when.equals) for (let u of a.required) t[u] === void 0 && !n(u) && e.push(`${i}: type \'${s}\' requires ${u}${a.message === void 0 ? "" : ` (${a.message})`}`);\n    Mn(t, i, r, e);\n  }\n  function _(t, i, r) {\n    if (!Array.isArray(t)) return [];\n    let e = [];\n    for (let s of t) {\n      if (i.remaining <= 0) break;\n      i.remaining -= 1;\n      let n = Je(s, i, r);\n      n !== null && e.push(n);\n    }\n    return e;\n  }\n  function Fe(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t.slice(0, 12)) {\n      let e = E(r);\n      e !== void 0 && i.push(e);\n    }\n    return i.length > 0 ? i : void 0;\n  }\n  function je(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t.slice(0, 60)) {\n      let e = typeof r == "number" ? r : Number(r);\n      if (!Number.isFinite(e)) return;\n      i.push(e);\n    }\n    return i.length >= 2 ? i : void 0;\n  }\n  function Je(t, i, r) {\n    let e = _n(t, i, r);\n    if (e === null) return null;\n    let s = D(y(t)?.span, 2, 12), n = p(y(t)?.id, 64);\n    return { ...e, ...l("span", s), ...l("id", n) };\n  }\n  function _n(t, i, r) {\n    if (r > m.maxDepth) return null;\n    let e = y(t);\n    if (e === void 0) return null;\n    let s = e.type;\n    if (typeof s != "string") return null;\n    switch (s) {\n      case "text": {\n        let n = p(e.content, m.maxString) ?? p(e.text, m.maxString);\n        return n === void 0 ? null : { type: "text", content: n, ...l("copyable", e.copyable === true ? true : void 0), ...l("title", p(e.title, m.maxString)), ...l("size", w(e.size, ne)), ...l("center", e.center === true ? true : void 0) };\n      }\n      case "row":\n        return { type: "row", items: _(e.items, i, r + 1), ...l("wrap", e.wrap === true ? true : void 0), ...l("spacer", e.spacer === true ? true : void 0) };\n      case "col":\n        return { type: "col", items: _(e.items, i, r + 1), ...l("gap", k(e.gap, 0, 96)) };\n      case "grid":\n        return { type: "grid", cols: D(e.cols, 1, m.maxGridCols) ?? 1, items: _(e.items, i, r + 1) };\n      case "card":\n        return { type: "card", items: _(e.items, i, r + 1), ...l("title", p(e.title, m.maxString)), ...l("tone", w(e.tone, be)), ...l("accent", E(e.accent)) };\n      case "button": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "button", label: n, ...l("tone", w(e.tone, te)), ...l("full", e.full === true ? true : void 0), ...l("small", e.small === true ? true : void 0), ...l("icon", p(e.icon, 64)), ...l("action", p(e.action, 200)) };\n      }\n      case "input":\n        return { type: "input", ...l("label", p(e.label, m.maxString)), ...l("placeholder", p(e.placeholder, m.maxString)), ...l("value", p(e.value, m.maxString)), ...l("inputType", w(e.inputType, re)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      case "select": {\n        let n = Q(e.options, m.maxOptions, m.maxString);\n        return n === void 0 ? null : { type: "select", options: n, ...l("label", p(e.label, m.maxString)), ...l("action", p(e.action, 200)), ...l("selected", D(e.selected, 0, n.length - 1)), ...l("id", p(e.id, 200)) };\n      }\n      case "checkbox": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "checkbox", label: n, ...l("checked", e.checked === true ? true : void 0), ...l("action", p(e.action, 200)), ...l("group", p(e.group, 200)) };\n      }\n      case "link": {\n        let n = p(e.label, m.maxString);\n        if (n === void 0) return null;\n        let o = ze(e.href), a = o.type === "external" ? o.href : o.type === "file" ? String(e.href).trim() : void 0;\n        return { type: "link", label: n, ...l("href", a) };\n      }\n      case "image": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "image", src: n, ...l("alt", p(e.alt, m.maxString)) };\n      }\n      case "audio": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "audio", src: n, ...l("alt", p(e.alt, m.maxString)), ...l("loop", e.loop === true ? true : void 0) };\n      }\n      case "video": {\n        let n = K(e.src);\n        return n === void 0 ? null : { type: "video", src: n, ...l("alt", p(e.alt, m.maxString)), ...l("poster", K(e.poster)), ...l("loop", e.loop === true ? true : void 0), ...l("muted", e.muted === true ? true : void 0), ...l("aspectRatio", w(e.aspectRatio, ae)) };\n      }\n      case "badge": {\n        let n = p(e.label, m.maxString) ?? p(e.text, m.maxString) ?? p(e.value, m.maxString);\n        return n === void 0 ? null : { type: "badge", label: n, ...l("tone", w(e.tone, ie)), ...l("icon", p(e.icon, 64)) };\n      }\n      case "hero": {\n        let n = p(e.title, m.maxString);\n        return n === void 0 ? null : { type: "hero", title: n, ...l("subtitle", p(e.subtitle, m.maxString)), ...l("value", p(e.value, 128)), ...l("label", p(e.label, m.maxString)), ...l("delta", p(e.delta, 64)), ...l("spark", je(e.spark)), ...l("tone", w(e.tone, he)) };\n      }\n      case "stat": {\n        let n = p(e.label, m.maxString), o = p(e.value, 128);\n        return n === void 0 || o === void 0 ? null : { type: "stat", label: n, value: o, ...l("delta", p(e.delta, 64)), ...l("spark", je(e.spark)), ...l("size", e.size === "hero" ? "hero" : void 0) };\n      }\n      case "progress": {\n        let n = k(e.value, 0, 100);\n        return n === void 0 ? null : { type: "progress", value: n, ...l("label", p(e.label, m.maxString)), ...l("valueLabel", p(e.valueLabel, 64)), ...l("variant", w(e.variant, ye)), ...l("target", k(e.target, 0, 100)) };\n      }\n      case "divider":\n        return { type: "divider" };\n      case "spacer":\n        return { type: "spacer" };\n      case "avatar": {\n        let n = p(e.name, 64);\n        return n === void 0 ? null : { type: "avatar", name: n, ...l("color", E(e.color)) };\n      }\n      case "list": {\n        let n = Pn(e.items, m.maxListItems, i, r + 1);\n        return n === void 0 ? null : { type: "list", items: n, ...l("filter", p(e.filter, 64)) };\n      }\n      case "table": {\n        let n = ke(e);\n        if (n === null) return null;\n        let { columns: o, rows: a } = n, u = Array.isArray(e.types) ? e.types : void 0, d = u === void 0 ? void 0 : o.map((g, x) => {\n          let $ = u[x];\n          return typeof $ == "string" && Ee.includes($) ? $ : "text";\n        }), c = Array.isArray(e.details) ? e.details : void 0, f = c === void 0 ? void 0 : a.map((g, x) => {\n          if (!C({ columns: o, rows: a, types: d }, x)) return null;\n          let $ = _(c[x], i, r + 1);\n          return $.length === 0 ? null : $;\n        });\n        return { type: "table", columns: o, rows: a, ...l("types", d), ...l("total", e.total === true ? true : void 0), ...l("export", e.export === true ? true : void 0), ...l("filter", p(e.filter, 64)), ...l("filterColumn", D(e.filterColumn, 0, m.maxTableCols - 1)), ...l("sortField", p(e.sortField, 64)), ...l("details", f !== void 0 && f.some((g) => g !== null) ? f : void 0) };\n      }\n      case "chart": {\n        let n = Te(e.data, m.maxChartPoints), o = Array.isArray(e.series) ? Le(e.series, m.maxPlotSeries, m.maxChartPoints) : void 0;\n        return n === void 0 && o === void 0 ? null : { type: "chart", data: n ?? [], ...l("kind", w(e.kind, U)), ...l("series", o), ...l("horizontal", e.horizontal === true ? true : void 0), ...l("stacked", e.stacked === true ? true : void 0), ...l("filter", p(e.filter, 64)), ...l("palette", Fe(e.palette)) };\n      }\n      case "tabs": {\n        let n = vn(e.tabs, i, r);\n        return n === void 0 ? null : { type: "tabs", tabs: n };\n      }\n      case "plot": {\n        let n = qn(e.series, m.maxPlotSeries);\n        return n === void 0 ? null : { type: "plot", series: n, ...l("xMin", k(e.xMin, -1e6, 1e6)), ...l("xMax", k(e.xMax, -1e6, 1e6)), ...l("yMin", k(e.yMin, -1e9, 1e9)), ...l("yMax", k(e.yMax, -1e9, 1e9)), ...l("title", p(e.title, m.maxString)) };\n      }\n      case "callout": {\n        let n = p(e.content, m.maxString);\n        return n === void 0 ? null : { type: "callout", content: n, ...l("tone", w(e.tone, se)), ...l("title", p(e.title, m.maxString)) };\n      }\n      case "steps": {\n        let n = zn(e.steps);\n        return n === void 0 ? null : { type: "steps", steps: n, ...l("current", D(e.current, 0, n.length)) };\n      }\n      case "keyvalue": {\n        let n = Fn(e.pairs, m.maxKeyValuePairs);\n        return n === void 0 ? null : { type: "keyvalue", pairs: n };\n      }\n      case "diff": {\n        let n = jn(e.diffs);\n        return n === void 0 ? null : { type: "diff", diffs: n };\n      }\n      case "json":\n        return "value" in e ? { type: "json", value: e.value } : null;\n      case "code": {\n        let n = p(e.code, m.maxCode);\n        return n === void 0 ? null : { type: "code", code: n, ...l("lang", p(e.lang, 64)), ...l("title", p(e.title, m.maxString)), ...l("wrap", e.wrap === true ? true : void 0) };\n      }\n      case "radio": {\n        let n = Q(e.options, m.maxOptions, m.maxString);\n        return n === void 0 ? null : { type: "radio", options: n, ...l("label", p(e.label, m.maxString)), ...l("selected", D(e.selected, 0, n.length - 1)), ...l("action", p(e.action, 200)), ...l("group", p(e.group, 200)), ...l("answer", typeof e.answer == "number" && Number.isFinite(e.answer) && e.answer >= 0 && e.answer < n.length ? Math.trunc(e.answer) : typeof e.answer == "string" ? e.answer.slice(0, 512) : void 0), ...l("explanation", p(e.explanation, m.maxString)) };\n      }\n      case "submit": {\n        let n = p(e.label, m.maxString), o = p(e.action, 200);\n        return n === void 0 ? null : { type: "submit", label: n, ...l("action", o), ...l("resetAction", p(e.resetAction, 200)), ...l("groups", Q(e.groups, m.maxOptions, 200)) };\n      }\n      case "switch": {\n        let n = p(e.label, m.maxString);\n        return n === void 0 ? null : { type: "switch", label: n, ...l("checked", e.checked === true ? true : void 0), ...l("action", p(e.action, 200)) };\n      }\n      case "slider": {\n        let n = k(e.min, -1e9, 1e9) ?? 0, o = k(e.max, -1e9, 1e9) ?? 100, a = Math.min(n, o), u = Math.max(n, o), d = k(e.step, 1e-9, Math.max(u - a, 1e-9)), c = k(e.value, a, u) ?? a;\n        return { type: "slider", min: a, max: u, ...l("step", d), value: c, ...l("label", p(e.label, m.maxString)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      }\n      case "textarea":\n        return { type: "textarea", ...l("label", p(e.label, m.maxString)), ...l("placeholder", p(e.placeholder, m.maxString)), ...l("rows", D(e.rows, 1, 30)), ...l("value", p(e.value, m.maxString)), ...l("action", p(e.action, 200)), ...l("id", p(e.id, 200)) };\n      case "accordion": {\n        let n = Ln(e.items, i, r);\n        return n === void 0 ? null : { type: "accordion", items: n };\n      }\n      case "copy": {\n        let n = p(e.text, m.maxCode);\n        return n === void 0 ? null : { type: "copy", text: n, ...l("label", p(e.label, 128)) };\n      }\n      case "svg": {\n        let n = p(e.code, m.maxCode);\n        return n === void 0 ? null : { type: "svg", code: n, ...l("title", p(e.title, m.maxString)), ...l("height", D(e.height, 100, 800)) };\n      }\n      case "mermaid": {\n        let n = p(e.code, m.maxMermaid);\n        return n === void 0 ? null : { type: "mermaid", code: n };\n      }\n      case "scene3d": {\n        let n = Vn(e.meshes);\n        return n === void 0 ? null : { type: "scene3d", meshes: n, ...l("title", p(e.title, m.maxString)), ...l("ambient", k(e.ambient, 0, 2)), ...l("background", E(e.background)) };\n      }\n      case "diagram":\n        return Bn(e);\n      case "timeline": {\n        let n = Yn(e.items, m.maxTimelineItems);\n        return n === void 0 ? null : { type: "timeline", items: n };\n      }\n      case "file-tree": {\n        let n = Qn(e.items, m.maxListItems);\n        return n === void 0 ? null : { type: "file-tree", items: n };\n      }\n      case "breadcrumb": {\n        let n = Q(e.items, m.maxBreadcrumbItems, m.maxString);\n        return n === void 0 ? null : { type: "breadcrumb", items: n };\n      }\n      case "quiz": {\n        let n = p(e.question, m.maxString), o = Zn(e.options, e.answer);\n        return n === void 0 || o === void 0 ? null : { type: "quiz", question: n, options: o, ...l("explanation", p(e.explanation, m.maxString)), ...l("id", p(e.id, 200)), ...l("action", p(e.action, 200)) };\n      }\n      case "echart": {\n        let n = e.data !== void 0 ? Te(e.data, m.maxChartPoints) : void 0, o = e.series !== void 0 && Array.isArray(e.series) ? Le(e.series, m.maxPlotSeries, m.maxChartPoints) : void 0, a = Array.isArray(e.links) ? e.links.slice(0, m.maxChartPoints).flatMap((c) => {\n          let f = y(c), g = f === void 0 ? void 0 : p(f.from, 64), x = f === void 0 ? void 0 : p(f.to, 64);\n          return g === void 0 || x === void 0 ? [] : [{ from: g, to: x, ...l("value", k(f.value, 0, 1e9)) }];\n        }) : void 0, u = e.option !== void 0 ? Ce(e.option, 0, { count: m.maxEChartOptionNodes }) : void 0, d = u === void 0 || typeof u != "object" || u === null || Array.isArray(u) ? void 0 : u;\n        return d === void 0 && n === void 0 && o === void 0 && (a === void 0 || a.length === 0) ? null : { type: "echart", ...l("title", p(e.title, m.maxString)), ...l("height", D(e.height, 100, 800)), ...l("preset", w(e.preset, ge)), ...l("data", n), ...l("series", o), ...l("links", a !== void 0 && a.length > 0 ? a : void 0), ...l("palette", Fe(e.palette)), ...l("option", d) };\n      }\n      default:\n        return t;\n    }\n  }\n  function Q(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      if (typeof s == "string") e.push(s.slice(0, r));\n      else if (s !== null && typeof s == "object") {\n        let n = s, o = typeof n.label == "string" ? n.label : typeof n.value == "string" ? n.value : typeof n.title == "string" ? n.title : JSON.stringify(s);\n        e.push(o.slice(0, r));\n      }\n    }\n    return e;\n  }\n  function Pn(t, i, r, e) {\n    if (!Array.isArray(t)) return;\n    let s = [];\n    for (let n of t) {\n      if (s.length >= i) break;\n      if (typeof n == "string") {\n        s.push(n.slice(0, m.maxString));\n        continue;\n      }\n      let o = y(n);\n      if (o !== void 0 && typeof o.type == "string") {\n        if (r.remaining <= 0) break;\n        r.remaining -= 1;\n        let u = Je(o, r, e);\n        u !== null && s.push(u);\n        continue;\n      }\n      let a = o === void 0 ? void 0 : p(o.title, m.maxString);\n      a !== void 0 && s.push({ title: a, ...l("desc", p(o?.desc, m.maxString)) });\n    }\n    return s;\n  }\n  function Te(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.label, 128), o = s === void 0 ? void 0 : k(s.value, -1e12, 1e12);\n      n === void 0 || o === void 0 || r.push({ label: n, value: o, ...l("color", s === void 0 ? void 0 : E(s.color)) });\n    }\n    return r;\n  }\n  function Le(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.label, 128), a = n === void 0 ? void 0 : Te(n.data, r);\n      o === void 0 || a === void 0 || e.push({ label: o, data: a, ...l("color", n === void 0 ? void 0 : E(n.color)) });\n    }\n    return e;\n  }\n  function vn(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= m.maxTabs) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.label, 128);\n      if (o === void 0 || n === void 0) continue;\n      let a = n.items !== void 0 ? n.items : n.content !== void 0 ? Array.isArray(n.content) ? n.content : [n.content] : void 0;\n      e.push({ label: o, items: _(a, i, r + 1) });\n    }\n    return e;\n  }\n  function qn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.expr, 512);\n      if (n === void 0 || s === void 0) continue;\n      let o = [];\n      if (Array.isArray(s.params)) for (let a of s.params) {\n        if (o.length >= m.maxPlotParams) break;\n        let u = y(a), d = u === void 0 ? void 0 : p(u.name, 64), c = u === void 0 ? void 0 : k(u.value, -1e9, 1e9);\n        d === void 0 || c === void 0 || o.push({ name: d, value: c, ...l("min", u === void 0 ? void 0 : k(u.min, -1e9, 1e9)), ...l("max", u === void 0 ? void 0 : k(u.max, -1e9, 1e9)), ...l("step", u === void 0 ? void 0 : k(u.step, 1e-9, 1e9)), ...l("animateTo", u === void 0 ? void 0 : k(u.animateTo, -1e9, 1e9)), ...l("durationMs", u === void 0 ? void 0 : k(u.durationMs, 1, 12e4)), ...l("loop", u === void 0 ? void 0 : u.loop === true ? true : void 0) });\n      }\n      r.push({ expr: n, ...l("label", p(s.label, 128)), ...l("color", E(s.color)), ...l("kind", w(s.kind, oe)), ...l("params", o.length > 0 ? o : void 0) });\n    }\n    return r;\n  }\n  function zn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxSteps) break;\n      let e = y(r), s = e === void 0 ? void 0 : p(e.title, 256);\n      s !== void 0 && i.push({ title: s, ...l("desc", e === void 0 ? void 0 : p(e.desc, m.maxString)) });\n    }\n    return i;\n  }\n  function Fn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.key, 256), o = s === void 0 ? void 0 : p(s.value, m.maxString);\n      n === void 0 || o === void 0 || r.push({ key: n, value: o });\n    }\n    return r;\n  }\n  function jn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= 24) break;\n      let e = y(r), s = e === void 0 ? void 0 : p(e.path, 1024), n = e === void 0 ? void 0 : p(e.newText, 2e4);\n      if (s === void 0 || n === void 0) continue;\n      let o = e === void 0 ? void 0 : e.oldText;\n      i.push({ path: s, newText: n, oldText: o === null || typeof o != "string" ? null : o.slice(0, 2e4) });\n    }\n    return i;\n  }\n  function Ln(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= m.maxAccordionItems) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.title, 256);\n      o === void 0 || n === void 0 || e.push({ title: o, items: _(n.items, i, r + 1) });\n    }\n    return e;\n  }\n  function Vn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxMeshes) break;\n      let e = y(r), s = e === void 0 ? void 0 : w(e.shape, ue);\n      if (s === void 0) continue;\n      let n = e === void 0 ? void 0 : k(e.scale, -1e6, 1e6) ?? Z(e.scale), o = e === void 0 ? void 0 : k(e.size, -1e6, 1e6) ?? Z(e.size);\n      i.push({ shape: s, ...l("color", e === void 0 ? void 0 : E(e.color)), ...l("position", e === void 0 ? void 0 : Z(e.position)), ...l("rotation", e === void 0 ? void 0 : Z(e.rotation)), ...l("scale", n), ...l("size", o) });\n    }\n    return i;\n  }\n  function Z(t) {\n    if (!Array.isArray(t) || t.length !== 3) return;\n    let [i, r, e] = t;\n    if (!(typeof i != "number" || !Number.isFinite(i) || typeof r != "number" || !Number.isFinite(r) || typeof e != "number" || !Number.isFinite(e))) return [Math.min(1e6, Math.max(-1e6, i)), Math.min(1e6, Math.max(-1e6, r)), Math.min(1e6, Math.max(-1e6, e))];\n  }\n  function P(t, i, r) {\n    return Math.min(r, Math.max(i, Math.round(t / 4) * 4));\n  }\n  function Kn(t) {\n    if (!Array.isArray(t)) return;\n    let i = [], r = /* @__PURE__ */ new Set();\n    for (let e of t) {\n      if (i.length >= m.maxDiagramNodes) break;\n      let s = y(e);\n      if (s === void 0) continue;\n      let n = p(s.id, 128), o = p(s.label, m.maxString);\n      if (n === void 0 || o === void 0 || r.has(n)) continue;\n      r.add(n);\n      let a = w(s.type, ce), u = s.x === void 0 ? void 0 : P(k(s.x, -1e6, 1e6) ?? 0, 0, 1e6), d = s.y === void 0 ? void 0 : P(k(s.y, -1e6, 1e6) ?? 0, 0, 1e6), c = s.w === void 0 ? void 0 : P(k(s.w, -1e6, 1e6) ?? 96, 40, 2e3), f = s.h === void 0 ? void 0 : P(k(s.h, -1e6, 1e6) ?? 48, 24, 1200);\n      i.push({ id: n, label: o, ...l("sub", p(s.sub, 256)), ...l("type", a), ...l("x", u), ...l("y", d), ...l("w", c), ...l("h", f), ...l("tag", p(s.tag, 32)) });\n    }\n    return i;\n  }\n  function Hn(t) {\n    if (t === void 0) return [];\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxDiagramEdges) break;\n      let e = y(r);\n      if (e === void 0) continue;\n      let s = p(e.from, 128), n = p(e.to, 128);\n      s === void 0 || n === void 0 || i.push({ from: s, to: n, ...l("label", p(e.label, m.maxDiagramLabel)), ...l("kind", w(e.kind, pe)), ...l("route", w(e.route, me)) });\n    }\n    return i;\n  }\n  function Jn(t) {\n    let i = y(t);\n    if (i === void 0) return;\n    let r = {};\n    for (let e of ["paper", "paper-2", "ink", "muted", "soft", "rule", "accent", "accent-tint", "link"]) {\n      let s = E(i[e]);\n      s !== void 0 && (r[e] = s);\n    }\n    return Object.keys(r).length === 0 ? void 0 : r;\n  }\n  function Un(t) {\n    if (t === void 0) return [];\n    if (!Array.isArray(t)) return;\n    let i = [];\n    for (let r of t) {\n      if (i.length >= m.maxDiagramZones) break;\n      let e = y(r);\n      if (e === void 0) continue;\n      let s = p(e.label, 64);\n      s !== void 0 && i.push({ label: s, ...l("x", e.x === void 0 ? void 0 : P(k(e.x, -1e6, 1e6) ?? 0, 0, 1e6)), ...l("y", e.y === void 0 ? void 0 : P(k(e.y, -1e6, 1e6) ?? 0, 0, 1e6)), ...l("w", e.w === void 0 ? void 0 : P(k(e.w, -1e6, 1e6) ?? 100, 40, 2e3)), ...l("h", e.h === void 0 ? void 0 : P(k(e.h, -1e6, 1e6) ?? 100, 40, 1200)) });\n    }\n    return i;\n  }\n  function Bn(t) {\n    let i = y(t);\n    if (i === void 0) return null;\n    let r = w(i.kind, de);\n    if (r === void 0) return null;\n    let e = Kn(i.nodes);\n    if (e === void 0) return null;\n    let s = Hn(i.edges);\n    if (s === void 0) return null;\n    let n = Un(i.zones);\n    return n === void 0 ? null : { type: "diagram", kind: r, nodes: e, edges: s, ...l("zones", n.length > 0 ? n : void 0), ...l("variant", w(i.variant, fe)), ...l("title", p(i.title, 256)), ...l("theme", Jn(i.theme)) };\n  }\n  function Yn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let e of t) {\n      if (r.length >= i) break;\n      let s = y(e), n = s === void 0 ? void 0 : p(s.title, 256);\n      n !== void 0 && r.push({ title: n, ...l("desc", s === void 0 ? void 0 : p(s.desc, m.maxString)), ...l("time", s === void 0 ? void 0 : p(s.time, 128)) });\n    }\n    return r;\n  }\n  function Qn(t, i) {\n    return Ue(t, i, m.maxTreeDepth);\n  }\n  function Ue(t, i, r) {\n    if (!Array.isArray(t)) return;\n    let e = [];\n    for (let s of t) {\n      if (e.length >= i) break;\n      let n = y(s), o = n === void 0 ? void 0 : p(n.name, 256);\n      if (o === void 0) continue;\n      let a = n !== void 0 && r > 0 && Array.isArray(n.children) ? Ue(n.children, i, r - 1) : void 0;\n      e.push({ name: o, ...l("type", n === void 0 ? void 0 : w(n.type, le)), ...l("children", a) });\n    }\n    return e;\n  }\n  function Zn(t, i) {\n    if (!Array.isArray(t)) return;\n    let r = [];\n    for (let s of t) {\n      if (r.length >= m.maxQuizOptions) break;\n      let n = y(s), o = typeof s == "string" ? p(s, 512) : n === void 0 ? void 0 : p(n.label, 512);\n      o !== void 0 && r.push({ label: o, ...l("correct", n === void 0 ? void 0 : n.correct === true ? true : void 0), ...l("feedback", n === void 0 ? void 0 : p(n.feedback, m.maxString)) });\n    }\n    if (r.length === 0) return;\n    if (r.some((s) => s.correct === true)) return r;\n    let e = typeof i == "number" && Number.isFinite(i) ? Math.trunc(i) : typeof i == "string" ? r.findIndex((s) => s.label === i.slice(0, 512)) : -1;\n    return e < 0 || e >= r.length ? r : r.map((s, n) => n === e ? { ...s, correct: true } : s);\n  }\n  var Wn = /<(?:script|img|svg|iframe|video|audio|object|embed|source)\\b|on[a-z]+\\s*=|javascript:/i;\n  function Ce(t, i, r) {\n    if (r.count <= 0 || (r.count -= 1, i > m.maxEChartOptionDepth)) return;\n    if (typeof t == "string") {\n      let n = t.slice(0, m.maxString);\n      return n.toLowerCase().includes("url(") || Wn.test(n) ? void 0 : n;\n    }\n    if (typeof t == "number" && Number.isFinite(t) || typeof t == "boolean") return t;\n    if (t === null) return null;\n    if (Array.isArray(t)) {\n      let n = Math.min(t.length, m.maxEChartArrayLen), o = [];\n      for (let a = 0; a < n; a++) {\n        let u = Ce(t[a], i + 1, r);\n        u !== void 0 && o.push(u);\n      }\n      return o.length > 0 || t.length === 0 ? o : void 0;\n    }\n    let e = y(t);\n    if (e === void 0) return;\n    let s = {};\n    for (let [n, o] of Object.entries(e)) {\n      let a = Ce(o, i + 1, r);\n      a !== void 0 && (n === "tooltip" && typeof a == "object" && a !== null && !Array.isArray(a) && (a.renderMode = "richText"), s[n] = a);\n    }\n    return Object.keys(s).length > 0 || Object.keys(e).length === 0 ? s : void 0;\n  }\n  function Be(t) {\n    let i = y(t);\n    if (i === void 0) return null;\n    if (N(t)) {\n      let e = z(t);\n      return e === null ? null : Be(e);\n    }\n    if (!Array.isArray(i.items)) return null;\n    let r = { remaining: m.maxNodes };\n    return { ...l("title", p(i.title, m.maxString)), ...l("gap", k(i.gap, 0, 96)), ...l("panel", i.panel === true ? true : void 0), ...l("append", i.append === true ? true : void 0), items: _(i.items, r, 0) };\n  }\n  function Xn(t, i = Number.POSITIVE_INFINITY) {\n    let r = 0, e = (n) => {\n      if (Array.isArray(n)) for (let o of n) {\n        if (r >= i) return;\n        r += 1;\n        let a = y(o);\n        if (a !== void 0) {\n          if (a.type === "tabs" && Array.isArray(a.tabs)) for (let u of a.tabs) {\n            if (r >= i) return;\n            let d = y(u);\n            d !== void 0 && e(d.items);\n          }\n          else if (a.type === "accordion" && Array.isArray(a.items)) for (let u of a.items) {\n            if (r >= i) return;\n            let d = y(u);\n            d !== void 0 && e(d.items);\n          }\n          else if ((a.type === "row" || a.type === "col" || a.type === "grid" || a.type === "card") && Array.isArray(a.items)) e(a.items);\n          else if (a.type !== "file-tree") {\n            if (a.type === "list" && Array.isArray(a.items)) for (let u of a.items) {\n              if (r >= i) return;\n              let d = y(u);\n              d !== void 0 && typeof d.type == "string" && e([d]);\n            }\n            else if (a.type === "table" && Array.isArray(a.details)) {\n              let u = I(a).length;\n              for (let d = 0; d < Math.min(a.details.length, u); d++) {\n                if (r >= i) return;\n                let c = a.details[d];\n                Array.isArray(c) && C(a, d) && e(c);\n              }\n            }\n          }\n        }\n      }\n    }, s = y(t);\n    return e(s === void 0 ? [] : s.items), r;\n  }\n  var et = q;\n  function nt(t, i, r) {\n    let e = 0, s = (d) => {\n      let c = y(d);\n      return c !== void 0 && typeof c.type == "string" && et.has(c.type);\n    };\n    function n(d, c) {\n      if (Array.isArray(d)) {\n        for (let f = 0; f < d.length; f++) if (o(d[f], `${c}[${f}]`), e >= i) return;\n      }\n    }\n    function o(d, c) {\n      if (e >= i || !s(d)) return;\n      let f = y(d);\n      if (f !== void 0) {\n        if (e += 1, r(f, c), f.type === "tabs" && Array.isArray(f.tabs)) for (let g = 0; g < f.tabs.length; g++) a(f.tabs[g], `${c}.tabs[${g}]`);\n        else if (f.type === "accordion" && Array.isArray(f.items)) for (let g = 0; g < f.items.length; g++) a(f.items[g], `${c}.items[${g}]`);\n        else if ((f.type === "row" || f.type === "col" || f.type === "grid" || f.type === "card") && Array.isArray(f.items)) n(f.items, `${c}.items`);\n        else if (f.type === "list" && Array.isArray(f.items)) for (let g = 0; g < f.items.length; g++) o(f.items[g], `${c}.items[${g}]`);\n        else if (f.type === "table" && Array.isArray(f.details)) {\n          let g = I(f).length;\n          for (let x = 0; x < Math.min(f.details.length, g); x++) Array.isArray(f.details[x]) && C(f, x) && n(f.details[x], `${c}.details[${x}]`);\n        }\n      }\n    }\n    function a(d, c) {\n      let f = y(d);\n      if (f === void 0) return;\n      let g = f.items !== void 0 ? f.items : f.content;\n      Array.isArray(g) ? n(g, `${c}.items`) : o(g, `${c}.items`);\n    }\n    let u = y(t);\n    return u === void 0 || (N(u) && s(t) ? o(t, "spec") : n(u.items, "items")), e;\n  }\n  function Ye(t, i = Number.POSITIVE_INFINITY) {\n    return nt(t, i, () => {\n    });\n  }\n  function tt(t, i = Number.POSITIVE_INFINITY) {\n    return Ye(t, i);\n  }\n  function Qe(t) {\n    let i = [], r = y(t);\n    if (r === void 0) return { ok: false, errors: ["spec root must be an object"] };\n    if (N(t)) {\n      let a = z(t);\n      return a !== null ? Qe(a) : { ok: false, errors: ["spec.items must be an array"] };\n    }\n    if (!Array.isArray(r.items)) return { ok: false, errors: ["spec.items must be an array"] };\n    Ke(r, "spec", V, i, ["items"]);\n    let e = 0, s = false, n = (a, u, d) => {\n      if (!s) {\n        if (!Array.isArray(a)) {\n          i.push(`${d} must be an array`);\n          return;\n        }\n        for (let c = 0; c < a.length; c++) {\n          if (s || e >= m.maxNodes) {\n            s || (i.push(`spec exceeds ${m.maxNodes} nodes; tail elided`), s = true);\n            return;\n          }\n          e += 1;\n          let f = `${d}[${c}]`;\n          Xe(a[c], u, f, i, n);\n        }\n      }\n    };\n    n(r.items, 0, "items"), i.length === 0 && i.push(...Re(r).diagnostics);\n    let o = [...new Set(i)];\n    return { ok: o.length === 0, errors: o };\n  }\n  function Ze(t) {\n    let i = Ie(t), r = Be(i.value), e = Qe(i.value), s = Ye(i.value, m.maxNodes + 1), n = r === null ? 0 : tt(r), o = r === null ? 0 : Xn(r), a = e.errors.filter((u) => !u.includes(": unknown type "));\n    return r !== null && a.length === 0 && a.push(...Re(r).diagnostics), s > n && a.push(`repair dropped ${s - n} declared native node(s): declared ${s}, rendered ${n}`), { value: i.value, normalized: i.value, repaired: r, spec: r, errors: [...new Set(a)], warnings: [...i.warnings, ...Pe(i.value)], declaredCount: s, renderedCount: o, declaredNativeCount: s, renderedNativeCount: n, renderedTotalCount: o };\n  }\n  function it(t) {\n    return t.errors.length > 0 && t.errors.every((i) => i.startsWith("spec exceeds ") || i.startsWith("repair dropped ")) && t.renderedNativeCount === m.maxNodes && t.declaredNativeCount === m.maxNodes + 1;\n  }\n  function Ne(t) {\n    return t.spec !== null && (t.errors.length === 0 || it(t));\n  }\n  var rt = /^(items\\[\\d+\\](?:\\.(?:items\\[\\d+\\]|tabs\\[\\d+\\]\\.items\\[\\d+\\]|details\\[\\d+\\](?:\\[\\d+\\])?))*)/;\n  function st(t) {\n    let i = rt.exec(t);\n    return i === null ? null : i[1] ?? null;\n  }\n  function Ve(t, i) {\n    let r = [...i.matchAll(/(?:^|\\.)(items|tabs|details)\\[(\\d+)\\]|\\[(\\d+)\\]/g)];\n    if (r.length === 0 || r[r.length - 1][1] === "tabs") return;\n    let e = t;\n    for (let s = 0; s < r.length; s++) {\n      let n = r[s], o = n[1] === void 0 ? e : y(e)?.[n[1]], a = Number(n[2] ?? n[3]);\n      if (!Array.isArray(o) || a >= o.length) return;\n      if (s === r.length - 1) return { array: o, index: a, preserveIndex: n[1] === "details" };\n      if (e = o[a], e === void 0) return;\n    }\n  }\n  function ot(t) {\n    try {\n      return y(JSON.parse(JSON.stringify(t))) ?? null;\n    } catch {\n      return null;\n    }\n  }\n  function at(t) {\n    if (Ne(t)) return t.spec;\n    if (t.spec === null) return null;\n    let i = y(t.value);\n    if (i === void 0) return null;\n    let r = /* @__PURE__ */ new Set(), e = /* @__PURE__ */ new Set();\n    for (let d of t.errors) {\n      if (d.startsWith("spec exceeds ")) continue;\n      let c = st(d);\n      c !== null && (d === `${c}.details must not contain more entries than rows` ? e.add(c) : r.add(c));\n    }\n    if (r.size === 0 && e.size === 0) return null;\n    let s = ot(N(i) ? z(i) : i);\n    if (s === null) return null;\n    let n = [...r].map((d) => Ve(s, d)).filter((d) => d !== void 0), o = [...e].map((d) => Ve(s, d)).filter((d) => d !== void 0);\n    for (let { array: d, index: c } of o) {\n      let f = y(d[c]);\n      f?.type === "table" && Array.isArray(f.details) && (f.details.length = Math.min(f.details.length, I(f).length));\n    }\n    let a = /* @__PURE__ */ new Map();\n    for (let { array: d, index: c, preserveIndex: f } of n) {\n      if (f) {\n        d[c] = null;\n        continue;\n      }\n      let g = a.get(d);\n      g === void 0 ? a.set(d, [c]) : g.push(c);\n    }\n    for (let [d, c] of a) {\n      c.sort((f, g) => g - f);\n      for (let f of c) d.splice(f, 1);\n    }\n    let u = Ze(s);\n    return !Ne(u) || u.renderedNativeCount === 0 ? null : u.spec;\n  }\n  function We(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = y(t[e]), n = `${i}[${e}]`;\n      if (s === void 0) {\n        r.push(`${n} must be an object`);\n        continue;\n      }\n      typeof s.label != "string" && r.push(`${n}.label must be a string`), (typeof s.value != "number" || !Number.isFinite(s.value)) && r.push(`${n}.value must be a finite number`), s.color !== void 0 && typeof s.color != "string" && r.push(`${n}.color must be a string`);\n    }\n  }\n  function ut(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = y(t[e]), n = `${i}[${e}]`;\n      if (s === void 0) {\n        r.push(`${n} must be an object`);\n        continue;\n      }\n      typeof s.label != "string" && r.push(`${n}.label must be a string`), s.color !== void 0 && typeof s.color != "string" && r.push(`${n}.color must be a string`), Array.isArray(s.data) || r.push(`${n}.data must be an array`), We(s.data, `${n}.data`, r);\n    }\n  }\n  function lt(t, i, r) {\n    !Array.isArray(t.data) && !Array.isArray(t.series) && r.push(`${i}: type \'chart\' requires data or series (array)`), t.variant !== void 0 && r.push(`${i}.variant is unsupported; use kind`), t.data !== void 0 && !Array.isArray(t.data) && r.push(`${i}.data must be an array`), t.series !== void 0 && !Array.isArray(t.series) && r.push(`${i}.series must be an array`), t.kind !== void 0 && (typeof t.kind != "string" || !U.includes(t.kind)) && r.push(`${i}.kind must be bars, line, or donut`);\n    let e = t.kind === void 0 ? "bars" : t.kind, s = Array.isArray(t.series) ? t.series : void 0;\n    if (Array.isArray(t.data) && t.data.length === 0 && (s === void 0 || s.length === 0) && r.push(`${i}.data must not be empty`), s !== void 0) {\n      s.length === 0 && r.push(`${i}.series must not be empty`), e === "donut" && r.push(`${i}.series is only supported for bars and line`);\n      for (let n = 0; n < s.length; n++) {\n        let o = y(s[n]);\n        o !== void 0 && Array.isArray(o.data) && o.data.length === 0 && r.push(`${i}.series[${n}].data must not be empty`);\n      }\n    }\n    e === "donut" && t.data === void 0 && r.push(`${i}.data is required for donut`), e === "line" && t.data === void 0 && (s === void 0 || s.length === 0) && r.push(`${i}.data is required for line (or provide series)`), We(t.data, `${i}.data`, r), ut(t.series, `${i}.series`, r);\n  }\n  function dt(t, i, r) {\n    if (Array.isArray(t)) for (let e = 0; e < t.length; e++) {\n      let s = t[e];\n      if (y(s) === void 0) {\n        if (!Array.isArray(s)) {\n          r.push(`${i}[${e}] must be an array or object`);\n          continue;\n        }\n        for (let n = 0; n < s.length; n++) {\n          let o = s[n];\n          typeof o != "string" && (typeof o != "number" || !Number.isFinite(o)) && r.push(`${i}[${e}][${n}] must be a string or finite number`);\n        }\n      }\n    }\n  }\n  function Xe(t, i, r, e, s) {\n    if (i > m.maxDepth) {\n      e.push(`${r}: exceeds max depth ${m.maxDepth}`);\n      return;\n    }\n    let n = y(t);\n    if (n === void 0) {\n      e.push(`${r}: must be an object`);\n      return;\n    }\n    let o = n.type;\n    if (typeof o != "string") {\n      e.push(`${r}: missing string \'type\'`);\n      return;\n    }\n    let a = (c) => {\n      n[c] !== void 0 && typeof n[c] != "string" && e.push(`${r}: \'${c}\' must be a string`);\n    }, u = (c) => {\n      n[c] !== void 0 && (typeof n[c] != "number" || !Number.isFinite(n[c])) && e.push(`${r}: \'${c}\' must be a finite number`);\n    };\n    switch (o) {\n      case "text":\n        typeof n.content != "string" && typeof n.text != "string" && e.push(`${r}: type \'text\' requires content or text (string)`), a("content"), a("text");\n        break;\n      case "row":\n      case "col":\n      case "card":\n      case "grid":\n        Array.isArray(n.items) || e.push(`${r}: type \'${o}\' requires items (array)`), s(n.items, i + 1, `${r}.items`), o === "grid" && u("cols");\n        break;\n      case "button":\n      case "checkbox":\n      case "link":\n      case "switch":\n        typeof n.label != "string" && e.push(`${r}: type \'${o}\' requires label (string)`), a("label");\n        break;\n      case "image":\n      case "audio":\n      case "video":\n        typeof n.src != "string" && e.push(`${r}: type \'${o}\' requires src (string)`), a("src"), a("alt"), o === "video" && a("poster");\n        break;\n      case "slider":\n        a("label"), u("min"), u("max"), u("step"), u("value");\n        break;\n      case "input":\n      case "textarea":\n        a("label"), a("placeholder"), a("value");\n        break;\n      case "select":\n      case "radio":\n        Array.isArray(n.options) || e.push(`${r}: type \'${o}\' requires options (array)`);\n        break;\n      case "submit":\n        typeof n.label != "string" && e.push(`${r}: type \'submit\' requires label (string)`);\n        break;\n      case "badge":\n        typeof n.label != "string" && typeof n.text != "string" && typeof n.value != "string" && e.push(`${r}: type \'badge\' requires label, text, or value (string)`), a("label"), a("text"), a("value");\n        break;\n      case "hero":\n        typeof n.title != "string" && e.push(`${r}: type \'hero\' requires title (string)`), a("subtitle");\n        break;\n      case "stat":\n        typeof n.label != "string" && e.push(`${r}: type \'stat\' requires label (string)`), typeof n.value != "string" && e.push(`${r}: type \'stat\' requires value (string)`), a("delta");\n        break;\n      case "progress":\n        (typeof n.value != "number" || !Number.isFinite(n.value) || n.value < 0 || n.value > 100) && e.push(`${r}: type \'progress\' requires value (number 0..100)`), u("value");\n        break;\n      case "avatar":\n        typeof n.name != "string" && e.push(`${r}: type \'avatar\' requires name (string)`);\n        break;\n      case "list":\n        if (Array.isArray(n.items) || e.push(`${r}: type \'list\' requires items (array)`), Array.isArray(n.items)) for (let c = 0; c < n.items.length; c++) {\n          let f = y(n.items[c]);\n          f !== void 0 && typeof f.type == "string" && Xe(f, i + 1, `${r}.items[${c}]`, e, s);\n        }\n        break;\n      case "table":\n        if (!Array.isArray(n.columns) && !He(n) && e.push(`${r}: type \'table\' requires columns (array)`), Array.isArray(n.rows) || e.push(`${r}: type \'table\' requires rows (array)`), n.types !== void 0 && !Array.isArray(n.types) && e.push(`${r}.types must be an array of column cell types`), n.details !== void 0 && !Array.isArray(n.details) && e.push(`${r}.details must be an array aligned with rows`), Array.isArray(n.details)) {\n          let c = { columns: n.columns, rows: n.rows, types: n.types }, f = I(c).length;\n          n.details.length > f && e.push(`${r}.details must not contain more entries than rows`);\n          for (let g = 0; g < Math.min(n.details.length, f); g++) {\n            let x = n.details[g];\n            if (!(x === null || !C(c, g))) {\n              if (!Array.isArray(x)) {\n                e.push(`${r}.details[${g}] must be an array or null`);\n                continue;\n              }\n              s(x, i + 1, `${r}.details[${g}]`);\n            }\n          }\n        }\n        dt(n.rows, `${r}.rows`, e);\n        break;\n      case "chart":\n        lt(n, r, e);\n        break;\n      case "tabs": {\n        if (Array.isArray(n.tabs) || e.push(`${r}: type \'tabs\' requires tabs (array)`), Array.isArray(n.tabs)) for (let c = 0; c < n.tabs.length; c++) {\n          let f = y(n.tabs[c]);\n          if (f === void 0) {\n            e.push(`${r}.tabs[${c}] must be an object`);\n            continue;\n          }\n          typeof f.label != "string" && e.push(`${r}.tabs[${c}].label must be a string`), s(f.items, i + 1, `${r}.tabs[${c}].items`);\n        }\n        break;\n      }\n      case "plot":\n        Array.isArray(n.series) || e.push(`${r}: type \'plot\' requires series (array)`);\n        break;\n      case "callout":\n        typeof n.content != "string" && e.push(`${r}: type \'callout\' requires content (string)`);\n        break;\n      case "steps":\n        Array.isArray(n.steps) || e.push(`${r}: type \'steps\' requires steps (array)`);\n        break;\n      case "keyvalue":\n        Array.isArray(n.pairs) || e.push(`${r}: type \'keyvalue\' requires pairs (array)`);\n        break;\n      case "diff":\n        Array.isArray(n.diffs) || e.push(`${r}: type \'diff\' requires diffs (array)`);\n        break;\n      case "json":\n        "value" in n || e.push(`${r}: type \'json\' requires value`);\n        break;\n      case "code":\n        typeof n.code != "string" && e.push(`${r}: type \'code\' requires code (string)`);\n        break;\n      case "accordion":\n        if (Array.isArray(n.items) || e.push(`${r}: type \'accordion\' requires items (array)`), Array.isArray(n.items)) for (let c = 0; c < n.items.length; c++) {\n          let f = y(n.items[c]);\n          if (f === void 0) {\n            e.push(`${r}.items[${c}] must be an object`);\n            continue;\n          }\n          typeof f.title != "string" && e.push(`${r}.items[${c}].title must be a string`), s(f.items, i + 1, `${r}.items[${c}].items`);\n        }\n        break;\n      case "copy":\n        typeof n.text != "string" && e.push(`${r}: type \'copy\' requires text (string)`);\n        break;\n      case "svg":\n        typeof n.code != "string" && e.push(`${r}: type \'svg\' requires code (string)`), u("height");\n        break;\n      case "mermaid":\n        typeof n.code != "string" && e.push(`${r}: type \'mermaid\' requires code (string)`);\n        break;\n      case "scene3d":\n        Array.isArray(n.meshes) || e.push(`${r}: type \'scene3d\' requires meshes (array)`);\n        break;\n      case "timeline":\n        Array.isArray(n.items) || e.push(`${r}: type \'timeline\' requires items (array)`);\n        break;\n      case "file-tree":\n        Array.isArray(n.items) || e.push(`${r}: type \'file-tree\' requires items (array)`);\n        break;\n      case "breadcrumb":\n        Array.isArray(n.items) || e.push(`${r}: type \'breadcrumb\' requires items (array)`);\n        break;\n      case "quiz":\n        typeof n.question != "string" && e.push(`${r}: type \'quiz\' requires question (string)`), Array.isArray(n.options) || e.push(`${r}: type \'quiz\' requires options (array)`);\n        break;\n      case "diagram":\n        typeof n.kind != "string" && e.push(`${r}: type \'diagram\' requires kind (string)`), Array.isArray(n.nodes) || e.push(`${r}: type \'diagram\' requires nodes (array)`), n.edges !== void 0 && !Array.isArray(n.edges) && e.push(`${r}: type \'diagram\' requires edges (array) when present`);\n        break;\n      case "echart":\n        n.option === void 0 && n.data === void 0 && n.series === void 0 && (!Array.isArray(n.links) || n.links.length === 0) && e.push(`${r}: type \'echart\' requires option, data, series, or links`), u("height");\n        break;\n      default:\n        e.push(`${r}: unknown type \'${o}\' (custom renderer?)`);\n    }\n    let d = T[o];\n    d !== void 0 && In(n, r, d, e);\n  }\n\n  // lib/normalize-visual.js\n  function normalizeVisual(value, schemas) {\n    const unwrap = (v2) => v2 && typeof v2 === "object" && !Array.isArray(v2) && Object.keys(v2).length === 1 && Array.isArray(v2.item) ? v2.item : v2;\n    const scalar2 = (v2, kind) => kind === "number" && typeof v2 === "string" && v2.trim() !== "" && Number.isFinite(Number(v2)) ? Number(v2) : kind === "boolean" && (v2 === "true" || v2 === "false") ? v2 === "true" : v2;\n    function record(input, schema, depth = 0) {\n      if (!input || typeof input !== "object" || Array.isArray(input) || depth > 32) return input;\n      const out2 = { ...input };\n      for (const [key, v2] of Object.entries(input)) {\n        const target = schema.aliases?.[key] ?? key, kind = schema.fields?.[target];\n        if (kind === "array" || kind === "nodes") {\n          let array2 = unwrap(v2);\n          if (Array.isArray(array2)) array2 = array2.map((x) => kind === "nodes" ? node2(x, depth + 1) : schema.nested?.[target] ? record(x, schema.nested[target], depth + 1) : x);\n          out2[key] = array2;\n        } else out2[key] = scalar2(v2, kind);\n      }\n      return out2;\n    }\n    function node2(v2, depth) {\n      if (!v2 || typeof v2 !== "object" || Array.isArray(v2)) return v2;\n      if (v2.type === "heading") {\n        v2 = { ...v2, type: "text", content: v2.content ?? v2.text ?? v2.title, size: v2.size ?? "h3" };\n        delete v2.text;\n        delete v2.title;\n      }\n      if (["card", "row", "col", "grid"].includes(v2.type) && v2.items === void 0 && Array.isArray(unwrap(v2.children))) {\n        v2 = { ...v2, items: unwrap(v2.children) };\n        delete v2.children;\n      }\n      const out2 = record(v2, schemas[v2.type] ?? {}, depth);\n      if (v2.type === "quiz" && Array.isArray(out2.options)) out2.options = out2.options.map((x) => record(x, { fields: { correct: "boolean" } }));\n      if (v2.type === "table") {\n        for (const key of ["rows", "data", "items", "details"]) if (Array.isArray(out2[key])) out2[key] = out2[key].map((row) => {\n          row = unwrap(row);\n          return key === "details" && Array.isArray(row) ? row.map((x) => node2(x, depth + 1)) : row;\n        });\n      }\n      if (v2.type === "echart") {\n        for (const key of ["data", "series", "links"]) if (Array.isArray(out2[key])) out2[key] = out2[key].map((x) => record(x, { fields: { value: "number", data: "array" }, nested: { data: { fields: { value: "number" } } } }));\n      }\n      return out2;\n    }\n    if (Array.isArray(value)) return { items: value.map((x) => node2(x, 0)) };\n    if (!value || typeof value !== "object") return value;\n    const out = { ...value }, items = unwrap(value.items);\n    if (Array.isArray(items)) out.items = items.map((x) => node2(x, 0));\n    return out;\n  }\n\n  // lib/visual.js\n  var VISUAL_TYPES = Object.freeze([...q]);\n  function validateVisual(value) {\n    const encoded = JSON.stringify(value);\n    if (!encoded || new TextEncoder().encode(encoded).length > 131072) throw Error("DSH UI: visual spec exceeds 128 KiB");\n    const processed = Ze(normalizeVisual(value, T)), spec = Ne(processed) ? processed.spec : at(processed);\n    if (!spec || !processed.renderedNativeCount) throw Error("DSH UI: visual spec: " + (processed.errors.slice(0, 4).join("; ") || "requires registered components"));\n    const critical = /* @__PURE__ */ new Set(["quiz", "radio", "submit", "input", "textarea", "select", "slider", "checkbox", "switch"]);\n    const inventory = (items, path = "items", result = []) => {\n      for (const [n, v2] of (Array.isArray(items) ? items : []).entries()) {\n        if (!v2 || typeof v2 !== "object") continue;\n        const at2 = path + "[" + n + "]";\n        if (critical.has(v2.type)) result.push({ type: v2.type, id: v2.id ?? v2.group ?? v2.question ?? v2.label, path: at2 });\n        if (["row", "col", "grid", "card"].includes(v2.type)) inventory(v2.items, at2 + ".items", result);\n        if (v2.type === "tabs") for (const [i, t] of (v2.tabs ?? []).entries()) inventory(t.items, at2 + ".tabs[" + i + "].items", result);\n        if (v2.type === "accordion") for (const [i, t] of (v2.items ?? []).entries()) inventory(t.items, at2 + ".items[" + i + "].items", result);\n      }\n      return result;\n    };\n    const source = normalizeVisual(value, T), before = inventory(source.items), after = inventory(spec.items);\n    const available = [...after], missing = before.filter((v2) => {\n      const i = available.findIndex((n) => n.type === v2.type && n.id === v2.id);\n      if (i < 0) return true;\n      available.splice(i, 1);\n      return false;\n    });\n    if (missing.length) throw Error("DSH UI: critical component was rejected at " + missing.map((v2) => v2.path + " (" + v2.type + ")").join(", ") + ". " + processed.errors.slice(0, 4).join("; "));\n    const stableIds = /* @__PURE__ */ new Set();\n    function walk(items) {\n      for (const n of items) {\n        if (n.id !== void 0) {\n          if (stableIds.has(n.id)) throw Error("DSH UI: duplicate extended component id " + n.id);\n          stableIds.add(n.id);\n        }\n        if (!VISUAL_TYPES.includes(n.type)) throw Error("DSH UI: unsupported visual component " + n.type);\n        if (n.type === "input" && n.inputType === "password") throw Error("DSH UI: do not collect passwords or secrets in a UI");\n        if (n.type !== "file-tree" && Array.isArray(n.items)) walk(n.items.filter((x) => x && typeof x === "object" && "type" in x));\n        for (const t of n.tabs ?? []) walk(t.items ?? []);\n        if (n.type === "table") {\n          for (const d of n.details ?? []) if (d) walk(d);\n        }\n      }\n    }\n    walk(spec.items);\n    delete spec.panel;\n    delete spec.append;\n    return { spec, warnings: processed.errors.slice(0, 12), count: processed.renderedNativeCount };\n  }\n  function visualDocument(value) {\n    if (Array.isArray(value)) value = { items: value };\n    const { spec, warnings } = validateVisual(value), title = spec.title || "\\u53EF\\u89C6\\u5316";\n    const texts = [];\n    function gather(v2) {\n      if (!v2 || typeof v2 !== "object") return;\n      for (const [k2, x] of Object.entries(v2)) {\n        if (["title", "content", "label", "question", "explanation", "alt"].includes(k2) && typeof x === "string") texts.push(x);\n        else if (x && typeof x === "object") Array.isArray(x) ? x.forEach(gather) : gather(x);\n      }\n    }\n    gather(spec);\n    return { version: 1, title, fallback: texts.join("\\n").slice(0, 8192) || title, nodes: [{ id: "visual", type: "visual", spec, warnings }] };\n  }\n\n  // lib/normalize-authoring.js\n  var object = (v2) => v2 !== null && typeof v2 === "object" && !Array.isArray(v2);\n  var own = (v2, k2) => Object.hasOwn(v2, k2);\n  var singleItem = (v2) => object(v2) && Object.keys(v2).length === 1 && own(v2, "item");\n  var array = (v2) => {\n    let candidate = v2;\n    for (let i = 0; i < 8 && singleItem(candidate); i++) candidate = candidate.item;\n    return Array.isArray(candidate) ? candidate : v2;\n  };\n  var numericOps = /* @__PURE__ */ new Set(["add", "sub", "mul", "div", "min", "max", "round", "ceil", "floor", "abs", "lt", "lte", "gt", "gte"]);\n  function number(v2) {\n    if (typeof v2 !== "string" || !/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:e[+-]?\\d+)?$/i.test(v2.trim())) return v2;\n    const n = Number(v2);\n    return Number.isFinite(n) && (!Number.isInteger(n) || Number.isSafeInteger(n)) ? n : v2;\n  }\n  var boolean = (v2) => v2 === "true" ? true : v2 === "false" ? false : v2;\n  function expression(e, numeric = false, logical = false) {\n    if (!object(e)) return e;\n    if (Object.keys(e).length === 1 && own(e, "expr") && typeof e.expr === "number" && Number.isFinite(e.expr)) {\n      e.const = e.expr;\n      delete e.expr;\n    }\n    if (own(e, "const")) {\n      if (numeric) e.const = number(e.const);\n      if (logical) e.const = boolean(e.const);\n    }\n    if (own(e, "args")) e.args = array(e.args);\n    if (Array.isArray(e.args)) e.args.forEach((arg, i) => expression(arg, numericOps.has(e.op) || e.op === "if" && i > 0 && numeric, e.op === "if" && i === 0));\n    if (object(e.map?.fields)) Object.values(e.map.fields).forEach((e2) => expression(e2));\n    return e;\n  }\n  function normalizeAuthoring(doc2) {\n    if (Array.isArray(doc2)) doc2 = visualDocument(doc2);\n    if (object(doc2) && !own(doc2, "nodes") && (own(doc2, "items") || typeof doc2.type === "string")) doc2 = visualDocument(doc2);\n    if (!object(doc2)) return doc2;\n    if (own(doc2, "version")) doc2.version = number(doc2.version);\n    if (object(doc2.presentation) && doc2.presentation.layout === "flow" && (!own(doc2.presentation, "preset") || doc2.presentation.preset === "flow")) {\n      doc2.presentation.layout = "guide";\n      doc2.presentation.preset = "flow";\n    }\n    if (object(doc2.state)) for (const k2 of Object.keys(doc2.state)) {\n      let s = doc2.state[k2];\n      if (typeof s === "string" && s.trim().startsWith("{")) {\n        try {\n          const parsed = JSON.parse(s);\n          if (object(parsed)) s = parsed;\n        } catch {\n        }\n      }\n      if (singleItem(s) && object(s.item)) s = s.item;\n      doc2.state[k2] = s;\n      if (!object(s)) continue;\n      if (own(s, "options")) s.options = array(s.options);\n      if (s.type === "number") {\n        for (const field of ["default", "min", "max", "step"]) if (own(s, field)) s[field] = number(s[field]);\n        if (Array.isArray(s.options)) s.options = s.options.map(number);\n      } else if (s.type === "boolean") {\n        if (own(s, "default")) s.default = boolean(s.default);\n        if (Array.isArray(s.options)) s.options = s.options.map(boolean);\n      }\n    }\n    if (object(doc2.derived)) Object.values(doc2.derived).forEach((e) => expression(e));\n    if (object(doc2.actions)) {\n      for (const action of Object.values(doc2.actions)) if (object(action) && own(action, "stateKeys")) action.stateKeys = array(action.stateKeys);\n    }\n    function nodes(list) {\n      list = array(list);\n      if (!Array.isArray(list)) return list;\n      for (const node2 of list) {\n        if (!object(node2)) continue;\n        if (node2.type === "code" && (node2.copyable === true || node2.copyable === "true")) delete node2.copyable;\n        if (["slider", "input"].includes(node2.type) && typeof node2.bind === "string" && node2.bind.startsWith("state.")) {\n          const spec = doc2.state?.[node2.bind.slice(6)];\n          if (spec?.type === "number") {\n            for (const field of ["min", "max", "step"]) if (own(node2, field) && number(node2[field]) === spec[field]) delete node2[field];\n          }\n        }\n        if (["text", "heading", "callout"].includes(node2.type) && own(node2, "content")) {\n          if (!own(node2, "text")) {\n            node2.text = node2.content;\n            delete node2.content;\n          } else if (node2.text === node2.content) delete node2.content;\n        }\n        if (["text", "heading", "callout"].includes(node2.type) && typeof node2.text === "string") {\n          const spans = array(node2.spans);\n          if (Array.isArray(spans) && spans.every((s) => object(s) && typeof s.text === "string") && spans.map((s) => s.text).join("") === node2.text) delete node2.text;\n        }\n        if (node2.type === "table" && own(node2, "types")) {\n          const columns = array(node2.columns), rows = array(node2.rows), types = array(node2.types);\n          const allowed = ["id", "type", "label", "columns", "rows", "types"];\n          if (Object.keys(node2).every((k2) => allowed.includes(k2)) && Array.isArray(columns) && columns.length && columns.every((c) => object(c) && typeof c.key === "string" && typeof c.label === "string" && Object.keys(c).every((k2) => ["key", "label", "unit"].includes(k2))) && new Set(columns.map((c) => c.key)).size === columns.length && Array.isArray(rows) && rows.every(object) && Array.isArray(types) && types.length === columns.length && types.every((t) => ["text", "num", "delta", "bar", "badge"].includes(t))) {\n            const spec = { ...node2.label ? { title: node2.label } : {}, items: [{ type: "table", columns: columns.map((c) => c.label + (c.unit ? ` (${c.unit})` : "")), rows: rows.map((row) => columns.map((c) => row[c.key] ?? null)), types }] }, id = node2.id;\n            for (const k2 of Object.keys(node2)) delete node2[k2];\n            Object.assign(node2, { ...id !== void 0 ? { id } : {}, type: "visual", spec });\n          }\n        }\n        if (typeof node2.id === "string" && VISUAL_TYPES.includes(node2.type) && !own(COMPONENTS, node2.type)) {\n          const spec = { items: [{ ...node2 }] }, id = node2.id;\n          for (const k2 of Object.keys(node2)) delete node2[k2];\n          Object.assign(node2, { id, type: "visual", spec });\n        }\n        if (node2.type === "table" && Array.isArray(node2.columns) && node2.columns.length && node2.columns.every((c) => object(c) && typeof c.key === "string") && new Set(node2.columns.map((c) => c.key)).size === node2.columns.length && Array.isArray(node2.rows) && node2.rows.every((row) => Array.isArray(row) && row.length === node2.columns.length)) {\n          node2.rows = node2.rows.map((row) => Object.fromEntries(node2.columns.map((c, i) => [c.key, row[i]])));\n        }\n        if (node2.type === "table" && Array.isArray(node2.columns) && node2.columns.length && Array.isArray(node2.rows) && node2.rows.every(Array.isArray) && node2.columns.every((c) => object(c) && Number.isInteger(c.key) && c.key >= 0) && new Set(node2.columns.map((c) => c.key)).size === node2.columns.length) {\n          const columns = node2.columns.map((c) => ({ ...c, key: "col_" + c.key }));\n          node2.rows = node2.rows.map((row) => Object.fromEntries(node2.columns.map((c) => ["col_" + c.key, row[c.key] ?? null])));\n          node2.columns = columns;\n        }\n        if (node2.type === "visual" && typeof node2.id === "string") {\n          node2.stateKey ??= "visual_" + node2.id;\n          doc2.state ??= {};\n          if (!own(doc2.state, node2.stateKey)) doc2.state[node2.stateKey] = { type: "json", default: {} };\n        }\n        if (node2.type === "sandbox") {\n          if (!own(node2, "title")) node2.title = doc2.title;\n          if (!own(node2, "fallback")) node2.fallback = doc2.fallback;\n        }\n        for (const field of ["children", "items", "columns", "libraries", "stateKeys", "dataKeys", "derivedKeys"]) if (own(node2, field)) node2[field] = array(node2[field]);\n        if (["table", "chart"].includes(node2.type) && own(node2, "rows")) node2.rows = array(node2.rows);\n        for (const field of ["decimals", "height"]) if (own(node2, field)) node2[field] = number(node2[field]);\n        if (["row", "column"].includes(node2.type)) {\n          if (own(node2, "gap")) node2.gap = number(node2.gap);\n          if (node2.type === "row" && own(node2, "columns")) node2.columns = number(node2.columns);\n        }\n        if (["text", "heading", "callout"].includes(node2.type)) {\n          for (const field of ["size", "weight", "lineHeight"]) if (own(node2, field)) node2[field] = number(node2[field]);\n          if (own(node2, "spans")) node2.spans = array(node2.spans);\n          if (Array.isArray(node2.spans)) {\n            for (const span of node2.spans) if (object(span)) {\n              for (const field of ["size", "weight", "lineHeight"]) if (own(span, field)) span[field] = number(span[field]);\n            }\n          }\n        }\n        if (node2.type === "details" && own(node2, "open")) node2.open = boolean(node2.open);\n        if (node2.type === "text" && own(node2, "copyable")) node2.copyable = boolean(node2.copyable);\n        if (node2.type === "code" && own(node2, "wrap")) node2.wrap = boolean(node2.wrap);\n        if (["table", "chart"].includes(node2.type) && Array.isArray(node2.rows)) {\n          for (const row of node2.rows) if (object(row)) for (const cell of Object.values(row)) expression(cell);\n        }\n        for (const field of ["text", "value", "max", "rows"]) if (own(node2, field)) expression(node2[field], node2.type === "progress");\n        if (["row", "column", "card", "details"].includes(node2.type) && own(node2, "children")) node2.children = nodes(node2.children);\n      }\n      return list;\n    }\n    if (own(doc2, "nodes")) doc2.nodes = nodes(doc2.nodes);\n    return doc2;\n  }\n\n  // lib/typography.js\n  var TEXT_PRESETS = Object.freeze(["reading", "brief", "comparison", "list", "callout", "scorecard", "flow", "minimal"]);\n  var TYPE_FIELDS = Object.freeze(["size", "weight", "color", "align", "lineHeight"]);\n  var TEXT_SIZES = Object.freeze({ sm: 14, md: 16, lg: 20, xl: 26, hero: 36 });\n  var TEXT_COLORS = Object.freeze({ default: "var(--du-ink)", muted: "var(--du-muted)", accent: "var(--du-accent)", success: "var(--du-green)", warning: "var(--du-amber)", danger: "var(--du-red)", violet: "var(--du-violet)" });\n  function validateTypography(value, at2 = "text") {\n    const fail2 = (message) => {\n      throw Error(`DSH UI: ${at2}.${message}`);\n    };\n    if (value.size !== void 0 && !(typeof value.size === "number" && Number.isFinite(value.size) && value.size >= 12 && value.size <= 48) && !Object.hasOwn(TEXT_SIZES, value.size)) fail2("size must be 12..48 px or sm/md/lg/xl/hero");\n    if (value.weight !== void 0 && ![400, 500, 600, 700, 800].includes(value.weight)) fail2("weight must be 400/500/600/700/800");\n    if (value.color !== void 0 && (typeof value.color !== "string" || !Object.hasOwn(TEXT_COLORS, value.color) && !/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.color))) fail2("color must be default/muted/accent/success/warning/danger/violet or #RGB/#RRGGBB");\n    if (value.align !== void 0 && !["left", "center", "right"].includes(value.align)) fail2("align must be left/center/right");\n    if (value.lineHeight !== void 0 && !(typeof value.lineHeight === "number" && value.lineHeight >= 1.2 && value.lineHeight <= 2.4)) fail2("lineHeight must be 1.2..2.4");\n  }\n\n  // lib/links.js\n  function validateLink(node2) {\n    const fail2 = (message) => {\n      throw Error("DSH UI: " + message);\n    };\n    if ([node2.href, node2.path, node2.action].filter((v2) => v2 !== void 0).length !== 1) fail2(`node.${node2.id}: choose exactly one href (http/https), path (file), or action (Agent follow-up)`);\n    if (node2.variant !== void 0 && !["primary", "secondary", "text"].includes(node2.variant)) fail2("link/button variant must be primary/secondary/text");\n    if (node2.href !== void 0) {\n      if (typeof node2.href !== "string" || node2.href.length > 8192 || /[\\u0000-\\u0020\\u007f]/.test(node2.href) || !/^https?:\\/\\//i.test(node2.href)) fail2("href must be an absolute http/https URL; encode spaces");\n      let url;\n      try {\n        url = new URL(node2.href);\n      } catch {\n        fail2("invalid href URL");\n      }\n      if (!url.hostname || url.username || url.password) fail2("href must have a host and must not contain credentials");\n    }\n    if (node2.path !== void 0) {\n      if (typeof node2.path !== "string" || !node2.path.trim() || node2.path.length > 8192 || /[\\u0000-\\u001f\\u007f]/.test(node2.path) || /^\\s*(?:[a-z][a-z\\d+.-]*:|[\\\\/]{2})/i.test(node2.path) && !/^\\s*[a-z]:[\\\\/]/i.test(node2.path)) fail2("path must be a local file path, not a URL, network path or command");\n    }\n  }\n\n  // lib/protocol.js\n  var LIMITS = Object.freeze({ bytes: 131072, nodes: 160, depth: 12, rows: 500, expressions: 128, steps: 4096 });\n  var own2 = (o, k2) => Object.hasOwn(o, k2);\n  var fail = (message) => {\n    throw new Error(`DSH UI: ${message}`);\n  };\n  var object2 = (x) => x !== null && typeof x === "object" && !Array.isArray(x);\n  var finite = (x) => typeof x === "number" && Number.isFinite(x);\n  var scalar = (x) => typeof x === "string" || typeof x === "boolean" || finite(x);\n  var text = (x, at2) => {\n    if (typeof x !== "string" || x.length > 8192) fail(`${at2} must be a string of at most 8192 characters`);\n  };\n  function fields(value, allowed, at2) {\n    if (!object2(value)) fail(`${at2} must be an object`);\n    for (const k2 of Object.keys(value)) if (!allowed.includes(k2)) {\n      const hint = at2 === "document" ? " Controls and visual components belong in nodes as registered typed nodes, not extra document fields." : "";\n      fail(`unknown field ${at2}.${k2}; allowed fields at ${at2}: ${allowed.join(", ")}.${hint}`);\n    }\n  }\n  function safeJson(value, depth = 0, source = false) {\n    if (depth > 48) fail("JSON nesting is too deep");\n    if (value === null || typeof value === "boolean") return;\n    if (typeof value === "string") {\n      if (source) {\n        if (value.length > SANDBOX_LIMITS.source) fail("canvas source exceeds 48 Ki characters");\n        return;\n      }\n      return text(value, "value");\n    }\n    if (typeof value === "number") {\n      if (!finite(value)) fail("numbers must be finite");\n      return;\n    }\n    if (typeof value !== "object") fail("only JSON values are accepted");\n    if (Array.isArray(value) && value.length > LIMITS.rows) fail("too many array items");\n    for (const k2 of Object.keys(value)) {\n      if (["__proto__", "prototype", "constructor"].includes(k2)) fail("unsafe property name");\n      safeJson(value[k2], depth + 1, value.type === "sandbox" && ["html", "css", "script"].includes(k2));\n    }\n  }\n  function initialState(doc2) {\n    return Object.fromEntries(Object.entries(doc2.state).map(([k2, spec]) => [k2, spec.default]));\n  }\n  function validateState(doc2, state2) {\n    if (!object2(state2) || Object.keys(state2).length !== Object.keys(doc2.state).length) fail("state keys do not match the document");\n    const result = {};\n    for (const [k2, s] of Object.entries(doc2.state)) {\n      if (!own2(state2, k2)) fail(`missing state.${k2}`);\n      const v2 = state2[k2];\n      if (s.type === "number") {\n        if (!finite(v2) || v2 < s.min || v2 > s.max) fail(`state.${k2} is outside its numeric range`);\n        const offset = (v2 - s.min) / s.step;\n        if (Math.abs(offset - Math.round(offset)) > 1e-6) fail(`state.${k2} does not match its step`);\n      } else if (s.type === "json") {\n        if (!object2(v2) && !Array.isArray(v2)) fail(`state.${k2} must be an array or object for type json`);\n        safeJson(v2);\n        if (new TextEncoder().encode(JSON.stringify(v2)).length > 16384) fail(`state.${k2} JSON exceeds 16 KiB`);\n      } else if (s.type === "string") text(v2, `state.${k2}`);\n      else if (typeof v2 !== "boolean") fail(`state.${k2} must be boolean`);\n      if (s.options && !s.options.includes(v2)) fail(`invalid option for state.${k2}`);\n      result[k2] = v2;\n    }\n    return result;\n  }\n  var ARITY = { add: [1, 8], sub: [2, 2], mul: [1, 8], div: [2, 2], min: [1, 8], max: [1, 8], round: [1, 1], ceil: [1, 1], floor: [1, 1], abs: [1, 1], eq: [2, 2], neq: [2, 2], lt: [2, 2], lte: [2, 2], gt: [2, 2], gte: [2, 2], if: [3, 3] };\n  function reference(doc2, ref) {\n    if (typeof ref !== "string" || !["state", "data", "derived"].includes(ref.split(".")[0]) || ref.split(".").length !== 2 || !validIdentifier(ref.split(".")[1])) fail(`invalid reference ${JSON.stringify(ref)}; use state.key, data.key or derived.key with a letter/underscore identifier`);\n    const [group, k2] = ref.split(".");\n    if (!own2(doc2[group], k2)) fail(`unknown reference ${ref}`);\n    return [group, k2];\n  }\n  function evaluate(doc2, state2) {\n    const derived = {}, active = /* @__PURE__ */ new Set();\n    let steps = 0, generatedRows = 0;\n    const budget = () => {\n      if (++steps > LIMITS.steps) fail("calculation budget exceeded");\n    };\n    const resolve = (ref) => {\n      budget();\n      const [group, k2] = reference(doc2, ref);\n      if (group !== "derived") return (group === "state" ? state2 : doc2.data)[k2];\n      if (own2(derived, k2)) return derived[k2];\n      if (active.has(k2)) fail(`cyclic calculation ${k2}`);\n      active.add(k2);\n      const result2 = expression2(doc2.derived[k2]);\n      active.delete(k2);\n      derived[k2] = result2;\n      return result2;\n    };\n    const expression2 = (e, item) => {\n      budget();\n      if (own2(e, "map")) {\n        const rows = resolve(e.map.source);\n        if ((generatedRows += rows.length) > LIMITS.rows) fail("generated row limit exceeded");\n        return rows.map((row) => Object.fromEntries(Object.entries(e.map.fields).map(([k2, value]) => {\n          const out2 = expression2(value, row);\n          if (!scalar(out2)) fail("generated cells must be scalar");\n          return [k2, out2];\n        })));\n      }\n      if (own2(e, "const")) return e.const;\n      if (own2(e, "ref")) {\n        if (e.ref.startsWith("item.")) {\n          const k2 = e.ref.slice(5);\n          if (!item || !own2(item, k2) || !scalar(item[k2])) fail("invalid item reference");\n          return item[k2];\n        }\n        return resolve(e.ref);\n      }\n      if (e.op === "if") {\n        const condition = expression2(e.args[0], item);\n        if (typeof condition !== "boolean") fail("if condition must be boolean");\n        return expression2(e.args[condition ? 1 : 2], item);\n      }\n      const a = e.args.map((arg) => expression2(arg, item));\n      if (e.op === "eq") return a[0] === a[1];\n      if (e.op === "neq") return a[0] !== a[1];\n      if (!a.every(finite)) fail(`operator ${e.op} requires finite numbers`);\n      let out;\n      switch (e.op) {\n        case "add":\n          out = a.reduce((x, y2) => x + y2, 0);\n          break;\n        case "sub":\n          out = a[0] - a[1];\n          break;\n        case "mul":\n          out = a.reduce((x, y2) => x * y2, 1);\n          break;\n        case "div":\n          if (a[1] === 0) fail("division by zero");\n          out = a[0] / a[1];\n          break;\n        case "min":\n          out = Math.min(...a);\n          break;\n        case "max":\n          out = Math.max(...a);\n          break;\n        case "round":\n          out = Math.round(a[0]);\n          break;\n        case "ceil":\n          out = Math.ceil(a[0]);\n          break;\n        case "floor":\n          out = Math.floor(a[0]);\n          break;\n        case "abs":\n          out = Math.abs(a[0]);\n          break;\n        case "lt":\n          return a[0] < a[1];\n        case "lte":\n          return a[0] <= a[1];\n        case "gt":\n          return a[0] > a[1];\n        case "gte":\n          return a[0] >= a[1];\n        default:\n          fail(`unsupported operator ${e.op}`);\n      }\n      if (!finite(out)) fail("non-finite calculation result");\n      return out;\n    };\n    for (const k2 of Object.keys(doc2.derived)) resolve(`derived.${k2}`);\n    if (new TextEncoder().encode(JSON.stringify(derived)).length > LIMITS.bytes) fail("derived output exceeds 128 KiB");\n    const resolveCell = (cell) => {\n      const out = expression2(cell);\n      if (!scalar(out)) fail("inline row formula cells must resolve to a string, boolean or finite number");\n      return out;\n    };\n    const result = { derived, resolveValue: (value) => {\n      if (Array.isArray(value)) return value.map((row) => object2(row) ? Object.fromEntries(Object.entries(row).map(([k2, cell]) => [k2, object2(cell) && ["const", "ref", "op"].some((field) => own2(cell, field)) ? resolveCell(cell) : cell])) : row);\n      if (!object2(value)) return value;\n      return expression2(value);\n    } };\n    checkViewValues(doc2, result);\n    return result;\n  }\n  function checkViewValues(doc2, evaluated) {\n    function walk(list) {\n      for (const n of list) {\n        if (n.type === "table" || n.type === "chart") {\n          const rows = evaluated.resolveValue(n.rows);\n          if (!Array.isArray(rows) || rows.length > LIMITS.rows || !rows.every(object2)) fail("table/chart rows must reference an array of objects");\n          if (n.type === "chart") {\n            const index = rows.findIndex((r) => !own2(r, n.labelKey) || !scalar(r[n.labelKey]) || !own2(r, n.valueKey) || !finite(r[n.valueKey]));\n            if (index >= 0) {\n              const row = rows[index], missing = [n.labelKey, n.valueKey].filter((k2) => !own2(row, k2));\n              fail("chart requires labels and finite numeric values. node." + n.id + ".rows[" + index + "]: " + (missing.length ? "missing field(s) " + missing.join(", ") : n.valueKey + " must resolve to a finite number") + ". Available keys: " + Object.keys(row).slice(0, 16).join(", ") + ". For live values use inline rows:[{" + n.labelKey + \':"\\u9879\\u76EE",\' + n.valueKey + \':{ref:"derived.amount"}}]; static data labels alone contain no amounts. Keep all nodes/state/derived when correcting the document\');\n            }\n          }\n          if (n.type === "chart" && n.xScale === "linear" && rows.some((r) => !finite(r[n.labelKey]))) fail("linear chart requires numeric x values");\n        }\n        if (n.type === "metric" && !scalar(evaluated.resolveValue(n.value))) fail(`node.${n.id}.value must resolve to a number, string or boolean; use table for rows or a canvas for structured data`);\n        if (n.type === "progress") {\n          const v2 = evaluated.resolveValue(n.value), max = evaluated.resolveValue(n.max);\n          if (!finite(v2) || !finite(max) || max <= 0 || v2 < 0 || v2 > max) fail("progress requires 0 <= value <= positive max");\n        }\n        if (n.children) walk(n.children);\n      }\n    }\n    walk(doc2.nodes);\n  }\n  function validateDocument(input) {\n    safeJson(input);\n    const json = JSON.stringify(input);\n    if (new TextEncoder().encode(json).length > LIMITS.bytes) fail("document exceeds 128 KiB");\n    const normalized = normalizeAuthoring(JSON.parse(json));\n    safeJson(normalized);\n    const doc2 = expandExpressions(normalized);\n    fields(doc2, ["version", "title", "fallback", "state", "data", "derived", "nodes", "actions", "presentation"], "document");\n    if (doc2.presentation !== void 0) {\n      fields(doc2.presentation, ["layout", "accent", "density", "preset"], "presentation");\n      if (doc2.presentation.preset !== void 0 && !TEXT_PRESETS.includes(doc2.presentation.preset)) fail("unknown presentation preset; use " + TEXT_PRESETS.join("/"));\n      for (const [k2, allowed] of Object.entries({ layout: UI_LAYOUTS, accent: UI_ACCENTS, density: ["comfortable", "compact"] }))\n        if (doc2.presentation[k2] !== void 0 && !allowed.includes(doc2.presentation[k2])) fail(`unknown presentation ${k2}`);\n    }\n    if (doc2.version !== 1) fail(own2(doc2, "version") ? "document.version must be 1" : "document.version is missing. render_ui creates a complete document, not a partial patch: send {version:1,title,fallback,nodes:[...]} for shared controls/formulas, or {title,items:[...]} for extended visuals. Include all content, not only data/derived");\n    text(doc2.title, "title");\n    text(doc2.fallback, "fallback");\n    if (!doc2.title.trim() || !doc2.fallback.trim()) fail("title and fallback cannot be empty");\n    for (const group of ["state", "data", "derived", "actions"]) {\n      doc2[group] ??= {};\n      if (!object2(doc2[group]) || Object.keys(doc2[group]).length > 64) fail(`invalid ${group}`);\n      for (const k2 of Object.keys(doc2[group])) if (!validIdentifier(k2)) fail(`invalid key in ${group}: ${JSON.stringify(k2)}; use 1..64 letters, numbers or underscores, starting with a letter/underscore (Chinese letters supported); no spaces, dots or hyphens. Put display labels in label/text`);\n    }\n    for (const [k2, s] of Object.entries(doc2.state)) {\n      fields(s, ["type", "default", "min", "max", "step", "options"], `state.${k2}`);\n      if (s.type === "string" && (Array.isArray(s.default) || object2(s.default)) && !own2(s, "options")) s.type = "json";\n      if (!["number", "string", "boolean", "json"].includes(s.type)) fail(`unsupported state type ${k2}; use number, string, boolean or json (arrays/objects)`);\n      if (s.type === "json" && own2(s, "options")) fail(`state.${k2}: json state does not support select options; use scalar options or a canvas`);\n      if (s.type === "number") {\n        for (const field of ["default", "min", "max", "step"]) if (!finite(s[field])) fail(`state.${k2}.${field} must be a finite JSON number; received ${s[field] === null ? "null" : typeof s[field]}. Supply {type:"number",default:2,min:1,max:12,step:1}; do not omit limits or include units in numeric fields`);\n        if (s.min >= s.max || s.step <= 0) fail(`invalid numeric limits for state.${k2}: require min < max and step > 0; received min=${s.min}, max=${s.max}, step=${s.step}`);\n        if ((s.max - s.min) / s.step > 1e9) fail(`numeric step too small for ${k2}`);\n      } else if (["min", "max", "step"].some((p2) => own2(s, p2))) fail(`numeric limits on non-number ${k2}`);\n      if (s.options !== void 0 && (!Array.isArray(s.options) || !s.options.length || s.options.length > 64 || !s.options.every(scalar))) fail(`state.${k2}.options must be a direct array of 1..64 scalar values, e.g. options:["3","5","7"], not {item:[...]}`);\n    }\n    const defaults = validateState(doc2, initialState(doc2));\n    let expressions = 0;\n    const expressionShapes = /* @__PURE__ */ new Set();\n    for (const [k2, spec] of Object.entries(doc2.state))\n      for (const option of spec.options ?? []) validateState(doc2, { ...defaults, [k2]: option });\n    function validateExpression(e, depth = 0, itemRows, at2 = "expression") {\n      if (depth > LIMITS.depth) fail(at2 + ": expression nesting exceeds " + LIMITS.depth);\n      const shape = JSON.stringify(e);\n      if (!expressionShapes.has(shape)) {\n        expressionShapes.add(shape);\n        if (++expressions > LIMITS.expressions) fail(at2 + ": expression limit exceeded (128 distinct expressions). Reuse derived references instead of expanding long formulas; keep the complete document when retrying");\n      }\n      if (!object2(e)) fail(`${at2}: expression must be an object`);\n      if (own2(e, "map")) {\n        if (depth !== 0) fail("map is only allowed at the root of a derived value");\n        fields(e, ["map"], "expression");\n        fields(e.map, ["source", "fields"], "map");\n        if (typeof e.map.source !== "string" || !e.map.source.startsWith("data.")) fail(\'map source must reference static data using a string such as "data.samples"; put object rows in document.data.samples, not inline in map.source\');\n        const [, k2] = reference(doc2, e.map.source), rows = doc2.data[k2];\n        if (!Array.isArray(rows) || rows.length > LIMITS.rows || !rows.every(object2)) fail("map source must be object rows");\n        if (!object2(e.map.fields) || !Object.keys(e.map.fields).length || Object.keys(e.map.fields).length > 16) fail("map requires 1..16 fields");\n        for (const [k3, value2] of Object.entries(e.map.fields)) {\n          if (!validIdentifier(k3)) fail(`invalid map field ${JSON.stringify(k3).slice(0, 100)}; use a letter/underscore identifier such as powerW or \\u529F\\u7387, without spaces, dots or hyphens`);\n          validateExpression(value2, depth + 1, rows, `${at2}.map.fields.${k3}`);\n        }\n        return;\n      }\n      if (own2(e, "const")) {\n        fields(e, ["const"], "expression");\n        if (!scalar(e.const)) fail("constant must be scalar");\n        return;\n      }\n      if (own2(e, "ref")) {\n        fields(e, ["ref"], "expression");\n        if (typeof e.ref === "string" && e.ref.startsWith("item.")) {\n          const k2 = e.ref.slice(5);\n          if (!itemRows || !validIdentifier(k2) || itemRows.some((row) => !own2(row, k2) || !scalar(row[k2]))) fail("invalid or unscoped item reference");\n        } else reference(doc2, e.ref);\n        return;\n      }\n      fields(e, ["op", "args"], "expression");\n      const arity = ARITY[e.op];\n      if (!arity || !Array.isArray(e.args) || e.args.length < arity[0] || e.args.length > arity[1]) fail(`${at2}: invalid operator or argument count for ${JSON.stringify(e.op)}; args must be a direct array${arity ? ` with ${arity[0]}..${arity[1]} expressions` : " and op must be registered"}. Received ${Array.isArray(e.args) ? e.args.length + " arguments" : typeof e.args}. Prefer {expr:"state.people * state.days"} for arithmetic; missing operands cannot be inferred`);\n      e.args.forEach((a, i) => validateExpression(a, depth + 1, itemRows, `${at2}.args[${i}]`));\n    }\n    Object.entries(doc2.derived).forEach(([k2, e]) => validateExpression(e, 0, void 0, `derived.${k2}`));\n    const visited = /* @__PURE__ */ new Set(), active = /* @__PURE__ */ new Set();\n    function visit(k2) {\n      if (active.has(k2)) fail(`cyclic calculation ${k2}`);\n      if (visited.has(k2)) return;\n      active.add(k2);\n      function walk(e) {\n        if (e.ref?.startsWith("derived.")) visit(e.ref.split(".")[1]);\n        for (const a of e.args ?? []) walk(a);\n        for (const value2 of Object.values(e.map?.fields ?? {})) walk(value2);\n      }\n      walk(doc2.derived[k2]);\n      active.delete(k2);\n      visited.add(k2);\n    }\n    Object.keys(doc2.derived).forEach(visit);\n    for (const [k2, a] of Object.entries(doc2.actions)) {\n      fields(a, ["type", "intent", "stateKeys"], `actions.${k2}`);\n      if (a.type !== "agent.followup") fail("only agent.followup actions are supported");\n      text(a.intent, "action intent");\n      if (!a.intent.trim() || !Array.isArray(a.stateKeys) || a.stateKeys.length > 64 || new Set(a.stateKeys).size !== a.stateKeys.length || a.stateKeys.some((s) => !own2(doc2.state, s))) fail("invalid action stateKeys");\n    }\n    const ids = /* @__PURE__ */ new Map();\n    let count2 = 0;\n    const value = (v2, at2) => {\n      if (object2(v2)) {\n        if (own2(v2, "map")) fail("map belongs in derived");\n        validateExpression(v2, 0, void 0, at2);\n      } else if (!scalar(v2)) fail(`invalid value at ${at2}`);\n    };\n    function nodes(list, depth = 0, path = "nodes") {\n      if (!Array.isArray(list)) fail(path === "nodes" ? \'document.nodes is missing or is not an array. State/derived define values but do not create visible UI. Include nodes:[{id:"heading",type:"heading",text:"..."},...] and actual controls in the SAME complete document; do not resend state/data/derived alone. Declared state keys: \' + Object.keys(doc2.state).join(", ") : path + " must be an array of child nodes; use children:[{id,type,...}]");\n      if (depth > LIMITS.depth) fail(path + " exceeds maximum node depth " + LIMITS.depth);\n      for (const [index, n] of list.entries()) {\n        const at2 = `${path}[${index}]`;\n        if (++count2 > LIMITS.nodes) fail("too many nodes");\n        if (!object2(n)) fail(`${at2} must be a node object`);\n        if (!own2(n, "id")) fail(`${at2}.id is missing (type=${JSON.stringify(n.type)}). Every node, including sandbox, needs its own id; add e.g. id:"canvas". JSON field order does not matter`);\n        if (!validIdentifier(n.id)) fail(`${at2}.id is invalid: ${JSON.stringify(n.id)}. Use 1..64 letters/numbers/underscores starting with a letter/underscore`);\n        if (ids.has(n.id)) fail(`${at2}.id duplicates ${JSON.stringify(n.id)} first declared at ${ids.get(n.id)}. Give each node a unique id; state keys and node ids are separate namespaces`);\n        ids.set(n.id, `${at2}.id`);\n        if (!Object.hasOwn(COMPONENTS, n.type)) fail("unsupported component " + n.type);\n        if (["table", "chart"].includes(n.type) && typeof n.rows === "string" && /^(data|derived)\\./.test(n.rows)) n.rows = { ref: n.rows };\n        switch (n.type) {\n          case "visual": {\n            const previous = Array.isArray(n.warnings) ? n.warnings.filter((x) => typeof x === "string").map((x) => x.slice(0, 512)).slice(0, 12) : [];\n            const checked = validateVisual(n.spec);\n            n.spec = checked.spec;\n            n.warnings = [.../* @__PURE__ */ new Set([...previous, ...checked.warnings])].slice(0, 12);\n            count2 += checked.count;\n            if (count2 > LIMITS.nodes) fail("too many nodes, including visual components");\n            if (!validIdentifier(n.stateKey) || doc2.state[n.stateKey]?.type !== "json") fail("visual requires its own json stateKey");\n            break;\n          }\n          case "sandbox": {\n            text(n.title, `${at2}.title (canvas title)`);\n            text(n.fallback, `${at2}.fallback (canvas fallback)`);\n            if (!n.title.trim()) fail(`${at2}.title must not be empty`);\n            if (!n.fallback.trim()) fail(`${at2}.fallback must not be empty`);\n            if (typeof n.html !== "string" || !n.html.trim()) fail(`${at2}.html must be a non-empty HTML string; script/css/fallback belong beside html on the sandbox node, not inside it`);\n            for (const field of ["html", "css", "script"]) if (n[field] !== void 0 && (typeof n[field] !== "string" || n[field].length > SANDBOX_LIMITS.source)) fail("canvas source exceeds 48 Ki characters");\n            if (n.libraries !== void 0 && (!Array.isArray(n.libraries) || n.libraries.length > 1 || n.libraries.some((v2) => v2 !== "mechanism"))) fail(\'canvas libraries supports only ["mechanism"] or []\');\n            if (n.height !== void 0 && (!Number.isInteger(n.height) || n.height < 160 || n.height > SANDBOX_LIMITS.height)) fail("canvas height must be 160..1000");\n            for (const [field, group] of [["stateKeys", "state"], ["dataKeys", "data"], ["derivedKeys", "derived"]]) if (n[field] !== void 0 && (!Array.isArray(n[field]) || n[field].length > 64 || new Set(n[field]).size !== n[field].length || n[field].some((k2) => !own2(doc2[group], k2)))) fail("invalid canvas " + field);\n            break;\n          }\n          case "row":\n          case "column":\n            if (n.gap !== void 0 && !(typeof n.gap === "number" && Number.isFinite(n.gap) && n.gap >= 0 && n.gap <= 40)) fail("gap must be 0..40 pixels");\n            if (n.columns !== void 0 && (!Number.isInteger(n.columns) || n.columns < 1 || n.columns > 4)) fail("columns must be 1..4");\n            break;\n          case "card":\n            if (n.title !== void 0) text(n.title, "card title");\n            if (n.surface !== void 0 && !UI_SURFACES.includes(n.surface)) fail("unknown card surface");\n            break;\n          case "details":\n            text(n.title, "details title");\n            if (n.open === "true" || n.open === "false") n.open = n.open === "true";\n            if (n.open !== void 0 && typeof n.open !== "boolean") fail(`node.${n.id}.open must be boolean true or false`);\n            break;\n          case "badge":\n            value(n.text, "badge text");\n            break;\n          case "progress":\n            text(n.label, "progress label");\n            value(n.value, "progress value");\n            value(n.max, "progress max");\n            if (n.unit !== void 0) text(n.unit, "progress unit");\n            break;\n          case "steps": {\n            if (n.title !== void 0) text(n.title, "steps title");\n            const at3 = `node.${n.id}.items`;\n            if (!Array.isArray(n.items)) fail(`${at3} must be an array of 1..12 step objects, received ${n.items === null ? "null" : typeof n.items}. Use items:[{"title":"First step","description":"One sentence"}], not items:{item:[...]}. status is optional for a static guide`);\n            if (!n.items.length || n.items.length > 12) fail(`${at3} requires 1..12 items; received ${n.items.length}. Split a longer guide into separate steps nodes`);\n            for (const [i, item] of n.items.entries()) {\n              const stepAt = `${at3}[${i}]`;\n              fields(item, ["title", "description", "status"], stepAt);\n              text(item.title, `${stepAt}.title`);\n              if (item.description !== void 0) text(item.description, `${stepAt}.description`);\n              if (item.status !== void 0 && !["pending", "active", "done", "error"].includes(item.status)) fail(`${stepAt}.status must be pending, active, done or error; omit status for a static guide`);\n            }\n            break;\n          }\n          case "heading":\n          case "text":\n          case "callout":\n            if (n.type === "text") {\n              if (n.title !== void 0) text(n.title, "text block title");\n              if (n.copyable !== void 0 && typeof n.copyable !== "boolean") fail("copyable must be boolean");\n            }\n            validateTypography(n, `node.${n.id}`);\n            if (n.spans !== void 0) {\n              if (n.text !== void 0) fail(`node.${n.id}: use text or spans, not both`);\n              if (!Array.isArray(n.spans) || !n.spans.length || n.spans.length > 80) fail("spans must contain 1..80 text fragments");\n              for (const [i, span] of n.spans.entries()) {\n                fields(span, ["text", ...TYPE_FIELDS], `node.${n.id}.spans[${i}]`);\n                text(span.text, "span text");\n                validateTypography(span, `node.${n.id}.spans[${i}]`);\n              }\n            } else value(n.text, "text");\n            break;\n          case "metric":\n            text(n.label, "metric label");\n            value(n.value, "metric value");\n            if (n.unit !== void 0) text(n.unit, "unit");\n            if (n.decimals !== void 0 && (!Number.isInteger(n.decimals) || n.decimals < 0 || n.decimals > 6)) fail("invalid decimals");\n            break;\n          case "input":\n          case "slider":\n          case "select":\n          case "toggle": {\n            text(n.label, "control label");\n            if (typeof n.bind !== "string" || !n.bind.startsWith("state.")) fail("controls must bind state");\n            const [, k2] = reference(doc2, n.bind), spec = doc2.state[k2];\n            if (n.type === "slider" && spec.type !== "number") fail("slider requires numeric state");\n            if (n.type === "toggle" && spec.type !== "boolean") fail("toggle requires boolean state");\n            if (["input", "select"].includes(n.type) && spec.type === "json") fail(`node.${n.id}: structured state requires a sandbox with DSHUI.setState; use separate boolean states and toggle nodes for a native checklist`);\n            if (n.type === "input" && spec.type === "boolean") fail("use toggle for boolean state");\n            if (n.type === "select" && !spec.options) fail("select requires options");\n            if (n.type === "select" && n.variant !== void 0 && !["dropdown", "segmented"].includes(n.variant)) fail(`node.${n.id}.variant must be dropdown or segmented`);\n            break;\n          }\n          case "code":\n            if (typeof n.code !== "string" || n.code.length > SANDBOX_LIMITS.source) fail("code must be a string of at most 48 Ki characters");\n            if (n.lang !== void 0) text(n.lang, "code language");\n            if (n.title !== void 0) text(n.title, "code title");\n            if (n.wrap !== void 0 && typeof n.wrap !== "boolean") fail("code wrap must be boolean");\n            break;\n          case "button":\n          case "link":\n            text(n.text, "button text");\n            validateLink(n);\n            if (n.action !== void 0 && !own2(doc2.actions, n.action)) fail("unknown action");\n            break;\n          case "divider":\n            if (n.label !== void 0) text(n.label, "divider label");\n            break;\n          case "table": {\n            if (n.label !== void 0) text(n.label, "table label");\n            if (!Array.isArray(n.rows)) value(n.rows, "node." + n.id + ".rows");\n            if (!Array.isArray(n.columns) || !n.columns.length || n.columns.length > 16) fail("invalid table columns");\n            const cols = /* @__PURE__ */ new Set();\n            for (const c of n.columns) {\n              fields(c, ["key", "label", "unit"], "column");\n              if (!validIdentifier(c.key) || cols.has(c.key)) fail("invalid or duplicate column key");\n              cols.add(c.key);\n              text(c.label, "column label");\n              if (c.unit !== void 0) text(c.unit, "column unit");\n            }\n            break;\n          }\n          case "chart":\n            if (n.rows === void 0) fail("node." + n.id + \'.rows is missing; supply rows:[{label:"\\u9879\\u76EE",value:123}] or a rows binding, plus labelKey/valueKey matching its fields. Do not invent missing amounts\');\n            if (!Array.isArray(n.rows)) value(n.rows, "node." + n.id + ".rows");\n            if (!["bar", "line"].includes(n.kind) || !validIdentifier(n.labelKey) || !validIdentifier(n.valueKey)) fail("invalid chart");\n            text(n.label, "chart label");\n            if (n.unit !== void 0) text(n.unit, "chart unit");\n            if (n.xScale !== void 0 && (!["category", "linear"].includes(n.xScale) || n.xScale === "linear" && n.kind !== "line")) fail("invalid xScale");\n            break;\n          case "glass": {\n            if (n.title !== void 0) text(n.title, `${at2}.title`);\n            if (n.text !== void 0) text(n.text, `${at2}.text`);\n            if (n.variant !== void 0 && !["regular", "clear"].includes(n.variant)) fail(`${at2}.variant must be regular or clear`);\n            if (n.tint !== void 0 && (typeof n.tint !== "string" || n.tint.length > 64 || !/^(?:#[0-9a-f]{3,8}|rgba?\\([^)]{1,64}\\)|hsla?\\([^)]{1,64}\\)|var\\(--[\\w-]{1,64}\\))$/i.test(n.tint))) fail(`${at2}.tint must be a CSS color or var(--name)`);\n            if (n.controls !== void 0) {\n              if (!Array.isArray(n.controls) || n.controls.length < 1 || n.controls.length > 8) fail(`${at2}.controls must contain 1..8 controls`);\n              for (const [i, c] of n.controls.entries()) {\n                const controlAt = `${at2}.controls[${i}]`;\n                if (!object2(c)) fail(`${controlAt} must be an object`);\n                if (!["switch", "slider", "segmented", "tabs", "button", "dialog"].includes(c.kind)) fail(`${controlAt}.kind must be switch, slider, segmented, tabs, button or dialog`);\n                if (c.kind === "button" || c.kind === "dialog") {\n                  fields(c, c.kind === "button" ? ["kind", "text", "variant", "action"] : ["kind", "text", "title", "description", "body", "confirm"], controlAt);\n                  text(c.text, `${controlAt}.text`);\n                  if (!c.text.trim()) fail(`${controlAt}.text must not be empty`);\n                  if (c.kind === "button") {\n                    if (!["glass", "filled"].includes(c.variant ?? "glass")) fail(`${controlAt}.variant must be glass or filled`);\n                    if (typeof c.action !== "string" || !own2(doc2.actions, c.action)) fail(`${controlAt}.action must name a declared agent.followup action`);\n                  } else {\n                    text(c.title, `${controlAt}.title`);\n                    if (!c.title.trim()) fail(`${controlAt}.title names the dialog and must not be empty`);\n                    if (c.description !== void 0) text(c.description, `${controlAt}.description`);\n                    if (c.body !== void 0) text(c.body, `${controlAt}.body`);\n                    if (c.confirm !== void 0) text(c.confirm, `${controlAt}.confirm`);\n                  }\n                  continue;\n                }\n                fields(c, ["kind", "label", "bind"], controlAt);\n                text(c.label, `${controlAt}.label`);\n                if (!c.label.trim()) fail(`${controlAt}.label must not be empty`);\n                if (typeof c.bind !== "string" || !c.bind.startsWith("state.")) fail(`${controlAt}.bind must be state.key`);\n                const [, stateKey] = reference(doc2, c.bind), spec = doc2.state[stateKey];\n                if (c.kind === "switch" && spec.type !== "boolean") fail(`${controlAt} requires boolean state at ${c.bind}`);\n                if (c.kind === "slider" && spec.type !== "number") fail(`${controlAt} requires numeric state at ${c.bind}`);\n                if ((c.kind === "segmented" || c.kind === "tabs") && (!spec.options || spec.options.length < 2 || spec.options.length > 8)) fail(`${controlAt} requires state.options with 2..8 scalar choices at ${c.bind}`);\n              }\n            }\n            break;\n          }\n          default:\n            fail(`unsupported component ${n.type}`);\n        }\n        if (["heading", "text", "callout", "card", "metric", "button", "link", "badge", "progress", "details"].includes(n.type)) {\n          if (n.icon !== void 0 && !UI_ICONS.includes(n.icon)) fail("unknown UI icon");\n          if (!["button", "link"].includes(n.type)) {\n            if (n.tone !== void 0 && !UI_TONES.includes(n.tone)) fail("unknown UI tone");\n          }\n        }\n        if (["table", "chart"].includes(n.type) && Array.isArray(n.rows)) {\n          for (const [i, row] of n.rows.entries()) if (object2(row)) {\n            for (const [k2, cell] of Object.entries(row)) if (object2(cell) && ["const", "ref", "op"].some((field) => own2(cell, field))) value(cell, at2 + ".rows[" + i + "]." + k2);\n          }\n        }\n        fields(n, componentFields(n.type), `node.${n.id}`);\n        if (["row", "column", "card", "details"].includes(n.type)) nodes(n.children, depth + 1, `${at2}.children`);\n      }\n    }\n    nodes(doc2.nodes);\n    if (!count2) fail("at least one node is required");\n    evaluate(doc2, defaults);\n    return doc2;\n  }\n\n  // src/export-runtime.js\n  var payload = JSON.parse(document.getElementById("dsh-ui-export").textContent);\n  var doc = validateDocument(payload.document);\n  var node = doc.nodes.flatMap(function flatten(n) {\n    return [n, ...(n.children ?? []).flatMap(flatten)];\n  }).find((n) => n.id === payload.nodeId && n.type === "sandbox");\n  if (!node) throw Error("\\u5BFC\\u51FA\\u7684\\u753B\\u5E03\\u4E0D\\u5B58\\u5728");\n  var state = validateState(doc, payload.state);\n  var connected = false;\n  var start = Date.now();\n  var count = 0;\n  var token = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b2) => b2.toString(16).padStart(2, "0")).join("");\n  var channel = token();\n  var nonce = payload.nonce;\n  var frame = document.createElement("iframe");\n  frame.title = node.title;\n  frame.sandbox = "allow-scripts";\n  frame.referrerPolicy = "no-referrer";\n  frame.style.cssText = "display:block;width:100%;height:" + (node.height ?? 420) + "px;border:0";\n  var status = document.getElementById("status");\n  var sound = payload.soundtrack;\n  var audio;\n  var unlocked = false;\n  var soundState;\n  var caption;\n  if (payload.captions?.length && !window.__DSHMotionRender) {\n    caption = document.createElement("div");\n    caption.setAttribute("aria-live", "off");\n    caption.style.cssText = "position:absolute;bottom:5%;left:10%;right:10%;text-align:center;white-space:pre-line;pointer-events:none;font:600 clamp(14px,2.1vw,28px)/1.4 system-ui;color:white;text-shadow:0 1px 4px black";\n    const surface = document.getElementById("surface");\n    surface.style.position = "relative";\n    surface.append(caption);\n  }\n  var soundAllowed = () => unlocked && soundState?.playing && !soundState.reducedMotion && soundState.visible && !document.hidden;\n  if (sound && !window.__DSHMotionRender && /^[\\w-]+\\.(wav|mp3|m4a|aac|ogg|flac)$/.test(sound.file)) {\n    audio = document.createElement("audio");\n    audio.src = sound.file;\n    audio.preload = "auto";\n    audio.volume = Math.max(0, Math.min(1, sound.volume ?? 0.3));\n    const button = document.createElement("button");\n    button.textContent = "\\u5F00\\u542F\\u914D\\u4E50";\n    button.type = "button";\n    button.addEventListener("click", () => {\n      unlocked = !unlocked;\n      button.textContent = unlocked ? "\\u5173\\u95ED\\u914D\\u4E50" : "\\u5F00\\u542F\\u914D\\u4E50";\n      if (!soundAllowed()) audio.pause();\n      else audio.play().then(() => {\n        if (!soundAllowed()) audio.pause();\n      }).catch(() => {\n        unlocked = false;\n        button.textContent = "\\u70B9\\u51FB\\u91CD\\u8BD5\\u914D\\u4E50";\n      });\n    });\n    status.before(button);\n    status.before(audio);\n  }\n  var publish = () => {\n    try {\n      frame.contentWindow.postMessage({ dshCanvas: 1, channel, type: "snapshot", payload: { ...canvasSnapshot(node, state, doc.data, evaluate(doc, state).derived, false, payload.theme), visible: !document.hidden, motionSound: !!audio || !!caption } }, "*");\n    } catch (e) {\n      status.textContent = "\\u8BA1\\u7B97\\u5931\\u8D25\\uFF1A" + e.message;\n    }\n  };\n  addEventListener("message", (event) => {\n    const m2 = event.data;\n    if (event.source !== frame.contentWindow || m2?.channel !== channel || m2.dshCanvas !== 1) return;\n    if (Date.now() - start > 1e3) {\n      start = Date.now();\n      count = 0;\n    }\n    if (++count > SANDBOX_LIMITS.rate) return;\n    if (m2.type === "ready") {\n      connected = true;\n      publish();\n    } else if (m2.type === "patch" && connected) {\n      try {\n        const next = validateState(doc, { ...state, ...canvasPatch(m2.payload, node) });\n        evaluate(doc, next);\n        state = next;\n        status.textContent = "\\u672C\\u5730\\u53C2\\u6570\\u5DF2\\u66F4\\u65B0\\uFF1B\\u5237\\u65B0\\u6587\\u4EF6\\u4F1A\\u56DE\\u5230\\u5BFC\\u51FA\\u65F6\\u7684\\u53C2\\u6570\\u3002";\n      } catch (e) {\n        status.textContent = "\\u53C2\\u6570\\u65E0\\u6548\\uFF1A" + e.message;\n      }\n      publish();\n    } else if (m2.type === "height" && Number.isFinite(m2.payload) && m2.payload >= 0) frame.style.height = Math.max(32, Math.min(1e3, Math.ceil(m2.payload))) + "px";\n    else if (m2.type === "error") status.textContent = "\\u753B\\u5E03\\u8FD0\\u884C\\u5F02\\u5E38\\uFF1A" + String(m2.payload).slice(0, 1e3);\n    else if (m2.type === "timeline" && m2.payload.id === "main") {\n      soundState = m2.payload;\n      if (caption) caption.textContent = payload.captions.find((c) => m2.payload.time >= c.start && m2.payload.time < c.end)?.text ?? "";\n      if (!audio) return;\n      const t = m2.payload.time;\n      if (Number.isFinite(t) && Math.abs(audio.currentTime - t) > 0.2) audio.currentTime = t;\n      if (!soundAllowed()) audio.pause();\n      else if (audio.paused) audio.play().then(() => {\n        if (!soundAllowed()) audio.pause();\n      }).catch(() => {\n        unlocked = false;\n        status.textContent = "\\u8BF7\\u70B9\\u51FB\\u5F00\\u542F\\u914D\\u4E50\\u4EE5\\u5141\\u8BB8\\u64AD\\u653E\\u58F0\\u97F3\\u3002";\n      });\n    }\n  });\n  document.addEventListener("visibilitychange", () => {\n    if (document.hidden) audio?.pause();\n    if (connected) publish();\n  });\n  addEventListener("pagehide", () => audio?.pause());\n  document.getElementById("surface").append(frame);\n  frame.srcdoc = sandboxDocument(node, channel, nonce);\n})();\n';
 
 // lib/canvas-export.js
 function standaloneCanvas(document2, node, state2, theme = {}, soundtrack, captions) {
@@ -3883,8 +3928,8 @@ var STYLE_SYSTEM = Object.freeze({
   prismframe: { description: "\u5E94\u7528\u6A21\u5757 \xB7 \u5B9E\u8272\u63A7\u4EF6 \xB7 \u504F\u79FB\u5E95\u9762", grammar: "\u660E\u4EAE\u6241\u5E73\u7684\u8F7B\u91CF\u5E94\u7528", composition: "\u50CF\u53EF\u76F4\u63A5\u4F7F\u7528\u7684\u8F7B\u91CF\u5E94\u7528\uFF1A\u4EFB\u52A1\u6807\u9898\u3001\u8F93\u5165\u6A21\u5757\u3001\u7ED3\u679C\u6A21\u5757\u3001\u89E3\u91CA\u533A\u804C\u8D23\u6E05\u695A\u3002\u6A21\u5757\u4F7F\u7528\u7A33\u5B9A\u7F51\u683C\uFF0C\u64CD\u4F5C\u9760\u8FD1\u5BF9\u5E94\u7ED3\u679C\uFF1B\u6BD4\u8F83\u3001\u6D41\u7A0B\u548C\u6570\u636E\u770B\u677F\u5404\u81EA\u91C7\u7528\u5408\u9002\u7ED3\u6784\uFF0C\u4E0D\u56FA\u5B9A\u6210\u540C\u4E00\u5957\u5361\u7247\u3002", typography: "\u5706\u6DA6\u6E05\u6670\u7684\u7CFB\u7EDF\u5B57\u4F53\u3001\u660E\u786E\u6A21\u5757\u6807\u9898\u3001\u4E2D\u7B49\u5927\u6570\u5B57\uFF1B\u6570\u5B57\u7ED1\u5B9A\u540D\u79F0\u548C\u5355\u4F4D\uFF0C\u56FE\u5F62\u627F\u62C5\u5173\u7CFB\u8BF4\u660E\u3002", surfaces: "\u6D45\u5F69\u5E95\u3001\u767D\u8272\u5B9E\u5FC3\u6A21\u5757\u3001\u7EC6\u5F69\u8272\u8FB9\u7EBF\u548C\u6241\u5E73\u504F\u79FB\u5E95\u9762\uFF1B\u5C40\u90E8\u591A\u8272\u7528\u6765\u533A\u5206\u804C\u8D23\uFF0C\u907F\u514D\u6BCF\u5757\u540C\u8272\u540C\u5F62\u3002", controls: "\u6574\u9F50\u4E14\u6709\u9762\u79EF\u7684\u5B9E\u8272\u8868\u5355\u884C\u3001\u6E05\u6670\u72B6\u6001\u6807\u7B7E\uFF0C\u4E3B\u8981\u64CD\u4F5C\u6709\u8F7B\u5FAE\u504F\u79FB\u5E95\u9762\uFF1B\u4E0D\u662F\u78E8\u7802\u73BB\u7483\u3002", avoid: "\u907F\u514D\u6587\u6863\u5F0F\u6EE1\u5C4F\u7EC6\u7EBF\u3001\u6D77\u62A5\u5F0F\u8D85\u5927\u5B57\u3001\u900F\u660E\u5C42\u53E0\u3001\u89C6\u9891\u9875\u7801\u548C\u5B57\u5E55\u3001\u91CD\u590D\u6807\u9898\u3002", native: { title: 26, weight: 780, gap: 20, radius: 24, metric: 36, feedback: 320, gain: 0.65 } },
   aurora: { description: "\u4EA7\u54C1\u5C42\u7EA7 \xB7 \u6696\u767D\u66F2\u9762 \xB7 \u5C40\u90E8\u6E10\u5F69", grammar: "\u67D4\u5149\u6E10\u5F69\u7684\u7CBE\u81F4\u4EA7\u54C1\u754C\u9762", composition: "\u50CF\u7CBE\u81F4\u7684\u4EA7\u54C1\u9762\u677F\uFF1A\u6696\u767D\u5F00\u653E\u80CC\u666F\u4E0A\u5B89\u6392\u5C11\u91CF\u5B9E\u5FC3\u8868\u9762\uFF0C\u6807\u9898\u7B80\u6D01\u3001\u6307\u6807\u7A81\u51FA\u3001\u63A7\u4EF6\u987A\u624B\u3002\u7528\u5BBD\u7A84\u548C\u758F\u5BC6\u533A\u5206\u4E3B\u8981\u7ED3\u679C\u4E0E\u6B21\u8981\u8BF4\u660E\uFF1B\u6309\u94AE\u3001\u8868\u5355\u3001\u8868\u683C\u3001\u4EE3\u7801\u4E0E\u6587\u5B57\u8981\u5C5E\u4E8E\u540C\u4E00\u5957\u8BED\u8A00\u3002", typography: "\u8FD1\u9ED1\u6807\u9898\u3001\u6E05\u6670\u7684\u5B57\u91CD\u5DEE\u3001\u5927\u800C\u5229\u843D\u7684\u6570\u5B57\u3001\u67D4\u548C\u6B21\u8981\u8BF4\u660E\uFF1B\u4E0D\u628A\u6587\u5B57\u90FD\u67D3\u6210\u7D2B\u8272\u3002", surfaces: "\u6696\u767D\u5B9E\u8272\u300124..30px \u5706\u6DA6\u8868\u9762\u3001\u67D4\u548C\u6295\u5F71\u3001\u5C40\u90E8\u7D2B\u84DD\u9752\u6E10\u5F69\u5F3A\u8C03\uFF1B\u4E0D\u628A\u6574\u9875\u94FA\u6210\u7D2B\u9762\u677F\u3002", controls: "\u5706\u6DA6\u5185\u5D4C\u8F93\u5165\u3001\u80F6\u56CA\u9009\u62E9\u5668\u3001\u6DF1\u8272\u4E3B\u64CD\u4F5C\u4E0E\u6E10\u5F69\u56FE\u6807\u5706\u70B9\uFF1B\u771F\u5B9E\u64CD\u4F5C\u89E6\u53D1\u6E10\u53D8\u6269\u6563\u548C\u5F39\u6027\u53CD\u9988\u3002", avoid: "\u7981\u6B62\u73BB\u7483/backdrop-filter\u3001\u6CDB\u767D\u4F4E\u5BF9\u6BD4\u5EA6\u3001\u4EC5\u52A0\u4E00\u4E2A\u6F14\u793A\u6309\u94AE\u5C31\u7B97\u98CE\u683C\u3001\u7A7A\u95F2\u6F02\u6D6E\u3002", native: { title: 28, weight: 780, gap: 24, radius: 28, metric: 42, feedback: 460, gain: 1 } }
 });
-function grammarPrompt(id2) {
-  const g = STYLE_SYSTEM[id2];
+function grammarPrompt(id3) {
+  const g = STYLE_SYSTEM[id3];
   return `\u89C6\u89C9\u8BED\u8A00\uFF1A${g.grammar}
 \u6784\u56FE\uFF1A${g.composition}
 \u6587\u5B57\u5C42\u7EA7\uFF1A${g.typography}
@@ -3893,24 +3938,24 @@ function grammarPrompt(id2) {
 \u907F\u514D\uFF1A${g.avoid}
 \u540C\u4E00\u4EFB\u52A1\u5E94\u6709\u53EF\u8FA8\u8BC6\u7684\u6784\u56FE\u4E0E\u5C42\u7EA7\uFF0C\u4E0D\u80FD\u53EA\u6362\u5F3A\u8C03\u8272\u3002\u4FDD\u6301\u5185\u5BB9\u548CDOM\u9605\u8BFB\u987A\u5E8F\u3002\u539F\u751F\u4EA4\u4E92\u5171\u7528\uFF0C\u8282\u594F\u968F\u98CE\u683C\u53D8\u5316\uFF1B\u7981\u6B62\u73BB\u7483\u3002\u793A\u4F8B\u5C55\u793A\u8BED\u8A00\uFF0C\u4E0D\u8981\u6C42\u6BCF\u6B21\u4F7F\u7528\u5168\u90E8\u6A21\u5757\u3002`;
 }
-function grammarExample(id2) {
+function grammarExample(id3) {
   const heading = { type: "heading", text: "\u5148\u4EA4\u4ED8\u4E00\u4E2A\u53EF\u7528\u7248\u672C" }, body = { type: "text", text: "\u628A\u76EE\u6807\u7F29\u5C0F\uFF0C\u628A\u5173\u952E\u4F53\u9A8C\u505A\u597D\u3002" }, note = { type: "text", text: "\u5148\u9A8C\u8BC1\uFF0C\u518D\u9010\u6B65\u5B8C\u5584\u3002", color: "muted" };
-  const choice = (title, text3) => ({ type: "card", title, children: [{ type: "text", text: text3 }] });
+  const choice = (title, text4) => ({ type: "card", title, children: [{ type: "text", text: text4 }] });
   const choices = [choice("\u5148\u505A\u5C0F\u7248\u672C", "\u9A8C\u8BC1\u91CD\u70B9"), choice("\u5148\u94FA\u5168\u529F\u80FD", "\u8986\u76D6\u9700\u6C42")];
   const metrics = [{ type: "metric", label: "\u63A8\u8FDB\u9636\u6BB5", value: 3, unit: "\u6B65" }, { type: "metric", label: "\u6838\u5FC3\u76EE\u6807", value: 1, unit: "\u4E2A" }];
   const flow = { type: "steps", items: [{ title: "\u660E\u786E\u76EE\u6807", description: "\u5148\u6293\u4F4F\u91CD\u70B9\u3002" }, { title: "\u89E3\u91CA\u5173\u7CFB", description: "\u7528\u56FE\u5F62\u8BF4\u660E\u3002" }, { title: "\u7ED9\u51FA\u884C\u52A8", description: "\u6536\u6210\u4E0B\u4E00\u6B65\u3002" }] };
   let preset = "brief", blocks;
-  if (id2 === "editorial") {
+  if (id3 === "editorial") {
     preset = "reading";
     blocks = [heading, body, { type: "row", columns: 2, children: choices }, { type: "row", columns: 2, children: metrics }, flow, note];
-  } else if (id2 === "soft") {
+  } else if (id3 === "soft") {
     blocks = [{ type: "card", title: "\u4ECA\u5929\u7684\u91CD\u70B9", children: [heading, body] }, { type: "row", columns: 2, children: choices }, flow, { type: "row", columns: 2, children: metrics }, note];
-  } else if (id2 === "technical") {
+  } else if (id3 === "technical") {
     blocks = [heading, body, { type: "row", columns: 2, children: metrics }, flow, { type: "table", label: "\u63A8\u8FDB\u65B9\u5F0F", columns: [{ key: "method", label: "\u65B9\u6848" }, { key: "focus", label: "\u91CD\u70B9" }], rows: [{ method: "\u5148\u505A\u5C0F\u7248\u672C", focus: "\u9A8C\u8BC1\u91CD\u70B9" }, { method: "\u5148\u94FA\u5168\u529F\u80FD", focus: "\u8986\u76D6\u9700\u6C42" }] }, note];
-  } else if (id2 === "expressive") {
+  } else if (id3 === "expressive") {
     preset = "minimal";
     blocks = [heading, { type: "row", columns: 2, children: [{ type: "column", children: [metrics[0], body] }, { type: "column", children: [metrics[1], note] }] }, { type: "row", columns: 2, children: choices }, flow];
-  } else if (id2 === "prismframe") {
+  } else if (id3 === "prismframe") {
     blocks = [heading, body, { type: "row", columns: 2, children: choices }, { type: "row", columns: 2, children: metrics }, { type: "card", title: "\u884C\u52A8\u8DEF\u5F84", children: [flow] }, note];
   } else {
     blocks = [heading, body, { type: "row", columns: 2, children: metrics }, { type: "row", columns: 2, children: choices }, flow, note];
@@ -4109,7 +4154,7 @@ var h6 = import_react8.default.createElement;
 var randomToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b2) => b2.toString(16).padStart(2, "0")).join("");
 function Sandbox({ node, document: doc, state: state2, data, derived, disabled, preview, update, onAudit }) {
   const showDetails = useViewDetails();
-  const frame2 = (0, import_react8.useRef)(null), latest = (0, import_react8.useRef)(null), connected = (0, import_react8.useRef)(false), loads = (0, import_react8.useRef)(0), visible = (0, import_react8.useRef)(true), errorKind = (0, import_react8.useRef)("");
+  const frame3 = (0, import_react8.useRef)(null), latest = (0, import_react8.useRef)(null), connected = (0, import_react8.useRef)(false), loads = (0, import_react8.useRef)(0), visible = (0, import_react8.useRef)(true), errorKind = (0, import_react8.useRef)("");
   const [error, setError] = (0, import_react8.useState)(""), [stopped, setStopped] = (0, import_react8.useState)(false), [generation, setGeneration] = (0, import_react8.useState)(0);
   const [height, setHeight] = (0, import_react8.useState)(node.height ?? 420);
   const [token, setToken] = (0, import_react8.useState)(0);
@@ -4119,7 +4164,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
   const srcDoc = (0, import_react8.useMemo)(() => sandboxDocument(node, config.channel, config.nonce), [sourceKey, config]);
   latest.current = { node, state: state2, data, derived, disabled, update, onAudit };
   const publish2 = () => {
-    const el = frame2.current, current2 = latest.current;
+    const el = frame3.current, current2 = latest.current;
     if (!el || !connected.current) return;
     const css = getComputedStyle(el.closest(".dgui-root"));
     const theme = Object.fromEntries([["bg", "--du-bg"], ["ink", "--du-ink"], ["muted", "--du-muted"], ["accent", "--du-accent"], ["line", "--du-line"], ["soft", "--du-soft"]].map(([k2, v2]) => [k2, css.getPropertyValue(v2).trim()]));
@@ -4138,7 +4183,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
     let start = Date.now(), count = 0;
     const receive = (event) => {
       const m2 = event.data;
-      if (event.source !== frame2.current?.contentWindow || m2?.dshCanvas !== 1 || m2.channel !== config.channel) return;
+      if (event.source !== frame3.current?.contentWindow || m2?.dshCanvas !== 1 || m2.channel !== config.channel) return;
       if (Date.now() - start > 1e3) {
         start = Date.now();
         count = 0;
@@ -4181,13 +4226,13 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
     }, 5e3);
     const observer = new MutationObserver(publish2);
     observer.observe(document.body, { attributes: true });
-    const root3 = frame2.current?.closest(".dgui-root");
+    const root3 = frame3.current?.closest(".dgui-root");
     if (root3) observer.observe(root3, { attributes: true });
     const intersection = new IntersectionObserver((entries) => {
       visible.current = entries[0]?.isIntersecting ?? true;
       publish2();
     });
-    if (frame2.current) intersection.observe(frame2.current);
+    if (frame3.current) intersection.observe(frame3.current);
     document.addEventListener("visibilitychange", publish2);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     reduced.addEventListener("change", publish2);
@@ -4211,7 +4256,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
   };
   const download = () => {
     try {
-      const el = frame2.current, css = getComputedStyle(el.closest(".dgui-root"));
+      const el = frame3.current, css = getComputedStyle(el.closest(".dgui-root"));
       const theme = Object.fromEntries(["bg", "ink", "muted", "accent", "line", "soft"].map((k2) => [k2, css.getPropertyValue("--du-" + k2).trim()]));
       theme.visualStyle = el.closest(".dgui-root")?.dataset.visualStyle ?? "";
       theme.scheme = document.body.hasAttribute("data-ds-dark-theme") || el.closest("[data-preview-theme=dark]") ? "dark" : "light";
@@ -4239,7 +4284,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
       "div",
       { className: "dgui-canvas-stage", style: { minHeight: mounted || error ? void 0 : Math.min(height, 420) } },
       !mounted && !error && h6("div", { className: "dgui-canvas-loading", role: "status" }, h6("span", { className: "dgui-canvas-spinner", "aria-hidden": true }), "\u6B63\u5728\u51C6\u5907\u4EA4\u4E92\u2026"),
-      h6("iframe", { key: config.channel, ref: frame2, title: node.title, sandbox: "allow-scripts", referrerPolicy: "no-referrer", srcDoc, onLoad: () => {
+      h6("iframe", { key: config.channel, ref: frame3, title: node.title, sandbox: "allow-scripts", referrerPolicy: "no-referrer", srcDoc, onLoad: () => {
         if (++loads.current > 1) {
           setStopped(true);
           setError("\u753B\u5E03\u53D1\u751F\u9875\u9762\u5BFC\u822A\uFF0C\u5DF2\u505C\u6B62\u3002");
@@ -4260,7 +4305,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
 }
 
 // lib/build-info.js
-var BUILD_INFO = Object.freeze({ "version": "0.8.12", "id": "0.8.12+0596825c29ca", "sourceHash": "0596825c29ca71478923f13d1dd33ae16dd573ac88d2c103074f935d02a6a3b1" });
+var BUILD_INFO = Object.freeze({ "version": "0.8.12", "id": "0.8.12+1089faa17cc5", "sourceHash": "1089faa17cc5cfb2dfc2e14ce66d9b602921788adb7b5a3ea12e5eff9450b021" });
 
 // lib/refinement.js
 var AUDIT_MESSAGES = Object.freeze({ overflow: "\u5185\u5BB9\u8D85\u51FA\u89C6\u53E3\u5BBD\u5EA6", smallText: "\u6587\u5B57\u5B9E\u9645\u663E\u793A\u5C3A\u5BF8\u5C0F\u4E8E 12px", contrast: "\u6587\u5B57\u4E0E\u80CC\u666F\u5BF9\u6BD4\u5EA6\u504F\u4F4E", missingLabel: "\u4EA4\u4E92\u63A7\u4EF6\u7F3A\u5C11\u53EF\u8BBF\u95EE\u540D\u79F0", runtimeError: "\u753B\u5E03\u62A5\u544A\u8FD0\u884C\u5F02\u5E38", clippedText: "\u6587\u5B57\u53EF\u80FD\u88AB\u9690\u85CF\u6216\u88C1\u5207", cardTextOverflow: "\u6587\u5B57\u8D85\u51FA\u5361\u7247\u5185\u5BB9\u8FB9\u754C\uFF1B\u8BF7\u4FDD\u7559\u9634\u5F71\u5E76\u8C03\u6574\u5BB9\u5668\u5C3A\u5BF8\u3001\u5185\u8FB9\u8DDD\u6216\u6587\u5B57\u6392\u7248", bottomWhitespace: "\u5185\u5BB9\u4E0B\u65B9\u5B58\u5728\u660E\u663E\u7A7A\u767D" });
@@ -4417,24 +4462,24 @@ function setPanelOpener(fn2) {
     }
   };
 }
-function setMarkerLocation(id2, host) {
-  locations.set(id2, host);
+function setMarkerLocation(id3, host) {
+  locations.set(id3, host);
   emit();
 }
-function removeMarkerLocation(id2, host) {
-  if (locations.get(id2) === host) {
-    locations.delete(id2);
+function removeMarkerLocation(id3, host) {
+  if (locations.get(id3) === host) {
+    locations.delete(id3);
     emit();
   }
 }
-var markerLocation = (id2) => locations.get(id2);
+var markerLocation = (id3) => locations.get(id3);
 
 // src/markers.js
 var idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 function markedUiId(block) {
   const code = block.querySelector("code"), pre = block.matches("pre") ? block : block.querySelector("pre");
-  const id2 = (code?.textContent ?? pre?.textContent ?? "").trim();
-  return idPattern.test(id2) ? id2 : null;
+  const id3 = (code?.textContent ?? pre?.textContent ?? "").trim();
+  return idPattern.test(id3) ? id3 : null;
 }
 function startUiMarkers(root3, sessionId) {
   const claims = /* @__PURE__ */ new Map(), references = /* @__PURE__ */ new Map();
@@ -4456,20 +4501,20 @@ function startUiMarkers(root3, sessionId) {
     for (const block of root3.querySelectorAll("div.md-code-block,pre")) {
       if (block.matches("pre") && block.closest("div.md-code-block")) continue;
       if (block.closest("[data-dsh-generative-ui]") || claims.has(block)) continue;
-      const id2 = markedUiId(block);
-      if (!known.has(id2)) continue;
-      if ([...claims.values()].some((c) => c.id === id2)) {
-        if (!references.has(block)) references.set(block, { id: id2, display: block.style.display });
+      const id3 = markedUiId(block);
+      if (!known.has(id3)) continue;
+      if ([...claims.values()].some((c) => c.id === id3)) {
+        if (!references.has(block)) references.set(block, { id: id3, display: block.style.display });
         block.style.display = "none";
         continue;
       }
       const host = block.ownerDocument.createElement("div");
-      host.dataset.dguiMarker = id2;
+      host.dataset.dguiMarker = id3;
       host.className = "dgui-marker";
       host.uiMarkerBlock = block;
       block.before(host);
-      claims.set(block, { id: id2, host, display: block.style.display });
-      setMarkerLocation(id2, host);
+      claims.set(block, { id: id3, host, display: block.style.display });
+      setMarkerLocation(id3, host);
     }
   };
   const queue = () => {
@@ -4579,11 +4624,11 @@ function PresentationView({ raw, sessionId, sendPrompt, openFile, scope: scope2 
       block.style.display = previous;
     };
   }, [host, owner]);
-  const content = h8(ValidatedView, { raw, fallback: raw.document.fallback, sessionId, sendPrompt, openFile, replaceExportedCanvases: true });
+  const content2 = h8(ValidatedView, { raw, fallback: raw.document.fallback, sessionId, sendPrompt, openFile, replaceExportedCanvases: true });
   return h8(
     "div",
     { ref: anchor, "data-dgui-presentation": raw.documentId },
-    owner && (host ? (0, import_react_dom.createPortal)(content, host) : content),
+    owner && (host ? (0, import_react_dom.createPortal)(content2, host) : content2),
     showDetails && owner && !host && h8("small", { className: "dgui-copy" }, "\u672A\u63D0\u4F9B\u6B63\u6587\u6807\u8BB0\uFF0C\u754C\u9762\u663E\u793A\u5728\u56DE\u7B54\u4E0B\u65B9\u3002")
   );
 }
@@ -4601,9 +4646,53 @@ function UiPanel({ sessionId, sendPrompt }) {
     record ? h8(ValidatedView, { key: record.raw.documentId, raw: record.raw, sessionId, sendPrompt: sendPrompt ?? record.sendPrompt, openFile: record.openFile }) : h8("p", null, "\u5F53\u524D\u4F1A\u8BDD\u8FD8\u6CA1\u6709\u751F\u6210\u754C\u9762\u3002")
   );
 }
-function focusUi(id2, sessionId) {
-  focused.set(sessionId, id2);
+function focusUi(id3, sessionId) {
+  focused.set(sessionId, id3);
   notifyUi();
+}
+
+// lib/tool-arguments.js
+var OWNERS = Object.freeze({
+  fallback: "fallback belongs to render_ui's document (document.fallback) and is a top-level argument of render_canvas; render_text has no fallback \u2014 put readable content in blocks",
+  blocks: "blocks belongs to render_text as a direct array of strings/native nodes; use document/nodes for render_ui, items/values for render_scene, html/css/script for render_canvas",
+  nodes: "nodes belong inside render_ui's document ({version:1,title,fallback,nodes}); no other render tool accepts a top-level nodes argument",
+  items: "items belongs to render_ui children/steps/rows, render_scene ({scene,items,...}) or render_mechanism scenes; render_text uses blocks and render_canvas uses html/css/script",
+  document: "document belongs to render_ui; render_canvas takes html/css/script, render_scene takes flat scene fields, render_text takes blocks",
+  title: "render_ui takes its title inside document.title; render_text/render_canvas/render_scene/render_mechanism/render_chart accept a top-level title",
+  state: "state belongs to render_ui at the document root or to render_canvas as a top-level argument; other render tools do not accept it",
+  data: "data belongs to render_ui at the document root or to render_canvas as a top-level argument; render_chart takes preset-specific data",
+  derived: "derived belongs to render_ui at the document root or to render_canvas as a top-level argument",
+  libraries: "libraries belongs to render_canvas; render_chart selects its runtime with preset instead",
+  html: "html/css/script belong to render_canvas only",
+  css: "html/css/script belong to render_canvas only",
+  script: "html/css/script belong to render_canvas only",
+  height: "height belongs to render_canvas and render_chart only",
+  preset: "preset belongs to render_text (text presets) and render_chart (chart preset ids); render_ui uses document.presentation.preset",
+  scene: "scene belongs to render_scene and render_mechanism; render_chart uses preset",
+  values: 'values belongs to render_scene{scene:"budget"} only; render_chart takes preset-specific data',
+  accent: "accent belongs to render_text and render_ui document.presentation only",
+  changes: "changes belongs to patch_ui",
+  documentId: "documentId belongs to inspect_ui, patch_ui and update_ui; rendering tools create a new documentId",
+  documentRevision: "documentRevision belongs to patch_ui and update_ui",
+  operationId: "operationId belongs to update_ui",
+  targetId: "targetId belongs to update_ui",
+  query: "query belongs to inspect_ui and ui_catalog",
+  detail: "detail belongs to inspect_ui"
+});
+function unknownArgumentError(tool, key2, { allowed = [], usage } = {}) {
+  const owner = OWNERS[key2];
+  const supported = allowed.length ? `Supported keys: ${allowed.join(", ")}.` : "";
+  const message = owner ? `unknown ${tool} argument ${key2}; ${owner}.` : `unknown ${tool} argument ${key2}; this tool does not share argument keys with other render tools.${supported ? " " + supported : ""}`;
+  return new Error(`DSH UI: ${message}${usage ? " " + usage : ""}`);
+}
+function assertArguments(tool, args, allowed, options = {}) {
+  if (args === void 0 || args === null) return args;
+  if (typeof args !== "object" || Array.isArray(args)) throw new Error(`DSH UI: ${tool} arguments must be an object`);
+  for (const key2 of Object.keys(args)) {
+    if (allowed.includes(key2)) continue;
+    throw unknownArgumentError(tool, key2, { allowed, ...options });
+  }
+  return args;
 }
 
 // lib/scene-entry.js
@@ -4623,12 +4712,12 @@ var num = (v2, at2, min, max, integer = false) => {
   if (typeof v2 !== "number" || !Number.isFinite(v2) || v2 < min || v2 > max || integer && !Number.isInteger(v2)) fail2(at2, `must be ${integer ? "an integer" : "a number"} in ${min}..${max}; supply actual or explicitly assumed values`);
   return v2;
 };
-var metric = (id2, label, ref, unit2 = "", decimals = 0) => ({ id: id2, type: "metric", label, value: { ref: "derived." + ref }, unit: unit2, decimals });
+var metric = (id3, label, ref, unit3 = "", decimals = 0) => ({ id: id3, type: "metric", label, value: { ref: "derived." + ref }, unit: unit3, decimals });
 var state = (value, max, step = 1) => ({ type: "number", default: value, min: 0, max, step });
 var SCENE_IDS = Object.freeze(["flow", "comparison", "allocation", "budget"]);
 function sceneDocument(args = {}) {
   if (new TextEncoder().encode(JSON.stringify(args)).length > LIMITS.bytes) fail2("render_scene", "exceeds128KiB");
-  fields2(args, ["scene", "title", "items", "total", "unit", "values"], "render_scene");
+  assertArguments("render_scene", args, ["scene", "title", "items", "total", "unit", "values"], { usage: "Scene fields are flat; items and values belong to their matching scene." });
   if (!SCENE_IDS.includes(args.scene)) fail2("scene", "must be " + SCENE_IDS.join("/"));
   const used = { flow: ["items"], comparison: ["items"], allocation: ["items", "total", "unit"], budget: ["values"] }[args.scene];
   for (const k2 of Object.keys(args)) if (!["scene", "title", ...used].includes(k2)) fail2(k2, "does not apply to " + args.scene);
@@ -4668,16 +4757,16 @@ function sceneDocument(args = {}) {
   } else if (args.scene === "allocation") {
     const total = num(args.total, "total", 1e-3, 1e5);
     if (Math.abs(total * 1e3 - Math.round(total * 1e3)) > 1e-7) fail2("total", "supports up to3 decimals");
-    const unit2 = args.unit ?? "\u5206\u949F";
-    text2(unit2, "unit");
-    let sum = 0;
-    args.items.forEach((v2, i) => sum += num(v2.percent, "items[" + i + "].percent", 0, 100));
-    if (Math.abs(sum - 100) > 1e-6) fail2("items.percent", "must sum to100; received " + sum);
+    const unit3 = args.unit ?? "\u5206\u949F";
+    text2(unit3, "unit");
+    let sum2 = 0;
+    args.items.forEach((v2, i) => sum2 += num(v2.percent, "items[" + i + "].percent", 0, 100));
+    if (Math.abs(sum2 - 100) > 1e-6) fail2("items.percent", "must sum to100; received " + sum2);
     doc.presentation = { layout: "workbench" };
     doc.state = { total: state(total, Math.max(total * 3, 100), Number.isInteger(total) ? 1 : 1e-3) };
     doc.derived = Object.fromEntries(args.items.map((v2, i) => ["part_" + i, { expr: "state.total * " + v2.percent + " / 100" }]));
-    doc.nodes = [{ id: "total", type: "slider", label: "\u603B\u91CF\uFF08" + unit2 + "\uFF09", bind: "state.total" }, { id: "allocation", type: "row", columns: Math.min(args.items.length, 4), children: args.items.map((v2, i) => metric("part_" + i, v2.label, "part_" + i, unit2, 2)) }, { id: "distribution", type: "chart", kind: "bar", label: "\u5206\u914D\u7ED3\u679C", unit: unit2, labelKey: "label", valueKey: "value", rows: args.items.map((v2, i) => ({ label: v2.label, value: { ref: "derived.part_" + i } })) }];
-    doc.fallback = "\u521D\u59CB\u603B\u91CF " + total + unit2 + "\uFF1B" + args.items.map((v2) => v2.label + " " + v2.percent + "%").join("\uFF0C") + "\u3002\u8C03\u8282\u603B\u91CF\u540E\u6309\u76F8\u540C\u6BD4\u4F8B\u5206\u914D\u3002";
+    doc.nodes = [{ id: "total", type: "slider", label: "\u603B\u91CF\uFF08" + unit3 + "\uFF09", bind: "state.total" }, { id: "allocation", type: "row", columns: Math.min(args.items.length, 4), children: args.items.map((v2, i) => metric("part_" + i, v2.label, "part_" + i, unit3, 2)) }, { id: "distribution", type: "chart", kind: "bar", label: "\u5206\u914D\u7ED3\u679C", unit: unit3, labelKey: "label", valueKey: "value", rows: args.items.map((v2, i) => ({ label: v2.label, value: { ref: "derived.part_" + i } })) }];
+    doc.fallback = "\u521D\u59CB\u603B\u91CF " + total + unit3 + "\uFF1B" + args.items.map((v2) => v2.label + " " + v2.percent + "%").join("\uFF0C") + "\u3002\u8C03\u8282\u603B\u91CF\u540E\u6309\u76F8\u540C\u6BD4\u4F8B\u5206\u914D\u3002";
   } else {
     fields2(args.values, ["people", "nights", "roomRate", "transportPerPerson"], "values");
     const v2 = args.values;
@@ -4732,26 +4821,26 @@ function roundedPlan({ x, y: y2, w: w2, d, r }, steps = 8) {
     [x + radius, y2 + radius, 180]
   ];
   const out = [];
-  for (const [cx, cy, start] of corners) {
+  for (const [cx2, cy, start] of corners) {
     const count = radius > 0 ? steps : 0;
     for (let step = 0; step <= count; step++) {
       const angle = (start + (count ? 90 * step / count : 45)) * RADIANS;
-      out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+      out.push([cx2 + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
     }
   }
   return out;
 }
-function circleRing(cx, cy, radius, steps = 40) {
+function circleRing(cx2, cy, radius, steps = 40) {
   return Array.from({ length: steps }, (_2, step) => {
     const angle = step / steps * Math.PI * 2;
-    return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    return [cx2 + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   });
 }
 function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
-  const unit2 = { origin: [0, 0], scale: 1, azimuth, elevation };
-  const flat = points.map((point2) => iso(point2, unit2));
-  const xs = flat.map(([x]) => x);
-  const ys = flat.map(([, y2]) => y2);
+  const unit3 = { origin: [0, 0], scale: 1, azimuth, elevation };
+  const flat2 = points.map((point2) => iso(point2, unit3));
+  const xs = flat2.map(([x]) => x);
+  const ys = flat2.map(([, y2]) => y2);
   const left = Math.min(...xs);
   const right = Math.max(...xs);
   const up = Math.min(...ys);
@@ -4918,7 +5007,7 @@ function partGeometry(p2) {
   }) : void 0;
   faces = sweep(ring, height, f, inner);
   const center = p2.type === "rod" ? mul(add(p2.from, p2.to), 0.5) : p2.at ?? [0, 0, 0];
-  faces = faces.map((face) => ({ ...face, points: face.points.map((v2) => add(v2, center)), holes: face.holes?.map((h21) => h21.map((v2) => add(v2, center))) }));
+  faces = faces.map((face) => ({ ...face, points: face.points.map((v2) => add(v2, center)), holes: face.holes?.map((h22) => h22.map((v2) => add(v2, center))) }));
   return { faces, points: faces.flatMap((f2) => f2.points) };
 }
 function sceneBounds(spec) {
@@ -4949,10 +5038,10 @@ function sliderCrank({ angle = 0, radius = 20, rod = 70, z: z2 = 20 } = {}) {
 }
 
 // lib/mechanism-scenes.js
-var box = (id2, label, at2, size, group, extra = {}) => ({ id: id2, type: "box", label, at: at2, size, group, ...extra });
-var round = (id2, label, at2, radius, height, group, extra = {}) => ({ id: id2, type: "cylinder", label, at: at2, radius, height, group, ...extra });
-function bolts(cx, cy, z2, group, r = 3, spread = 18) {
-  return [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([x, y2], i) => round(group + "_bolt_" + i, "\u56FA\u5B9A\u87BA\u6813", [cx + x * spread, cy + y2 * spread, z2], r, 3, group, { material: "dark", explode: [0, 0, 26] }));
+var box = (id3, label, at2, size, group, extra = {}) => ({ id: id3, type: "box", label, at: at2, size, group, ...extra });
+var round = (id3, label, at2, radius, height, group, extra = {}) => ({ id: id3, type: "cylinder", label, at: at2, radius, height, group, ...extra });
+function bolts(cx2, cy, z2, group, r = 3, spread2 = 18) {
+  return [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([x, y2], i) => round(group + "_bolt_" + i, "\u56FA\u5B9A\u87BA\u6813", [cx2 + x * spread2, cy + y2 * spread2, z2], r, 3, group, { material: "dark", explode: [0, 0, 26] }));
 }
 function assemblyScene() {
   return { title: "\u5206\u5C42\u7ED3\u6784 \xB7 \u793A\u610F\u88C5\u914D", groups: [{ id: "base", label: "\u5E95\u5EA7", description: "\u652F\u6491\u6574\u4F53\uFF0C\u5E76\u63D0\u4F9B\u5B89\u88C5\u4F4D\u7F6E\u3002" }, { id: "board", label: "\u529F\u80FD\u677F", description: "\u8FDE\u63A5\u8F93\u5165\u4E0E\u5904\u7406\u6A21\u5757\uFF1B\u793A\u610F\u7ED3\u6784\uFF0C\u4E0D\u5BF9\u5E94\u7279\u5B9A\u4EA7\u54C1\u3002" }, { id: "sink", label: "\u6563\u70ED\u5C42", description: "\u5C06\u70ED\u91CF\u4F20\u5230\u66F4\u5927\u7684\u8868\u9762\u79EF\u3002" }, { id: "cover", label: "\u5916\u58F3", description: "\u4FDD\u62A4\u5185\u90E8\uFF1B\u5256\u5F00\u9009\u9879\u901A\u8FC7\u9690\u85CF\u5916\u58F3\u5C55\u793A\u7ED3\u6784\u3002" }], parts: [
@@ -4973,7 +5062,7 @@ function gearsScene({ driverTeeth = 16, drivenTeeth = 32, module: module2 = 1.5 
   return { title: "\u9F7F\u8F6E\u4F20\u52A8 \xB7 \u7B80\u5316\u76F4\u9F7F\u8F6E\u793A\u610F", azimuth: 70, elevation: 55, groups: [{ id: "frame", label: "\u652F\u67B6", description: "\u56FA\u5B9A\u8F74\u5FC3\u4F4D\u7F6E\uFF1B\u4E24\u8F74\u4E2D\u5FC3\u8DDD\u7531\u9F7F\u6570\u4E0E\u6A21\u6570\u5171\u540C\u786E\u5B9A\u3002" }, { id: "driver", label: "\u4E3B\u52A8\u8F6E", description: "\u8F93\u5165\u8F6C\u901F\uFF0C\u7531\u9F7F\u6570\u51B3\u5B9A\u8282\u5706\u534A\u5F84\u3002" }, { id: "driven", label: "\u4ECE\u52A8\u8F6E", description: "\u5916\u556E\u5408\u8F6C\u5411\u76F8\u53CD\uFF0C\u8F6C\u901F\u6309\u9F7F\u6570\u6BD4\u53D8\u5316\u3002" }, { id: "cover", label: "\u5916\u58F3", description: "\u9690\u85CF\u76D6\u677F\u4EE5\u89C2\u5BDF\u4F20\u52A8\uFF1B\u4E0D\u662F\u52A0\u5DE5\u6216\u53D7\u529B\u4EFF\u771F\u3002" }], parts: [
     box("base", "\u5B89\u88C5\u5E95\u5EA7", [30, 0, -8], [140, 90, 10], "frame", { round: 6, material: "metal" }),
     ...bolts(30, 0, 0, "frame", 3, 32),
-    ...[0, x].flatMap((cx, i) => [round("bearing_" + i, "\u8F74\u627F\u5EA7", [cx, 0, 4], 10, 12, "frame", { inner: 4, material: "dark" }), round("shaft_" + i, "\u4F20\u52A8\u8F74", [cx, 0, 16], 3.8, 28, i ? "driven" : "driver", { material: "metal", explode: [i ? 24 : -24, 0, 20] }), round("hub_" + i, "\u8F6E\u6BC2", [cx, 0, 27], 6, 6, i ? "driven" : "driver", { inner: 3.8, material: "warm", explode: [i ? 24 : -24, 0, 20] })]),
+    ...[0, x].flatMap((cx2, i) => [round("bearing_" + i, "\u8F74\u627F\u5EA7", [cx2, 0, 4], 10, 12, "frame", { inner: 4, material: "dark" }), round("shaft_" + i, "\u4F20\u52A8\u8F74", [cx2, 0, 16], 3.8, 28, i ? "driven" : "driver", { material: "metal", explode: [i ? 24 : -24, 0, 20] }), round("hub_" + i, "\u8F6E\u6BC2", [cx2, 0, 27], 6, 6, i ? "driven" : "driver", { inner: 3.8, material: "warm", explode: [i ? 24 : -24, 0, 20] })]),
     { id: "driverGear", type: "gear", label: "\u4E3B\u52A8\u9F7F\u8F6E", group: "driver", at: [0, 0, 20], radius: g.driverRadius, teeth: driverTeeth, module: module2, height: 7, inner: 4, material: "accent", explode: [-24, 0, 20] },
     { id: "drivenGear", type: "gear", label: "\u4ECE\u52A8\u9F7F\u8F6E", group: "driven", at: [x, 0, 20], radius: g.drivenRadius, teeth: drivenTeeth, module: module2, height: 7, inner: 4, material: "cool", rotation: g.drivenAngle, explode: [24, 0, 20] },
     box("cover", "\u9632\u62A4\u76D6\u677F", [30, 0, 36], [140, 90, 4], "cover", { round: 6, cover: true, material: "metal", explode: [0, 0, 62] })
@@ -5008,7 +5097,7 @@ function renderFaces(spec, projection, { explode = 0, selected = "all", cutaway 
   if (typeof explode !== "number" || !Number.isFinite(explode) || explode < 0 || explode > 1) throw Error("Motion mechanism: explode must be 0..1");
   if (typeof selected !== "string" || typeof cutaway !== "boolean") throw Error("Motion mechanism: selected must be text and cutaway boolean");
   if (!pose || typeof pose !== "object" || Array.isArray(pose)) throw Error("Motion mechanism: pose must be an object");
-  for (const id2 of Object.keys(pose)) if (!spec.parts.some((p2) => p2.id === id2)) throw Error("Motion mechanism: unknown pose part " + id2);
+  for (const id3 of Object.keys(pose)) if (!spec.parts.some((p2) => p2.id === id3)) throw Error("Motion mechanism: unknown pose part " + id3);
   const a = (projection.azimuth ?? 45) * TAU / 360, e = (projection.elevation ?? 30) * TAU / 360, view = [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)], faces = [];
   for (const part of spec.parts) {
     if (cutaway && part.cover) continue;
@@ -5030,8 +5119,8 @@ function renderFaces(spec, projection, { explode = 0, selected = "all", cutaway 
     for (const [index, face] of geometry.faces.entries()) {
       const facing = dot(face.normal, view);
       if (facing <= 1e-4) continue;
-      const points = face.points.map((v2) => add(v2, offset)), holes = face.holes?.map((h21) => h21.map((v2) => add(v2, offset))), center = mul(points.reduce((s, v2) => add(s, v2), [0, 0, 0]), 1 / points.length), light = dot(face.normal, [-0.25, -0.4, 0.88]);
-      faces.push({ floor, key: p2.id + "_" + index, part: p2.id, group: p2.group, d: path(points.map((v2) => iso(v2, projection))) + (holes ?? []).map((h21) => path(h21.map((v2) => iso(v2, projection)))).join(""), depth: depthOf(center, projection), line: false, tone: light > 0.5 ? 0 : light > 0.1 ? 1 : light > -0.4 ? 2 : 3, material: p2.material ?? "metal", active });
+      const points = face.points.map((v2) => add(v2, offset)), holes = face.holes?.map((h22) => h22.map((v2) => add(v2, offset))), center = mul(points.reduce((s, v2) => add(s, v2), [0, 0, 0]), 1 / points.length), light = dot(face.normal, [-0.25, -0.4, 0.88]);
+      faces.push({ floor, key: p2.id + "_" + index, part: p2.id, group: p2.group, d: path(points.map((v2) => iso(v2, projection))) + (holes ?? []).map((h22) => path(h22.map((v2) => iso(v2, projection)))).join(""), depth: depthOf(center, projection), line: false, tone: light > 0.5 ? 0 : light > 0.1 ? 1 : light > -0.4 ? 2 : 3, material: p2.material ?? "metal", active });
     }
   }
   if (faces.length > 8192) throw Error("Motion mechanism: face budget exceeded");
@@ -5041,8 +5130,8 @@ function sceneSvg(spec, options = {}) {
   const projection = projectionFor(spec, options), faces = renderFaces(spec, projection, options).filter((f) => !options.preview || f.tone === 0 || f.line);
   const runs = [];
   for (const f of faces) {
-    const last = runs.at(-1);
-    if (last && last.material === f.material && last.tone === f.tone && last.line === f.line) last.d += f.d;
+    const last2 = runs.at(-1);
+    if (last2 && last2.material === f.material && last2.tone === f.tone && last2.line === f.line) last2.d += f.d;
     else runs.push({ ...f });
   }
   const shapes = runs.map((f) => '<path data-material="' + f.material + '" data-tone="' + f.tone + '" d="' + f.d + '" fill-rule="evenodd"' + (f.line ? ' data-line=""' : "") + "/>").join("");
@@ -5069,7 +5158,7 @@ var MECHANISM_SCENES = [{ id: "assembly", title: "\u5206\u5C42\u88C5\u914D\u4E0E
 var n = (value, min, max, step = 1) => ({ type: "number", default: value, min, max, step });
 function mechanismExample(name) {
   if (!MECHANISM_SCENES.some((s) => s.id === name)) throw Error("Motion mechanism: scene must be assembly/gears/crank");
-  const scene = { assembly: assemblyScene, gears: gearsScene, crank: crankScene }[name]();
+  const scene2 = { assembly: assemblyScene, gears: gearsScene, crank: crankScene }[name]();
   const state2 = { explode: n(name === "assembly" ? 0.45 : 0, 0, 1, 0.01), selected: { type: "string", default: "all" }, cutaway: { type: "boolean", default: name === "gears" } };
   const bind = { explode: "explode", selected: "selected", cutaway: "cutaway" }, nodes = [];
   if (name !== "assembly") {
@@ -5088,14 +5177,14 @@ function mechanismExample(name) {
     nodes.unshift({ id: "radius", type: "slider", label: "\u66F2\u67C4\u534A\u5F84\uFF08\u793A\u610F\u957F\u5EA6\u5355\u4F4D\uFF09", bind: "state.radius" });
   }
   const fallback = name === "assembly" ? "\u5E95\u5EA7\u652F\u6491\u529F\u80FD\u677F\uFF0C\u5904\u7406\u6A21\u5757\u4E0A\u65B9\u4E3A\u6563\u70ED\u5C42\uFF0C\u5916\u58F3\u4FDD\u62A4\u5185\u90E8\u3002\u62C6\u89E3\u8868\u793A\u88C5\u914D\u5173\u7CFB\uFF0C\u4E0D\u8868\u793A\u53D7\u529B\u8FD0\u52A8\u3002" : name === "gears" ? "\u5916\u556E\u5408\u9F7F\u8F6E\u53CD\u5411\u8F6C\u52A8\u3002\u4E3B\u52A8\u8F6E16\u9F7F\u300120 rpm\uFF0C\u4ECE\u52A8\u8F6E\u9ED8\u8BA432\u9F7F\u3001-10 rpm\uFF0C\u4E2D\u5FC3\u8DDD\u7531\u6A21\u6570\u548C\u9F7F\u6570\u786E\u5B9A\u3002\u9F7F\u5F62\u4E3A\u7B80\u5316\u793A\u610F\uFF0C\u4E0D\u7528\u4E8E\u52A0\u5DE5\u3002" : "\u65CB\u8F6C\u66F2\u67C4\u5E26\u52A8\u5B9A\u957F\u8FDE\u6746\uFF0C\u6ED1\u5757\u6CBF\u5BFC\u8F68\u5F80\u590D\u3002\u9ED8\u8BA4\u534A\u5F8420\u3001\u6746\u957F70\uFF0C\u5B8C\u6574\u884C\u7A0B40\uFF0C\u4F4D\u7F6E\u7531\u51E0\u4F55\u7EA6\u675F\u8BA1\u7B97\u3002\u975E\u52A8\u529B\u5B66\u4EFF\u771F\u3002";
-  nodes.unshift({ id: "mechanism", type: "sandbox", title: scene.title, fallback, height: 560, libraries: ["mechanism"], stateKeys: Object.keys(state2), html: '<div id="diagram"><section class="mui-mechanism">' + sceneSvg(scene, { explode: state2.explode.default, cutaway: state2.cutaway.default, preview: true }) + "<p>" + fallback + "</p></section></div>", css: MECHANISM_CSS, script: 'const diagram=DSHUI.mechanism.mountDemo("#diagram",' + JSON.stringify(name) + ',{title:"",bind:' + JSON.stringify(bind) + '});addEventListener("pagehide",()=>diagram.destroy(),{once:true});' });
+  nodes.unshift({ id: "mechanism", type: "sandbox", title: scene2.title, fallback, height: 560, libraries: ["mechanism"], stateKeys: Object.keys(state2), html: '<div id="diagram"><section class="mui-mechanism">' + sceneSvg(scene2, { explode: state2.explode.default, cutaway: state2.cutaway.default, preview: true }) + "<p>" + fallback + "</p></section></div>", css: MECHANISM_CSS, script: 'const diagram=DSHUI.mechanism.mountDemo("#diagram",' + JSON.stringify(name) + ',{title:"",bind:' + JSON.stringify(bind) + '});addEventListener("pagehide",()=>diagram.destroy(),{once:true});' });
   nodes.push({ id: "accuracy", type: "text", text: fallback });
-  return validateDocument({ version: 1, title: scene.title, fallback, state: state2, nodes });
+  return validateDocument({ version: 1, title: scene2.title, fallback, state: state2, nodes });
 }
 
 // lib/mechanism-entry.js
 function mechanismDocument(args = {}) {
-  for (const key2 of Object.keys(args)) if (!["scene", "title", "rpm", "teeth", "radius", "running", "angle", "explode"].includes(key2)) throw Error("DSH UI: unknown render_mechanism argument " + key2);
+  assertArguments("render_mechanism", args, ["scene", "title", "rpm", "teeth", "radius", "running", "angle", "explode"], { usage: "Mechanism parameters are flat and apply only to the selected scene." });
   for (const key2 of ["teeth", "radius", "angle"]) if (args[key2] !== void 0 && !Number.isInteger(args[key2])) throw Error("DSH UI: " + key2 + " must be an integer");
   const doc = mechanismExample(args.scene), node = doc.nodes[0];
   for (const key2 of ["rpm", "teeth", "radius", "running", "angle", "explode"]) if (args[key2] !== void 0) {
@@ -5111,13 +5200,13 @@ function mechanismDocument(args = {}) {
   const fallback = args.scene === "gears" ? `\u5916\u556E\u5408\u9F7F\u8F6E\u53CD\u5411\u8F6C\u52A8\u3002\u4E3B\u52A8\u8F6E16\u9F7F\u3001${s.rpm} rpm\uFF1B\u4ECE\u52A8\u8F6E${s.teeth}\u9F7F\u3001${formatNumber(-s.rpm * 16 / s.teeth, 2)} rpm\u3002\u901F\u5EA6\u6BD4\u7531\u9F7F\u6570\u786E\u5B9A\uFF0C\u9F7F\u5F62\u4E3A\u7B80\u5316\u793A\u610F\uFF0C\u4E0D\u7528\u4E8E\u52A0\u5DE5\u3002` : args.scene === "crank" ? `\u66F2\u67C4\u65CB\u8F6C\u5E26\u52A8\u5B9A\u957F\u8FDE\u6746\uFF0C\u6ED1\u5757\u6CBF\u5BFC\u8F68\u5F80\u590D\u3002\u66F2\u67C4\u534A\u5F84${s.radius}\u3001\u8FDE\u6746\u957F\u5EA670\uFF0C\u5B8C\u6574\u884C\u7A0B${s.radius * 2}\uFF0C\u957F\u5EA6\u4E3A\u793A\u610F\u5355\u4F4D\uFF0C\u975E\u52A8\u529B\u5B66\u4EFF\u771F\u3002` : doc.fallback;
   doc.fallback = node.fallback = "\u521D\u59CB\u53C2\u6570\u793A\u610F\uFF1A" + fallback;
   doc.nodes.at(-1).text = args.scene === "gears" ? "\u5916\u556E\u5408\u9F7F\u8F6E\u8F6C\u5411\u76F8\u53CD\uFF1B\u4ECE\u52A8\u8F6C\u901F = \u2212\u4E3B\u52A8\u8F6C\u901F \xD7 \u4E3B\u52A8\u9F7F\u6570 \xF7 \u4ECE\u52A8\u9F7F\u6570\u3002\u5F53\u524D\u53C2\u6570\u4E0E\u6570\u503C\u89C1\u56FE\u4E2D\u5B9E\u65F6\u8BFB\u6570\u3002\u7B80\u5316\u9F7F\u5F62\uFF0C\u4E0D\u7528\u4E8E\u52A0\u5DE5\u3002" : args.scene === "crank" ? "\u8FDE\u6746\u957F\u5EA6\u56FA\u5B9A\u4E3A70\uFF0C\u6ED1\u5757\u6CBF\u5BFC\u8F68\u5F80\u590D\uFF1B\u5B8C\u6574\u884C\u7A0B\u7B49\u4E8E\u66F2\u67C4\u534A\u5F84\u7684\u4E24\u500D\u3002\u5F53\u524D\u534A\u5F84\u3001\u4F4D\u7F6E\u548C\u884C\u7A0B\u89C1\u5B9E\u65F6\u8BFB\u6570\u3002\u957F\u5EA6\u4E3A\u793A\u610F\u5355\u4F4D\uFF0C\u975E\u52A8\u529B\u5B66\u4EFF\u771F\u3002" : fallback;
-  const scene = args.scene === "assembly" ? assemblyScene() : args.scene === "gears" ? gearsScene({ drivenTeeth: s.teeth }) : crankScene({ radius: s.radius, angle: s.angle * Math.PI / 180 });
+  const scene2 = args.scene === "assembly" ? assemblyScene() : args.scene === "gears" ? gearsScene({ drivenTeeth: s.teeth }) : crankScene({ radius: s.radius, angle: s.angle * Math.PI / 180 });
   if (args.scene === "gears") {
     const phase = s.angle * Math.PI / 180;
-    scene.parts.find((p2) => p2.id === "driverGear").rotation = phase;
-    scene.parts.find((p2) => p2.id === "drivenGear").rotation = -phase * 16 / s.teeth + Math.PI - Math.PI / s.teeth;
+    scene2.parts.find((p2) => p2.id === "driverGear").rotation = phase;
+    scene2.parts.find((p2) => p2.id === "drivenGear").rotation = -phase * 16 / s.teeth + Math.PI - Math.PI / s.teeth;
   }
-  node.html = '<div id="diagram"><section class="mui-mechanism">' + sceneSvg(scene, { explode: s.explode, cutaway: s.cutaway, preview: true }) + "<p>" + fallback + "</p></section></div>";
+  node.html = '<div id="diagram"><section class="mui-mechanism">' + sceneSvg(scene2, { explode: s.explode, cutaway: s.cutaway, preview: true }) + "<p>" + fallback + "</p></section></div>";
   return validateDocument(doc);
 }
 function previewMechanism(raw) {
@@ -5177,8 +5266,8 @@ function StreamSurface({ stream, sessionId, committedIds = [] }) {
         clearTimeout(entry.timer);
         entry.timer = null;
         entry.finishing = () => {
-          const surfaces2 = [...scroll.querySelectorAll("[data-dsh-generative-ui]")].filter((el) => committedIds.includes(el.dataset.dshGenerativeUi) && !el.hasAttribute("data-preview"));
-          if (!committedIds.length || surfaces2.length === committedIds.length && surfaces2.every((el) => !el.querySelector("[data-canvas-phase=loading]"))) dispose(entry);
+          const surfaces3 = [...scroll.querySelectorAll("[data-dsh-generative-ui]")].filter((el) => committedIds.includes(el.dataset.dshGenerativeUi) && !el.hasAttribute("data-preview"));
+          if (!committedIds.length || surfaces3.length === committedIds.length && surfaces3.every((el) => !el.querySelector("[data-canvas-phase=loading]"))) dispose(entry);
         };
         entry.finishing();
       }
@@ -5220,14 +5309,14 @@ function visualStateSignature(state2 = {}, defaults = {}) {
 
 // lib/visual-defaults.js
 function visualDefaults(spec) {
-  const fields3 = {};
+  const fields4 = {};
   const walk = (items) => {
     for (const n2 of items ?? []) {
       if (!n2 || typeof n2 !== "object") continue;
       if (n2.id) {
-        if (["input", "textarea"].includes(n2.type) && typeof n2.value === "string") fields3[n2.id] = n2.value;
-        if (n2.type === "slider") fields3[n2.id] = String(n2.value ?? n2.min ?? 0);
-        if (n2.type === "select" && Number.isInteger(n2.selected) && typeof n2.options?.[n2.selected] === "string") fields3[n2.id] = n2.options[n2.selected];
+        if (["input", "textarea"].includes(n2.type) && typeof n2.value === "string") fields4[n2.id] = n2.value;
+        if (n2.type === "slider") fields4[n2.id] = String(n2.value ?? n2.min ?? 0);
+        if (n2.type === "select" && Number.isInteger(n2.selected) && typeof n2.options?.[n2.selected] === "string") fields4[n2.id] = n2.options[n2.selected];
       }
       if (["card", "row", "col", "grid"].includes(n2.type)) walk(n2.items);
       if (n2.type === "tabs") for (const t of n2.tabs ?? []) walk(t.items);
@@ -5235,7 +5324,7 @@ function visualDefaults(spec) {
     }
   };
   walk(spec.items);
-  return fields3;
+  return fields4;
 }
 
 // src/visual-view.js
@@ -5282,11 +5371,11 @@ function VisualView({ node, state: state2, update, disabled, preview, sendPrompt
   const defaults = visualDefaults(node.spec), stateSignature = (v2) => visualStateSignature(v2, defaults);
   const showDetails = useViewDetails();
   const [core, setCore] = (0, import_react15.useState)(), [error, setError] = (0, import_react15.useState)(""), [epoch, setEpoch] = (0, import_react15.useState)(0), [busy, setBusy] = (0, import_react15.useState)(false), [feedback, setFeedback] = (0, import_react15.useState)("");
-  const last = (0, import_react15.useRef)(stateSignature(state2)), latest = (0, import_react15.useRef)(state2), sending = (0, import_react15.useRef)(false), source = (0, import_react15.useRef)(node.spec);
+  const last2 = (0, import_react15.useRef)(stateSignature(state2)), latest = (0, import_react15.useRef)(state2), sending = (0, import_react15.useRef)(false), source = (0, import_react15.useRef)(node.spec);
   latest.current = state2;
   if (source.current !== node.spec) {
     source.current = node.spec;
-    last.current = stateSignature(state2);
+    last2.current = stateSignature(state2);
   }
   (0, import_react15.useEffect)(() => {
     let live = true;
@@ -5301,17 +5390,17 @@ function VisualView({ node, state: state2, update, disabled, preview, sendPrompt
   }, []);
   (0, import_react15.useEffect)(() => {
     const serialized = stateSignature(state2);
-    if (serialized !== last.current) {
-      last.current = serialized;
+    if (serialized !== last2.current) {
+      last2.current = serialized;
       setEpoch((e) => e + 1);
     }
   }, [state2]);
   const changed = (next) => {
     if (disabled || preview) return;
     const serialized = stateSignature(next);
-    if (serialized === last.current) return;
+    if (serialized === last2.current) return;
     try {
-      last.current = serialized;
+      last2.current = serialized;
       latest.current = next;
       update(next);
       setError("");
@@ -5348,9 +5437,9 @@ function VisualView({ node, state: state2, update, disabled, preview, sendPrompt
       setError("\u5BFC\u51FA\u5931\u8D25\uFF1A" + e.message);
     }
   };
-  const content = h10(core.ErrorBoundary, { label: "Motion UI" }, h10(core.GenuiBlock, { key: epoch, spec, initialState: state2, animateEntrance: !preview, onStateChange: preview ? () => {
+  const content2 = h10(core.ErrorBoundary, { label: "Motion UI" }, h10(core.GenuiBlock, { key: epoch, spec, initialState: state2, animateEntrance: !preview, onStateChange: preview ? () => {
   } : changed }));
-  return h10("section", { "data-ui-node": node.id, "data-motion-visual": true }, h10("div", { inert: disabled || preview || busy ? "" : void 0, "aria-busy": busy }, h10(core.GenuiActionContext.Provider, { value: action }, h10(core.FileLinkOpenContext.Provider, { value: disabled || preview ? void 0 : openFile }, content))), showDetails && !preview && h10("div", { className: "dgui-row" }, h10("button", { type: "button", disabled, onClick: () => exportAs("html") }, "\u5BFC\u51FA HTML"), h10("button", { type: "button", disabled, onClick: () => exportAs("json") }, "\u5BFC\u51FA JSON")), error && h10("p", { role: "alert" }, error), feedback && h10("p", { role: "status" }, feedback));
+  return h10("section", { "data-ui-node": node.id, "data-motion-visual": true }, h10("div", { inert: disabled || preview || busy ? "" : void 0, "aria-busy": busy }, h10(core.GenuiActionContext.Provider, { value: action }, h10(core.FileLinkOpenContext.Provider, { value: disabled || preview ? void 0 : openFile }, content2))), showDetails && !preview && h10("div", { className: "dgui-row" }, h10("button", { type: "button", disabled, onClick: () => exportAs("html") }, "\u5BFC\u51FA HTML"), h10("button", { type: "button", disabled, onClick: () => exportAs("json") }, "\u5BFC\u51FA JSON")), error && h10("p", { role: "alert" }, error), feedback && h10("p", { role: "status" }, feedback));
 }
 
 // lib/delivery.js
@@ -5373,10 +5462,15 @@ function diagnoseDelivery(input) {
     return { valid: false, complete: false, diagnostics: [{ severity: "error", path: e.path ?? e.message.match(/(?:^DSH UI: |unknown field )((?:node|nodes|derived|state|document|presentation)(?:\.[\p{L}\p{N}_]+|\[\d+\])+)/u)?.[1] ?? "document", message: e.message }] };
   }
 }
-function resolveSourceFence(raw, { svg = false } = {}) {
+function resolveSettledFence(fence) {
+  if (!fence || typeof fence !== "object" || typeof fence.raw !== "string") return null;
+  if (fence.complete === false) return null;
+  return resolveSourceFence(fence.raw, { svg: fence.language === "svg" });
+}
+function resolveSourceFence(raw, { svg: svg2 = false } = {}) {
   if (typeof raw !== "string" || raw.length > 131072) return { valid: false, complete: false, diagnostics: [{ severity: "error", path: "source", message: "Source exceeds 128 KiB" }] };
   if (/^[a-f\d]{8}-[a-f\d-]{27,}$/i.test(raw.trim())) return { marker: true };
-  if (svg) return diagnoseDelivery({ items: [{ type: "svg", title: "SVG", code: raw }] });
+  if (svg2) return diagnoseDelivery({ items: [{ type: "svg", title: "SVG", code: raw }] });
   let value, repair;
   try {
     value = JSON.parse(raw);
@@ -5459,7 +5553,7 @@ ${root} .dgui-toggle::before{border-radius:var(--du-component-radius,50%)!import
 `;
 var HOST_BOUNDARY_CSS = `
 ${root}{--du-owned-radius:16px;--du-owned-radius-inner:12px;border-radius:var(--du-shell-radius,16px)!important;corner-shape:round}
-` + Object.entries(STYLE_SYSTEM).map(([id2, { native }]) => `${root}[data-visual-style=${id2}]{--du-shell-radius:${id2 === "editorial" ? 0 : id2 === "soft" ? 30 : native.radius}px;--du-owned-radius:${native.radius}px;--du-owned-radius-inner:${native.radius - 4}px}`).join("\n") + `
+` + Object.entries(STYLE_SYSTEM).map(([id3, { native }]) => `${root}[data-visual-style=${id3}]{--du-shell-radius:${id3 === "editorial" ? 0 : id3 === "soft" ? 30 : native.radius}px;--du-owned-radius:${native.radius}px;--du-owned-radius-inner:${native.radius - 4}px}`).join("\n") + `
 ` + INTERNAL_BOUNDARY_CSS + `
 ${root}:is([data-preset=reading],[data-preset=minimal]){--du-shell-radius:0px}
 .dgui-marker[data-dgui-marker]{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0;box-sizing:border-box}
@@ -5467,17 +5561,17 @@ ${root}:is([data-preset=reading],[data-preset=minimal]){--du-shell-radius:0px}
 
 // src/copy-block.js
 var h11 = import_react16.default.createElement;
-async function copyContent(text3) {
+async function copyContent(text4) {
   try {
     if (typeof navigator.clipboard?.writeText === "function") {
-      await navigator.clipboard.writeText(text3);
+      await navigator.clipboard.writeText(text4);
       return true;
     }
   } catch {
   }
   const active = document.activeElement, selection = window.getSelection(), ranges = selection ? Array.from({ length: selection.rangeCount }, (_2, i) => selection.getRangeAt(i).cloneRange()) : [];
   const field = document.createElement("textarea");
-  field.value = text3;
+  field.value = text4;
   field.readOnly = true;
   field.style.cssText = "position:fixed;left:-10000px;top:0;opacity:0";
   document.body.append(field);
@@ -5509,18 +5603,18 @@ var COPY_BLOCK_CSS = recordNativeGeometry(`
 @media(prefers-reduced-motion:reduce){.motion-copy-button .dgui-icon,.motion-copy-button path{animation:none!important;transition:none!important}}
 @media(max-width:600px){.motion-copy-block{padding:14px 16px;border-radius:20px}}
 `);
-function CopyBlock({ text: text3, children, title, lang, code = false, wrap = false, disabled = false, style, nodeId, copyLabel, copiedLabel }) {
+function CopyBlock({ text: text4, children, title, lang, code = false, wrap = false, disabled = false, style, nodeId, copyLabel, copiedLabel }) {
   const [status, setStatus] = (0, import_react16.useState)("idle"), timer = (0, import_react16.useRef)();
   (0, import_react16.useEffect)(() => () => clearTimeout(timer.current), []);
   const label = status === "done" ? copiedLabel ?? "\u5DF2\u590D\u5236" : status === "error" ? "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9\u5185\u5BB9" : copyLabel ?? (code ? "\u590D\u5236\u4EE3\u7801" : "\u590D\u5236\u6587\u672C");
   async function copy2() {
     clearTimeout(timer.current);
     setStatus("copying");
-    const ok = await copyContent(text3);
+    const ok = await copyContent(text4);
     setStatus(ok ? "done" : "error");
     timer.current = setTimeout(() => setStatus("idle"), 2e3);
   }
-  return h11("section", { className: "motion-copy-block", "data-copy-status": status, "data-code": code || void 0, "data-ui-node": nodeId, style }, h11("style", null, COPY_BLOCK_CSS), h11("div", { className: "motion-copy-bar" }, code && h11("span", { "aria-hidden": true }, "\u3008/\u3009"), h11("span", { className: "motion-copy-title" }, title ?? (code ? lang || "\u4EE3\u7801" : "\u6587\u672C")), h11("button", { className: "motion-copy-button", type: "button", title: label, "aria-label": label, "data-status": status, disabled: disabled || status === "copying", onClick: copy2 }, h11(Icon, { name: status === "done" ? "check" : status === "error" ? "warning" : "copy" })), h11("span", { className: "motion-copy-sr", role: "status", "aria-live": "polite" }, status === "done" ? "\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F" : status === "error" ? label : "")), code ? h11("pre", { className: "motion-copy-code", "data-wrap": wrap || void 0 }, h11("code", { "data-language": lang }, text3)) : h11("div", { className: "motion-copy-body" }, children ?? text3));
+  return h11("section", { className: "motion-copy-block", "data-copy-status": status, "data-code": code || void 0, "data-ui-node": nodeId, style }, h11("style", null, COPY_BLOCK_CSS), h11("div", { className: "motion-copy-bar" }, code && h11("span", { "aria-hidden": true }, "\u3008/\u3009"), h11("span", { className: "motion-copy-title" }, title ?? (code ? lang || "\u4EE3\u7801" : "\u6587\u672C")), h11("button", { className: "motion-copy-button", type: "button", title: label, "aria-label": label, "data-status": status, disabled: disabled || status === "copying", onClick: copy2 }, h11(Icon, { name: status === "done" ? "check" : status === "error" ? "warning" : "copy" })), h11("span", { className: "motion-copy-sr", role: "status", "aria-live": "polite" }, status === "done" ? "\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F" : status === "error" ? label : "")), code ? h11("pre", { className: "motion-copy-code", "data-wrap": wrap || void 0 }, h11("code", { "data-language": lang }, text4)) : h11("div", { className: "motion-copy-body" }, children ?? text4));
 }
 
 // src/media-presentation.js
@@ -5554,18 +5648,6663 @@ function useExportedCanvases(record, sessionId, enabled) {
   return ids;
 }
 
-// src/view.js
-var h12 = import_react18.default.createElement;
-var display = (value) => value === void 0 || value === null ? "\u2014" : typeof value === "object" ? JSON.stringify(value) : String(value);
-function NumericInput({ id: id2, spec, value, onChange, invalidChanged, disabled }) {
-  const [draft, setDraft] = (0, import_react18.useState)(String(value)), [invalid, setInvalid] = (0, import_react18.useState)(false);
+// src/glass-view.js
+var import_react19 = __toESM(require("react"), 1);
+
+// node_modules/glisse/dist/index.js
+var import_react18 = require("react");
+var import_jsx_runtime = require("react/jsx-runtime");
+var import_react_dom2 = require("react-dom");
+var id2 = "glisse-styles";
+function insertStyles(css) {
+  if (typeof document === "undefined" || document.getElementById(id2)) return;
+  const style = document.createElement("style");
+  style.id = id2;
+  style.textContent = css;
+  document.head.prepend(style);
+}
+var styles_default = `:where(:root,[data-theme=light]){--lg-foreground:#000000e0;--lg-muted:#3c3c4399;--lg-glass:#fff9;--lg-sidebar-glass:#e3e2e199;--lg-glass-active:#ececf0d9;--lg-glass-clear:#ffffff24;--lg-glass-clear-active:#ffffff47;--lg-edge:#00000014;--lg-drop:#0000000f;--lg-selection:#0000001a;--lg-tab-selection:var(--lg-selection);--lg-tab-well:transparent;--lg-tab-vivid:#000 8%;--lg-lens:#00000008;--lg-lens-drop:#0000001c;--lg-segment-track:#7676801f;--lg-segment-thumb:#fff;--lg-segment-label:#000;--lg-segment-lens:#00000008;--lg-surface:#fafafcdb;--lg-surface-edge:#00000014;--lg-shadow:#1919231f;--lg-highlight:#3c3c4317;--lg-hover:#0000000d;--lg-separator:#3c3c4326;--lg-destructive:#ff383c;--lg-track:#3b3b424d;--lg-rail:#0000001a;--lg-within:#0000000f;--lg-within-active:#0000001c;--lg-dialog-action:#0000001a;--lg-dialog-action-active:#0000002b;--lg-on:#34c759;--lg-fill:#08f;--lg-ring:#0006;--lg-lens-shine:-1.5;--lg-rim-shine:.3;--lg-ease:cubic-bezier(.25, .1, .25, 1);--lg-field-glass:#fcfcfc80;--lg-field-glass-active:#ececf0cc;--lg-field-saturate:1.95;--lg-field-gain:1;--lg-field-shine:.5;--lg-field-outline:#0000000f;--lg-field-shade:#00000012;--lg-field-inner:#00000005;--lg-placeholder:#00000080;--lg-input-clear:#00000080;--lg-vibrant:gray;--lg-vibrant-blend:difference;--lg-vibrant-icon:.75}@supports (mix-blend-mode:plus-darker){:where(:root,[data-theme=light]){--lg-vibrant-blend:plus-darker}}:where([data-theme=dark]){--lg-foreground:#fff;--lg-field-glass:#6e6e6e59;--lg-field-glass-active:#96969666;--lg-field-saturate:1.7;--lg-field-gain:1.1;--lg-field-shine:.27;--lg-field-outline:#0003;--lg-field-shade:#0003;--lg-field-inner:transparent;--lg-placeholder:#ffffffa8;--lg-input-clear:#ffffff8c;--lg-vibrant:#7c7c7c;--lg-vibrant-blend:plus-lighter;--lg-vibrant-icon:.65;--lg-muted:#ebebf599;--lg-glass:#2828289e;--lg-sidebar-glass:#1313139e;--lg-glass-active:#4646469e;--lg-glass-clear:#ffffff1f;--lg-glass-clear-active:#ffffff3d;--lg-edge:#ffffff14;--lg-drop:transparent;--lg-selection:#ffffff25;--lg-tab-selection:transparent;--lg-tab-well:#00000040;--lg-tab-vivid:#fff 18%;--lg-lens:#ffffff0e;--lg-lens-drop:transparent;--lg-segment-track:transparent;--lg-segment-thumb:#ebebf54d;--lg-segment-label:#fff;--lg-segment-lens:transparent;--lg-surface:#1c1c1fdb;--lg-surface-edge:#ffffff21;--lg-shadow:#00000061;--lg-highlight:#ebebf521;--lg-hover:#ffffff1a;--lg-separator:#ebebf529;--lg-destructive:#ff4245;--lg-track:#ebebf54d;--lg-rail:#ffffff1a;--lg-within:#ffffff17;--lg-within-active:#ffffff2b;--lg-dialog-action:#ffffff26;--lg-dialog-action-active:#ffffff3d;--lg-on:#30d158;--lg-fill:#0091ff;--lg-ring:#ffffff80;--lg-lens-shine:1;--lg-rim-shine:.13}@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])){--lg-foreground:#fff;--lg-field-glass:#6e6e6e59;--lg-field-glass-active:#96969666;--lg-field-saturate:1.7;--lg-field-gain:1.1;--lg-field-shine:.27;--lg-field-outline:#0003;--lg-field-shade:#0003;--lg-field-inner:transparent;--lg-placeholder:#ffffffa8;--lg-input-clear:#ffffff8c;--lg-vibrant:#7c7c7c;--lg-vibrant-blend:plus-lighter;--lg-vibrant-icon:.65;--lg-muted:#ebebf599;--lg-glass:#2828289e;--lg-sidebar-glass:#1313139e;--lg-glass-active:#4646469e;--lg-glass-clear:#ffffff1f;--lg-glass-clear-active:#ffffff3d;--lg-edge:#ffffff14;--lg-drop:transparent;--lg-selection:#ffffff25;--lg-tab-selection:transparent;--lg-tab-well:#00000040;--lg-tab-vivid:#fff 18%;--lg-lens:#ffffff0e;--lg-lens-drop:transparent;--lg-segment-track:transparent;--lg-segment-thumb:#ebebf54d;--lg-segment-label:#fff;--lg-segment-lens:transparent;--lg-surface:#1c1c1fdb;--lg-surface-edge:#ffffff21;--lg-shadow:#00000061;--lg-highlight:#ebebf521;--lg-hover:#ffffff1a;--lg-separator:#ebebf529;--lg-destructive:#ff4245;--lg-track:#ebebf54d;--lg-rail:#ffffff1a;--lg-within:#ffffff17;--lg-within-active:#ffffff2b;--lg-dialog-action:#ffffff26;--lg-dialog-action-active:#ffffff3d;--lg-on:#30d158;--lg-fill:#0091ff;--lg-ring:#ffffff80;--lg-lens-shine:1;--lg-rim-shine:.13}}:where([class^=lg-],[class*=\\ lg-],.lg-input-trailing kbd,.lg-radio input,.lg-stepper button,.lg-select select,.lg-spinner>span),:where([class^=lg-],[class*=\\ lg-]):before,:where([class^=lg-],[class*=\\ lg-]):after{corner-shape:var(--lg-corner-shape,round)}.lg-glass{background-color:var(--lg-glass);background-image:var(--lg-rim,none);--lg-finish:brightness(var(--lg-gain,1)) saturate(var(--lg-saturate,1.5));-webkit-backdrop-filter:blur(var(--lg-blur,3px)) var(--lg-filter,var(--lg-finish));backdrop-filter:blur(var(--lg-blur,3px)) var(--lg-filter,var(--lg-finish));box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 1px 3px var(--lg-drop);background-size:100% 100%;position:relative}.lg-glass[data-rim]{box-shadow:0 1px 3px var(--lg-drop)}.lg-glass[data-drawn]{isolation:isolate}.lg-glass[data-drawn=whole]{-webkit-backdrop-filter:none;backdrop-filter:none}.lg-drawn{z-index:-1;border-radius:inherit;pointer-events:none;position:absolute;inset:0;overflow:hidden}.lg-drawn>canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.lg-drawn:after{content:"";background:var(--lg-rim,none) 0 0 / 100% 100%;position:absolute;inset:0}.lg-glass:after{content:"";border-radius:inherit;pointer-events:none;background:radial-gradient(circle 240px at var(--lg-x,50%) var(--lg-y,50%), #ffffff09, #ffffff06 50%, transparent);opacity:0;transition:opacity .22s ease-in-out;position:absolute;inset:0}.lg-glass[data-pressed]:after{opacity:1;transition-duration:0s}.lg-glass[data-variant=regular]{--lg-blur:16px}.lg-glass[data-variant=clear]{--lg-blur:.5px;background-color:var(--lg-glass-clear)}.lg-glass[data-tint]{background-color:color-mix(in srgb, var(--lg-tint) 86%, transparent)}.lg-glass[data-tint][data-variant=clear]{background-color:color-mix(in srgb, var(--lg-tint) 70%, transparent)}.lg-glass[data-interactive]{cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background-color .2s}.lg-glass[data-interactive]:after{background:radial-gradient(circle 180px at var(--lg-x,50%) var(--lg-y,50%), #fff3, #ffffff12 55%, transparent)}.lg-glass[data-interactive][data-pressed]:not([data-tint]){background-color:var(--lg-glass-active);transition-duration:0s}.lg-glass[data-interactive][data-pressed][data-variant=clear]:not([data-tint]){background-color:var(--lg-glass-clear-active)}:is(.lg-button,.lg-input,.lg-select,.lg-stepper,.lg-segmented,.lg-dialog)[data-size=sm]{--lg-control-size:28px;--lg-control-pad:12px;--lg-control-font:13px}:is(.lg-button,.lg-input,.lg-select,.lg-stepper,.lg-segmented,.lg-dialog)[data-size=md]{--lg-control-size:32px;--lg-control-pad:14px;--lg-control-font:13px}:is(.lg-button,.lg-input,.lg-select,.lg-stepper,.lg-segmented,.lg-dialog)[data-size=lg]{--lg-control-size:40px;--lg-control-pad:16px;--lg-control-font:14px}.lg-button{height:var(--lg-control-size,40px);padding:0 var(--lg-control-pad,16px);border-radius:calc(var(--lg-control-size,40px) / 2);color:var(--lg-foreground);font:inherit;font-size:var(--lg-control-font,14px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;--lg-glass:var(--lg-field-glass);--lg-glass-active:var(--lg-field-glass-active);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along;border:0;justify-content:center;align-items:center;gap:8px;transition:background-color .2s;display:inline-flex}.lg-button.lg-glass[data-rim]{box-shadow:inset 0 4px 10px var(--lg-field-inner), 0 0 0 .5px var(--lg-field-outline), 1.5px 0 0 -.5px var(--lg-field-shade), -1.5px 0 0 -.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop)}.lg-button[data-icon]{padding-left:calc(var(--lg-control-pad,16px) - 4px)}.lg-button[data-icon=only]{width:var(--lg-control-size,40px);padding:0}.lg-button>svg{flex:none;width:20px;height:20px}.lg-button[data-tint]{background-color:var(--lg-glass)}.lg-button:is(:active,[data-pressed]){background-color:var(--lg-glass-active);transition-duration:0s}@media (hover:hover) and (pointer:fine){.lg-button:hover{background-color:var(--lg-glass-active)}}.lg-button:disabled{background-color:var(--lg-glass);opacity:.35;cursor:default}.lg-button[data-destructive]:not([data-tint]){--lg-tint:var(--lg-destructive)}.lg-button:is([data-tint],[data-destructive]){color:var(--lg-tint)}.lg-button[data-variant=filled]{--lg-button-fill:var(--lg-tint,var(--lg-fill));color:#fff}.lg-button[data-destructive]:not([data-variant=filled]){--lg-button-fill:color-mix(in srgb, var(--lg-tint) 86%, transparent);color:#fff}.lg-button:is([data-variant=filled],[data-destructive]),.lg-button:is([data-variant=filled],[data-destructive]):disabled{background-color:var(--lg-button-fill)}.lg-button:is([data-variant=filled],[data-destructive]):is(:active,[data-pressed]){background-color:color-mix(in srgb, var(--lg-button-fill) 85%, #000)}@media (hover:hover) and (pointer:fine){.lg-button:is([data-variant=filled],[data-destructive]):hover{background-color:color-mix(in srgb, var(--lg-button-fill) 88%, #fff)}.lg-button:is([data-variant=filled],[data-destructive]):hover:is(:active,[data-pressed]){background-color:color-mix(in srgb, var(--lg-button-fill) 85%, #000)}}.lg-button[data-morphing]{white-space:nowrap;justify-content:flex-start;overflow:clip}.lg-button-spinner{opacity:var(--lg-spin,1);scale:calc(.5 + .5 * var(--lg-spin,1))}.lg-button-spinner[data-slide]{margin-inline-end:calc((var(--lg-spin,1) - 1) * 20px)}.lg-button.lg-button[data-loading]{cursor:default}.lg-button.lg-button[data-loading]:not([data-variant=filled],[data-destructive]){background-color:var(--lg-glass)}.lg-button.lg-button[data-loading]:is([data-variant=filled],[data-destructive]){background-color:var(--lg-button-fill)}.lg-button:focus-visible,.lg-tab:focus-visible,.lg-switch:focus-visible,.lg-menu-item:focus-visible{outline:2px solid var(--lg-ring);outline-offset:2px}.lg-tab-bar{--lg-tab-width:84px;--lg-tab-height:32px;--lg-tab-inset:4px;--lg-thumb-inset:0px;--lg-lens-grow-x:27px;--lg-lens-grow-y:20px;padding:var(--lg-tab-inset);border-radius:calc(var(--lg-tab-height) / 2 + var(--lg-tab-inset));touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;display:inline-flex;position:relative}.lg-tab-bar-glass{border-radius:inherit;pointer-events:none;position:absolute;inset:0}:is(.lg-tab-bar,.lg-segmented)>.lg-tab-bar-glass{--lg-glass:var(--lg-field-glass);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along}:is(.lg-tab-bar,.lg-segmented)>.lg-tab-bar-glass.lg-glass[data-rim]{box-shadow:inset 0 4px 10px var(--lg-field-inner), 0 0 0 .5px var(--lg-field-outline), 1.5px 0 0 -.5px var(--lg-field-shade), -1.5px 0 0 -.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop)}.lg-tab-bar-glass:before{content:"";border-radius:inherit;background:radial-gradient(circle 260px at var(--lg-x,20%) 50%, #ffffff17, #ffffff0b 60%, transparent);opacity:0;transition:opacity .16s;position:absolute;inset:0}:is(.lg-tab-bar,.lg-segmented)[data-lifted] .lg-tab-bar-glass:before{opacity:1;transition-duration:.12s}.lg-tab-labels{--lg-room-x:calc(var(--lg-lens-grow-x) / 2 + 4px);--lg-room-y:calc(var(--lg-lens-grow-y) / 2 + 4px);z-index:1;margin:calc(var(--lg-room-y) * -1) calc(var(--lg-room-x) * -1);padding:var(--lg-room-y) var(--lg-room-x);pointer-events:none;will-change:transform;display:flex;position:relative}.lg-tab-lensed{top:var(--lg-tab-inset);left:var(--lg-tab-inset);color:var(--lg-tab-selected,var(--lg-foreground));visibility:hidden;position:absolute}:is(.lg-tab-bar,.lg-segmented)[data-lensing] .lg-tab-tint{visibility:hidden}.lg-tab,.lg-tab-copy{width:var(--lg-tab-width);height:var(--lg-tab-height);font:inherit;flex:none;justify-content:center;align-items:center;font-size:14px;display:flex}.lg-tab{z-index:1;border-radius:calc(var(--lg-tab-height) / 2);color:var(--lg-muted);cursor:pointer;pointer-events:auto;-webkit-touch-callout:none;background:0 0;border:0;padding:0;text-decoration:none;transition:color .2s;position:relative}.lg-tab:focus-visible{outline-offset:-2px}.lg-tab-face{display:contents}.lg-tab-bar:not([data-away]) .lg-tab[data-selected]>.lg-tab-face{color:#0000}.lg-tab-text{text-box:trim-both cap alphabetic;display:block}.lg-tab-bar[data-icons]{--lg-tab-width:72px;--lg-tab-height:52px;--lg-lens-grow-x:24px;--lg-lens-grow-y:16px;--lg-tab-selected:color-mix(in srgb, var(--lg-fill), var(--lg-tab-vivid))}.lg-tab-bar[data-icons] :is(.lg-tab,.lg-tab-copy){flex-direction:column;gap:1px;font-size:10px;font-weight:500}.lg-tab-bar[data-icons] .lg-tab{color:var(--lg-foreground)}.lg-tab-icon{display:flex}.lg-tab-icon>svg{width:26px;height:26px}@media (hover:hover) and (pointer:fine){.lg-tab:hover{color:var(--lg-foreground)}}.lg-tab-lens,.lg-tab-tint,.lg-segmented-thumb{top:calc(var(--lg-tab-inset) + var(--lg-thumb-inset));left:calc(var(--lg-tab-inset) + var(--lg-thumb-inset));width:calc(var(--lg-tab-width) - 2 * var(--lg-thumb-inset));height:calc(var(--lg-tab-height) - 2 * var(--lg-thumb-inset));border-radius:calc(var(--lg-tab-height) / 2 - var(--lg-thumb-inset));pointer-events:none;transform:translateX(calc(var(--lg-tab-width) * var(--lg-index,0)));will-change:transform;transition:opacity .14s;position:absolute}.lg-tab-tint{z-index:1;color:var(--lg-tab-selected,var(--lg-foreground));overflow:hidden}.lg-tab-row{height:var(--lg-tab-height);margin:calc(var(--lg-thumb-inset) * -1) 0 0 calc(var(--lg-thumb-inset) * -1);transform:translateX(calc(var(--lg-tab-width) * var(--lg-index,0) * -1));transform-origin:0 0;will-change:transform;display:flex}.lg-tab-lens.lg-glass{z-index:2;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 calc(7px / var(--lg-lift-y,1)) calc(11px / var(--lg-lift-y,1)) color-mix(in srgb, var(--lg-lens-drop) calc(var(--lg-lift,0) * 100%), transparent);background-color:#0000;background-image:none;transition:opacity .14s,background-color .14s}.lg-tab-bar[data-lifted] .lg-tab-lens.lg-glass{background-color:var(--lg-lens);transition-duration:.1s}.lg-tab-lens:before{content:"";border-radius:inherit;background:var(--lg-selection);transition:opacity .14s;position:absolute;inset:0}.lg-tab-bar .lg-tab-lens:before{background:var(--lg-tab-selection)}.lg-tab-bar .lg-tab-tint{background-color:var(--lg-tab-well);transition:opacity .14s,background-color .14s}.lg-tab-bar[data-lifted] .lg-tab-tint{background-color:#0000;transition-duration:.1s}.lg-tab-bar[data-lensing] .lg-tab-tint{visibility:visible}.lg-tab-bar[data-lensing] .lg-tab-row{visibility:hidden}.lg-tab-bar .lg-tab-lensed{z-index:2}.lg-tab-lens[data-pressed]:after{opacity:.2}.lg-tab-bar[data-lifted] .lg-tab-lens:before{opacity:0;transition-duration:.1s}.lg-tab-rim{border-radius:inherit;opacity:var(--lg-lift,0);position:absolute;inset:0}:is(.lg-tab-bar,.lg-segmented)[data-refracting] .lg-tab-rim{background:var(--lg-rim,none) 0 0 / 100% 100%}:is(.lg-tab-bar,.lg-segmented)[data-refracting][data-light] .lg-tab-rim{background-image:var(--lg-rim-bright,var(--lg-rim,none))}.lg-segmented[data-refracting][data-light] .lg-tab-lens.lg-glass,.lg-tab-bar[data-under][data-light] .lg-tab-lens.lg-glass{z-index:0}.lg-tab-bar[data-under][data-light] .lg-tab-lens.lg-glass,.lg-segmented[data-refracting][data-light] .lg-tab-rim{-webkit-backdrop-filter:var(--lg-filter,none);backdrop-filter:var(--lg-filter,none)}.lg-tab-bar[data-light] .lg-tab-lens:before{opacity:var(--lg-rest,1);transition:none}.lg-tab-bar[data-light] .lg-tab-lens.lg-glass{background-color:color-mix(in srgb, var(--lg-lens) calc(var(--lg-under,0) * 100%), transparent);transition:opacity .14s}:is(.lg-tab-bar,.lg-segmented)[data-hidden] :is(.lg-tab-lens,.lg-tab-tint,.lg-segmented-thumb),:is(.lg-tab-bar,.lg-segmented):not([data-ready]):not(:has([data-selected])) :is(.lg-tab-lens,.lg-tab-tint,.lg-segmented-thumb){opacity:0}.lg-segmented{--lg-tab-width:84px;--lg-tab-height:var(--lg-control-size,32px);--lg-tab-inset:0px;--lg-thumb-inset:2px;--lg-lens-grow-x:24px;--lg-lens-grow-y:16px;--lg-tab-selected:var(--lg-segment-label);border-radius:calc(var(--lg-tab-height) / 2);touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;display:inline-flex;position:relative}.lg-segmented>.lg-tab-bar-glass{background-image:var(--lg-rim,none), linear-gradient(var(--lg-segment-track) 0 0)}.lg-segmented :is(.lg-tab,.lg-tab-copy){font-size:13px}.lg-segmented .lg-tab,.lg-segmented .lg-tab:hover{color:var(--lg-segment-label)}.lg-segmented :is(.lg-tab,.lg-tab-copy)[data-selected]{font-weight:500}.lg-segmented .lg-tab-tint{display:none}.lg-segmented-thumb{background:var(--lg-segment-thumb)}.lg-segmented[data-lifted] .lg-segmented-thumb{opacity:0;transition-duration:.1s}.lg-segmented .lg-tab-lens:before{content:none}.lg-segmented[data-lifted] .lg-tab-lens.lg-glass{background-color:var(--lg-segment-lens);transition-duration:.1s}.lg-input{box-sizing:border-box;width:100%;max-width:360px;height:var(--lg-control-size,40px);padding:0 var(--lg-control-pad,14px);border-radius:calc(var(--lg-control-size,40px) / 2);color:var(--lg-foreground);--lg-glass:var(--lg-field-glass);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along;align-items:center;gap:10px;display:flex}.lg-input.lg-glass[data-rim]{box-shadow:inset 0 4px 10px var(--lg-field-inner), 0 0 0 .5px var(--lg-field-outline), 1.5px 0 0 -.5px var(--lg-field-shade), -1.5px 0 0 -.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop)}.lg-input input{min-width:0;height:100%;color:inherit;font:inherit;font-size:var(--lg-control-font,14px);background:0 0;border:0;outline:0;flex:1;padding:0}.lg-input input::placeholder{color:var(--lg-placeholder)}.lg-input input::-webkit-search-cancel-button{display:none}.lg-input-icon{width:16px;height:16px;color:var(--lg-placeholder);opacity:var(--lg-vibrant-icon);flex:none;place-items:center;display:grid}.lg-input-icon>svg{width:100%;height:100%}.lg-input[data-drawn] input:placeholder-shown,.lg-input[data-drawn] .lg-input-icon{mix-blend-mode:var(--lg-vibrant-blend)}.lg-input[data-drawn] input:placeholder-shown{caret-color:var(--lg-vibrant)}.lg-input[data-drawn] input::placeholder,.lg-input[data-drawn] .lg-input-icon{color:var(--lg-vibrant)}.lg-input[data-focus-ring]{outline:2px solid var(--lg-ring);outline-offset:2px}.lg-input-trailing{color:var(--lg-placeholder);flex:none;align-items:center;gap:6px;font-size:12px;display:flex}.lg-input-trailing kbd{box-sizing:border-box;min-width:20px;height:20px;color:var(--lg-muted);background:var(--lg-within);box-shadow:inset 0 0 0 .5px color-mix(in srgb, currentColor 30%, transparent);border-radius:6px;place-items:center;padding:0 5px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;display:grid}.lg-input-trailing:has(>kbd:only-child){margin-inline-end:-4px}.lg-input-clear{width:32px;height:min(32px,100%);color:var(--lg-input-clear);cursor:pointer;background:0 0;border:0;border-radius:50%;flex:none;place-items:center;margin-inline-end:-10px;padding:0;display:grid}.lg-input-clear svg{width:14px;height:14px}.lg-input-clear:active{color:var(--lg-foreground)}.lg-input:has(input:disabled){color:var(--lg-placeholder)}.lg-input input:disabled{-webkit-text-fill-color:currentColor;opacity:1}.lg-input:has(input:disabled) .lg-input-icon,.lg-input input:disabled::placeholder{opacity:.5}.lg-switch-thumb,.lg-slider-thumb{--lg-settled:calc(1 - var(--lg-lift,0));--lg-thumb-blur:calc(2px * var(--lg-settled) + var(--lg-thumb-frost,.5px) * var(--lg-lift,0));pointer-events:none;-webkit-backdrop-filter:blur(var(--lg-thumb-blur)) brightness(calc(1 + .15 * var(--lg-settled))) saturate(1.5);backdrop-filter:blur(var(--lg-thumb-blur)) brightness(calc(1 + .15 * var(--lg-settled))) saturate(1.5);border-radius:999px;position:absolute}.lg-ahead-thumb{-webkit-backdrop-filter:blur(2px)brightness(1.15)saturate(1.5);backdrop-filter:blur(2px)brightness(1.15)saturate(1.5)}.lg-switch-thumb,.lg-slider-thumb,.lg-ahead-thumb{box-shadow:0 6px 24px #0003,inset 0 0 0 1.5px #ffffff80,inset 0 2px 1px #ffffff73,inset 2px 7px 24px #00000017,inset -2px -7px 24px #ffffff29}.lg-ahead-thumb{border-radius:999px;width:55px;height:34px;position:absolute;top:40px;left:40px}.lg-thumb-face{border-radius:inherit;background:#fff;position:absolute;inset:0}.lg-switch{--lg-scale:calc(26 / 67);width:calc(160px * var(--lg-scale));height:calc(67px * var(--lg-scale));height:round(calc(67px * var(--lg-scale)), 2px);cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;background:0 0;border:0;border-radius:999px;flex:none;padding:0;position:relative}.lg-switch:before{content:"";inset:min(0px, calc((67px * var(--lg-scale) - 44px) / 2)) -8px;position:absolute}.lg-switch-bed{pointer-events:none;position:absolute;inset:-6px -12px}.lg-switch-track,.lg-switch-fill{border-radius:999px;position:absolute}.lg-switch-track{background:var(--lg-off,var(--lg-track));inset:6px 12px}.lg-switch-fill{background:var(--lg-on);opacity:0;inset:0}.lg-switch-inset{visibility:hidden}.lg-switch-inset .lg-switch-track{width:calc((100% - 24px) * (.85 + .1 * var(--lg-lift,0)));height:calc((100% - 12px) * .75 * (.525 + .45 * var(--lg-lift,0)));margin:auto;inset:0}.lg-switch-thumb{top:50%;left:calc(-21.95px * var(--lg-scale));width:calc(146px * var(--lg-scale));height:calc(92px * var(--lg-scale));transform:translateY(-50%)scale(.65)}.lg-switch[aria-checked=true] .lg-switch-fill{opacity:1}.lg-switch[aria-checked=true] .lg-switch-thumb{transform:translate(calc(57.9px * var(--lg-scale)), -50%) scale(.65)}.lg-switch:disabled{opacity:.35;cursor:default}.lg-slider{width:100%;height:40px;position:relative}.lg-slider-bed{pointer-events:none;position:absolute;inset:-4px -16px}.lg-slider-track{background:var(--lg-rail);border-radius:3px;height:6px;position:absolute;inset:21px 16px auto}.lg-slider-fill{width:calc((100% - 36px) * var(--lg-progress) + 18px);border-radius:inherit;background:var(--lg-fill);height:100%;display:block}.lg-slider-magnified{visibility:hidden}.lg-slider-magnified .lg-slider-track{height:calc(var(--lg-slider-line,8px) * (.6 + .4 * var(--lg-lift,0)));border-radius:999px;margin:auto 0;inset:0 16px}.lg-slider-magnified .lg-slider-fill{--lg-travel:calc((100% - 36px) * var(--lg-progress));width:calc(var(--lg-travel) + min(18px, var(--lg-travel) * 4) + max(0px, 18px - (100% - 36px - var(--lg-travel)) * 4))}.lg-slider-thumb{top:0;left:calc((100% - 36px) * var(--lg-progress) - 12px);width:60px;height:40px;scale:.6}.lg-slider input{z-index:1;cursor:pointer;appearance:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;background:0 0;outline:none;width:100%;height:40px;margin:0;display:block;position:relative}.lg-slider input::-webkit-slider-runnable-track{background:0 0;height:6px}.lg-slider input::-webkit-slider-thumb{width:36px;height:40px;box-shadow:none;opacity:0;touch-action:none;appearance:none;background:0 0;border:0;margin-top:-17px}.lg-slider input::-moz-range-track{background:0 0;height:6px}.lg-slider input::-moz-range-thumb{width:36px;height:40px;box-shadow:none;opacity:0;background:0 0;border:0}.lg-slider:has(input:focus-visible) .lg-slider-thumb{outline:2px solid var(--lg-ring);outline-offset:3px}.lg-slider:has(input:disabled){opacity:.35}.lg-slider input:disabled{cursor:default}.lg-menu{display:inline-flex;position:relative}.lg-menu-card{z-index:10;box-sizing:border-box;width:200px;color:var(--lg-foreground);transform-origin:calc(100% - 20px) 20px;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:20px;font-size:14px;position:absolute;top:0;right:0}.lg-menu-card[data-held=start]{transform-origin:20px 20px;left:0;right:auto}.lg-menu-card[data-side=top]{top:auto;bottom:0}.lg-menu-card[data-phase=leaving]{pointer-events:none}.lg-menu-card[data-phase=ahead]{opacity:.01;pointer-events:none;position:fixed;top:0;left:0}.lg-menu-card[data-phase=ahead] .lg-menu-surface{left:0;right:auto}.lg-menu-surface.lg-glass{--lg-blur:12px;border-radius:inherit;width:100%;height:100%;box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 12px 40px var(--lg-shadow);pointer-events:none;position:absolute;top:0;right:0}.lg-menu-surface.lg-glass[data-rim]{box-shadow:0 12px 40px var(--lg-shadow)}.lg-menu-card[data-held=start] .lg-menu-surface{left:0;right:auto}.lg-menu-card[data-morphing] .lg-menu-surface.lg-glass{--lg-drop-edge:calc(1 - var(--lg-landed,0));box-shadow:inset 0 0 0 .5px color-mix(in srgb, var(--lg-edge) calc(var(--lg-drop-edge) * 100%), transparent), inset 0 1px 1px rgb(255 255 255/calc(.22 * var(--lg-drop-edge))), inset 0 -1px 1px rgb(255 255 255/calc(.08 * var(--lg-drop-edge))), inset 0 0 10px rgb(255 255 255/calc(.12 * var(--lg-drop-edge))), 0 12px 40px var(--lg-shadow);background-image:none}.lg-menu-card[data-morphing] .lg-menu-surface.lg-glass:not([data-drawn]):before{content:"";border-radius:inherit;background:var(--lg-rim,none) 0 0 / 100% 100%;opacity:var(--lg-landed,0);position:absolute;inset:0}.lg-menu-glyph{pointer-events:none;place-items:center;width:40px;height:40px;display:grid;position:absolute;top:0;right:0}.lg-menu-card[data-held=start] .lg-menu-glyph{left:0;right:auto}.lg-menu-glyph>svg{width:20px;height:20px}.lg-menu-content{flex-direction:column;padding:6px;display:flex;position:relative}.lg-menu-card:after{content:"";border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(135deg,#ffffff1c,#ffffff06);transition:opacity .12s ease-out;position:absolute;inset:0}.lg-menu-card[data-pressed]:after{opacity:1}.lg-menu-plate{background:var(--lg-highlight);opacity:0;pointer-events:none;border-radius:14px;transition:transform .1s cubic-bezier(.2,.8,.2,1),opacity 80ms ease-out;position:absolute;top:0;left:0}.lg-menu-item{z-index:1;min-height:32px;color:inherit;font:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:14px;align-items:center;gap:10px;padding:6px 12px;display:flex;position:relative}.lg-menu-icon{flex:none;justify-content:center;align-items:center;width:20px;height:20px;display:flex}.lg-menu-icon>svg{width:18px;height:18px}.lg-menu-item:focus-visible{outline-offset:-2px;background:var(--lg-highlight)}@media (hover:hover) and (pointer:fine){.lg-menu-item:hover:not(:disabled){background:var(--lg-highlight)}}.lg-menu-card[data-scrubbing] .lg-menu-item{background:0 0;outline:none}.lg-menu-item[data-destructive]{color:var(--lg-destructive)}.lg-menu-item:disabled{opacity:.38;cursor:default}.lg-menu-separator{border-top:.5px solid var(--lg-separator);flex:none;margin:7px 11px}@media (pointer:coarse){.lg-context-menu{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}.lg-menu-card.lg-context-menu-card{z-index:20;background:0 0;border:0;outline:none;width:max-content;min-width:200px;max-width:min(320px,100vw - 16px);margin:0;padding:0;position:fixed;inset:auto;overflow:visible}.lg-context-menu-card .lg-menu-surface{left:0;right:auto}.lg-context-menu-card[data-x=end] .lg-menu-surface{left:auto;right:0}.lg-context-menu-card[data-y=end] .lg-menu-surface{top:auto;bottom:0}.lg-context-menu-card .lg-menu-content{transform-origin:0 0}.lg-context-menu-card[data-x=end] .lg-menu-content{transform-origin:100% 0}.lg-context-menu-card[data-y=end] .lg-menu-content{transform-origin:0 100%}.lg-context-menu-card[data-x=end][data-y=end] .lg-menu-content{transform-origin:100% 100%}.lg-context-menu-card[data-phase=ahead]{top:0;left:0}.lg-combobox{width:100%;max-width:360px;display:flex;position:relative}.lg-combobox-field.lg-input{max-width:none;padding-inline-end:40px}.lg-combobox-toggle{top:50%;width:28px;height:28px;color:var(--lg-foreground);opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent;background:0 0;border:0;border-radius:50%;place-items:center;margin-top:-14px;padding:0;display:grid;position:absolute;inset-inline-end:6px}.lg-combobox-toggle>svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}.lg-combobox-toggle[aria-expanded=true]>svg{transform:rotate(180deg)}.lg-combobox[data-disabled] .lg-combobox-toggle{opacity:.3;cursor:default}.lg-combobox-card{z-index:20;box-sizing:border-box;color:var(--lg-foreground);background:0 0;border:0;border-radius:20px;margin:0;padding:0;font-size:14px;position:fixed;inset:auto;overflow:visible}.lg-combobox-card>.lg-menu-surface{transform-origin:50% 0}.lg-combobox-card[data-side=top]>.lg-menu-surface,.lg-combobox-card[data-side=top]>.lg-combobox-list{transform-origin:50% 100%}.lg-combobox-card[data-phase=leaving]{pointer-events:none}.lg-combobox-card[data-phase=ahead]{opacity:.01;pointer-events:none}.lg-combobox-list{box-sizing:border-box;max-height:min(var(--lg-combobox-height,264px), var(--lg-combobox-room,264px));border-radius:inherit;overscroll-behavior:contain;transform-origin:50% 0;flex-direction:column;padding:6px;scroll-padding-block:6px;display:flex;position:relative;overflow-y:auto}.lg-combobox-list>.lg-menu-plate{width:calc(100% - 12px);left:6px}.lg-combobox-option{box-sizing:border-box;cursor:pointer;-webkit-user-select:none;user-select:none;border-radius:14px;flex:none;justify-content:space-between;align-items:center;gap:10px;min-height:32px;padding:6px 12px;display:flex;position:relative}.lg-combobox-option>span{text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}.lg-combobox-option>svg{flex:none}.lg-combobox-option[aria-disabled=true]{opacity:.38;cursor:default}.lg-combobox-empty{opacity:.6;padding:8px 12px}@media (prefers-reduced-motion:reduce){.lg-menu-plate{transition:opacity 80ms ease-out}.lg-menu-card,.lg-combobox-card{animation:.1s ease-out lg-menu-fade}}@keyframes lg-menu-fade{0%{opacity:0}}@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.lg-glass{background-color:canvas;background-image:linear-gradient(var(--lg-glass), var(--lg-glass));-webkit-backdrop-filter:none;backdrop-filter:none}.lg-switch-thumb,.lg-slider-thumb{-webkit-backdrop-filter:none;backdrop-filter:none}.lg-thumb-face{opacity:1!important}.lg-drawn{display:none}.lg-input[data-drawn] :is(input,.lg-input-icon){mix-blend-mode:normal;caret-color:auto}.lg-input[data-drawn] input::placeholder,.lg-input[data-drawn] .lg-input-icon{color:var(--lg-placeholder)}}@media (prefers-contrast:more){.lg-glass{outline:1px solid color-mix(in srgb, currentColor 55%, transparent);outline-offset:-1px}}.lg-sheet,.lg-dialog{width:100%;max-width:none;height:100%;max-height:none;color:var(--lg-foreground);background:0 0;border:0;margin:0;padding:0;position:fixed;inset:0;overflow:clip}.lg-sheet:not([open]),.lg-dialog:not([open]){display:none}:is(.lg-sheet,.lg-dialog)[data-ahead]:not([open]){opacity:.01;pointer-events:none;display:block}.lg-dialog[data-ahead]:not([open]){place-items:center;display:grid}[data-ahead]>.lg-sheet-panel{min-height:320px}[data-ahead]>.lg-dialog-card{min-height:150px}[data-ahead]>.lg-modal-card{min-height:320px}.lg-sheet::backdrop,.lg-dialog::backdrop{background:0 0}.lg-sheet-scrim,.lg-dialog-scrim{background:var(--lg-scrim,#0003);opacity:0;position:absolute;inset:0}.lg-sheet-panel.lg-glass{--lg-blur:16px;--lg-sheet-gap:8px;right:0;bottom:max(var(--lg-sheet-inset,var(--lg-sheet-gap)), env(safe-area-inset-bottom,0px));box-sizing:border-box;width:min(100% - 2 * var(--lg-sheet-inset,var(--lg-sheet-gap)), var(--lg-sheet-width,580px));max-height:calc(100% - 2 * var(--lg-sheet-inset,var(--lg-sheet-gap)) - 18px);border-radius:var(--lg-sheet-radius,36px);box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 12px 40px var(--lg-shadow);touch-action:none;will-change:transform;flex-direction:column;margin:0 auto;display:flex;position:absolute;left:0}@media (min-width:700px){.lg-sheet-panel.lg-glass{--lg-sheet-gap:20px}}.lg-sheet-panel.lg-glass[data-full-width]{--lg-sheet-tail:96px;bottom:calc(-1 * var(--lg-sheet-tail));width:auto;max-height:calc(100% - 24px + var(--lg-sheet-tail));padding-bottom:calc(var(--lg-sheet-tail) + env(safe-area-inset-bottom,0px));border-radius:var(--lg-sheet-radius,28px);margin:0}.lg-sheet-panel.lg-glass[data-rim]{box-shadow:0 12px 40px var(--lg-shadow)}.lg-sheet-panel[data-dragging]{cursor:grabbing;-webkit-user-select:none;user-select:none}.lg-sheet-handle{z-index:1;background:var(--lg-track);border-radius:2.5px;flex:none;order:-2;width:36px;height:5px;margin:6px auto 0;position:relative}.lg-sheet-bar{z-index:1;box-sizing:border-box;flex:none;order:-1;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;column-gap:10px;min-height:52px;padding:6px 10px 0;display:grid;position:relative}.lg-sheet-bar>*{grid-row:1}.lg-sheet-handle+.lg-sheet-bar,.lg-sheet-scroll+.lg-sheet-bar{margin-top:-5px}.lg-sheet-bar .lg-sheet-title{color:inherit;letter-spacing:normal;text-align:center;text-overflow:ellipsis;text-transform:none;white-space:nowrap;border:0;grid-column:2;margin:0;padding:0;font-family:inherit;font-size:17px;font-style:normal;font-weight:600;line-height:22px;text-decoration:none;overflow:hidden}.lg-sheet-bar .lg-sheet-title:has(>:is(.lg-glass,.lg-segmented)){font-size:inherit;font-weight:400;line-height:inherit;overflow:visible}.lg-sheet-close,.lg-sheet-action{grid-column:3;justify-self:end}.lg-sheet-close[data-side=near],.lg-sheet-bar:has(>.lg-sheet-action)>.lg-sheet-close{grid-column:1;justify-self:start}button.lg-sheet-handle{z-index:2;cursor:grab;-webkit-tap-highlight-color:transparent;border:0;padding:0;position:relative}button.lg-sheet-handle:after{content:"";position:absolute;inset:-8px -40px -10px}button.lg-sheet-handle:focus-visible{outline:2px solid var(--lg-ring);outline-offset:3px}.lg-sheet-panel:has(>.lg-sheet-handle){--lg-sheet-over:11px}.lg-sheet-panel:has(>.lg-sheet-bar){--lg-sheet-over:52px}.lg-sheet-panel:has(>.lg-sheet-handle):has(>.lg-sheet-bar){--lg-sheet-over:58px}.lg-sheet-scroll.lg-scroll{--lg-edge-top-size:calc(var(--lg-sheet-over,0px) + 16px);margin-top:calc(-1 * var(--lg-sheet-over,0px));flex:1}.lg-sheet-panel:has(>.lg-sheet-bar)>.lg-sheet-scroll.lg-scroll{--lg-edge-top-size:var(--lg-sheet-over)}.lg-sheet-body{box-sizing:border-box;width:100%;max-width:var(--lg-sheet-width,580px);min-height:0;padding:calc(16px + var(--lg-sheet-over,0px)) 20px 20px;scroll-padding-top:var(--lg-sheet-over,0px);overscroll-behavior:contain;flex:1;margin:0 auto;overflow:hidden}.lg-sheet-panel[data-top] .lg-sheet-body{touch-action:pan-y;overflow-y:auto}.lg-dialog[open]{place-items:center;display:grid}.lg-dialog-card.lg-glass{--lg-blur:16px;box-sizing:border-box;width:min(100% - 32px, var(--lg-dialog-width,300px));border-radius:var(--lg-dialog-radius,26px);max-height:calc(100% - 32px);box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 16px 48px var(--lg-shadow);will-change:transform, opacity;flex-direction:column;padding:20px 16px 16px;font-size:13px;line-height:1.3;display:flex;overflow:auto}.lg-dialog-card.lg-glass[data-rim]{box-shadow:0 16px 48px var(--lg-shadow)}.lg-dialog[data-over]>.lg-dialog-card.lg-glass{--lg-glass:var(--lg-surface);--lg-blur:30px}.lg-dialog[data-over]>.lg-dialog-scrim{background:var(--lg-scrim-over,#0000005c)}.lg-dialog-card .lg-dialog-title{letter-spacing:0;border:0;margin:0 4px;padding:0;font-size:13px;font-weight:700;line-height:1.3}.lg-dialog-card .lg-dialog-description{color:var(--lg-foreground);margin:8px 4px 0;padding:0;font-size:13px;line-height:1.3}.lg-dialog-actions{gap:8px;margin-top:16px;display:flex}.lg-dialog-actions>*{flex:1;justify-content:center}.lg-dialog-actions>.lg-button.lg-glass[data-within]:not([data-variant=filled]){--lg-glass:var(--lg-dialog-action);--lg-glass-active:var(--lg-dialog-action-active)}.lg-dialog-actions:has(>:nth-child(3)){flex-direction:column}.lg-dialog-actions:has(>:nth-child(3))>*{flex:none}.lg-modal-card.lg-dialog-card.lg-glass{width:min(100% - 32px, var(--lg-modal-width,520px));max-height:min(100% - 64px, var(--lg-modal-height,100%));--lg-glass:var(--lg-surface);--lg-blur:30px;border-radius:var(--lg-modal-radius,16px);padding:0;font-size:15px;line-height:1.4;overflow:hidden}.lg-modal-scroll{flex:1}.lg-modal-body{overscroll-behavior:contain;flex:1;min-height:0;padding:20px;overflow:auto}.lg-modal-bar.lg-sheet-bar{z-index:1;min-height:48px;padding:0 10px;position:absolute;inset:0 0 auto}.lg-modal-bar.lg-sheet-bar:not(:has(>.lg-sheet-title>:is(.lg-glass,.lg-segmented))){grid-template-columns:auto minmax(0,1fr) auto}.lg-modal-bar .lg-sheet-title:not(:has(>:is(.lg-glass,.lg-segmented))){text-align:start;font-size:13px;font-weight:700;line-height:16px}.lg-modal-card:has(>.lg-modal-bar) .lg-modal-scroll{--lg-edge-top-size:48px}.lg-modal-card:has(>.lg-modal-bar) .lg-modal-body{padding-top:68px;scroll-padding-top:68px}.lg-modal-footer{flex-wrap:wrap;flex:none;justify-content:flex-end;gap:8px;padding:0 20px 20px;display:flex}.lg-scroll{--lg-edge-top:0;--lg-edge-top-size:24px;--lg-edge-bottom:0;--lg-edge-bottom-size:0px;flex-direction:column;min-height:0;display:flex;position:relative}.lg-scroll[data-soften=filter]{--lg-edge-fade:linear-gradient(to bottom, #0006 0, #00000080 calc(.6 * var(--lg-edge-top-size)), #000c calc(.85 * var(--lg-edge-top-size)), #000 var(--lg-edge-top-size));-webkit-mask-image:var(--lg-edge-fade);-webkit-mask-image:var(--lg-edge-fade);mask-image:var(--lg-edge-fade)}.lg-scroll[data-soften=filter][data-foot]{--lg-edge-fade:linear-gradient(to bottom, #0006 0, #00000080 calc(.6 * var(--lg-edge-top-size)), #000c calc(.85 * var(--lg-edge-top-size)), #000 var(--lg-edge-top-size), #000 calc(100% - var(--lg-edge-bottom-size)), #000c calc(100% - .85 * var(--lg-edge-bottom-size)), #00000080 calc(100% - .6 * var(--lg-edge-bottom-size)), #0006 100%)}.lg-scroll{--lg-scroll-around:var(--lg-glass)}@supports (color:rgb(from red r g b / calc(alpha * 2))){.lg-scroll[data-soften=filter]>:not(.lg-scroll-edge){--lg-glass:rgb(from var(--lg-scroll-around) r g b / calc(alpha * (2 - alpha)))}}.lg-scroll-edge{height:var(--lg-edge-top-size);pointer-events:none;display:none;position:absolute;inset:0 0 auto}.lg-scroll[data-soften=backdrop][data-under]>.lg-scroll-edge:not([data-foot]),.lg-scroll[data-soften=backdrop][data-over]>.lg-scroll-edge[data-foot]{display:block}.lg-scroll-edge[data-foot]{height:var(--lg-edge-bottom-size);inset:auto 0 0}.lg-sheet-scroll{border-radius:inherit}.lg-sheet-scroll>.lg-scroll-edge{border-start-start-radius:inherit;border-start-end-radius:inherit;overflow:hidden}.lg-scroll-edge>i{--lg-edge-blur:2px;--lg-edge-end:100%;--lg-edge-mask:linear-gradient(to bottom, #000 calc(var(--lg-edge-end) - 40%), transparent var(--lg-edge-end));opacity:var(--lg-edge-top);-webkit-backdrop-filter:blur(var(--lg-edge-blur));backdrop-filter:blur(var(--lg-edge-blur));-webkit-mask-image:var(--lg-edge-mask);-webkit-mask-image:var(--lg-edge-mask);mask-image:var(--lg-edge-mask);position:absolute;inset:0}.lg-scroll-edge[data-foot]>i{--lg-edge-mask:linear-gradient(to top, #000 calc(var(--lg-edge-end) - 40%), transparent var(--lg-edge-end));opacity:var(--lg-edge-bottom)}.lg-scroll-edge:not([data-bar],[data-foot]):after{content:"";opacity:calc(.7 * var(--lg-edge-top));background:linear-gradient(to bottom, var(--lg-scroll-around), transparent 90%);position:absolute;inset:0}.lg-scroll-edge>i:nth-child(2){--lg-edge-blur:4px;--lg-edge-end:92%}.lg-scroll-edge>i:nth-child(3){--lg-edge-blur:6px;--lg-edge-end:82%}.lg-scroll-edge>i:nth-child(4){--lg-edge-blur:10px;--lg-edge-end:70%}.lg-scroll[data-soften=backdrop]:has(>.lg-scroll-edge[data-bar])>:first-child{--lg-edge-fade:linear-gradient(to bottom, #0006 0, #00000080 calc(.6 * var(--lg-edge-top-size)), #000c calc(.85 * var(--lg-edge-top-size)), #000 var(--lg-edge-top-size));-webkit-mask-image:var(--lg-edge-fade);-webkit-mask-image:var(--lg-edge-fade);mask-image:var(--lg-edge-fade)}.lg-scroll[data-soften=backdrop][data-foot]>:first-child{--lg-edge-fade:linear-gradient(to top, #0006 0, #00000080 calc(.6 * var(--lg-edge-bottom-size)), #000c calc(.85 * var(--lg-edge-bottom-size)), #000 var(--lg-edge-bottom-size));-webkit-mask-image:var(--lg-edge-fade);-webkit-mask-image:var(--lg-edge-fade);mask-image:var(--lg-edge-fade)}.lg-scroll[data-soften=backdrop][data-foot]:has(>.lg-scroll-edge[data-bar])>:first-child{--lg-edge-fade:linear-gradient(to bottom, #0006 0, #00000080 calc(.6 * var(--lg-edge-top-size)), #000c calc(.85 * var(--lg-edge-top-size)), #000 var(--lg-edge-top-size), #000 calc(100% - var(--lg-edge-bottom-size)), #000c calc(100% - .85 * var(--lg-edge-bottom-size)), #00000080 calc(100% - .6 * var(--lg-edge-bottom-size)), #0006 100%)}.lg-scroll[data-soften]>:first-child{scrollbar-width:none}.lg-scroll[data-soften]>:first-child::-webkit-scrollbar{display:none}.lg-scroller{inset-block:var(--lg-edge-top-size) var(--lg-edge-bottom-size);overscroll-behavior:contain;outline:none;min-width:16px;display:none;position:absolute;inset-inline-end:0;overflow:hidden scroll}.lg-scroll[data-soften]>.lg-scroller{display:block}.lg-scroller>i{width:1px;display:block}.lg-scroll[data-soften]>:first-child{margin-inline-end:var(--lg-scroll-gutter,0px)}.lg-scroll-area{flex:1}.lg-scroll-view{flex:1;min-height:0;overflow:hidden auto}.lg-scroll-area[data-bar]>.lg-scroll-view{padding-top:var(--lg-edge-top-size);scroll-padding-top:var(--lg-edge-top-size)}.lg-scroll-area[data-foot]>.lg-scroll-view{padding-bottom:var(--lg-edge-bottom-size);scroll-padding-bottom:var(--lg-edge-bottom-size)}.lg-sidebar-wrapper{--lg-sidebar-inset:8px;box-sizing:border-box;width:100%;min-height:100svh;display:flex;position:relative}.lg-sidebar-inset{flex-direction:column;flex:1;min-width:0;display:flex;position:relative}@property --lg-sidebar-trigger-room{syntax:"<length>";inherits:true;initial-value:0}.lg-sidebar-wrapper,.lg-sidebar{--lg-sidebar-open:.45s cubic-bezier(.25, .8, .3, 1);--lg-sidebar-close:.33s cubic-bezier(.15, .75, .25, 1);--lg-sidebar-ease:var(--lg-sidebar-open);--lg-sidebar-room:calc(var(--lg-sidebar-width,240px) + var(--lg-sidebar-inset,0px))}.lg-sidebar{box-sizing:border-box;width:calc(var(--lg-sidebar-room) + 4px);padding:var(--lg-sidebar-inset,0px);transition:width var(--lg-sidebar-ease), padding var(--lg-sidebar-ease);flex:none;justify-content:flex-end;margin-inline-end:-4px;padding-inline-end:4px;display:flex;overflow:clip}@supports (transition-timing-function:linear(0, 1)){.lg-sidebar-wrapper,.lg-sidebar{--lg-sidebar-open:.45s linear(0, .066, .203, .356, .497, .617, .714, .789, .847, .89, .922, .945, .962, .974, .982, .988, .992, .995, .998, .999, 1);--lg-sidebar-close:.33s linear(0, .148, .267, .385, .481, .578, .652, .726, .778, .83, .867, .896, .919, .941, .956, .967, .978, .985, .993, 1)}}.lg-sidebar[data-state=collapsed]{--lg-sidebar-ease:var(--lg-sidebar-close)}.lg-sidebar-wrapper:has(>.lg-sidebar[data-state=collapsed][data-collapsible=icon]),.lg-sidebar[data-state=collapsed][data-collapsible=icon]{--lg-sidebar-room:calc(var(--lg-sidebar-width-icon,50px) + var(--lg-sidebar-inset,0px))}.lg-sidebar[data-side=end]{padding-inline:4px var(--lg-sidebar-inset,0px);justify-content:flex-start;margin-inline:-4px 0}.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]{width:0;margin-inline:0;padding-inline:0}.lg-sidebar[data-state=collapsed][data-collapsible=icon]{width:calc(var(--lg-sidebar-width-icon,50px) + var(--lg-sidebar-inset,0px) + 4px)}.lg-sidebar-wrapper>.lg-sidebar:not([data-mobile]){z-index:10;width:calc(var(--lg-sidebar-width,240px) + var(--lg-sidebar-inset,0px) + 24px);padding:var(--lg-sidebar-inset,0px);pointer-events:none;justify-content:flex-start;margin:0;padding-inline-end:24px;transition:none;position:absolute;inset-block:0;inset-inline-start:0}.lg-sidebar-wrapper>.lg-sidebar[data-side=end]:not([data-mobile]){padding-inline:24px var(--lg-sidebar-inset,0px);justify-content:flex-end;inset-inline:auto 0}.lg-sidebar-wrapper>.lg-sidebar:not([data-mobile])>.lg-sidebar-panel{pointer-events:auto}.lg-sidebar-wrapper>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile])>.lg-sidebar-panel{translate:calc(-100% - var(--lg-sidebar-inset,0px) - 1px) 0}.lg-sidebar-wrapper>.lg-sidebar[data-side=end][data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile])>.lg-sidebar-panel,.lg-sidebar-wrapper>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile]):dir(rtl)>.lg-sidebar-panel{translate:calc(100% + var(--lg-sidebar-inset,0px) + 1px) 0}.lg-sidebar-wrapper>.lg-sidebar[data-side=end][data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile]):dir(rtl)>.lg-sidebar-panel{translate:calc(-100% - var(--lg-sidebar-inset,0px) - 1px) 0}@supports not selector(:dir(rtl)){.lg-sidebar-wrapper>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile]):is([dir=rtl],[dir=rtl] *)>.lg-sidebar-panel{translate:calc(100% + var(--lg-sidebar-inset,0px) + 1px) 0}.lg-sidebar-wrapper>.lg-sidebar[data-side=end][data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile]):is([dir=rtl],[dir=rtl] *)>.lg-sidebar-panel{translate:calc(-100% - var(--lg-sidebar-inset,0px) - 1px) 0}}@property --lg-sidebar-gone{syntax:"<number>";inherits:false;initial-value:0}.lg-sidebar-bar{--lg-sidebar-gone:0;--lg-sidebar-span:var(--lg-sidebar-width,240px);--lg-sidebar-slide:calc(var(--lg-sidebar-span) + var(--lg-sidebar-inset,0px) + 1px);--lg-sidebar-trigger-at:max(var(--lg-sidebar-trigger-offset,calc(var(--lg-sidebar-inset,0px) + 8px)), calc(var(--lg-sidebar-inset,0px) + var(--lg-sidebar-span) - 44px - var(--lg-sidebar-gone) * var(--lg-sidebar-slide)));z-index:1;inset-block:calc(var(--lg-sidebar-inset,0px) + 8px);pointer-events:none;transition:--lg-sidebar-gone var(--lg-sidebar-ease);align-items:flex-start;display:flex;position:absolute;inset-inline-start:var(--lg-sidebar-trigger-at)}.lg-sidebar[data-side=end]>.lg-sidebar-bar{inset-inline:auto var(--lg-sidebar-trigger-at)}.lg-sidebar[data-mobile]>.lg-sidebar-bar{--lg-sidebar-span:min(var(--lg-sidebar-width-mobile,280px), 100% - 2 * var(--lg-sidebar-inset,0px));--lg-sidebar-slide:calc(var(--lg-sidebar-span) + var(--lg-sidebar-inset,0px))}.lg-sidebar[data-state=collapsed]:is([data-collapsible=offcanvas],[data-mobile])>.lg-sidebar-bar{--lg-sidebar-gone:1}.lg-sidebar[data-collapsible=icon]:not([data-mobile])>.lg-sidebar-bar{transition:inset var(--lg-sidebar-ease)}.lg-sidebar[data-state=collapsed][data-collapsible=icon]:not([data-mobile])>.lg-sidebar-bar{inset-inline-start:calc(var(--lg-sidebar-inset,0px) + (var(--lg-sidebar-width-icon,50px) - 36px) / 2)}.lg-sidebar[data-state=collapsed][data-collapsible=icon][data-side=end]:not([data-mobile])>.lg-sidebar-bar{inset-inline:auto calc(var(--lg-sidebar-inset,0px) + (var(--lg-sidebar-width-icon,50px) - 36px) / 2)}.lg-sidebar-bar>.lg-sidebar-trigger{top:calc(var(--lg-sidebar-inset,0px) + 8px);pointer-events:auto;width:36px;height:36px;position:sticky}.lg-sidebar-trigger.lg-button{transition:none}.lg-sidebar-trigger.lg-button:is(:active,[data-pressed]){background-color:var(--lg-glass);background-image:linear-gradient(var(--lg-selection), var(--lg-selection)), var(--lg-rim,none)}@media (hover:hover) and (pointer:fine){.lg-sidebar-trigger.lg-button:hover:not(:active,[data-pressed]){background-color:var(--lg-glass);background-image:linear-gradient(var(--lg-hover), var(--lg-hover)), var(--lg-rim,none)}}.lg-sidebar-trigger-slot{flex:none;align-self:flex-end;width:34px;height:34px}@property --lg-sidebar-away{syntax:"<number>";inherits:false;initial-value:0}@property --lg-sidebar-edge{syntax:"<length>";inherits:false;initial-value:0}.lg-sidebar-wrapper{--lg-sidebar-away:0;--lg-sidebar-trigger-room:0px;transition:--lg-sidebar-away var(--lg-sidebar-open)}.lg-sidebar-wrapper:has(>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile])){--lg-sidebar-away:1;transition:--lg-sidebar-away var(--lg-sidebar-close)}.lg-sidebar-wrapper:has(>.lg-sidebar[data-trigger][data-collapsible=offcanvas]:not([data-mobile])){--lg-sidebar-trigger-room:max(0px, 44px - var(--lg-sidebar-room) * (1 - var(--lg-sidebar-away)))}@supports (width:round(down, 1.5px, 1px)){.lg-sidebar-wrapper:has(>.lg-sidebar[data-trigger][data-collapsible=offcanvas]:not([data-mobile])){--lg-sidebar-pixel:1px;--lg-sidebar-edge:calc(var(--lg-sidebar-room) * (1 - var(--lg-sidebar-away)));--lg-sidebar-trigger-room:max(0px, 44px - max(round(down, var(--lg-sidebar-edge), var(--lg-sidebar-pixel)), min(var(--lg-sidebar-pixel), var(--lg-sidebar-edge) * 1000)))}@media (-webkit-min-device-pixel-ratio:2),(min-resolution:2x){.lg-sidebar-wrapper:has(>.lg-sidebar[data-trigger][data-collapsible=offcanvas]:not([data-mobile])){--lg-sidebar-pixel:.5px}}}.lg-sidebar-wrapper:has(>.lg-sidebar[data-trigger][data-mobile]){--lg-sidebar-trigger-room:44px}.lg-sidebar-wrapper>.lg-sidebar-inset{transition:border-width var(--lg-sidebar-ease);border:0 solid #0000}.lg-sidebar-wrapper[data-resizing],.lg-sidebar-wrapper[data-resizing]>.lg-sidebar,.lg-sidebar-wrapper[data-resizing]>.lg-sidebar>*,.lg-sidebar-wrapper[data-resizing]>.lg-sidebar-inset,.lg-sidebar-wrapper[data-resizing] .lg-sidebar-trigger>svg{transition:none!important;animation:none!important}.lg-sidebar-wrapper:has(>.lg-sidebar[data-state=collapsed])>.lg-sidebar-inset{--lg-sidebar-ease:var(--lg-sidebar-close)}.lg-sidebar-wrapper:has(>.lg-sidebar:not([data-mobile],[data-side=end]))>.lg-sidebar-inset{border-inline-start-width:var(--lg-sidebar-room)}.lg-sidebar-wrapper:has(>.lg-sidebar[data-side=end]:not([data-mobile]))>.lg-sidebar-inset{border-inline-end-width:var(--lg-sidebar-room)}.lg-sidebar-wrapper:has(>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile]))>.lg-sidebar-inset{border-inline-width:0}.lg-sidebar-panel.lg-glass{--lg-blur:16px;background-color:var(--lg-sidebar-glass);top:var(--lg-sidebar-inset,0px);box-sizing:border-box;width:var(--lg-sidebar-width,240px);max-height:calc(100svh - 2 * var(--lg-sidebar-inset,0px));border-radius:var(--lg-sidebar-radius,16px);color:var(--lg-foreground);transition:width var(--lg-sidebar-ease), translate var(--lg-sidebar-ease), visibility 0s;outline:none;flex-direction:column;flex:none;font-size:13px;line-height:1.25;display:flex;position:sticky}.lg-sidebar-wrapper>.lg-sidebar>.lg-sidebar-panel.lg-glass{align-self:flex-start;height:100%}.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas] .lg-sidebar-panel{visibility:hidden;transition-delay:0s,0s,.33s}.lg-sidebar[data-state=collapsed][data-collapsible=icon] .lg-sidebar-panel{width:var(--lg-sidebar-width-icon,50px)}.lg-sidebar[data-mobile],.lg-sidebar[data-mobile][data-state=collapsed][data-collapsible]{z-index:20;width:auto;padding:var(--lg-sidebar-inset,0px);pointer-events:none;justify-content:flex-start;margin:0;transition:none;position:absolute;inset:0}.lg-sidebar[data-mobile][data-side=end],.lg-sidebar[data-mobile][data-state=collapsed][data-collapsible][data-side=end]{justify-content:flex-end}.lg-sidebar[data-mobile] .lg-sidebar-panel.lg-glass{width:min(var(--lg-sidebar-width-mobile,280px), 100%);pointer-events:auto;transition:translate var(--lg-sidebar-ease), visibility 0s}.lg-sidebar[data-mobile][data-state=collapsed] .lg-sidebar-panel.lg-glass{translate:calc(-100% - var(--lg-sidebar-inset,0px)) 0;transition-delay:0s,.35s}.lg-sidebar[data-mobile][data-state=collapsed][data-side=end] .lg-sidebar-panel.lg-glass,.lg-sidebar[data-mobile][data-state=collapsed]:dir(rtl) .lg-sidebar-panel.lg-glass{translate:calc(100% + var(--lg-sidebar-inset,0px)) 0}.lg-sidebar[data-mobile][data-state=collapsed][data-side=end]:dir(rtl) .lg-sidebar-panel.lg-glass{translate:calc(-100% - var(--lg-sidebar-inset,0px)) 0}@supports not selector(:dir(rtl)){.lg-sidebar[data-mobile][data-state=collapsed]:is([dir=rtl],[dir=rtl] *) .lg-sidebar-panel.lg-glass{translate:calc(100% + var(--lg-sidebar-inset,0px)) 0}.lg-sidebar[data-mobile][data-state=collapsed][data-side=end]:is([dir=rtl],[dir=rtl] *) .lg-sidebar-panel.lg-glass{translate:calc(-100% - var(--lg-sidebar-inset,0px)) 0}}.lg-sidebar-scrim{pointer-events:auto;transition:opacity .3s var(--lg-ease);background:#0003;position:absolute;inset:0}.lg-sidebar[data-state=collapsed] .lg-sidebar-scrim{opacity:0;pointer-events:none}.lg-sidebar-header,.lg-sidebar-footer{flex-direction:column;flex:none;gap:8px;padding:10px;display:flex}.lg-sidebar-content{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, currentColor 30%, transparent) transparent;flex-direction:column;flex:1;gap:14px;min-height:0;padding:10px;display:flex;overflow:hidden auto}.lg-sidebar-header+.lg-sidebar-content{padding-top:0}.lg-sidebar-panel:has(>.lg-scroll-area[data-bar])>.lg-sidebar-header{z-index:1;position:absolute;inset:0 0 auto}.lg-sidebar-panel:has(>.lg-scroll-area[data-foot])>.lg-sidebar-footer{z-index:1;position:absolute;inset:auto 0 0}.lg-sidebar-panel>.lg-scroll-area>.lg-scroll-view>.lg-sidebar-content{flex:none;overflow:visible}.lg-sidebar-panel>.lg-scroll-area[data-bar]>.lg-scroll-view>.lg-sidebar-content{padding-top:0}.lg-sidebar-panel>.lg-scroll-area{border-radius:inherit}.lg-sidebar-panel>.lg-scroll-area>.lg-scroll-edge{border-start-start-radius:inherit;border-start-end-radius:inherit;overflow:hidden}.lg-sidebar-panel>.lg-scroll-area>.lg-scroll-edge[data-foot]{border-start-start-radius:0;border-start-end-radius:0;border-end-end-radius:inherit;border-end-start-radius:inherit}.lg-sidebar-panel.lg-glass:has(>.lg-scroll-area[data-soften=backdrop]){-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0000;background-image:none}.lg-sidebar-panel.lg-glass:has(>.lg-scroll-area[data-soften=backdrop]):before{content:"";z-index:-1;border-radius:inherit;background-color:var(--lg-sidebar-glass);background-image:var(--lg-rim,none);-webkit-backdrop-filter:blur(var(--lg-blur,3px)) var(--lg-filter,var(--lg-finish));backdrop-filter:blur(var(--lg-blur,3px)) var(--lg-filter,var(--lg-finish));pointer-events:none;background-size:100% 100%;position:absolute;inset:0}.lg-sidebar-panel>.lg-scroll-area>.lg-scroller{scrollbar-width:thin;scrollbar-color:color-mix(in srgb, currentColor 30%, transparent) transparent}.lg-sidebar[data-collapsible=icon] :is(.lg-sidebar-header,.lg-sidebar-footer,.lg-sidebar-content){transition:padding var(--lg-sidebar-ease)}.lg-sidebar-separator{background:var(--lg-separator);border:0;flex:none;height:1px;margin:0 10px}.lg-sidebar-group{flex-direction:column;flex:none;min-width:0;display:flex;position:relative}.lg-sidebar-group-label{box-sizing:border-box;width:100%;height:24px;color:var(--lg-muted);font:inherit;text-align:start;white-space:nowrap;cursor:default;-webkit-tap-highlight-color:transparent;transition:height var(--lg-sidebar-ease), opacity .2s var(--lg-ease);background:0 0;border:0;border-radius:6px;flex:none;align-items:center;gap:4px;margin:0;padding:0 8px;font-size:11px;font-weight:600;display:flex}.lg-sidebar-group-label>span{text-overflow:ellipsis;flex:1;min-width:0;overflow:hidden}.lg-sidebar-chevron{transition:rotate .25s cubic-bezier(.32, .72, 0, 1), opacity .15s var(--lg-ease);flex:none}.lg-sidebar-chevron:dir(rtl){scale:-1 1}@supports not selector(:dir(rtl)){.lg-sidebar-chevron:is([dir=rtl],[dir=rtl] *){scale:-1 1}}[aria-expanded=true]>.lg-sidebar-chevron{rotate:90deg}[aria-expanded=true]>.lg-sidebar-chevron:dir(rtl){rotate:-90deg}@supports not selector(:dir(rtl)){[aria-expanded=true]>.lg-sidebar-chevron:is([dir=rtl],[dir=rtl] *){rotate:-90deg}}@media (hover:hover) and (pointer:fine){.lg-sidebar-group-label[aria-expanded=true]:not(:hover,:focus-visible)>.lg-sidebar-chevron{opacity:0}}.lg-sidebar-group-action,.lg-sidebar-menu-action,.lg-sidebar-menu-disclosure{width:22px;height:22px;color:var(--lg-muted);font:inherit;cursor:default;-webkit-tap-highlight-color:transparent;background:0 0;border:0;border-radius:6px;place-items:center;margin:0;padding:0;display:grid;position:absolute;inset-inline-end:4px}.lg-sidebar-group-action{top:1px}.lg-sidebar-menu-action,.lg-sidebar-menu-disclosure{top:4px}.lg-sidebar-group:has(>.lg-sidebar-group-action)>.lg-sidebar-group-label{padding-inline-end:30px}.lg-sidebar-group-action>svg,.lg-sidebar-menu-action>svg{width:14px;height:14px}@media (hover:hover) and (pointer:fine){.lg-sidebar-group-action:hover,.lg-sidebar-menu-action:hover,.lg-sidebar-menu-disclosure:hover,button.lg-sidebar-group-label:hover{color:var(--lg-foreground)}.lg-sidebar-group-action:hover,.lg-sidebar-menu-action:hover,.lg-sidebar-menu-disclosure:hover{background:var(--lg-highlight)}.lg-sidebar-menu-action[data-hover]{opacity:0}.lg-sidebar-menu-item:hover>.lg-sidebar-menu-action[data-hover],.lg-sidebar-menu-item:focus-within>.lg-sidebar-menu-action[data-hover],.lg-sidebar-menu-action[data-hover][aria-expanded=true]{opacity:1}}.lg-sidebar-collapse{transition:grid-template-rows .35s cubic-bezier(.32, .72, 0, 1), opacity .25s var(--lg-ease), visibility 0s;grid-template-rows:1fr;display:grid}.lg-sidebar-collapse>*{min-height:0;overflow:hidden}.lg-sidebar-collapse[data-lg-collapsed]{opacity:0;visibility:hidden;grid-template-rows:0fr;transition-delay:0s,0s,.35s}.lg-sidebar-panel .lg-sidebar-menu,.lg-sidebar-panel .lg-sidebar-menu-sub{flex-direction:column;gap:2px;min-width:0;margin:0;padding:0;list-style:none;display:flex}.lg-sidebar-panel .lg-sidebar-menu-item,.lg-sidebar-panel .lg-sidebar-menu-sub-item{margin:0;padding:0;list-style:none;position:relative}.lg-sidebar-panel .lg-sidebar-menu-sub{padding:2px 0 0;padding-inline-start:26px}.lg-sidebar-menu-button,.lg-sidebar-menu-sub-button{box-sizing:border-box;width:100%;min-height:30px;color:inherit;font:inherit;text-align:start;cursor:default;-webkit-tap-highlight-color:transparent;transition:width var(--lg-sidebar-ease), padding var(--lg-sidebar-ease);background:0 0;border:0;border-radius:8px;align-items:center;gap:8px;margin:0;padding:4px 8px;font-weight:500;text-decoration:none;display:flex;overflow:hidden}.lg-sidebar-menu-button[data-size=sm],.lg-sidebar-menu-sub-button{min-height:24px;padding-block:2px;font-size:12px}.lg-sidebar-menu-button[data-size=lg]{border-radius:10px;gap:10px;min-height:46px;padding:6px 8px}.lg-sidebar-menu-button>svg,.lg-sidebar-menu-button>img,.lg-sidebar-menu-sub-button>svg,.lg-sidebar-menu-sub-button>img{flex:none}.lg-sidebar-menu-button>svg,.lg-sidebar-menu-sub-button>svg{width:18px;height:18px;color:var(--lg-sidebar-icon,var(--lg-fill))}.lg-sidebar-menu-button>span:last-child,.lg-sidebar-menu-sub-button>span:last-child{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.lg-sidebar-menu-item:has(>.lg-sidebar-menu-action,>.lg-sidebar-menu-disclosure)>.lg-sidebar-menu-button{padding-inline-end:30px}.lg-sidebar-menu-item:has(>.lg-sidebar-menu-badge)>.lg-sidebar-menu-button{padding-inline-end:38px}.lg-sidebar-menu-item:has(>.lg-sidebar-menu-badge):has(>.lg-sidebar-menu-action,>.lg-sidebar-menu-disclosure)>.lg-sidebar-menu-button{padding-inline-end:62px}.lg-sidebar-menu-item:has(>.lg-sidebar-menu-action,>.lg-sidebar-menu-disclosure)>.lg-sidebar-menu-badge{inset-inline-end:32px}.lg-sidebar-menu-badge{top:0;height:30px;color:var(--lg-muted);font-variant-numeric:tabular-nums;pointer-events:none;align-items:center;font-size:12px;display:flex;position:absolute;inset-inline-end:10px}@media (hover:hover) and (pointer:fine){.lg-sidebar-menu-button:hover,.lg-sidebar-menu-sub-button:hover{background:var(--lg-highlight)}}.lg-sidebar-menu-button[data-active],.lg-sidebar-menu-sub-button[data-active]{background:var(--lg-sidebar-selection,var(--lg-selection));color:var(--lg-sidebar-selection-foreground,inherit)}.lg-sidebar-menu-button[data-active]>svg,.lg-sidebar-menu-sub-button[data-active]>svg{color:var(--lg-sidebar-selection-foreground,var(--lg-sidebar-icon,var(--lg-fill)))}.lg-sidebar-menu-button[data-active]~.lg-sidebar-menu-badge,.lg-sidebar-menu-button[data-active]~.lg-sidebar-menu-disclosure{color:var(--lg-sidebar-selection-foreground,var(--lg-muted))}.lg-sidebar-menu-button:focus-visible,.lg-sidebar-menu-sub-button:focus-visible,.lg-sidebar-group-label:focus-visible,.lg-sidebar-group-action:focus-visible,.lg-sidebar-menu-action:focus-visible,.lg-sidebar-menu-disclosure:focus-visible{outline:2px solid var(--lg-ring);outline-offset:-2px}.lg-sidebar[data-state=collapsed][data-collapsible=icon] :is(.lg-sidebar-header,.lg-sidebar-footer,.lg-sidebar-content){padding-inline:8px;overflow-x:hidden}.lg-sidebar[data-state=collapsed][data-collapsible=icon] .lg-sidebar-menu-button{width:34px;padding-inline:8px}.lg-sidebar[data-state=collapsed][data-collapsible=icon] .lg-sidebar-menu-button[data-size=lg]{padding-inline:1px}.lg-sidebar[data-state=collapsed][data-collapsible=icon] .lg-sidebar-group-label{opacity:0;pointer-events:none}.lg-sidebar[data-state=collapsed][data-collapsible=icon] :is(.lg-sidebar-group-action,.lg-sidebar-menu-action,.lg-sidebar-menu-badge,.lg-sidebar-menu-disclosure,.lg-sidebar-menu-sub){display:none}.lg-sidebar-tooltip.lg-glass{--lg-blur:12px;z-index:60;color:var(--lg-foreground);white-space:nowrap;pointer-events:none;animation:lg-sidebar-tip .15s var(--lg-ease);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:500;line-height:1.3;position:fixed;translate:0 -50%}@keyframes lg-sidebar-tip{0%{opacity:0}}@media (prefers-reduced-motion:reduce){.lg-sidebar,.lg-sidebar-wrapper>.lg-sidebar-inset,.lg-sidebar-bar,.lg-sidebar-panel.lg-glass,.lg-sidebar[data-mobile] .lg-sidebar-panel.lg-glass,.lg-sidebar-collapse,.lg-sidebar-group-label,.lg-sidebar-menu-button,.lg-sidebar-chevron{transition-duration:0s;transition-delay:0s}.lg-sidebar-wrapper,.lg-sidebar-wrapper:has(>.lg-sidebar[data-state=collapsed][data-collapsible=offcanvas]:not([data-mobile])){transition-duration:0s}}.lg-toolbar{min-width:0;color:var(--lg-foreground);align-items:center;gap:8px;font-size:13px;display:flex}.lg-toolbar-spacer{flex:1}.lg-toolbar-slot{align-items:center;min-width:0;display:flex}.lg-toolbar-slot:has(>.lg-toolbar-title){flex:0 auto}.lg-toolbar-title{flex-direction:column;min-width:0;padding-inline:4px;line-height:1.2;display:flex}.lg-toolbar-title-text,.lg-toolbar-subtitle{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.lg-toolbar-title-text{font-size:15px;font-weight:600}.lg-toolbar-subtitle{color:var(--lg-muted);font-size:11px;font-weight:400}.lg-toolbar-group.lg-glass{height:36px;box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 2px 8px var(--lg-drop);touch-action:manipulation;will-change:scale, translate;--lg-glass:var(--lg-field-glass);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along;border-radius:18px;flex:none;align-items:center;gap:4px;padding:0 4px;display:flex}.lg-toolbar-group.lg-glass[data-rim]{box-shadow:inset 0 4px 10px var(--lg-field-inner), 0 0 0 .5px var(--lg-field-outline), 1.5px 0 0 -.5px var(--lg-field-shade), -1.5px 0 0 -.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop)}.lg-toolbar .lg-input{border-radius:18px;height:36px}.lg-toolbar .lg-input-clear{margin-inline-end:-12px}.lg-toolbar-item{box-sizing:border-box;min-width:36px;height:28px;color:inherit;font:inherit;cursor:default;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;background:0 0;border:0;border-radius:14px;place-items:center;margin:0;padding:0 8px;font-weight:500;text-decoration:none;display:grid}.lg-toolbar-item>svg{width:18px;height:18px}.lg-toolbar-item:only-child{border-radius:18px;height:36px;margin-inline:-4px}.lg-toolbar-item:only-child:not([aria-label]){padding-inline:14px}.lg-toolbar-item[aria-pressed=true],.lg-toolbar-item:is(:active,[data-pressed]):not(:disabled){background-color:var(--lg-selection)}@media (hover:hover) and (pointer:fine){.lg-toolbar-item:hover:not(:disabled){background-image:linear-gradient(var(--lg-hover), var(--lg-hover))}}.lg-toolbar-item:disabled{opacity:.35}.lg-toolbar-item:focus-visible{outline:2px solid var(--lg-ring);outline-offset:-2px}.lg-checkbox,.lg-radio input{box-sizing:border-box;background:var(--lg-rail) center / 100% no-repeat;width:20px;height:20px;-webkit-backdrop-filter:blur(8px) saturate(var(--lg-field-saturate));backdrop-filter:blur(8px) saturate(var(--lg-field-saturate));box-shadow:inset 0 0 0 .5px var(--lg-edge), 0 0 0 .5px var(--lg-field-outline);vertical-align:middle;appearance:none;-webkit-tap-highlight-color:transparent;border:0;flex:none;margin:0;transition:background-color .12s,scale .12s}.lg-glass :is(.lg-checkbox,.lg-radio input){-webkit-backdrop-filter:none;backdrop-filter:none}.lg-checkbox{border-radius:6px}.lg-radio input{border-radius:50%}.lg-checkbox:active:not(:disabled),.lg-radio input:active:not(:disabled){scale:.92}.lg-checkbox:is(:checked,:indeterminate),.lg-radio input:checked{background-color:var(--lg-fill);box-shadow:none}.lg-checkbox:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E")}.lg-checkbox:indeterminate{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5.5 10h9'/%3E%3C/svg%3E")}.lg-radio input:checked{background-image:radial-gradient(circle,#fff 0 3.5px,#0000 4px)}.lg-checkbox:disabled,.lg-radio[data-disabled]{opacity:.4}.lg-checkbox:focus-visible,.lg-radio input:focus-visible{outline:2px solid var(--lg-ring);outline-offset:2px}.lg-radio-group{color:var(--lg-foreground);flex-direction:column;gap:10px;font-size:14px;display:flex}.lg-radio-group[data-orientation=horizontal]{flex-direction:row;gap:16px}.lg-radio{align-items:center;gap:8px;display:inline-flex}.lg-stepper.lg-glass{height:var(--lg-control-size,32px);border-radius:calc(var(--lg-control-size,32px) / 2);color:var(--lg-foreground);align-items:center;display:inline-flex}.lg-stepper button{width:calc(var(--lg-control-size,32px) + 12px);border-radius:inherit;height:100%;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:0 0;border:0;place-items:center;margin:0;padding:0;display:grid}.lg-stepper button+button{background:linear-gradient(var(--lg-separator), var(--lg-separator)) left center / 1px 16px no-repeat}.lg-stepper button:is(:active,[data-pressed]):not(:disabled,[aria-disabled=true]){background-color:var(--lg-highlight)}.lg-stepper button:is(:disabled,[aria-disabled=true]){color:var(--lg-muted);cursor:default}.lg-stepper-value{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.lg-stepper button:focus-visible{outline:2px solid var(--lg-ring);outline-offset:-2px}.lg-stepper svg,.lg-select svg{fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}.lg-select.lg-glass{height:var(--lg-control-size,40px);border-radius:calc(var(--lg-control-size,40px) / 2);color:var(--lg-foreground);--lg-glass:var(--lg-field-glass);--lg-saturate:var(--lg-field-saturate);--lg-gain:var(--lg-field-gain);--lg-rim-shine:var(--lg-field-shine);--lg-rim-lit:along;align-items:center;transition:background-color .2s;display:inline-flex;position:relative}.lg-select.lg-glass[data-rim]{box-shadow:inset 0 4px 10px var(--lg-field-inner), 0 0 0 .5px var(--lg-field-outline), 1.5px 0 0 -.5px var(--lg-field-shade), -1.5px 0 0 -.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop)}.lg-select select{height:100%;padding:0 36px 0 var(--lg-control-pad,16px);border-radius:inherit;color:inherit;font:inherit;font-size:var(--lg-control-font,14px);cursor:pointer;appearance:none;background:0 0;border:0;outline:0;margin:0}.lg-select svg{color:var(--lg-muted);pointer-events:none;position:absolute;right:12px}@supports (-webkit-touch-callout:none){.lg-input input,.lg-select select{font-size:max(16px, var(--lg-control-font,14px))}}.lg-select:has(select:focus-visible){outline:2px solid var(--lg-ring);outline-offset:2px}.lg-select[data-disabled]{opacity:.4}.lg-progress{background:var(--lg-rail);border-radius:3px;width:100%;max-width:360px;height:6px;overflow:hidden}.lg-progress-fill{border-radius:inherit;background:var(--lg-fill);width:100%;height:100%;transform:translateX(calc((var(--lg-progress,0) - 1) * 100%));transition:transform .2s var(--lg-ease);display:block}.lg-progress:dir(rtl) .lg-progress-fill{transform:translateX(calc((1 - var(--lg-progress,0)) * 100%))}@supports not selector(:dir(rtl)){.lg-progress:is([dir=rtl],[dir=rtl] *) .lg-progress-fill{transform:translateX(calc((1 - var(--lg-progress,0)) * 100%))}}.lg-progress[data-indeterminate] .lg-progress-fill{width:40%;animation:1.4s ease-in-out infinite lg-progress;transform:none}@keyframes lg-progress{0%{translate:-100%}to{translate:250%}}@media (prefers-reduced-motion:reduce){.lg-progress[data-indeterminate] .lg-progress-fill{width:100%;animation:2s ease-in-out infinite alternate lg-progress-pulse}}@keyframes lg-progress-pulse{0%{opacity:.35}to{opacity:1}}.lg-spinner{width:var(--lg-spinner-size,20px);height:var(--lg-spinner-size,20px);vertical-align:middle;flex:none;display:inline-block;position:relative}.lg-spinner[data-size=sm]{--lg-spinner-size:16px}.lg-spinner[data-size=md]{--lg-spinner-size:20px}.lg-spinner[data-size=lg]{--lg-spinner-size:32px}.lg-spinner>span{opacity:.05;transform-origin:50% 166.667%;background:currentColor;border-radius:999px;width:12.5%;height:30%;animation:.8s linear infinite lg-spinner;position:absolute;top:0;left:43.75%}.lg-spinner>span:first-child{animation-delay:-.8s}.lg-spinner>span:nth-child(2){animation-delay:-.7s;transform:rotate(45deg)}.lg-spinner>span:nth-child(3){animation-delay:-.6s;transform:rotate(90deg)}.lg-spinner>span:nth-child(4){animation-delay:-.5s;transform:rotate(135deg)}.lg-spinner>span:nth-child(5){animation-delay:-.4s;transform:rotate(180deg)}.lg-spinner>span:nth-child(6){animation-delay:-.3s;transform:rotate(225deg)}.lg-spinner>span:nth-child(7){animation-delay:-.2s;transform:rotate(270deg)}.lg-spinner>span:nth-child(8){animation-delay:-.1s;transform:rotate(315deg)}@keyframes lg-spinner{0%{opacity:.05}12.5%{opacity:.6}to{opacity:.05}}@media (forced-colors:active){.lg-checkbox,.lg-radio input{appearance:auto;box-shadow:none;background:0 0}.lg-progress{forced-color-adjust:none;background:canvas;border:1px solid canvastext}.lg-combobox-card{background:canvas;border:1px solid canvastext}.lg-combobox-option[data-active]{forced-color-adjust:none;color:highlighttext;background:highlight}.lg-progress-fill{background:highlight}.lg-switch,.lg-slider,.lg-segmented,.lg-tab-bar{forced-color-adjust:none}.lg-switch,.lg-segmented,.lg-tab-bar{outline:1px solid buttontext}.lg-switch:focus-visible{outline:2px solid highlight}.lg-tab:focus-visible,.lg-slider:has(input:focus-visible) .lg-slider-thumb{outline-color:highlight}}.lg-glass.lg-glass[data-within]{--lg-glass:var(--lg-within);--lg-glass-active:var(--lg-within-active);-webkit-backdrop-filter:none;backdrop-filter:none}.lg-segmented>.lg-tab-bar-glass[data-within]{background-image:var(--lg-rim,none)}`;
+function cx(...names2) {
+  return names2.filter(Boolean).join(" ");
+}
+var useLayout = typeof document === "undefined" ? import_react18.useEffect : import_react18.useLayoutEffect;
+var moving = /* @__PURE__ */ new Set();
+var stirred = -Infinity;
+var springing = () => moving.size > 0 && within(stirred, 250);
+function within(since, span) {
+  const ago = Date.now() - since;
+  return ago >= 0 && ago < span;
+}
+var frame2 = 0;
+var last = 0;
+function advance(s, dt2) {
+  const x = s.value - s.target;
+  const v2 = s.velocity;
+  const half = s.damping / 2;
+  const discriminant = half * half - s.stiffness;
+  if (Math.abs(discriminant) < 1e-4) {
+    const decay = Math.exp(-half * dt2);
+    const b2 = v2 + half * x;
+    s.value = s.target + decay * (x + b2 * dt2);
+    s.velocity = decay * (v2 - half * b2 * dt2);
+  } else if (discriminant > 0) {
+    const root3 = Math.sqrt(discriminant);
+    const r1 = -half + root3;
+    const r2 = -half - root3;
+    const a = (v2 - r2 * x) / (r1 - r2);
+    const b2 = x - a;
+    s.value = s.target + a * Math.exp(r1 * dt2) + b2 * Math.exp(r2 * dt2);
+    s.velocity = a * r1 * Math.exp(r1 * dt2) + b2 * r2 * Math.exp(r2 * dt2);
+  } else {
+    const omega = Math.sqrt(-discriminant);
+    const decay = Math.exp(-half * dt2);
+    const cos = Math.cos(omega * dt2);
+    const sin = Math.sin(omega * dt2);
+    s.value = s.target + decay * (x * cos + (v2 + half * x) / omega * sin);
+    s.velocity = decay * (v2 * cos - (half * v2 + s.stiffness * x) / omega * sin);
+  }
+}
+function tick$2(time) {
+  frame2 = 0;
+  stirred = Date.now();
+  const dt2 = Math.min(0.1, Math.max(0, (time - last) / 1e3));
+  last = time;
+  for (const s of moving) {
+    advance(s, dt2);
+    if (Math.abs(s.value - s.target) < 1e-4 && Math.abs(s.velocity) < 1e-3) {
+      s.value = s.target;
+      s.velocity = 0;
+      moving.delete(s);
+    }
+    s.paint(s.value);
+  }
+  if (moving.size) frame2 = requestAnimationFrame(tick$2);
+}
+function prefersReducedMotion() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function createSpring(value, stiffness, damping, paint) {
+  const s = {
+    value,
+    target: value,
+    velocity: 0,
+    stiffness,
+    damping,
+    paint
+  };
+  return {
+    paint: () => paint(s.value),
+    set(target, instant = false, velocity) {
+      s.target = target;
+      if (velocity !== void 0) s.velocity = velocity;
+      if (instant || document.hidden || prefersReducedMotion()) {
+        s.value = target;
+        s.velocity = 0;
+        moving.delete(s);
+        paint(target);
+        return;
+      }
+      moving.add(s);
+      stirred = Date.now();
+      if (!frame2) {
+        last = Number(document.timeline?.currentTime ?? performance.now());
+        frame2 = requestAnimationFrame(tick$2);
+      }
+    },
+    tune(nextStiffness, nextDamping) {
+      s.stiffness = nextStiffness;
+      s.damping = nextDamping;
+    },
+    stop: () => {
+      moving.delete(s);
+    }
+  };
+}
+var SVG = "http://www.w3.org/2000/svg";
+var defs;
+function svg(name, attributes) {
+  const element = document.createElementNS(SVG, name);
+  for (const [key2, value] of Object.entries(attributes)) element.setAttribute(key2, String(value));
+  return element;
+}
+function container() {
+  if (defs?.isConnected) return defs;
+  const root3 = svg("svg", {
+    width: 0,
+    height: 0,
+    "aria-hidden": "true"
+  });
+  root3.style.cssText = "position:absolute;pointer-events:none";
+  defs = svg("defs", {});
+  root3.append(defs);
+  document.body.append(root3);
+  return defs;
+}
+var DARK = {
+  angle: 45,
+  glow: 0.4,
+  spread: 0.5,
+  glowPower: 1.5,
+  edge: 0.5,
+  edgeWidth: 2,
+  edgePower: 1.5
+};
+var LIGHT = {
+  angle: 30,
+  glow: 0.4,
+  spread: 0.5,
+  glowPower: 2,
+  edge: 0.5,
+  edgeWidth: 1.5,
+  edgePower: 1
+};
+var clamp$6 = (value, min, max) => Math.min(max, Math.max(min, value));
+var erf = (x) => Math.tanh(1.7724538509 * x);
+function squarer(x, y2, radius, exponent, edge) {
+  const most = Math.max(x, y2);
+  const across = x / most;
+  const down = y2 / most;
+  const level = most * (across ** exponent + down ** exponent) ** (1 / exponent);
+  const nx = across ** (exponent - 1);
+  const ny = down ** (exponent - 1);
+  const length = Math.hypot(nx, ny);
+  const slope2 = length / (level / most) ** (exponent - 1);
+  const depth = radius - level;
+  const eased = depth > 0 ? slope2 + (1 - slope2) * depth / radius : slope2;
+  edge.distance = -Math.min(radius, depth / eased);
+  edge.x = nx / length;
+  edge.y = ny / length;
+}
+function edgeOf(x, y2, halfWidth, halfHeight, radius, exponent, edge) {
+  const qx = Math.abs(x) - halfWidth + radius;
+  const qy = Math.abs(y2) - halfHeight + radius;
+  if (qx > 0 && qy > 0) {
+    if (exponent === 2 || radius <= 0) {
+      const length = Math.hypot(qx, qy);
+      edge.distance = length - radius;
+      edge.x = qx / length;
+      edge.y = qy / length;
+    } else squarer(qx, qy, radius, exponent, edge);
+  } else if (qx > qy) {
+    edge.distance = qx - radius;
+    edge.x = 1;
+    edge.y = 0;
+  } else {
+    edge.distance = qy - radius;
+    edge.x = 0;
+    edge.y = 1;
+  }
+}
+var measured$1 = {
+  distance: 0,
+  x: 0,
+  y: 0
+};
+function distance(x, y2, halfWidth, halfHeight, radius, exponent = 2) {
+  if (exponent !== 2) {
+    edgeOf(x, y2, halfWidth, halfHeight, radius, exponent, measured$1);
+    return measured$1.distance;
+  }
+  const qx = Math.abs(x) - halfWidth + radius;
+  const qy = Math.abs(y2) - halfHeight + radius;
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
+}
+function outline({ width, height, radius, exponent = 2 }) {
+  let path2 = "";
+  [
+    [
+      width - radius,
+      radius,
+      1,
+      -1
+    ],
+    [
+      width - radius,
+      height - radius,
+      1,
+      1
+    ],
+    [
+      radius,
+      height - radius,
+      -1,
+      1
+    ],
+    [
+      radius,
+      radius,
+      -1,
+      -1
+    ]
+  ].forEach(([x, y2, across, down], corner) => {
+    for (let step = 0; step <= 32; step++) {
+      const angle = (corner % 2 ? step : 32 - step) / 32 * (Math.PI / 2);
+      const [u, v2] = [Math.cos(angle) ** (2 / exponent), Math.sin(angle) ** (2 / exponent)];
+      path2 += `${path2 ? "L" : "M"}${(x + across * radius * u).toFixed(2)} ${(y2 + down * radius * v2).toFixed(2)}`;
+    }
+  });
+  return `${path2}Z`;
+}
+function arc(sag, half) {
+  const radius = (half * half + sag * sag) / (2 * sag);
+  let sum2 = 0;
+  for (let i = 0; i <= 200; i++) {
+    const x = i / 200 * half;
+    const slope2 = x / Math.sqrt(radius * radius - x * x);
+    sum2 += i === 0 || i === 200 ? slope2 / 2 : slope2;
+  }
+  const mean = sum2 / 200;
+  return {
+    radius,
+    scale: mean > 0 ? 0.5 / mean : 1
+  };
+}
+var slope = (x, { radius, scale }) => {
+  const inside = Math.min(x, 0.999 * radius);
+  return inside / Math.sqrt(radius * radius - inside * inside) * scale;
+};
+var BEZEL = (() => {
+  const samples = /* @__PURE__ */ new Float32Array(256);
+  let most = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const t = Math.max(4e-3, i / (samples.length - 1));
+    const surface = (1 - (1 - t) ** 4) ** 0.25;
+    const incident = Math.atan((1 - t) ** 3 / surface ** 3);
+    const refracted = Math.asin(Math.sin(incident) / 1.5);
+    samples[i] = Math.tan(incident - refracted) * (0.6 + surface);
+    most = Math.max(most, samples[i]);
+  }
+  return samples.map((sample) => sample / most);
+})();
+function bezel(t) {
+  const at2 = clamp$6(t, 0, 1) * (BEZEL.length - 1);
+  const lower = Math.floor(at2);
+  const a = BEZEL[lower];
+  return a + (BEZEL[Math.min(lower + 1, BEZEL.length - 1)] - a) * (at2 - lower);
+}
+function depthOf2({ width, height }, options) {
+  const depth = options.depth * (options.relative ? Math.min(width, height) : 1);
+  return options.maxDepth === void 0 ? depth : Math.min(depth, options.maxDepth);
+}
+function puller(shape, options) {
+  const halfWidth = shape.width / 2;
+  const halfHeight = shape.height / 2;
+  const radius = clamp$6(shape.radius, 0, Math.min(halfWidth, halfHeight));
+  const exponent = shape.exponent ?? 2;
+  const depth = depthOf2(shape, options);
+  if (options.bezel) {
+    const round2 = clamp$6(Math.max(radius, depth), 0, Math.min(halfWidth, halfHeight));
+    return (x, y2, pull) => {
+      pull.edge = distance(x, y2, halfWidth, halfHeight, radius, exponent);
+      pull.x = pull.y = pull.amount = 0;
+      if (pull.edge >= 0 || depth <= 0 || -pull.edge >= depth) return;
+      const qx = Math.abs(x) - halfWidth + round2;
+      const qy = Math.abs(y2) - halfHeight + round2;
+      if (qx > 0 && qy > 0) {
+        const most = Math.max(qx, qy);
+        const towardsX = exponent === 2 ? qx : (qx / most) ** (exponent - 1);
+        const towardsY = exponent === 2 ? qy : (qy / most) ** (exponent - 1);
+        const length = Math.hypot(towardsX, towardsY);
+        pull.x = Math.sign(x) * towardsX / length;
+        pull.y = Math.sign(y2) * towardsY / length;
+      } else if (qx > qy) pull.x = Math.sign(x);
+      else pull.y = Math.sign(y2);
+      pull.amount = bezel(-pull.edge / depth);
+    };
+  }
+  const dome = options.dome * (options.relative ? Math.min(shape.width, shape.height) : 1);
+  const { splay } = options;
+  const innerWidth2 = Math.max(0, halfWidth - depth);
+  const innerHeight2 = Math.max(0, halfHeight - depth);
+  const innerRadius = clamp$6(radius, 0, Math.min(innerWidth2, innerHeight2));
+  const ramp2 = depth > 0 ? 1 / (depth * Math.SQRT2) : 1e6;
+  const sag = Math.max(0.01, Math.min(dome, Math.min(halfWidth, halfHeight) - 1));
+  const across = dome > 0 ? arc(sag, halfWidth) : null;
+  const down = dome > 0 ? arc(sag, halfHeight) : null;
+  const reach2 = 0.5 * Math.min(halfWidth, halfHeight);
+  return (x, y2, pull) => {
+    pull.edge = distance(x, y2, halfWidth, halfHeight, radius, exponent);
+    pull.x = pull.y = pull.amount = 0;
+    if (pull.edge >= 0) return;
+    const ax = Math.abs(x);
+    const ay = Math.abs(y2);
+    let dx = across ? Math.sign(x) * slope(ax, across) : clamp$6(x / halfWidth, -1, 1);
+    let dy = down ? Math.sign(y2) * slope(ay, down) : clamp$6(y2 / halfHeight, -1, 1);
+    if (splay < 1 && reach2 > 0) {
+      const keepX = Math.max(0, 1 - (halfHeight - ay) / reach2) * (1 - splay);
+      const keepY = Math.max(0, 1 - (halfWidth - ax) / reach2) * (1 - splay);
+      if (keepX > 1e-3 || keepY > 1e-3) {
+        const before = Math.hypot(dx, dy);
+        dx *= 1 - keepX;
+        dy *= 1 - keepY;
+        const after2 = Math.hypot(dx, dy);
+        if (after2 > 1e-3) {
+          dx *= before / after2;
+          dy *= before / after2;
+        }
+      }
+    }
+    pull.x = dx;
+    pull.y = dy;
+    pull.amount = 0.5 * (1 + erf(distance(x, y2, innerWidth2, innerHeight2, innerRadius, exponent) * ramp2));
+  };
+}
+var bends = ({ edge, amount }) => Math.min(1, amount * 20, -edge);
+function lensMap(shape, options, light, density) {
+  const { width, height } = shape;
+  const halfWidth = width / 2;
+  const halfHeight = height / 2;
+  const columns = Math.max(1, Math.round(width * density));
+  const rows = Math.max(1, Math.round(height * density));
+  const pullAcross = new Uint8ClampedArray(columns * rows * 4);
+  const pullDown = new Uint8ClampedArray(columns * rows * 4);
+  const caught = new Uint8ClampedArray(columns * rows * 4);
+  const shapeMask = new Uint8ClampedArray(columns * rows * 4);
+  const grey = (data, i, value, alpha = 255) => {
+    data[i] = data[i + 1] = data[i + 2] = value;
+    data[i + 3] = alpha;
+  };
+  const pullAt = puller(shape, options);
+  const pull = {
+    edge: 0,
+    x: 0,
+    y: 0,
+    amount: 0
+  };
+  const cos = Math.cos(light.angle * Math.PI / 180);
+  const sin = Math.sin(light.angle * Math.PI / 180);
+  const glowStart = (1 - light.spread) * Math.SQRT2;
+  const glowRange = light.spread * Math.SQRT2;
+  for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+    const i = (row * columns + column) * 4;
+    const x = (column + 0.5) / columns * width - halfWidth;
+    const y2 = (row + 0.5) / rows * height - halfHeight;
+    pullAt(x, y2, pull);
+    const { edge, amount: falloff } = pull;
+    const inside = Math.round(255 * clamp$6(-edge, 0, 1));
+    if (edge >= 0) {
+      grey(shapeMask, i, 0, inside);
+      grey(pullAcross, i, 128);
+      grey(pullDown, i, 128);
+      grey(caught, i, 128, 0);
+      continue;
+    }
+    grey(shapeMask, i, Math.round(255 * falloff), inside);
+    grey(pullAcross, i, Math.round((0.5 - 0.5 * pull.x * falloff) * 255));
+    grey(pullDown, i, Math.round((0.5 - 0.5 * pull.y * falloff) * 255));
+    const facing = Math.abs(clamp$6(x / halfWidth, -1, 1) * cos + clamp$6(y2 / halfHeight, -1, 1) * sin);
+    const glow = glowRange > 1e-3 ? light.glow * clamp$6((facing - glowStart) / glowRange, 0, 1) ** light.glowPower * falloff : 0;
+    const rim = light.edge * Math.max(0, 1 + edge / light.edgeWidth) * facing ** light.edgePower;
+    const amount = Math.min(1, glow + rim);
+    grey(caught, i, Math.round(127 * amount + 128), Math.round(255 * bends(pull)));
+  }
+  return {
+    columns,
+    rows,
+    across: pullAcross,
+    down: pullDown,
+    light: caught,
+    shape: shapeMask
+  };
+}
+function lensField(shape, options, density) {
+  const { width, height } = shape;
+  const columns = Math.max(1, Math.round(width * density));
+  const rows = Math.max(1, Math.round(height * density));
+  const data = new Float32Array(columns * rows * 4);
+  const pullAt = puller(shape, options);
+  const pull = {
+    edge: 0,
+    x: 0,
+    y: 0,
+    amount: 0
+  };
+  for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+    pullAt((column + 0.5) / columns * width - width / 2, (row + 0.5) / rows * height - height / 2, pull);
+    if (pull.edge >= 0) continue;
+    const i = (row * columns + column) * 4;
+    data[i] = pull.x * pull.amount;
+    data[i + 1] = pull.y * pull.amount;
+    data[i + 2] = Math.max(0, bends(pull));
+    data[i + 3] = clamp$6(-pull.edge, 0, 1);
+  }
+  return {
+    columns,
+    rows,
+    data
+  };
+}
+var encoded = /* @__PURE__ */ new Map();
+function encode(key2, draw) {
+  const cached = encoded.get(key2);
+  if (cached) return cached;
+  const map = draw();
+  const canvas = document.createElement("canvas");
+  canvas.width = map.columns;
+  canvas.height = map.rows;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+  const image2 = context.createImageData(map.columns, map.rows);
+  const png = (data) => {
+    image2.data.set(data);
+    context.putImageData(image2, 0, 0);
+    return canvas.toDataURL();
+  };
+  const result = {
+    across: png(map.across),
+    down: png(map.down),
+    light: png(map.light),
+    shape: png(map.shape)
+  };
+  encoded.set(key2, result);
+  return result;
+}
+var boxUnits = () => /AppleWebKit\//.test(navigator.userAgent) && !/Chrom(?:e|ium)\//.test(navigator.userAgent);
+var CHANNELS = [
+  "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0",
+  "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0",
+  "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0"
+];
+var matrix = (input, values, result) => svg("feColorMatrix", {
+  in: input,
+  type: "matrix",
+  values,
+  result
+});
+var sum = (a, b2, k2, k3, result) => svg("feComposite", {
+  in: a,
+  in2: b2,
+  operator: "arithmetic",
+  k2,
+  k3,
+  result
+});
+function spread(k2) {
+  return [
+    ...CHANNELS.map((channel, i) => matrix(`ray-${k2}-${i}`, `${channel}  0 0 0 0.3333 0`, `light-${k2}-${i}`)),
+    sum(`light-${k2}-0`, `light-${k2}-1`, 1, 1, `light-${k2}-01`),
+    sum(`light-${k2}-01`, `light-${k2}-2`, 1, 1, `spread-${k2}`),
+    matrix(`spread-${k2}`, "3 0 0 0 0  0 3 0 0 0  0 0 3 0 0  0 0 0 1 0", `bent-${k2}`)
+  ];
+}
+function inked(k2, page) {
+  const white = page === "light" ? 1 : 0;
+  const steps = [];
+  const own3 = (i) => [
+    0,
+    1,
+    2
+  ].map((r) => r === i ? `${[
+    0,
+    1,
+    2
+  ].map((c) => c === i ? white ? -1 : 1 : 0).join(" ")} 0 ${white}` : "0 0 0 0 0").join("  ") + "  0 0 0 1 0";
+  CHANNELS.forEach((_2, i) => {
+    const ray = `ray-${k2}-${i}`;
+    steps.push(matrix(ray, "0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 0 0 0 1", `cover-${k2}-${i}`), matrix(ray, "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", `covers-${k2}-${i}`), matrix(ray, own3(i), `inks-${k2}-${i}`));
+  });
+  steps.push(svg("feBlend", {
+    in: `cover-${k2}-0`,
+    in2: `cover-${k2}-1`,
+    mode: "lighten",
+    result: `most-${k2}-01`
+  }), svg("feBlend", {
+    in: `most-${k2}-01`,
+    in2: `cover-${k2}-2`,
+    mode: "lighten",
+    result: `most-${k2}`
+  }), matrix(`most-${k2}`, `0 0 0 0 ${white}  0 0 0 0 ${white}  0 0 0 0 ${white}  1 0 0 0 0`, `inked-${k2}`));
+  let at2 = `inked-${k2}`;
+  CHANNELS.forEach((_2, i) => {
+    const [gain, loss] = white ? [`covers-${k2}-${i}`, `inks-${k2}-${i}`] : [`inks-${k2}-${i}`, `covers-${k2}-${i}`];
+    steps.push(sum(at2, gain, i === 0 ? 0.5 : 1, 0.5, `inked-${k2}-${i}a`), sum(`inked-${k2}-${i}a`, loss, 1, -0.5, `inked-${k2}-${i}b`));
+    at2 = `inked-${k2}-${i}b`;
+  });
+  const double = svg("feComponentTransfer", {
+    in: at2,
+    result: `bent-${k2}`
+  });
+  double.append(svg("feFuncA", {
+    type: "linear",
+    slope: 2,
+    intercept: 0
+  }));
+  steps.push(double);
+  return steps;
+}
+function graph(lenses2, box2, standIn) {
+  const unit3 = box2 ? "objectBoundingBox" : "userSpaceOnUse";
+  const filter = svg("filter", {
+    filterUnits: unit3,
+    primitiveUnits: unit3,
+    "color-interpolation-filters": "sRGB"
+  });
+  if (box2) for (const [key2, value] of Object.entries({
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1
+  })) filter.setAttribute(key2, String(value));
+  const single = lenses2.length === 1;
+  const parts2 = lenses2.map(({ maps, shine, blur, ink }, k2) => {
+    const merged = (name) => single ? name : `${name}-${k2}`;
+    const image2 = (href, result) => svg("feImage", {
+      href,
+      preserveAspectRatio: "none",
+      result
+    });
+    const boxed = [
+      image2(maps.across, `across-${k2}`),
+      image2(maps.down, `down-${k2}`),
+      image2(maps.light, merged("raw")),
+      svg("feFlood", {
+        "flood-color": "rgb(128, 128, 128)",
+        result: `neutral-${k2}`
+      })
+    ];
+    if (standIn) boxed.push(image2(maps.shape, merged("shape")));
+    filter.append(...boxed);
+    for (const pull of ["across", "down"]) {
+      const half = svg("feComponentTransfer", {
+        in: `${pull}-grey-${k2}`,
+        result: `${pull}-pull-${k2}`
+      });
+      half.append(svg("feFuncA", {
+        type: "linear",
+        slope: 0,
+        intercept: 0.5
+      }));
+      filter.append(svg("feComposite", {
+        in: `${pull}-${k2}`,
+        in2: `neutral-${k2}`,
+        operator: "over",
+        result: `${pull}-grey-${k2}`
+      }), half);
+    }
+    const rays = CHANNELS.map((_2, i) => {
+      const across = svg("feDisplacementMap", {
+        in: "SourceGraphic",
+        in2: `across-pull-${k2}`,
+        xChannelSelector: "R",
+        yChannelSelector: "A",
+        result: `across-${k2}-${i}`
+      });
+      const down = svg("feDisplacementMap", {
+        in: `across-${k2}-${i}`,
+        in2: `down-pull-${k2}`,
+        xChannelSelector: "A",
+        yChannelSelector: "R",
+        result: `ray-${k2}-${i}`
+      });
+      boxed.push(across);
+      filter.append(across, down);
+      return [across, down];
+    });
+    filter.append(...ink ? inked(k2, ink) : spread(k2));
+    let soften2;
+    if (blur) {
+      soften2 = svg("feGaussianBlur", {
+        in: `bent-${k2}`,
+        result: `soft-${k2}`
+      });
+      const weight = image2(maps.shape, `weight-${k2}`);
+      boxed.push(weight);
+      filter.append(weight, svg("feColorMatrix", {
+        in: `weight-${k2}`,
+        type: "matrix",
+        values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0",
+        result: `bends-${k2}`
+      }), soften2, svg("feComposite", {
+        in: `soft-${k2}`,
+        in2: `bends-${k2}`,
+        operator: "in",
+        result: `soft-in-${k2}`
+      }), svg("feComposite", {
+        in: `bent-${k2}`,
+        in2: `bends-${k2}`,
+        operator: "out",
+        result: `sharp-${k2}`
+      }), svg("feComposite", {
+        in: `soft-in-${k2}`,
+        in2: `sharp-${k2}`,
+        operator: "arithmetic",
+        k2: 1,
+        k3: 1,
+        result: `softened-${k2}`
+      }));
+    }
+    const bent = blur ? `softened-${k2}` : `bent-${k2}`;
+    let lit = bent;
+    let light;
+    if (shine > 0) {
+      const white = `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 ${-128 / 255}`;
+      const add2 = svg("feComposite", {
+        in: `glint-${k2}`,
+        in2: bent,
+        operator: "arithmetic",
+        k2: shine,
+        k3: 1,
+        result: `lit-${k2}`
+      });
+      filter.append(svg("feColorMatrix", {
+        in: merged("raw"),
+        type: "matrix",
+        values: white,
+        result: `glint-${k2}`
+      }), add2);
+      light = (share) => add2.setAttribute("k2", String(shine * share));
+      lit = `lit-${k2}`;
+    } else if (shine < 0) {
+      const values = (by) => {
+        const row = `0 0 ${by} 0 ${1 - 128 * by / 255}`;
+        return `${row}  ${row}  ${row}  0 0 0 0 1`;
+      };
+      const shade = svg("feColorMatrix", {
+        in: merged("raw"),
+        type: "matrix",
+        values: values(shine),
+        result: `shade-${k2}`
+      });
+      filter.append(shade, svg("feComposite", {
+        in: `shade-${k2}`,
+        in2: bent,
+        operator: "arithmetic",
+        k1: 1,
+        result: `lit-${k2}`
+      }));
+      light = (share) => shade.setAttribute("values", values(shine * share));
+      lit = `lit-${k2}`;
+    }
+    filter.append(svg("feComposite", {
+      in: lit,
+      in2: merged("raw"),
+      operator: "in",
+      result: merged("inside")
+    }));
+    return {
+      boxed,
+      rays,
+      soften: soften2,
+      light
+    };
+  });
+  if (!single) for (const name of [
+    "raw",
+    "inside",
+    ...standIn ? ["shape"] : []
+  ]) {
+    const merge = svg("feMerge", { result: name });
+    lenses2.forEach((_2, k2) => merge.append(svg("feMergeNode", { in: `${name}-${k2}` })));
+    filter.append(merge);
+  }
+  filter.append(svg("feComposite", {
+    in: "SourceGraphic",
+    in2: "raw",
+    operator: "out",
+    result: "outside"
+  }), svg("feComposite", {
+    in: "inside",
+    in2: "outside",
+    operator: "arithmetic",
+    k2: 1,
+    k3: 1,
+    result: "seen"
+  }));
+  if (standIn) filter.append(svg("feComposite", {
+    in: "seen",
+    in2: "shape",
+    operator: "in"
+  }));
+  return {
+    filter,
+    parts: parts2
+  };
+}
+function place$1(graph2, placed2, across, down, box2) {
+  if (!box2) for (const [key2, value] of Object.entries({
+    x: 0,
+    y: 0,
+    width: across,
+    height: down
+  })) graph2.filter.setAttribute(key2, String(value));
+  placed2.forEach((lens, k2) => {
+    const part = graph2.parts[k2];
+    const spectrum = [
+      1 + 0.2 * lens.dispersion,
+      1 + 0.1 * lens.dispersion,
+      1
+    ];
+    part.rays.forEach(([pullAcross, pullDown], i) => {
+      pullAcross.setAttribute("scale", String((box2 ? lens.reach / across : lens.reach) * spectrum[i]));
+      pullDown.setAttribute("scale", String((box2 ? lens.reach / down : lens.reach) * spectrum[i]));
+    });
+    const blur = Math.max(lens.blur, 0.01);
+    part.soften?.setAttribute("stdDeviation", box2 ? `${blur / across} ${blur / down}` : String(blur));
+    part.light?.(lens.light ?? 1);
+    const rect = box2 ? {
+      x: lens.x / across,
+      y: lens.y / down,
+      width: lens.width / across,
+      height: lens.height / down
+    } : {
+      x: lens.x,
+      y: lens.y,
+      width: lens.width,
+      height: lens.height
+    };
+    for (const element of part.boxed) for (const [key2, value] of Object.entries(rect)) element.setAttribute(key2, String(value));
+  });
+}
+var SHAPES = /* @__PURE__ */ new Map([
+  ["round", 1],
+  ["squircle", 2],
+  ["square", Infinity],
+  ["bevel", 0],
+  ["scoop", -1],
+  ["notch", -Infinity]
+]);
+function squareness(style) {
+  const shape = style.getPropertyValue("corner-top-left-shape").trim();
+  const named2 = SHAPES.get(shape);
+  if (named2 !== void 0) return named2;
+  const k2 = /^superellipse\(\s*(.+?)\s*\)$/.exec(shape)?.[1];
+  if (!k2) return 1;
+  if (k2.endsWith("infinity")) return k2.startsWith("-") ? -Infinity : Infinity;
+  const value = parseFloat(k2);
+  return Number.isFinite(value) ? value : 1;
+}
+var SQUARE = 10;
+function shapeOf(glass, style = getComputedStyle(glass)) {
+  const width = glass.offsetWidth;
+  const height = glass.offsetHeight;
+  if (!width || !height) return null;
+  const corner = style.borderTopLeftRadius;
+  const k2 = squareness(style);
+  const radius = k2 >= SQUARE ? 0 : Math.min(width / 2, height / 2, corner.endsWith("%") ? Math.min(width, height) * parseFloat(corner) / 100 : parseFloat(corner) || 0);
+  return k2 > 1 && radius > 0 ? {
+    width,
+    height,
+    radius,
+    exponent: 2 ** k2
+  } : {
+    width,
+    height,
+    radius
+  };
+}
+var REFRACTION = "data-glisse-refraction";
+var flat = (glass) => glass.closest(`[${REFRACTION}]`)?.getAttribute(REFRACTION) === "off";
+function tuning(style, shape, options) {
+  const page = parseFloat(style.getPropertyValue("--lg-lens-shine")) || 0;
+  const tuned = options.strengthProperty ? parseFloat(style.getPropertyValue(options.strengthProperty)) : NaN;
+  const own3 = page > 0 ? options.darkStrength ?? options.strength : options.strength;
+  const strength = Number.isFinite(tuned) ? tuned : own3;
+  const split2 = options.dispersionProperty ? parseFloat(style.getPropertyValue(options.dispersionProperty)) : NaN;
+  const dispersion = Number.isFinite(split2) ? Math.max(0, split2) : options.dispersion;
+  return {
+    reach: strength * (options.bezel ? depthOf2(shape, options) : Math.min(shape.width, shape.height)),
+    dispersion,
+    page
+  };
+}
+function fit(glass, options, sized2 = glass) {
+  const style = getComputedStyle(glass);
+  const shape = sized2 === glass ? shapeOf(glass, style) : shapeOf(sized2);
+  if (!shape) return null;
+  const { width, height, radius } = shape;
+  const { reach: bent, dispersion, page } = tuning(style, shape, options);
+  const bends2 = !flat(glass);
+  const reach2 = bends2 ? bent : 0;
+  const shine = options.paintsLight ? 0 : options.shine === void 0 ? page : Math.sign(page) * options.shine;
+  const density = Math.min(devicePixelRatio || 1, 2);
+  const theme = page < 0 && !options.paintsLight ? LIGHT : DARK;
+  const light = options.edgeWidth === void 0 ? theme : {
+    ...theme,
+    edgeWidth: options.edgeWidth
+  };
+  const key2 = [
+    width,
+    height,
+    radius,
+    shape.exponent ?? 2,
+    density,
+    JSON.stringify(light),
+    JSON.stringify(options)
+  ].join("|");
+  const maps = encode(key2, () => lensMap(shape, options, light, density));
+  const blur = bends2 ? options.blur ?? 0 : 0;
+  const ink = options.ink ? page < 0 ? "light" : "dark" : void 0;
+  return maps ? {
+    maps,
+    key: `${key2}|${shine}|${ink}`,
+    shine,
+    ink,
+    blur,
+    reach: reach2,
+    dispersion,
+    width,
+    height
+  } : null;
+}
+var surfaces2 = /* @__PURE__ */ new Map();
+var made$2 = 0;
+function render(surface) {
+  const { content: content2 } = surface;
+  const from = content2.getBoundingClientRect();
+  const across = content2.offsetWidth ?? (content2.clientWidth || from.width);
+  const down = content2.offsetHeight ?? (content2.clientHeight || from.height);
+  const shown = [];
+  if (across && down) {
+    const unit3 = from.width / across || 1;
+    for (const member of surface.members) {
+      const at2 = member.glass.getBoundingClientRect();
+      if (!member.fit || !at2.width || !at2.height) continue;
+      const width = at2.width / unit3;
+      const height = at2.height / unit3;
+      const reach2 = member.fit.reach * (Math.min(width, height) / Math.min(member.fit.width, member.fit.height)) * member.amount;
+      const { dispersion } = member.fit;
+      const blur = member.fit.blur * member.amount;
+      const light = member.options.lightLifts ? member.amount : 1;
+      member.placed = {
+        x: (at2.left - from.left) / unit3,
+        y: (at2.top - from.top) / unit3,
+        width,
+        height,
+        reach: reach2,
+        dispersion,
+        blur,
+        light
+      };
+      shown.push(member);
+    }
+  }
+  if (!shown.length) {
+    surface.placed = "";
+    content2.style.removeProperty("filter");
+    if (surface.standIn) content2.style.removeProperty("visibility");
+    surface.standIn = false;
+    return;
+  }
+  const box2 = boxUnits();
+  const standIn = shown.some((member) => member.replaces);
+  surface.standIn = standIn;
+  const structure = shown.map((member) => member.fit.key).join("\n") + (standIn ? "\nstand-in" : "");
+  if (structure !== surface.built || !surface.graph) {
+    surface.graph?.filter.remove();
+    surface.graph = graph(shown.map((member) => member.fit), box2, standIn);
+    container().append(surface.graph.filter);
+    surface.built = structure;
+    surface.placed = "";
+  }
+  const placed2 = shown.map((member) => member.placed);
+  const next = [
+    across,
+    down,
+    ...placed2.flatMap(({ x, y: y2, width, height, reach: reach2, dispersion, blur, light = 1 }) => [
+      x,
+      y2,
+      width,
+      height,
+      reach2,
+      dispersion,
+      blur,
+      light
+    ])
+  ].map((value) => value.toFixed(2)).join(" ");
+  if (next === surface.placed) return;
+  surface.placed = next;
+  place$1(surface.graph, placed2, across, down, box2);
+  surface.graph.filter.id = `${surface.name}-${++surface.version}`;
+  content2.style.filter = `url("#${surface.graph.filter.id}")`;
+  for (const member of shown) {
+    if (!member.replaces) continue;
+    content2.style.visibility = "visible";
+    const { x, y: y2, width, height } = member.placed;
+    const behind = member.replaces.getBoundingClientRect();
+    const unit3 = from.width / across || 1;
+    mask(member.replaces, {
+      image: `url("${member.fit.maps.shape}"), linear-gradient(#000, #000)`,
+      position: `${x + (from.left - behind.left) / unit3}px ${y2 + (from.top - behind.top) / unit3}px, 0 0`,
+      size: `${width}px ${height}px, 100% 100%`
+    });
+  }
+}
+function whenIdle(callback) {
+  if ("requestIdleCallback" in window) {
+    const handle2 = requestIdleCallback(callback, { timeout: 500 });
+    return () => cancelIdleCallback(handle2);
+  }
+  const handle = setTimeout(callback, 50);
+  return () => clearTimeout(handle);
+}
+var touched = -Infinity;
+var held$1 = false;
+var listening = false;
+var pressing = /* @__PURE__ */ new Set();
+var releasing = /* @__PURE__ */ new Set();
+var touch = () => {
+  touched = Date.now();
+};
+var listen$1 = () => {
+  if (listening) return;
+  listening = true;
+  const options = {
+    capture: true,
+    passive: true
+  };
+  for (const type of [
+    "pointerdown",
+    "pointerup",
+    "keydown"
+  ]) window.addEventListener(type, touch, options);
+  window.addEventListener("pointerdown", () => {
+    held$1 = true;
+    for (const pressed of [...pressing]) pressed();
+  }, options);
+  const release = () => {
+    if (!held$1) return;
+    held$1 = false;
+    for (const released of [...releasing]) released();
+  };
+  for (const type of [
+    "pointerup",
+    "pointercancel",
+    "blur"
+  ]) window.addEventListener(type, release, options);
+  window.addEventListener("pointermove", (event) => {
+    if (event.buttons) {
+      held$1 = true;
+      touch();
+    } else release();
+  }, options);
+};
+function onPress(callback) {
+  listen$1();
+  pressing.add(callback);
+  return () => void pressing.delete(callback);
+}
+var CALM = 600;
+var PATIENCE = 4e3;
+function whenCalm(callback) {
+  listen$1();
+  let since = Date.now();
+  let cancel = () => {
+  };
+  let timer = 0;
+  const check = () => {
+    if (held$1) {
+      const released = () => {
+        releasing.delete(released);
+        since = Date.now();
+        check();
+      };
+      releasing.add(released);
+      cancel = () => void releasing.delete(released);
+      return;
+    }
+    if ((within(touched, CALM) || springing()) && within(since, PATIENCE)) {
+      timer = window.setTimeout(check, 100);
+      return;
+    }
+    cancel = whenIdle(callback);
+  };
+  check();
+  return () => {
+    clearTimeout(timer);
+    cancel();
+  };
+}
+function whenShown(callback) {
+  let cancel = () => {
+  };
+  const start = () => {
+    if (document.hidden) return;
+    document.removeEventListener("visibilitychange", start);
+    cancel = whenIdle(callback);
+  };
+  document.addEventListener("visibilitychange", start);
+  start();
+  return () => {
+    document.removeEventListener("visibilitychange", start);
+    cancel();
+  };
+}
+var quiet = () => document.hidden || matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more), (prefers-reduced-motion: reduce)").matches;
+var unseen = (control) => !control.getClientRects().length;
+var over = (control) => {
+  const style = getComputedStyle(control);
+  const edge = (side) => parseFloat(style[`border${side}Width`]) || 0;
+  return `position:absolute;inset:${-edge("Top")}px auto auto ${-edge("Left")}px;box-sizing:border-box;width:calc(100% + ${edge("Left") + edge("Right")}px);height:calc(100% + ${edge("Top") + edge("Bottom")}px);margin:0;opacity:0.01;pointer-events:none`;
+};
+var HOOKS = [
+  "data-testid",
+  "data-test-id",
+  "data-test",
+  "data-cy",
+  "data-qa"
+];
+function understudy(control) {
+  const copy2 = control.cloneNode(true);
+  for (const named2 of [copy2, ...copy2.querySelectorAll("*")]) for (const name of [
+    "id",
+    "role",
+    "name",
+    ...HOOKS
+  ]) named2.removeAttribute(name);
+  copy2.inert = true;
+  copy2.setAttribute("aria-hidden", "true");
+  copy2.style.cssText += `;${over(control)}`;
+  control.append(copy2);
+  return copy2;
+}
+function liftAhead(lift, held2) {
+  let frames2 = 0;
+  const cancel = whenShown(() => {
+    if (held2() || quiet()) return;
+    frames2 = 4;
+    lift(0.02);
+    const next = () => {
+      if (!frames2) return;
+      if (--frames2) return void requestAnimationFrame(next);
+      if (!held2()) lift(0);
+    };
+    requestAnimationFrame(next);
+  });
+  return () => {
+    cancel();
+    frames2 = 0;
+  };
+}
+var MASKING = [
+  "image",
+  "position",
+  "size",
+  "repeat",
+  "composite"
+];
+function mask(element, layers) {
+  for (const part of MASKING) {
+    element.style.removeProperty(`-webkit-mask-${part}`);
+    element.style.removeProperty(`mask-${part}`);
+  }
+  if (!layers) return;
+  const values = {
+    ...layers,
+    repeat: "no-repeat",
+    composite: "exclude"
+  };
+  for (const part of MASKING) {
+    element.style.setProperty(`-webkit-mask-${part}`, part === "composite" ? "xor" : values[part]);
+    element.style.setProperty(`mask-${part}`, values[part]);
+  }
+}
+function createLens(glass, content2, options, replaces) {
+  let surface = surfaces2.get(content2);
+  if (!surface) {
+    surface = {
+      content: content2,
+      lenses: 0,
+      members: [],
+      name: `glisse-lens-${made$2++}`,
+      standIn: false,
+      built: "",
+      placed: "",
+      version: 0
+    };
+    surfaces2.set(content2, surface);
+  }
+  const shared2 = surface;
+  shared2.lenses++;
+  const member = {
+    glass,
+    options,
+    replaces,
+    amount: 1
+  };
+  let active = false;
+  const prepare = () => {
+    member.fit = fit(glass, options) ?? void 0;
+  };
+  const lens = {
+    setActive(next) {
+      if (next === active) return;
+      active = next;
+      if (active) {
+        shared2.members.push(member);
+        prepare();
+      } else {
+        shared2.members.splice(shared2.members.indexOf(member), 1);
+        if (replaces) mask(replaces);
+      }
+      render(shared2);
+    },
+    update(amount) {
+      if (amount !== void 0) member.amount = clamp$6(amount, 0, 1);
+      if (active) render(shared2);
+    },
+    refit() {
+      if (!active) return;
+      prepare();
+      render(shared2);
+    },
+    destroy() {
+      lens.setActive(false);
+      if (--shared2.lenses > 0) return;
+      shared2.graph?.filter.remove();
+      surfaces2.delete(content2);
+    }
+  };
+  return lens;
+}
+function createBackdropLens(glass, options) {
+  const name = `glisse-bend-${made$2++}`;
+  let fitted = null;
+  let built = null;
+  let key2 = "";
+  let amount = 0;
+  let version = 0;
+  const draw = () => {
+    if (!fitted || !built) return;
+    const { width, height, dispersion, blur } = fitted;
+    const reach2 = fitted.reach * amount;
+    place$1(built, [{
+      x: 0,
+      y: 0,
+      width,
+      height,
+      reach: reach2,
+      dispersion,
+      blur: blur * amount
+    }], width, height, false);
+    built.filter.id = `${name}-${++version}`;
+    glass.style.setProperty("--lg-filter", `url("#${built.filter.id}")`);
+  };
+  return {
+    update(next) {
+      next = Math.round(clamp$6(next, 0, 1) * 20) / 20;
+      if (next === amount) return;
+      amount = next;
+      draw();
+    },
+    refit() {
+      fitted = fit(glass, options);
+      if (!fitted) return;
+      if (fitted.key !== key2) {
+        built?.filter.remove();
+        built = graph([{
+          maps: fitted.maps,
+          shine: 0,
+          blur: fitted.blur
+        }], false, false);
+        container().append(built.filter);
+        key2 = fitted.key;
+      }
+      draw();
+    },
+    destroy() {
+      built?.filter.remove();
+      built = null;
+      glass.style.removeProperty("--lg-filter");
+    }
+  };
+}
+var backdrops = /* @__PURE__ */ new Map();
+function fitBackdropLens(glass, options, sized2 = glass) {
+  const fitted = fit(glass, options, sized2);
+  if (!fitted) return;
+  const { maps, key: key2, shine, reach: reach2, dispersion, width, height } = fitted;
+  const id3 = `${key2}|${reach2}|${dispersion}`;
+  let name = backdrops.get(id3);
+  if (!name) {
+    const built = graph([{
+      maps,
+      shine
+    }], false, false);
+    place$1(built, [{
+      x: 0,
+      y: 0,
+      width,
+      height,
+      reach: reach2,
+      dispersion,
+      blur: 0
+    }], width, height, false);
+    name = `glisse-backdrop-${backdrops.size}`;
+    built.filter.id = name;
+    container().append(built.filter);
+    backdrops.set(id3, name);
+  }
+  glass.style.setProperty("--lg-filter", `url("#${name}") var(--lg-finish, saturate(1.5))`);
+}
+var MEDIA = /^(IMG|VIDEO|CANVAS)$/;
+var VERTEX$1 = `#version 300 es
+out vec2 st;
+void main() {
+  vec2 corner = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  st = vec2(corner.x + 1.0, 1.0 - corner.y) * 0.5;
+  gl_Position = vec4(corner, 0.0, 1.0);
+}`;
+var FRAGMENT = `#version 300 es
+precision highp float;
+uniform sampler2D under;
+uniform vec2 size;
+uniform float radius;
+uniform float curve;
+uniform float turn;
+uniform float depth;
+uniform float bend;
+uniform float split;
+uniform float zoom;
+uniform float soft;
+uniform float finest;
+uniform vec2 origin;
+uniform vec2 span;
+uniform float saturation;
+uniform float gain;
+uniform vec3 light;
+uniform vec4 tint;
+uniform float backed;
+uniform int count;
+uniform vec4 boxes[4];
+uniform float rounds[4];
+uniform float curves[4];
+uniform vec4 paints[4];
+in vec2 st;
+out vec4 colour;
+
+// A coarse level read once shows its texels as blocks. Nine readings a texel
+// apart, weighted as a Gaussian, one level finer, are as soft and smooth.
+vec3 media(vec2 point, float level) {
+  vec2 uv = (origin + point) / span;
+  if (level < 0.5) return textureLod(under, uv, level).rgb;
+  float finer = max(level - 1.0, 0.0);
+  vec2 step_ = exp2(finer) / vec2(textureSize(under, 0));
+  vec3 sum = textureLod(under, uv, finer).rgb * 4.0;
+  sum += (textureLod(under, uv + vec2(step_.x, 0.0), finer).rgb + textureLod(under, uv - vec2(step_.x, 0.0), finer).rgb +
+          textureLod(under, uv + vec2(0.0, step_.y), finer).rgb + textureLod(under, uv - vec2(0.0, step_.y), finer).rgb) * 2.0;
+  sum += textureLod(under, uv + step_, finer).rgb + textureLod(under, uv - step_, finer).rgb +
+         textureLod(under, uv + vec2(step_.x, -step_.y), finer).rgb + textureLod(under, uv + vec2(-step_.x, step_.y), finer).rgb;
+  return sum / 16.0;
+}
+
+// The way a corner's curve faces where it passes through a point, the curve
+// being x^e + y^e = 1: e is 2 for a circle's and more for a squarer one, as
+// CSS's corner-shape has it (see lens.ts). The larger of the two is brought
+// to 1 first, as a high power of a small number is nothing at all.
+vec2 facing(vec2 at, float e) {
+  return normalize(pow(at / max(at.x, at.y), vec2(e - 1.0)));
+}
+
+// The point of that curve in line with a point, from the corner's centre.
+vec2 onto(vec2 at, float e) {
+  float most = max(at.x, at.y);
+  return at / (most * pow(pow(at.x / most, e) + pow(at.y / most, e), 1.0 / e));
+}
+
+// How far outside a rounded box's edge a point is, given how far past the
+// centre of its nearest corner it is, the corner being r across. In a corner
+// squarer than a circle's there's no formula for it: from the point of the
+// curve it's in line with, it's a few steps along the curve to the nearest.
+float outside(vec2 corner, float r, float e) {
+  if (e == 2.0 || r <= 0.0 || corner.x <= 0.0 || corner.y <= 0.0)
+    return length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - r;
+  vec2 at = corner / r;
+  vec2 near = onto(at, e);
+  for (int i = 0; i < 6; i++) {
+    vec2 along = facing(near, e).yx * vec2(-1.0, 1.0);
+    near = onto(max(near + along * dot(at - near, along), 1e-6), e);
+  }
+  return sign(dot(at - near, facing(near, e))) * distance(at, near) * r;
+}
+
+// What's under the glass at a point: the media, if there is any, then each
+// layer over it, a rounded box of one colour, softened as far as the frost.
+vec4 seen(vec2 point, float level) {
+  vec4 shown = backed > 0.5 ? vec4(media(point, level), 1.0) : vec4(0.0);
+  float feather = max(1.0, exp2(soft) * 0.5);
+  for (int i = 0; i < 4; i++) {
+    if (i >= count) break;
+    float away = outside(abs(point - boxes[i].xy) - boxes[i].zw + rounds[i], rounds[i], curves[i]);
+    float cover = clamp(0.5 - away / feather, 0.0, 1.0) * paints[i].a;
+    shown = shown * (1.0 - cover) + vec4(paints[i].rgb * cover, cover);
+  }
+  return shown;
+}
+
+void main() {
+  vec2 point = st * size;
+  vec2 from = point - size * 0.5;
+  float edge = outside(abs(from) - size * 0.5 + radius, radius, curve);
+
+  // The way in from the rim, turned smoothly round each corner.
+  vec2 round = abs(from) - size * 0.5 + turn;
+  vec2 out_ = round.x > 0.0 && round.y > 0.0
+    ? sign(from) * (curve == 2.0 ? normalize(round) : facing(round, curve))
+    : round.x > round.y ? vec2(sign(from.x), 0.0) : vec2(0.0, sign(from.y));
+
+  float x = clamp(-edge / max(depth, 0.001), 0.0, 1.0);
+  float pull = bend * (1.0 - sqrt((2.0 - x) * x));
+  vec2 base = size * 0.5 + from / zoom - out_ * pull;
+  vec2 spread = out_ * pull * split;
+  // What's bent is also squeezed, so it's read a little softer.
+  float level = max(0.0, finest + soft);
+
+  vec4 shown;
+  if (dot(spread, spread) < 0.04) {
+    shown = seen(base, level);
+  } else {
+    // Read as softly as the readings are apart, so the colours run into each other and don't band.
+    float wide = max(level, finest + log2(max(length(spread) / 3.0, 1.0)));
+    vec4 a = seen(base + spread, wide);
+    vec4 b = seen(base + spread * 0.6667, wide);
+    vec4 c = seen(base + spread * 0.3333, wide);
+    vec4 d = seen(base, wide);
+    vec4 e = seen(base - spread * 0.3333, wide);
+    vec4 f = seen(base - spread * 0.6667, wide);
+    vec4 g = seen(base - spread, wide);
+    shown = vec4(
+      (a.r + b.r * 0.6667 + c.r * 0.3333) * 0.5,
+      (b.g * 0.3333 + c.g * 0.6667 + d.g + e.g * 0.6667 + f.g * 0.3333) / 3.0,
+      (e.b * 0.3333 + f.b * 0.6667 + g.b) * 0.5,
+      (a.a + b.a + c.a + d.a + e.a + f.a + g.a) / 7.0
+    );
+  }
+
+  // Colours are held times their alpha.
+  shown.rgb = min(shown.rgb * gain, shown.a);
+  float grey = dot(shown.rgb, vec3(0.2126, 0.7152, 0.0722));
+  shown.rgb = clamp(mix(vec3(grey), shown.rgb, saturation), 0.0, shown.a);
+  shown = shown * (1.0 - tint.a) + vec4(tint.rgb * tint.a, tint.a);
+
+  // The rim catches the light as the system's key and fill highlights do: a
+  // fine line along the edge and a soft glow inside it, brightest where they
+  // face the light from the upper left and, less, its echo from the lower right.
+  if (light.y > 0.0) {
+    float line = clamp(1.0 + edge / light.x, 0.0, 1.0);
+    float glow = clamp(1.0 + edge / light.z, 0.0, 1.0);
+    float key = clamp(dot(out_, vec2(-0.7071, -0.7071)), 0.0, 1.0);
+    float fill = clamp(dot(out_, vec2(0.7071, 0.7071)), 0.0, 1.0);
+    float lit = light.y * (0.3 + 0.7 * max(key, 0.6 * fill)) * max(line * line, 0.45 * glow * glow);
+    shown = shown * (1.0 - lit) + vec4(lit);
+  }
+  colour = shown * clamp(0.5 - edge, 0.0, 1.0);
+}`;
+var UNIFORMS = [
+  "size",
+  "radius",
+  "curve",
+  "turn",
+  "depth",
+  "bend",
+  "split",
+  "zoom",
+  "soft",
+  "finest",
+  "origin",
+  "span",
+  "saturation",
+  "gain",
+  "light",
+  "tint",
+  "backed",
+  "count",
+  "boxes",
+  "rounds",
+  "curves",
+  "paints"
+];
+var shared$1;
+var losses = 0;
+var made$1 = 0;
+function stage$1() {
+  if (shared$1 !== void 0) return shared$1;
+  shared$1 = null;
+  if (typeof document === "undefined") return null;
+  try {
+    shared$1 = build$1();
+  } catch {
+  }
+  return shared$1;
+}
+function build$1() {
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext?.("webgl2", {
+    antialias: false,
+    depth: false,
+    stencil: false,
+    premultipliedAlpha: true
+  });
+  const pen = document.createElement("canvas").getContext?.("2d", { willReadFrequently: true });
+  if (!gl || !pen) return null;
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX$1], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+  gl.uniform1i(gl.getUniformLocation(program, "under"), 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.enable(gl.SCISSOR_TEST);
+  canvas.addEventListener("webglcontextlost", () => {
+    if (document.visibilityState !== "hidden") losses = performance.now() - made$1 > 1e4 ? 1 : losses + 1;
+    shared$1 = losses > 3 ? null : void 0;
+    for (const source of sources.values()) source.texture = null;
+  }, { once: true });
+  made$1 = performance.now();
+  const blank = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, blank);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, /* @__PURE__ */ new Uint8Array(4));
+  gl.viewport(0, 0, 1, 1);
+  gl.scissor(0, 0, 1, 1);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  pen.drawImage(canvas, 0, 0);
+  gl.deleteTexture(blank);
+  return {
+    canvas,
+    gl,
+    at: Object.fromEntries(UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)])),
+    largest: Math.min(Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 4096, 8192),
+    pen
+  };
+}
+var KEPT$1 = 3e4;
+var sources = /* @__PURE__ */ new Map();
+function natural(media) {
+  const [width, height] = media instanceof HTMLImageElement ? [media.naturalWidth, media.naturalHeight] : media instanceof HTMLVideoElement ? [media.videoWidth, media.videoHeight] : [media.width, media.height];
+  if (!width || !height) return null;
+  if (media instanceof HTMLImageElement && !media.complete) return null;
+  if (media instanceof HTMLVideoElement && media.readyState < 2) return null;
+  return [width, height];
+}
+var showing = ({ media, shot }, frame3) => media instanceof HTMLImageElement ? decodedAs(media) : media instanceof HTMLVideoElement ? shot ?? media.currentTime : frame3;
+var decodes = /* @__PURE__ */ new WeakMap();
+function decodedAs(picture) {
+  const of = picture.currentSrc || picture.src;
+  if (typeof picture.decode !== "function") return of;
+  let decode = decodes.get(picture);
+  if (decode?.of !== of) {
+    const made2 = {
+      of,
+      done: false
+    };
+    decodes.set(picture, decode = made2);
+    const settle = () => void (made2.done = true);
+    picture.decode().then(settle, settle);
+  }
+  return decode.done ? of : `${of} `;
+}
+function watch(source) {
+  const video = source.media;
+  if (video instanceof HTMLCanvasElement) return;
+  const loaded2 = () => {
+    if (!source.barred) return;
+    source.barred = false;
+    const again = [...source.again];
+    source.again.clear();
+    for (const draw of again) draw();
+  };
+  const event = video instanceof HTMLVideoElement ? "loadeddata" : "load";
+  video.addEventListener(event, loaded2);
+  source.unwatch = () => video.removeEventListener(event, loaded2);
+  if (!(video instanceof HTMLVideoElement) || !video.requestVideoFrameCallback) return;
+  source.shot = 0;
+  const next = () => {
+    if (!source.held) return;
+    source.shot++;
+    video.requestVideoFrameCallback(next);
+  };
+  video.requestVideoFrameCallback(next);
+}
+function refresh(on2, source, frame3) {
+  if (source.barred) return false;
+  if (source.frame === frame3) return !!source.texture;
+  source.frame = frame3;
+  const { media } = source;
+  if (!media.isConnected) return !!source.texture;
+  if (media instanceof HTMLCanvasElement) painted = true;
+  const own3 = natural(media);
+  if (!own3) return !!source.texture;
+  const shows = showing(source, frame3);
+  if (source.texture && shows === source.shows) return true;
+  const { gl } = on2;
+  if (!source.texture) {
+    source.texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, source.texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  } else gl.bindTexture(gl.TEXTURE_2D, source.texture);
+  try {
+    const fits = Math.min(1, on2.largest / own3[0], on2.largest / own3[1]);
+    if (fits < 1) {
+      const paper = on2.pen.canvas;
+      paper.width = Math.floor(own3[0] * fits);
+      paper.height = Math.floor(own3[1] * fits);
+      on2.pen.drawImage(media, 0, 0, paper.width, paper.height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paper);
+      [source.width, source.height] = [paper.width, paper.height];
+    } else {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, media);
+      [source.width, source.height] = own3;
+    }
+  } catch {
+    source.barred = true;
+    gl.deleteTexture(source.texture);
+    source.texture = null;
+    for (const lens of source.lenses) lens.bar();
+    return false;
+  }
+  gl.generateMipmap(gl.TEXTURE_2D);
+  source.shows = shows;
+  source.version++;
+  return true;
+}
+function amountOf(filter, name) {
+  const [, amount, percent2] = new RegExp(`${name}\\(\\s*([\\d.]+)(%?)\\s*\\)`).exec(filter) ?? [];
+  return amount ? parseFloat(amount) / (percent2 ? 100 : 1) : 1;
+}
+function finishOf(style) {
+  const filter = style.getPropertyValue("--lg-filter");
+  if (filter.trim()) return {
+    gain: amountOf(filter, "brightness"),
+    saturation: amountOf(filter, "saturate")
+  };
+  const gain = parseFloat(style.getPropertyValue("--lg-gain"));
+  const saturation = parseFloat(style.getPropertyValue("--lg-saturate"));
+  return {
+    gain: Number.isFinite(gain) ? gain : 1,
+    saturation: Number.isFinite(saturation) ? saturation : 1.5
+  };
+}
+function placed(media, own3, style) {
+  const box2 = media.getBoundingClientRect();
+  const fit2 = style.objectFit;
+  if (fit2 === "fill" || !fit2) return box2;
+  const across = box2.width / own3[0];
+  const down = box2.height / own3[1];
+  let scale = fit2 === "cover" ? Math.max(across, down) : fit2 === "contain" ? Math.min(across, down) : 1;
+  if (fit2 === "none" || fit2 === "scale-down") {
+    const laid = media.offsetWidth ? box2.width / media.offsetWidth : 1;
+    scale = fit2 === "none" ? laid : Math.min(laid, across, down);
+  }
+  const width = own3[0] * scale;
+  const height = own3[1] * scale;
+  const [x = "50%", y2 = "50%"] = style.objectPosition.split(" ");
+  const along = (value, free, laid) => value.endsWith("%") ? free * parseFloat(value) / 100 : (parseFloat(value) || 0) * laid;
+  return new DOMRect(box2.x + along(x, box2.width - width, media.offsetWidth ? box2.width / media.offsetWidth : 1), box2.y + along(y2, box2.height - height, media.offsetHeight ? box2.height / media.offsetHeight : 1), width, height);
+}
+var lenses$1 = /* @__PURE__ */ new Set();
+var ticking$1 = 0;
+var frames$1 = 0;
+var painted = false;
+var LATER = -1;
+var after;
+function later() {
+  if (!after) {
+    after = new MessageChannel();
+    after.port1.onmessage = () => {
+      if (ticking$1 === LATER) ticking$1 = lenses$1.size ? requestAnimationFrame(tick$1) : 0;
+    };
+  }
+  ticking$1 = LATER;
+  after.port2.postMessage(0);
+}
+function tick$1() {
+  frames$1++;
+  painted = false;
+  const on2 = stage$1();
+  if (on2) for (const lens of lenses$1) lens.draw(on2, frames$1);
+  else {
+    for (const lens of [...lenses$1]) lens.bar(true);
+    lenses$1.clear();
+  }
+  if (!lenses$1.size) ticking$1 = 0;
+  else if (painted && typeof MessageChannel !== "undefined") later();
+  else ticking$1 = requestAnimationFrame(tick$1);
+}
+var colours = /* @__PURE__ */ new Map();
+var swatch;
+function parse$1(colour) {
+  let parsed = colours.get(colour);
+  if (parsed) return parsed;
+  if (swatch === void 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    swatch = canvas.getContext("2d", { willReadFrequently: true });
+  }
+  const pen = swatch;
+  if (!pen) return [
+    0,
+    0,
+    0,
+    0
+  ];
+  pen.clearRect(0, 0, 1, 1);
+  pen.fillStyle = "#0000";
+  pen.fillStyle = colour;
+  pen.fillRect(0, 0, 1, 1);
+  const [r = 0, g = 0, b2 = 0, a = 0] = pen.getImageData(0, 0, 1, 1).data;
+  parsed = [
+    r / 255,
+    g / 255,
+    b2 / 255,
+    a / 255
+  ];
+  if (colours.size > 64) colours.clear();
+  colours.set(colour, parsed);
+  return parsed;
+}
+var drawsWhole = (source) => MEDIA.test(source.tagName) && !!stage$1();
+var drawsGlass = () => !!stage$1();
+function bevel(style, shape, options) {
+  const share = parseFloat(style.getPropertyValue("--lg-glass-depth"));
+  return Number.isFinite(share) ? Math.max(0, Math.min(1, share)) * Math.min(shape.width, shape.height) / 2 : depthOf2(shape, options);
+}
+var hole = (shape) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${shape.width} ${shape.height}' preserveAspectRatio='none'>${shape.exponent ? `<path d='${outline(shape)}'/>` : `<rect width='${shape.width}' height='${shape.height}' rx='${shape.radius}'/>`}</svg>`)}")`;
+function createOpticLens(glass, media, options, optic = {}) {
+  const { layers, replaces, tune, instead } = optic;
+  let other = null;
+  const layer = document.createElement("i");
+  layer.className = "lg-drawn";
+  layer.setAttribute("aria-hidden", "true");
+  const canvas = document.createElement("canvas");
+  const to = canvas.getContext("2d");
+  layer.append(canvas);
+  let source = media ? sources.get(media) : void 0;
+  if (media && !source) {
+    source = {
+      media,
+      texture: null,
+      width: 0,
+      height: 0,
+      shows: void 0,
+      frame: -1,
+      version: 0,
+      barred: false,
+      lenses: /* @__PURE__ */ new Set(),
+      held: 0,
+      again: /* @__PURE__ */ new Set()
+    };
+    sources.set(media, source);
+  }
+  if (source && !source.held++) {
+    clearTimeout(source.spare);
+    source.unwatch?.();
+    watch(source);
+  }
+  const from = source ?? null;
+  const ready = whenIdle(() => {
+    if (gone || matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more)").matches) return;
+    const on2 = stage$1();
+    if (on2 && from && !from.texture && media instanceof HTMLImageElement) refresh(on2, from, frames$1);
+  });
+  const boxes2 = /* @__PURE__ */ new Float32Array(16);
+  const rounds = /* @__PURE__ */ new Float32Array(4);
+  const curves = /* @__PURE__ */ new Float32Array(4);
+  const paints = /* @__PURE__ */ new Float32Array(16);
+  let active = false;
+  let gone = false;
+  let shape = null;
+  let depth = 0;
+  let bend2 = 0;
+  let dispersion = 0;
+  let blur = 0;
+  let saturation = 1.5;
+  let gain = 1;
+  let zoom = 1;
+  let last2 = "";
+  let was = "";
+  let cut = "";
+  let masked = "";
+  let style = null;
+  let fit2 = null;
+  const read = () => {
+    style = getComputedStyle(glass);
+    fit2 = media ? getComputedStyle(media) : null;
+    shape = shapeOf(glass, style);
+    if (!shape) return;
+    if (tune) {
+      depth = tune.depth * Math.min(shape.width, shape.height) / 2;
+      const bends2 = !flat(glass);
+      bend2 = bends2 ? tune.bend * depth : 0;
+      ({ dispersion, blur } = tune);
+      saturation = tune.saturate ?? 1.5;
+      gain = 1;
+      zoom = bends2 ? tune.zoom ?? 1 : 1;
+    } else {
+      depth = bevel(style, shape, options);
+      const tuned = tuning(style, shape, options);
+      bend2 = tuned.reach / Math.max(depthOf2(shape, options), 1e-3) * depth * 0.5;
+      dispersion = tuned.dispersion;
+      const frost = parseFloat(style.getPropertyValue("--lg-blur"));
+      blur = Number.isFinite(frost) ? frost : 3;
+      ({ gain, saturation } = finishOf(style));
+      const grown = parseFloat(style.getPropertyValue("--lg-glass-zoom"));
+      zoom = Number.isFinite(grown) ? Math.max(0.25, Math.min(8, grown)) : 1;
+    }
+    cut = replaces ? hole(shape) : "";
+    const now = [
+      shape.width,
+      shape.height,
+      shape.radius,
+      shape.exponent ?? 2,
+      depth,
+      bend2,
+      dispersion,
+      blur,
+      saturation,
+      gain,
+      zoom
+    ].join("|");
+    if (now === was) return;
+    was = now;
+    last2 = "";
+    masked = "";
+  };
+  const show = (on2) => {
+    if (on2) {
+      if (layer.parentNode !== glass) glass.prepend(layer);
+    } else {
+      layer.remove();
+      glass.removeAttribute("data-drawn");
+    }
+  };
+  const retry = () => {
+    if (gone || !other) return;
+    other.setActive(false);
+    other.destroy();
+    other = null;
+    if (!active) return;
+    active = false;
+    lens.setActive(true);
+  };
+  const drawn = {
+    bar(lost) {
+      if (layers && !lost) return;
+      show(false);
+      if (replaces) mask(replaces);
+      masked = "";
+      from?.lenses.delete(drawn);
+      lenses$1.delete(drawn);
+      if (other || !instead) return;
+      other = instead();
+      if (!lost) from?.again.add(retry);
+      if (active) other.setActive(true);
+    },
+    draw(on2, frame3) {
+      if (!to || !shape || !style) return;
+      if (glass.offsetWidth !== shape.width || glass.offsetHeight !== shape.height) {
+        read();
+        if (!shape) return;
+      }
+      const at2 = glass.getBoundingClientRect();
+      if (!at2.width || !at2.height || at2.bottom < 0 || at2.right < 0 || at2.top > innerHeight || at2.left > innerWidth) return;
+      if (layer.checkVisibility?.() === false) return;
+      const density = Math.min(devicePixelRatio || 1, 2);
+      let box2 = at2;
+      const backing = from && !(from.barred && layers) ? from : null;
+      if (backing && media && fit2) {
+        if (!refresh(on2, backing, frame3)) return;
+        const own3 = natural(media);
+        if (!own3) return;
+        box2 = placed(media, own3, fit2);
+        if (!box2.width || !box2.height) return;
+      }
+      if (layer.parentNode !== glass) show(true);
+      if (replaces && !backing) {
+        const behind = replaces.getBoundingClientRect();
+        const unit3 = replaces.offsetWidth ? behind.width / replaces.offsetWidth : 1;
+        const position = `${((at2.x - behind.x) / unit3).toFixed(2)}px ${((at2.y - behind.y) / unit3).toFixed(2)}px, 0 0`;
+        const size = `${(at2.width / unit3).toFixed(2)}px ${(at2.height / unit3).toFixed(2)}px, 100% 100%`;
+        if (position + size !== masked) {
+          masked = position + size;
+          mask(replaces, {
+            image: `${cut}, linear-gradient(#000, #000)`,
+            position,
+            size
+          });
+        }
+      }
+      let count = 0;
+      for (const each of layers?.() ?? []) {
+        if (count === 4) break;
+        const its = each.getBoundingClientRect();
+        if (!its.width || !its.height) continue;
+        const look = getComputedStyle(each);
+        const [r, g, b2, a] = parse$1(look.backgroundColor);
+        const alpha = a * (parseFloat(look.opacity) || 0);
+        if (alpha <= 0) continue;
+        const grown = each.offsetWidth ? its.width / each.offsetWidth : 1;
+        boxes2.set([
+          (its.x + its.width / 2 - at2.x) * density,
+          (its.y + its.height / 2 - at2.y) * density,
+          its.width / 2 * density,
+          its.height / 2 * density
+        ], count * 4);
+        const cornered = shapeOf(each, look);
+        rounds[count] = (cornered?.radius ?? 0) * grown * density;
+        curves[count] = cornered?.exponent ?? 2;
+        paints.set([
+          r,
+          g,
+          b2,
+          alpha
+        ], count * 4);
+        count++;
+      }
+      const tint = style.backgroundColor;
+      const key2 = [
+        (at2.x - box2.x).toFixed(2),
+        (at2.y - box2.y).toFixed(2),
+        at2.width.toFixed(2),
+        at2.height.toFixed(2),
+        box2.width.toFixed(2),
+        box2.height.toFixed(2),
+        density,
+        depth,
+        bend2,
+        dispersion,
+        blur,
+        tint,
+        backing?.version,
+        count,
+        count ? boxes2.subarray(0, count * 4).join() + rounds.subarray(0, count).join() + curves.subarray(0, count).join() + paints.subarray(0, count * 4).join() : ""
+      ].join("|");
+      if (key2 === last2) return;
+      last2 = key2;
+      const width = Math.round(at2.width * density);
+      const height = Math.round(at2.height * density);
+      const { gl, at: set } = on2;
+      const roomy = (side) => Math.ceil(side * 1.25 / 64) * 64;
+      if (on2.canvas.width < width) on2.canvas.width = roomy(width);
+      if (on2.canvas.height < height) on2.canvas.height = roomy(height);
+      const scale = Math.min(at2.width, at2.height) / Math.min(shape.width, shape.height) * density;
+      const round2 = Math.min(Math.max(shape.radius, depth), Math.min(shape.width, shape.height) / 2);
+      gl.viewport(0, 0, width, height);
+      gl.scissor(0, 0, width, height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, backing?.texture ?? null);
+      gl.uniform1f(set.backed, backing ? 1 : 0);
+      gl.uniform1i(set.count, count);
+      if (count) {
+        gl.uniform4fv(set.boxes, boxes2);
+        gl.uniform1fv(set.rounds, rounds);
+        gl.uniform1fv(set.curves, curves);
+        gl.uniform4fv(set.paints, paints);
+      }
+      gl.uniform2f(set.size, width, height);
+      gl.uniform1f(set.radius, shape.radius * scale);
+      gl.uniform1f(set.curve, shape.exponent ?? 2);
+      gl.uniform1f(set.turn, round2 * scale);
+      gl.uniform1f(set.depth, depth * scale);
+      gl.uniform1f(set.bend, bend2 * scale);
+      gl.uniform1f(set.split, 0.2 * dispersion);
+      gl.uniform1f(set.zoom, zoom);
+      gl.uniform2f(set.origin, (at2.x - box2.x) * density, (at2.y - box2.y) * density);
+      gl.uniform2f(set.span, box2.width * density, box2.height * density);
+      const texels = from ? Math.max(from.width / (box2.width * density), from.height / (box2.height * density)) : 1;
+      gl.uniform1f(set.finest, Math.log2(Math.max(texels, 1e-3)));
+      gl.uniform1f(set.soft, Math.log2(Math.max(1, 2.5 * blur * scale)));
+      gl.uniform1f(set.saturation, saturation);
+      gl.uniform1f(set.gain, gain);
+      gl.uniform3f(set.light, 1.5 * density, tune?.rim ?? 0, Math.max(1.5 * density, 0.07 * Math.min(width, height)));
+      gl.uniform4f(set.tint, ...parse$1(tint));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      } else to.clearRect(0, 0, width, height);
+      to.drawImage(on2.canvas, 0, on2.canvas.height - height, width, height, 0, 0, width, height);
+      if (!glass.hasAttribute("data-drawn")) glass.setAttribute("data-drawn", "whole");
+    }
+  };
+  const lens = {
+    setActive(next) {
+      if (next === active) return;
+      active = next;
+      if (instead && !other && (layers ? !stage$1() : from?.barred)) {
+        other = instead();
+        if (stage$1()) from?.again.add(retry);
+      }
+      if (other) return other.setActive(next);
+      if (active) {
+        if (from?.barred && !layers || !stage$1()) return;
+        read();
+        show(true);
+        from?.lenses.add(drawn);
+        lenses$1.add(drawn);
+        drawn.draw(stage$1(), frames$1);
+        ticking$1 ||= requestAnimationFrame(tick$1);
+      } else {
+        show(false);
+        if (replaces) mask(replaces);
+        masked = "";
+        from?.lenses.delete(drawn);
+        lenses$1.delete(drawn);
+      }
+    },
+    update(amount) {
+      other?.update(amount);
+    },
+    refit() {
+      if (other) other.refit();
+      else if (active) read();
+    },
+    destroy() {
+      if (gone) return;
+      gone = true;
+      ready();
+      lens.setActive(false);
+      other?.destroy();
+      from?.again.delete(retry);
+      if (!from || !media || --from.held > 0) return;
+      from.spare = setTimeout(() => {
+        if (from.held) return;
+        from.unwatch?.();
+        if (from.texture && shared$1) shared$1.gl.deleteTexture(from.texture);
+        from.texture = null;
+        if (sources.get(media) === from) sources.delete(media);
+      }, KEPT$1);
+    }
+  };
+  return lens;
+}
+var drawsLens = () => boxUnits() && !!stage();
+var clamp$5 = (value, min, max) => Math.min(max, Math.max(min, value));
+var VERTEX = `#version 300 es
+out vec2 uv;
+out vec2 st;
+void main() {
+  vec2 corner = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  uv = vec2(corner.x + 1.0, 1.0 - corner.y) * 0.5;
+  st = (corner + 1.0) * 0.5;
+  gl_Position = vec4(corner, 0.0, 1.0);
+}`;
+var BEND = `#version 300 es
+precision highp float;
+uniform sampler2D under;
+uniform sampler2D field;
+uniform vec2 size;
+uniform vec2 window;
+uniform vec2 origin;
+uniform float scale;
+uniform float reach;
+uniform float split;
+in vec2 st;
+out vec4 colour;
+
+vec4 at(vec2 point) {
+  vec2 from = (origin + point * scale) / window;
+  if (any(lessThan(from, vec2(0.0))) || any(greaterThan(from, vec2(1.0)))) return vec4(0.0);
+  return texture(under, from);
+}
+
+void main() {
+  vec2 point = st * size;
+  vec2 pull = texture(field, st).rg * reach;
+  vec4 red = at(point - pull * (1.0 + 0.2 * split));
+  vec4 green = at(point - pull * (1.0 + 0.1 * split));
+  vec4 blue = at(point - pull);
+  colour = vec4(red.r, green.g, blue.b, (red.a + green.a + blue.a) / 3.0);
+}`;
+var SOFTEN = `#version 300 es
+precision highp float;
+uniform sampler2D under;
+uniform vec2 stride;
+in vec2 st;
+out vec4 colour;
+void main() {
+  vec4 sum = vec4(0.0);
+  float total = 0.0;
+  for (int i = -8; i <= 8; i++) {
+    float x = float(i) * 0.375;
+    float weight = exp(-0.5 * x * x);
+    sum += texture(under, st + stride * x) * weight;
+    total += weight;
+  }
+  colour = sum / total;
+}`;
+var FINISH = `#version 300 es
+precision highp float;
+uniform sampler2D under;
+uniform sampler2D field;
+uniform float saturation;
+uniform float gain;
+uniform vec4 tint;
+in vec2 uv;
+out vec4 colour;
+void main() {
+  vec4 lens = texture(field, uv);
+  vec4 seen = texture(under, uv);
+  seen.rgb = min(seen.rgb * gain, seen.a);
+  float grey = dot(seen.rgb, vec3(0.2126, 0.7152, 0.0722));
+  seen.rgb = clamp(mix(vec3(grey), seen.rgb, saturation), 0.0, seen.a);
+  seen.rgb = seen.rgb * (1.0 - tint.a) + tint.rgb * tint.a * seen.a;
+  colour = seen * min(lens.b, lens.a);
+}`;
+var shared;
+function stage() {
+  if (shared !== void 0) return shared;
+  shared = null;
+  if (typeof document === "undefined") return null;
+  try {
+    shared = build();
+  } catch {
+  }
+  return shared;
+}
+function build() {
+  const canvas = document.createElement("canvas");
+  const paper = document.createElement("canvas");
+  const gl = canvas.getContext?.("webgl2", {
+    antialias: false,
+    depth: false,
+    stencil: false
+  });
+  const pen = paper.getContext?.("2d");
+  if (!gl || !pen) return null;
+  const step = (fragment, ...names2) => {
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    gl.uniform1i(gl.getUniformLocation(program, "under"), 0);
+    gl.uniform1i(gl.getUniformLocation(program, "field"), 1);
+    return {
+      program,
+      at: Object.fromEntries(names2.map((name) => [name, gl.getUniformLocation(program, name)]))
+    };
+  };
+  const bend2 = step(BEND, "size", "window", "origin", "scale", "reach", "split");
+  const soften2 = step(SOFTEN, "stride");
+  const finish = step(FINISH, "saturation", "gain", "tint");
+  if (!bend2 || !soften2 || !finish) return null;
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.enable(gl.SCISSOR_TEST);
+  const under = texture(gl);
+  const frame3 = gl.createFramebuffer();
+  canvas.addEventListener("webglcontextlost", () => {
+    shared = void 0;
+  });
+  return {
+    canvas,
+    gl,
+    bend: bend2,
+    soften: soften2,
+    finish,
+    under,
+    largest: Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 4096,
+    drawn: /* @__PURE__ */ new Map(),
+    frame: frame3,
+    paper,
+    pen
+  };
+}
+function texture(gl) {
+  const made2 = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, made2);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return made2;
+}
+var percent = (value, fallback) => value?.endsWith("%") ? parseFloat(value) / 100 : value === "left" || value === "top" ? 0 : value === "right" || value === "bottom" ? 1 : fallback;
+function rounded(pen, box2, radius) {
+  pen.beginPath();
+  if (radius > 0 && pen.roundRect) pen.roundRect(box2.x, box2.y, box2.width, box2.height, Math.min(radius, box2.width / 2, box2.height / 2));
+  else pen.rect(box2.x, box2.y, box2.width, box2.height);
+}
+function place(pen, media, across, down, box2, fit2, position, radius) {
+  if (!across || !down || !box2.width || !box2.height) return;
+  let width = box2.width;
+  let height = box2.height;
+  const cover = Math.max(box2.width / across, box2.height / down);
+  const contain = Math.min(box2.width / across, box2.height / down);
+  const scale = fit2 === "cover" ? cover : fit2 === "contain" ? contain : fit2 === "scale-down" ? Math.min(1, contain) : fit2 === "none" ? 1 : 0;
+  if (scale) {
+    width = across * scale;
+    height = down * scale;
+  }
+  const [x, y2] = position.split(" ");
+  pen.save();
+  rounded(pen, box2, radius);
+  pen.clip();
+  pen.drawImage(media, box2.x + (box2.width - width) * percent(x, 0.5), box2.y + (box2.height - height) * percent(y2, 0.5), width, height);
+  pen.restore();
+}
+function split(list) {
+  const parts2 = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < list.length; i++) if (list[i] === "(") depth++;
+  else if (list[i] === ")") depth--;
+  else if (list[i] === "," && !depth) {
+    parts2.push(list.slice(from, i).trim());
+    from = i + 1;
+  }
+  parts2.push(list.slice(from).trim());
+  return parts2;
+}
+var SIDES = {
+  top: 0,
+  right: 90,
+  bottom: 180,
+  left: 270
+};
+function gradient(pen, value, box2) {
+  const inner = /^linear-gradient\((.*)\)$/s.exec(value)?.[1];
+  if (!inner) return null;
+  const stops = split(inner);
+  let angle = 180;
+  const first = stops[0];
+  if (/^-?[\d.]+deg$/.test(first)) {
+    angle = parseFloat(first);
+    stops.shift();
+  } else if (first.startsWith("to ")) {
+    const [a, b2] = first.slice(3).split(" ");
+    if (b2 === void 0) angle = SIDES[a] ?? 180;
+    else {
+      const across = a === "left" || b2 === "left" ? -1 : 1;
+      const up = a === "top" || b2 === "top" ? 1 : -1;
+      angle = Math.atan2(across * box2.height, up * box2.width) * 180 / Math.PI;
+    }
+    stops.shift();
+  }
+  const radians = angle * Math.PI / 180;
+  const dx = Math.sin(radians);
+  const dy = -Math.cos(radians);
+  const half = (Math.abs(box2.width * dx) + Math.abs(box2.height * dy)) / 2;
+  const cx2 = box2.x + box2.width / 2;
+  const cy = box2.y + box2.height / 2;
+  const made2 = pen.createLinearGradient(cx2 - dx * half, cy - dy * half, cx2 + dx * half, cy + dy * half);
+  const placed2 = stops.map((stop) => {
+    const at2 = /^(.*?)\s+(-?[\d.]+)(%|px)$/.exec(stop);
+    return at2 ? {
+      colour: at2[1],
+      at: at2[3] === "%" ? parseFloat(at2[2]) / 100 : parseFloat(at2[2]) / (2 * half)
+    } : {
+      colour: stop,
+      at: NaN
+    };
+  });
+  if (placed2.length < 2) return null;
+  if (Number.isNaN(placed2[0].at)) placed2[0].at = 0;
+  if (Number.isNaN(placed2.at(-1).at)) placed2.at(-1).at = 1;
+  for (let i = 1; i < placed2.length; i++) {
+    if (!Number.isNaN(placed2[i].at)) continue;
+    let next = i;
+    while (Number.isNaN(placed2[next].at)) next++;
+    for (let k2 = i; k2 < next; k2++) placed2[k2].at = placed2[i - 1].at + (placed2[next].at - placed2[i - 1].at) * (k2 - i + 1) / (next - i + 1);
+  }
+  try {
+    let last2 = 0;
+    for (const stop of placed2) made2.addColorStop(last2 = clamp$5(Math.max(stop.at, last2), 0, 1), stop.colour);
+  } catch {
+    return null;
+  }
+  return made2;
+}
+var images = /* @__PURE__ */ new Map();
+function image(url, loaded2) {
+  let made2 = images.get(url);
+  if (!made2) {
+    made2 = new Image();
+    made2.crossOrigin = "anonymous";
+    made2.src = url;
+    images.set(url, made2);
+  }
+  if (!made2.complete) made2.addEventListener("load", loaded2, { once: true });
+  return made2;
+}
+var INKED = [
+  "fill",
+  "stroke",
+  "stroke-width",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-dasharray",
+  "opacity",
+  "fill-opacity",
+  "stroke-opacity"
+];
+function drawing(element, style) {
+  const copy2 = element.cloneNode(true);
+  const originals = [element, ...element.querySelectorAll("*")];
+  const copies = [copy2, ...copy2.querySelectorAll("*")];
+  originals.forEach((original, i) => {
+    const look = original === element ? style : getComputedStyle(original);
+    for (const name of INKED) copies[i].style.setProperty(name, look.getPropertyValue(name));
+  });
+  const box2 = element.getBoundingClientRect();
+  copy2.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  copy2.setAttribute("width", String(box2.width || 1));
+  copy2.setAttribute("height", String(box2.height || 1));
+  for (const name of [
+    "width",
+    "height",
+    "transform",
+    "translate",
+    "rotate",
+    "scale"
+  ]) copy2.style.removeProperty(name);
+  copy2.style.color = style.color;
+  return `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy2))}`;
+}
+var transparent = (colour) => colour === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(colour);
+function boxes$1(element, style, alpha, changed, pieces) {
+  const radius = parseFloat(style.borderTopLeftRadius) || 0;
+  const colour = style.backgroundColor;
+  const layer = split(style.backgroundImage).at(-1);
+  const url = /^url\(["']?(.*?)["']?\)$/.exec(layer)?.[1];
+  const picture = url ? image(url, changed) : null;
+  const filled = !transparent(colour);
+  if (filled || layer !== "none") {
+    const size = style.backgroundSize.split(",").at(-1).trim();
+    const position2 = style.backgroundPosition.split(",").at(-1).trim();
+    pieces.push({
+      element,
+      alpha,
+      media: picture ?? void 0,
+      paint(pen, box2) {
+        if (filled) {
+          pen.fillStyle = colour;
+          rounded(pen, box2, radius);
+          pen.fill();
+        }
+        if (picture) {
+          if (!this.barred && picture.complete && picture.naturalWidth) {
+            const fit3 = size === "cover" || size === "contain" ? size : size === "auto" ? "none" : "fill";
+            place(pen, picture, picture.naturalWidth, picture.naturalHeight, box2, fit3, position2, radius);
+          }
+          return;
+        }
+        const fill = gradient(pen, layer, box2);
+        if (!fill) return;
+        pen.fillStyle = fill;
+        rounded(pen, box2, radius);
+        pen.fill();
+      }
+    });
+  }
+  const fit2 = style.objectFit;
+  const position = style.objectPosition;
+  if (element instanceof HTMLImageElement) {
+    if (!element.complete) element.addEventListener("load", changed, { once: true });
+    pieces.push({
+      element,
+      alpha,
+      media: element,
+      paint(pen, box2) {
+        if (!this.barred && element.complete && element.naturalWidth) place(pen, element, element.naturalWidth, element.naturalHeight, box2, fit2, position, radius);
+      }
+    });
+  } else if (element instanceof HTMLVideoElement) pieces.push({
+    element,
+    alpha,
+    media: element,
+    live: () => `${element.currentTime}|${element.readyState}`,
+    paint(pen, box2) {
+      if (!this.barred && element.readyState >= 2) place(pen, element, element.videoWidth, element.videoHeight, box2, fit2, position, radius);
+    }
+  });
+  else if (element instanceof SVGSVGElement) {
+    const picture2 = image(drawing(element, style), changed);
+    pieces.push({
+      element,
+      alpha,
+      paint(pen, box2) {
+        if (picture2.complete && picture2.naturalWidth) pen.drawImage(picture2, box2.x, box2.y, box2.width, box2.height);
+      }
+    });
+  } else if (element instanceof HTMLCanvasElement) {
+    let frame3 = 0;
+    pieces.push({
+      element,
+      alpha,
+      media: element,
+      live: () => frame3++,
+      paint(pen, box2) {
+        if (!this.barred && element.width && element.height) place(pen, element, element.width, element.height, box2, "fill", position, radius);
+      }
+    });
+  }
+}
+function words(node, style, pen, origin) {
+  const found = [];
+  const range = document.createRange();
+  const metrics = pen.measureText("x");
+  const ascent = metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent;
+  const descent = metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent;
+  const upper = style.textTransform === "uppercase";
+  const lower = style.textTransform === "lowercase";
+  let word = null;
+  let right = 0;
+  let top = 0;
+  let at2 = 0;
+  for (const letter of node.data) {
+    range.setStart(node, at2);
+    range.setEnd(node, at2 += letter.length);
+    const box2 = range.getClientRects()[0];
+    if (!box2 || !box2.width || !letter.trim()) {
+      word = null;
+      continue;
+    }
+    if (word && (Math.abs(box2.top - top) > box2.height / 2 || box2.left < right - 1)) word = null;
+    if (!word) {
+      const baseline = box2.top + (box2.height - ascent - descent) / 2 + ascent;
+      found.push(word = {
+        text: "",
+        x: box2.left - origin.left,
+        y: baseline - origin.top
+      });
+      top = box2.top;
+    }
+    word.text += upper ? letter.toUpperCase() : lower ? letter.toLowerCase() : letter;
+    right = box2.right;
+  }
+  return found;
+}
+function text3(node, parent, style, alpha, pen, pieces) {
+  if (!node.data.trim()) return;
+  const box2 = parent.getBoundingClientRect();
+  const grown = parent instanceof HTMLElement && parent.offsetHeight ? box2.height / parent.offsetHeight : 1;
+  const font = `${style.fontStyle} ${style.fontWeight} ${parseFloat(style.fontSize) * grown}px ${style.fontFamily}`;
+  const spacing = style.letterSpacing === "normal" ? "0px" : `${parseFloat(style.letterSpacing) * grown}px`;
+  const colour = style.webkitTextFillColor || style.color;
+  pen.font = font;
+  const found = words(node, style, pen, box2);
+  if (!found.length || transparent(colour)) return;
+  pieces.push({
+    element: parent,
+    alpha,
+    paint(to, box3) {
+      to.font = font;
+      to.fillStyle = colour;
+      to.textBaseline = "alphabetic";
+      if ("letterSpacing" in to) to.letterSpacing = spacing;
+      for (const word of found) to.fillText(word.text, box3.x + word.x, box3.y + word.y);
+      if ("letterSpacing" in to) to.letterSpacing = "0px";
+    }
+  });
+}
+var scenes = /* @__PURE__ */ new Map();
+function scene(source) {
+  const found = scenes.get(source);
+  if (found) return found;
+  const made2 = {
+    source,
+    lenses: /* @__PURE__ */ new Set(),
+    pieces: [],
+    stale: true,
+    version: 0,
+    measured: -1,
+    from: new DOMRect(),
+    boxes: [],
+    key: "",
+    whole: null,
+    stop() {
+    }
+  };
+  const mark = () => {
+    made2.stale = true;
+  };
+  const observer = new MutationObserver((records2) => {
+    if (records2.some((record) => !(record.target instanceof Element) || !record.target.closest(".lg-drawn"))) mark();
+  });
+  observer.observe(source, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true
+  });
+  const resizes = new ResizeObserver(mark);
+  resizes.observe(source);
+  window.addEventListener("resize", mark);
+  source.addEventListener("load", mark, true);
+  document.fonts?.addEventListener?.("loadingdone", mark);
+  const theme = new MutationObserver(mark);
+  theme.observe(document.documentElement, { attributes: true });
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  scheme.addEventListener?.("change", mark);
+  made2.stop = () => {
+    theme.disconnect();
+    scheme.removeEventListener?.("change", mark);
+    observer.disconnect();
+    resizes.disconnect();
+    window.removeEventListener("resize", mark);
+    source.removeEventListener("load", mark, true);
+    document.fonts?.removeEventListener?.("loadingdone", mark);
+    const { whole } = made2;
+    if (whole && whole.of === shared) whole.of.gl.deleteTexture(whole.texture);
+    made2.whole = null;
+  };
+  scenes.set(source, made2);
+  return made2;
+}
+function survey(made2, pen) {
+  made2.stale = false;
+  made2.version++;
+  const pieces = made2.pieces = [];
+  const changed = () => {
+    made2.version++;
+  };
+  const visit = (element, alpha) => {
+    const style = getComputedStyle(element);
+    if (style.display === "none" || element.classList.contains("lg-drawn")) return;
+    alpha *= parseFloat(style.opacity) || 0;
+    if (alpha <= 0) return;
+    const shown = style.visibility !== "hidden";
+    if (shown) boxes$1(element, style, alpha, changed, pieces);
+    if (element instanceof SVGSVGElement) return;
+    for (const child of element.childNodes) if (child instanceof Element) visit(child, alpha);
+    else if (shown && child instanceof Text) text3(child, element, style, alpha, pen, pieces);
+  };
+  visit(made2.source, 1);
+}
+function measure(made2, frame3, pen) {
+  if (made2.measured === frame3) return;
+  made2.measured = frame3;
+  if (made2.stale) survey(made2, pen);
+  const from = made2.from = made2.source.getBoundingClientRect();
+  let key2 = `${made2.version}`;
+  made2.boxes = made2.pieces.map((piece) => {
+    const box2 = piece.element.getBoundingClientRect();
+    key2 += `|${(box2.x - from.x).toFixed(2)},${(box2.y - from.y).toFixed(2)},${box2.width.toFixed(2)},${box2.height.toFixed(2)}`;
+    if (piece.live) key2 += `,${piece.live()}`;
+    return box2;
+  });
+  made2.key = key2;
+}
+function readable(media) {
+  const probe = document.createElement("canvas");
+  probe.width = probe.height = 1;
+  const pen = probe.getContext("2d");
+  try {
+    pen.drawImage(media, 0, 0, 1, 1);
+    pen.getImageData(0, 0, 1, 1);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function paintInto(on2, made2, target, left, top, density, across, down, near) {
+  const { gl, pen, paper } = on2;
+  const from = made2.from;
+  if (paper.width !== across || paper.height !== down) {
+    paper.width = across;
+    paper.height = down;
+  }
+  const paint = () => {
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.clearRect(0, 0, across, down);
+    pen.setTransform(density, 0, 0, density, -left * density, -top * density);
+    pen.save();
+    pen.beginPath();
+    pen.rect(from.x, from.y, from.width, from.height);
+    pen.clip();
+    made2.pieces.forEach((piece, i) => {
+      const box2 = made2.boxes[i];
+      if (near && (box2.right < near.left || box2.left > near.right || box2.bottom < near.top || box2.top > near.bottom)) return;
+      pen.globalAlpha = piece.alpha;
+      piece.paint(pen, box2);
+    });
+    pen.restore();
+  };
+  const upload = () => {
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, target);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paper);
+  };
+  paint();
+  try {
+    upload();
+    return true;
+  } catch {
+    for (const piece of made2.pieces) if (piece.media && !piece.barred) piece.barred = !readable(piece.media);
+    paper.width = across;
+    paint();
+    try {
+      upload();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+var WHOLE = 1 << 23;
+function paintWhole(on2, made2, density) {
+  const { width, height } = made2.from;
+  if (!width || !height || made2.pieces.some((piece) => piece.live)) return null;
+  const finest = Math.min(density, on2.largest / Math.max(width, height), Math.sqrt(WHOLE / (width * height)));
+  if (finest < Math.min(density, 2)) return null;
+  const key2 = `${made2.key}|${finest}`;
+  let whole = made2.whole;
+  if (whole?.of === on2 && whole.key === key2) return whole;
+  if (whole?.of !== on2) whole = made2.whole = {
+    texture: texture(on2.gl),
+    of: on2,
+    key: "",
+    density: 0,
+    across: 0,
+    down: 0
+  };
+  whole.key = "";
+  whole.density = finest;
+  whole.across = Math.ceil(width * finest);
+  whole.down = Math.ceil(height * finest);
+  if (!paintInto(on2, made2, whole.texture, made2.from.x, made2.from.y, finest, whole.across, whole.down, null)) return null;
+  on2.paper.width = on2.paper.height = 0;
+  whole.key = key2;
+  return whole;
+}
+var lenses = /* @__PURE__ */ new Set();
+var ticking = 0;
+var frames = 0;
+function tick() {
+  frames++;
+  for (const lens of lenses) lens.draw(frames);
+  ticking = lenses.size ? requestAnimationFrame(tick) : 0;
+}
+var fields3 = /* @__PURE__ */ new Map();
+function parse(pen, colour) {
+  pen.fillStyle = "#0000";
+  pen.fillStyle = colour;
+  const value = String(pen.fillStyle);
+  if (value.startsWith("#")) {
+    const [r2, g2, b3] = [
+      1,
+      3,
+      5
+    ].map((at2) => parseInt(value.slice(at2, at2 + 2), 16) / 255);
+    return [
+      r2,
+      g2,
+      b3,
+      1
+    ];
+  }
+  const [r = 0, g = 0, b2 = 0, a = 1] = (value.match(/[\d.]+/g) ?? []).map(Number);
+  return [
+    r / 255,
+    g / 255,
+    b2 / 255,
+    a
+  ];
+}
+function createDrawnLens(glass, content2, options) {
+  const made2 = scene(content2);
+  const layer = document.createElement("i");
+  layer.className = "lg-drawn";
+  layer.setAttribute("aria-hidden", "true");
+  const canvas = document.createElement("canvas");
+  const to = canvas.getContext("2d");
+  layer.append(canvas);
+  let active = false;
+  let shape = null;
+  let reach2 = 0;
+  let dispersion = 0;
+  let blur = 0;
+  let fieldKey = "";
+  let field = null;
+  let fieldOf = null;
+  let last2 = "";
+  let was = "";
+  const read = () => {
+    const style = getComputedStyle(glass);
+    shape = shapeOf(glass, style);
+    if (!shape) return;
+    ({ reach: reach2, dispersion } = tuning(style, shape, options));
+    const frost = parseFloat(style.getPropertyValue("--lg-blur"));
+    blur = Number.isFinite(frost) ? frost : 3;
+    const density = Math.min(devicePixelRatio || 1, 2);
+    const key2 = [
+      shape.width,
+      shape.height,
+      shape.radius,
+      shape.exponent ?? 2,
+      density,
+      JSON.stringify(options)
+    ].join("|");
+    if (key2 !== fieldKey) field = null;
+    fieldKey = key2;
+    const now = [
+      key2,
+      reach2,
+      dispersion,
+      blur
+    ].join("|");
+    if (now === was) return;
+    was = now;
+    last2 = "";
+  };
+  const pull = (on2) => {
+    if (field && fieldOf === on2) return field;
+    let drawn2 = fields3.get(fieldKey);
+    if (!drawn2) {
+      if (fields3.size > 32) fields3.clear();
+      const density = Math.min(devicePixelRatio || 1, 2);
+      fields3.set(fieldKey, drawn2 = lensField(shape, options, density));
+    }
+    const { gl } = on2;
+    gl.activeTexture(gl.TEXTURE1);
+    field = texture(gl);
+    fieldOf = on2;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, drawn2.columns, drawn2.rows, 0, gl.RGBA, gl.FLOAT, drawn2.data);
+    return field;
+  };
+  const drawn = { draw(frame3) {
+    const on2 = stage();
+    if (!on2 || !to || !shape) return;
+    if (layer.parentNode !== glass) glass.prepend(layer);
+    const at2 = glass.getBoundingClientRect();
+    if (!at2.width || !at2.height || at2.bottom < 0 || at2.right < 0 || at2.top > innerHeight || at2.left > innerWidth) return;
+    measure(made2, frame3, on2.pen);
+    const density = Math.min(devicePixelRatio || 1, 3);
+    const scale = Math.min(at2.width, at2.height) / Math.min(shape.width, shape.height);
+    const pulled = reach2 * scale / 2;
+    const frost = blur * scale;
+    const margin = Math.ceil(pulled * (1 + 0.2 * dispersion)) + 1;
+    const finished = getComputedStyle(glass);
+    const tint = finished.backgroundColor;
+    const { gain, saturation } = finishOf(finished);
+    const from = made2.from;
+    const key2 = [
+      (at2.x - from.x).toFixed(2),
+      (at2.y - from.y).toFixed(2),
+      at2.width.toFixed(2),
+      at2.height.toFixed(2),
+      density,
+      pulled,
+      dispersion,
+      frost,
+      tint,
+      gain,
+      saturation,
+      fieldKey,
+      made2.key
+    ].join("|");
+    if (key2 === last2) return;
+    last2 = key2;
+    const { gl, pen } = on2;
+    let under;
+    let span;
+    let origin;
+    let finer = 1;
+    const whole = paintWhole(on2, made2, density);
+    if (whole) {
+      under = whole.texture;
+      span = [whole.across, whole.down];
+      origin = [(at2.x - from.x) * whole.density, (at2.y - from.y) * whole.density];
+      finer = whole.density / density;
+    } else {
+      const across = Math.ceil((at2.width + 2 * margin) * density);
+      const down = Math.ceil((at2.height + 2 * margin) * density);
+      const near = new DOMRect(at2.x - margin, at2.y - margin, at2.width + 2 * margin, at2.height + 2 * margin);
+      if (!paintInto(on2, made2, on2.under, near.x, near.y, density, across, down, near)) return;
+      under = on2.under;
+      span = [across, down];
+      origin = [margin * density, margin * density];
+    }
+    const width = Math.round(at2.width * density);
+    const height = Math.round(at2.height * density);
+    if (on2.canvas.width < width || on2.canvas.height < height) {
+      on2.canvas.width = Math.max(on2.canvas.width, width);
+      on2.canvas.height = Math.max(on2.canvas.height, height);
+    }
+    const sized2 = `${width}|${height}`;
+    let steps = on2.drawn.get(sized2);
+    if (!steps) {
+      if (on2.drawn.size >= 16) {
+        for (const set of on2.drawn.values()) for (const each of set) gl.deleteTexture(each);
+        on2.drawn.clear();
+      }
+      steps = [
+        texture(gl),
+        texture(gl),
+        texture(gl)
+      ];
+      for (const each of steps) {
+        gl.bindTexture(gl.TEXTURE_2D, each);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      }
+      on2.drawn.set(sized2, steps);
+    }
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, pull(on2));
+    gl.activeTexture(gl.TEXTURE0);
+    gl.viewport(0, 0, width, height);
+    gl.scissor(0, 0, width, height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, on2.frame);
+    let seen = under;
+    const into = (step, target) => {
+      gl.useProgram(step.program);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target, 0);
+      gl.bindTexture(gl.TEXTURE_2D, seen);
+      seen = target;
+      return step.at;
+    };
+    const bent = into(on2.bend, steps[0]);
+    gl.uniform2f(bent.size, width, height);
+    gl.uniform2f(bent.window, ...span);
+    gl.uniform2f(bent.origin, ...origin);
+    gl.uniform1f(bent.scale, finer);
+    gl.uniform1f(bent.reach, pulled * density);
+    gl.uniform1f(bent.split, dispersion);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const deviation = frost * density;
+    if (deviation >= 0.2) {
+      gl.uniform2f(into(on2.soften, steps[1]).stride, deviation / width, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(into(on2.soften, steps[2]).stride, 0, deviation / height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(on2.finish.program);
+    gl.bindTexture(gl.TEXTURE_2D, seen);
+    gl.uniform1f(on2.finish.at.saturation, saturation);
+    gl.uniform1f(on2.finish.at.gain, gain);
+    gl.uniform4f(on2.finish.at.tint, ...parse(pen, tint));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    } else to.clearRect(0, 0, width, height);
+    to.drawImage(on2.canvas, 0, on2.canvas.height - height, width, height, 0, 0, width, height);
+  } };
+  const lens = {
+    setActive(next) {
+      if (next === active) return;
+      active = next;
+      if (active) {
+        read();
+        glass.prepend(layer);
+        glass.setAttribute("data-drawn", "");
+        made2.lenses.add(drawn);
+        lenses.add(drawn);
+        drawn.draw(frames);
+        ticking ||= requestAnimationFrame(tick);
+      } else {
+        layer.remove();
+        glass.removeAttribute("data-drawn");
+        made2.lenses.delete(drawn);
+        lenses.delete(drawn);
+      }
+    },
+    update() {
+    },
+    refit() {
+      if (active) read();
+    },
+    destroy() {
+      lens.setActive(false);
+      if (field && fieldOf && fieldOf === shared) fieldOf.gl.deleteTexture(field);
+      field = null;
+      if (made2.lenses.size) return;
+      made2.stop();
+      scenes.delete(content2);
+    }
+  };
+  return lens;
+}
+var GLASS = {
+  strength: 2,
+  strengthProperty: "--lg-glass-bend",
+  dispersion: 0.6,
+  dispersionProperty: "--lg-glass-dispersion",
+  depth: 0.3,
+  maxDepth: 36,
+  dome: 0,
+  splay: 1,
+  relative: true,
+  bezel: true,
+  paintsLight: true
+};
+var clamp$4 = (value, min, max) => Math.min(max, Math.max(min, value));
+var RIM_WIDTH = 1.22;
+var EDGE_WIDTH = 0.5;
+function rimMap({ width, height, radius, exponent = 2 }, shine, density, edge = [
+  0,
+  0,
+  0,
+  0
+]) {
+  const columns = Math.max(1, Math.round(width * density));
+  const rows = Math.max(1, Math.round(height * density));
+  const data = new Uint8ClampedArray(columns * rows * 4);
+  const halfWidth = width / 2;
+  const halfHeight = height / 2;
+  const corner = clamp$4(radius, 0, Math.min(halfWidth, halfHeight));
+  const half = 0.5 / density;
+  const at2 = {
+    distance: 0,
+    x: 0,
+    y: 0
+  };
+  const band = 2 * RIM_WIDTH + 2 / density;
+  for (let row = 0; row < rows; row++) {
+    const y2 = (row + 0.5) / rows * height - halfHeight;
+    const down = halfHeight - Math.abs(y2);
+    const inner = down > band ? halfWidth - Math.max(band, down < corner ? corner : 0) : 0;
+    const from = inner > 0 ? Math.ceil((halfWidth - inner) / width * columns) : columns;
+    const to = columns - from;
+    for (let column = 0; column < columns; column++) {
+      if (column === from && to > from) column = to;
+      const x = (column + 0.5) / columns * width - halfWidth;
+      edgeOf(x, y2, halfWidth, halfHeight, corner, exponent, at2);
+      const depth = -at2.distance;
+      if (depth < -half || depth > 2 * RIM_WIDTH) continue;
+      const nx = Math.sign(x) * at2.x;
+      const ny = Math.sign(y2) * at2.y;
+      const facing = Math.abs(nx + ny);
+      const along = Math.max(0, depth) / (RIM_WIDTH * Math.sqrt(Math.max(1, facing)));
+      const cover = clamp$4((depth + half) * density, 0, 1);
+      const lined = clamp$4((Math.min(EDGE_WIDTH, depth + half) - Math.max(0, depth - half)) * density, 0, 1);
+      const light = along < 1 ? shine * Math.min(1, facing) ** 1.5 * (1 - along ** 1.5) * cover : 0;
+      const line2 = edge[3] * lined * (1 - light);
+      const alpha = light + line2;
+      if (alpha <= 0) continue;
+      const i = (row * columns + column) * 4;
+      for (let channel = 0; channel < 3; channel++) data[i + channel] = Math.round((255 * light + edge[channel] * line2) / alpha);
+      data[i + 3] = Math.round(255 * alpha);
+    }
+  }
+  return {
+    columns,
+    rows,
+    data
+  };
+}
+function parseColour(context, colour) {
+  context.fillStyle = "#0000";
+  context.fillStyle = colour;
+  const value = String(context.fillStyle);
+  if (value.startsWith("#")) {
+    const [r2, g2, b3] = [
+      1,
+      3,
+      5
+    ].map((at2) => parseInt(value.slice(at2, at2 + 2), 16));
+    return [
+      r2,
+      g2,
+      b3,
+      1
+    ];
+  }
+  const [r = 0, g = 0, b2 = 0, a = 1] = (value.match(/[\d.]+/g) ?? []).map(Number);
+  return [
+    r,
+    g,
+    b2,
+    a
+  ];
+}
+var GLOW = 0.31;
+var GLOW_FALL = 2.1;
+var GLOW_REACH = 7;
+function alongRimMap({ width, height, radius, exponent = 2 }, shine, density) {
+  const columns = Math.max(1, Math.round(width * density));
+  const rows = Math.max(1, Math.round(height * density));
+  const data = new Uint8ClampedArray(columns * rows * 4);
+  const halfWidth = width / 2;
+  const halfHeight = height / 2;
+  const corner = clamp$4(radius, 0, Math.min(halfWidth, halfHeight));
+  const half = 0.5 / density;
+  const at2 = {
+    distance: 0,
+    x: 0,
+    y: 0
+  };
+  const band = GLOW_REACH + 2 / density;
+  for (let row = 0; row < rows; row++) {
+    const y2 = (row + 0.5) / rows * height - halfHeight;
+    if (halfHeight - Math.abs(y2) > band) continue;
+    for (let column = 0; column < columns; column++) {
+      edgeOf((column + 0.5) / columns * width - halfWidth, y2, halfWidth, halfHeight, corner, exponent, at2);
+      const depth = -at2.distance;
+      if (depth < -half || depth > GLOW_REACH) continue;
+      const facing = at2.y;
+      if (facing <= 0) continue;
+      const inside = Math.max(0, depth);
+      const along = inside / RIM_WIDTH;
+      const line2 = along < 1 ? 1 - along ** 1.5 : 0;
+      const glow = GLOW * Math.exp(-inside / GLOW_FALL) * (1 - inside / GLOW_REACH);
+      const alpha = shine * facing ** 3 * Math.max(line2, glow) * clamp$4((depth + half) * density, 0, 1);
+      if (alpha <= 0) continue;
+      const i = (row * columns + column) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 255;
+      data[i + 3] = Math.round(255 * alpha);
+    }
+  }
+  return {
+    columns,
+    rows,
+    data
+  };
+}
+var rims = /* @__PURE__ */ new Map();
+var palette;
+function rimPicture(shape, shine, edge, density) {
+  const key2 = [
+    shape.width,
+    shape.height,
+    shape.radius,
+    shape.exponent ?? 2,
+    shine,
+    edge ?? "along",
+    density
+  ].join("|");
+  let url = rims.get(key2);
+  if (!url) {
+    const { columns, rows, data } = edge ? rimMap(shape, shine, density, edge) : alongRimMap(shape, shine, density);
+    const canvas = document.createElement("canvas");
+    canvas.width = columns;
+    canvas.height = rows;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return;
+    const image2 = context.createImageData(columns, rows);
+    image2.data.set(data);
+    context.putImageData(image2, 0, 0);
+    url = canvas.toDataURL();
+    rims.set(key2, url);
+  }
+  return url;
+}
+var PAST = 3;
+var BETWEEN = 2;
+function slicedRim(shape, shine, edge, density) {
+  const corner = clamp$4(shape.radius, 0, Math.min(shape.width, shape.height) / 2);
+  const most = 2 * (corner + (edge ? PAST : GLOW_REACH)) + BETWEEN;
+  const wide = shape.width > most;
+  const tall = shape.height > most;
+  if (!wide && !tall) return rimPicture(shape, shine, edge, density);
+  const tile = {
+    ...shape,
+    width: wide ? Math.ceil(most) : shape.width,
+    height: tall ? Math.ceil(most) : shape.height,
+    radius: corner
+  };
+  const picture = rimPicture(tile, shine, edge, density);
+  if (!picture) return;
+  const along = (size, tiled, stretched) => {
+    const end = stretched ? (tiled - BETWEEN) / 2 : size / 2;
+    const pieces2 = [[
+      0,
+      end,
+      0,
+      end
+    ], [
+      size - end,
+      end,
+      tiled - end,
+      end
+    ]];
+    if (stretched) pieces2.push([
+      end,
+      size - 2 * end,
+      end,
+      BETWEEN
+    ]);
+    return pieces2;
+  };
+  let pieces = "";
+  for (const [x, width, fromX, ofX] of along(shape.width, tile.width, wide)) for (const [y2, height, fromY, ofY] of along(shape.height, tile.height, tall)) pieces += `<svg x='${x}' y='${y2}' width='${width}' height='${height}' viewBox='${fromX} ${fromY} ${ofX} ${ofY}' preserveAspectRatio='none'><use href='#tile'/></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${shape.width}' height='${shape.height}'><defs><image id='tile' width='${tile.width}' height='${tile.height}' preserveAspectRatio='none' href='${picture}'/></defs>${pieces}</svg>`);
+}
+var loaded = /* @__PURE__ */ new Map();
+var awaited = /* @__PURE__ */ new WeakMap();
+var KEPT = 96;
+function swapRim(element, url) {
+  const swap = () => {
+    if (awaited.get(element) !== url) return;
+    awaited.delete(element);
+    if (element.hasAttribute("data-rim")) element.style.setProperty("--lg-rim", `url("${url}")`);
+  };
+  awaited.set(element, url);
+  if (element.style.getPropertyValue("--lg-rim") === `url("${url}")`) return swap();
+  let picture = loaded.get(url);
+  loaded.delete(url);
+  loaded.set(url, picture ??= Object.assign(new Image(), { src: url }));
+  if (loaded.size > KEPT) loaded.delete(loaded.keys().next().value);
+  if (picture.complete) return swap();
+  (picture.decode?.() ?? Promise.reject()).then(swap, swap);
+}
+function paintRim(element, moving2 = false, kept = false) {
+  const style = getComputedStyle(element);
+  const shape = shapeOf(element, style);
+  palette ??= document.createElement("canvas").getContext("2d");
+  if (!shape || !palette) return;
+  const tuned = parseFloat(style.getPropertyValue("--lg-rim-shine"));
+  const shine = Number.isFinite(tuned) ? clamp$4(tuned, 0, 1) : 0.13;
+  const edge = style.getPropertyValue("--lg-rim-lit").trim() === "along" ? null : parseColour(palette, style.getPropertyValue("--lg-edge").trim() || "transparent");
+  const url = (moving2 ? slicedRim : rimPicture)(shape, shine, edge, Math.min(devicePixelRatio || 1, 3));
+  if (!url) return;
+  if (kept && element.hasAttribute("data-rim") && !refractsBackdrop()) return swapRim(element, url);
+  awaited.delete(element);
+  element.style.setProperty("--lg-rim", `url("${url}")`);
+  element.setAttribute("data-rim", "");
+}
+function rimless(element) {
+  if (!element.hasAttribute("data-rim")) paintRim(element);
+}
+var PAINTED = /color$|^fill$|^stroke$|shadow$/;
+var OURS = '[class^="lg-"], [class*=" lg-"]';
+function together() {
+  for (const animation of document.getAnimations?.() ?? []) {
+    const property = animation.transitionProperty;
+    if (!property || !PAINTED.test(property)) continue;
+    if (animation.effect?.target?.closest(OURS)) animation.finish();
+  }
+}
+var repaints = /* @__PURE__ */ new Set();
+var unwatch;
+function onThemeChange(repaint) {
+  repaints.add(repaint);
+  if (!unwatch) {
+    const run = () => {
+      together();
+      repaints.forEach((each) => each());
+    };
+    const observer = new MutationObserver(run);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+      subtree: true
+    });
+    const scheme = matchMedia("(prefers-color-scheme: dark)");
+    scheme.addEventListener?.("change", run);
+    unwatch = () => {
+      observer.disconnect();
+      scheme.removeEventListener?.("change", run);
+    };
+  }
+  return () => {
+    repaints.delete(repaint);
+    if (repaints.size) return;
+    unwatch?.();
+    unwatch = void 0;
+  };
+}
+var SPARE = 100;
+var BURST = 1e3;
+var STILL = 120;
+var burst = -Infinity;
+var spent = 0;
+var arriving = (element) => !!element.closest("dialog, [popover], .lg-menu-card, .lg-combobox-card");
+function onScreen(element) {
+  const box2 = element.getBoundingClientRect();
+  return !(!box2.width || !box2.height || box2.bottom <= 0 || box2.right <= 0 || box2.top >= innerHeight || box2.left >= innerWidth);
+}
+function refitting(element, fit2, properties, sized2, resized, patient = false, early = false) {
+  let cancel;
+  let fitted = false;
+  let seen = false;
+  const first = () => {
+    fitted = true;
+    fit2();
+  };
+  const onceStill = (then) => {
+    const still = setTimeout(() => {
+      cancel = whenIdle(then);
+    }, STILL);
+    cancel = () => clearTimeout(still);
+  };
+  const observer = new ResizeObserver(() => {
+    sized2?.();
+    if (!fitted && seen && !patient) return;
+    cancel?.();
+    if (fitted && resized) {
+      resized();
+      return onceStill(fit2);
+    }
+    const now = performance.now();
+    if (now - burst > BURST) {
+      burst = now;
+      spent = 0;
+    }
+    const opening = !fitted && arriving(element);
+    if (!fitted && (early || !opening && spent < SPARE) && onScreen(element)) {
+      cancel = void 0;
+      fitted = true;
+      fit2();
+      spent += performance.now() - now;
+      return;
+    }
+    if (!fitted && patient && (seen || opening)) return onceStill(first);
+    seen = true;
+    cancel = whenIdle(first);
+  });
+  observer.observe(element);
+  return {
+    refit: () => {
+      if (fitted) fit2();
+    },
+    stop: () => {
+      cancel?.();
+      observer.disconnect();
+      for (const name of properties) element.style.removeProperty(name);
+    }
+  };
+}
+var NONE = {
+  refit() {
+  },
+  stop() {
+  }
+};
+var refractsBackdrop = () => /Chrom(?:e|ium)\//.test(navigator.userAgent);
+var MARK = "data-glisse-backdrop";
+var boxes = null;
+function parts(text4, at2) {
+  const found = [];
+  let depth = 0;
+  let from = 0;
+  for (let to = 0; to <= text4.length; to++) {
+    const next = text4[to] ?? "";
+    if (next === "(") depth++;
+    else if (next === ")") depth--;
+    else if (to < text4.length && (depth || !at2.test(next))) continue;
+    else {
+      if (to > from) found.push(text4.slice(from, to));
+      from = to + 1;
+    }
+  }
+  return found;
+}
+function measured(length = "", whole) {
+  const terms = parts(length, /\s/);
+  if (terms.length > 1) {
+    let sum2 = 0;
+    let sign = 1;
+    for (const term of terms) if (term === "+" || term === "-") sign = term === "-" ? -1 : 1;
+    else sum2 += sign * measured(term, whole);
+    return sum2;
+  }
+  const [, pick, among] = /^(calc|min|max|clamp|)\((.*)\)$/.exec(length) ?? [];
+  if (among === void 0) {
+    const [, value, unit3] = /^(-?[\d.]+(?:e[+-]?\d+)?)(px|%)$/.exec(length) ?? [];
+    return unit3 ? +value * (unit3 === "%" ? whole / 100 : 1) : NaN;
+  }
+  if (!pick || pick === "calc") return measured(among, whole);
+  const [first = NaN, ...rest] = parts(among, /,/).map((each) => measured(each.trim(), whole));
+  return pick === "clamp" ? Math.max(first, Math.min(rest[0] ?? NaN, rest[1] ?? NaN)) : Math[pick](first, ...rest);
+}
+var lengths = (shape) => parts(shape, /[\s,]/);
+function insets(path2, wide, tall) {
+  const [, shape, within2 = ""] = /^(inset|circle|ellipse|polygon)\((.*)\)/.exec(path2) ?? [];
+  let cut = [];
+  if (shape === "inset") {
+    const [top = "0px", right = top, bottom = top, left = right] = lengths(within2.split(/\s+round\s/)[0]);
+    cut = [
+      measured(top, tall),
+      measured(right, wide),
+      measured(bottom, tall),
+      measured(left, wide)
+    ];
+  } else if (shape === "polygon") {
+    const points = lengths(within2.replace(/^(?:nonzero|evenodd),/, ""));
+    const xs = points.filter((_2, index) => index % 2 === 0).map((x) => measured(x, wide));
+    const ys = points.filter((_2, index) => index % 2).map((y2) => measured(y2, tall));
+    cut = [
+      Math.min(...ys),
+      wide - Math.max(...xs),
+      tall - Math.max(...ys),
+      Math.min(...xs)
+    ];
+  } else if (shape) {
+    const [radii = "", at2 = "50% 50%"] = within2.split(/\s*\bat\s+/);
+    const [x = NaN, y2 = NaN] = lengths(at2).map((length, index) => measured(length, index ? tall : wide));
+    const [rx = NaN, ry = rx] = shape === "circle" ? [measured(lengths(radii)[0], Math.hypot(wide, tall) / Math.SQRT2)] : lengths(radii).map((length, index) => measured(length, index ? tall : wide));
+    cut = [
+      y2 - ry,
+      wide - x - rx,
+      tall - y2 - ry,
+      x - rx
+    ];
+  }
+  return [
+    0,
+    1,
+    2,
+    3
+  ].map((side) => Math.max(0, cut[side]) || 0);
+}
+function upright(node) {
+  let [a, b2, c, d] = [
+    1,
+    0,
+    0,
+    1
+  ];
+  for (; node; node = node.parentElement) {
+    const { transform = "", rotate = "", scale = "" } = getComputedStyle(node);
+    const matrix2 = transform.slice(transform.indexOf("(") + 1).split(",").map(parseFloat);
+    let [p2 = 1, q2 = 0, r = 0, s = 1] = transform.startsWith("matrix3d") ? [
+      matrix2[0],
+      matrix2[1],
+      matrix2[4],
+      matrix2[5]
+    ] : transform.startsWith("matrix") ? matrix2 : [];
+    const [wide = 1, tall = wide] = scale.split(" ").map(parseFloat).filter(isFinite);
+    [p2, q2, r, s] = [
+      p2 * wide,
+      q2 * tall,
+      r * wide,
+      s * tall
+    ];
+    const [, by, unit3] = /^(?:z |0 0 1 )?(-?[\d.]+(?:e[+-]?\d+)?)(deg|grad|rad|turn)$/.exec(rotate) ?? [];
+    if (!unit3 && /\d*[1-9]/.test(rotate)) return false;
+    const angle = +(by ?? 0) * Math.PI / {
+      deg: 180,
+      grad: 200,
+      rad: Math.PI,
+      turn: 0.5
+    }[unit3 ?? "deg"];
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    [p2, q2, r, s] = [
+      cos * p2 - sin * q2,
+      sin * p2 + cos * q2,
+      cos * r - sin * s,
+      sin * r + cos * s
+    ];
+    [a, b2, c, d] = [
+      p2 * a + r * b2,
+      q2 * a + s * b2,
+      p2 * c + r * d,
+      q2 * c + s * d
+    ];
+  }
+  return a > Math.abs(b2) && d > Math.abs(c);
+}
+var REPLACED = /^(img|video|canvas|svg)$/i;
+function visibleBox(element) {
+  const kept = boxes?.get(element);
+  if (kept) return kept;
+  let { left, top, right, bottom } = element.getBoundingClientRect();
+  for (let node = element; node && node !== document.documentElement; node = node.parentElement) {
+    const style = getComputedStyle(node);
+    const cut = style.clipPath && style.clipPath !== "none" ? style.clipPath : "";
+    const kept2 = node === element ? "" : `${style.overflow} ${style.overflowX} ${style.overflowY} ${style.contain} ${style.contentVisibility}`;
+    const undrawn = style.contentVisibility === "hidden" && (node !== element || REPLACED.test(node.tagName));
+    if (!cut && !undrawn && !/hidden|clip|auto|scroll|paint|strict|content/.test(kept2)) continue;
+    if (undrawn) right = left;
+    const clip = node.getBoundingClientRect();
+    const wide = node.offsetWidth || clip.width;
+    const tall = node.offsetHeight || clip.height;
+    let sides = insets(cut, wide, tall);
+    if (sides.some(Boolean) && !upright(node)) sides = [
+      0,
+      0,
+      0,
+      0
+    ];
+    const [above, after2, below, before] = sides.map((side, index) => side * ((index % 2 ? clip.width / wide : clip.height / tall) || 1));
+    left = Math.max(left, clip.left + before);
+    top = Math.max(top, clip.top + above);
+    right = Math.min(right, clip.right - after2);
+    bottom = Math.min(bottom, clip.bottom - below);
+  }
+  const box2 = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+  boxes?.set(element, box2);
+  return box2;
+}
+function standsWithin(box2, candidate) {
+  const other = visibleBox(candidate);
+  return other.left < box2.right && other.right > box2.left && other.top < box2.bottom && other.bottom > box2.top && other.left <= box2.left + 1 && other.right >= box2.right - 1 && other.top <= box2.top + 1 && other.bottom >= box2.bottom - 1;
+}
+var extent = (element) => {
+  const held2 = element.parentElement;
+  return held2?.hasAttribute("data-lg-extent") ? held2 : null;
+};
+function reach(element, box2 = element.getBoundingClientRect()) {
+  const held2 = extent(element);
+  if (!held2) return box2;
+  const to = held2.getBoundingClientRect();
+  const left = Math.min(box2.left, to.left);
+  const top = Math.min(box2.top, to.top);
+  return new DOMRect(left, top, Math.max(box2.right, to.right) - left, Math.max(box2.bottom, to.bottom) - top);
+}
+function findBackdrop(element) {
+  const box2 = reach(element);
+  const behind = (candidate) => !candidate.contains(element) && !element.contains(candidate) && !(candidate instanceof SVGElement && candidate.ownerSVGElement) && standsWithin(box2, candidate);
+  for (let node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
+    const found = [...node.querySelectorAll(`[${MARK}]`)].find(behind);
+    if (found) return found;
+  }
+  return null;
+}
+var standing = /* @__PURE__ */ new Set();
+var asking = 0;
+function ask() {
+  boxes = /* @__PURE__ */ new Map();
+  for (const still of [...standing]) still();
+  boxes = null;
+  cancelAnimationFrame(asking);
+  asking = standing.size ? requestAnimationFrame(ask) : 0;
+}
+function onMoved(still) {
+  standing.add(still);
+  asking ||= requestAnimationFrame(ask);
+  return () => {
+    standing.delete(still);
+    if (standing.size) return;
+    cancelAnimationFrame(asking);
+    asking = 0;
+  };
+}
+var finders = /* @__PURE__ */ new Set();
+var watcher;
+var sizes;
+var sized = /* @__PURE__ */ new Map();
+var finding = 0;
+var settling;
+var marked = (nodes) => [...nodes].some((node) => node instanceof Element && (node.hasAttribute(MARK) || !!node.querySelector(`[${MARK}]`)));
+var sizeOf = (content2) => {
+  if (content2.offsetWidth !== void 0) return `${content2.offsetWidth} ${content2.offsetHeight}`;
+  const { width, height } = content2.getBoundingClientRect();
+  return `${width} ${height}`;
+};
+var tell = () => {
+  for (const find of [...finders]) find();
+};
+function watchSizes() {
+  for (const content2 of [...sized.keys()]) {
+    if (content2.isConnected && content2.hasAttribute(MARK)) continue;
+    sizes.unobserve(content2);
+    sized.delete(content2);
+  }
+  for (const content2 of document.querySelectorAll(`[${MARK}]`)) {
+    if (sized.has(content2) || content2 instanceof SVGElement && content2.ownerSVGElement) continue;
+    sized.set(content2, sizeOf(content2));
+    sizes.observe(content2);
+  }
+}
+function onBackdropChange(found) {
+  if (!watcher) {
+    watcher = new MutationObserver((records2) => {
+      if (finding || !records2.some((record) => record.type === "attributes" || marked(record.addedNodes) || marked(record.removedNodes))) return;
+      finding = requestAnimationFrame(() => {
+        finding = 0;
+        watchSizes();
+        tell();
+      });
+    });
+    watcher.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: [MARK, REFRACTION]
+    });
+    sizes = new ResizeObserver(() => {
+      let changed = false;
+      for (const [content2, was] of sized) {
+        const now = sizeOf(content2);
+        if (now === was) continue;
+        sized.set(content2, now);
+        changed = true;
+      }
+      if (!changed) return;
+      clearTimeout(settling);
+      settling = setTimeout(tell, STILL);
+    });
+    watchSizes();
+  }
+  finders.add(found);
+  return () => {
+    finders.delete(found);
+    if (finders.size) return;
+    watcher?.disconnect();
+    watcher = void 0;
+    sizes?.disconnect();
+    sizes = void 0;
+    sized.clear();
+    cancelAnimationFrame(finding);
+    clearTimeout(settling);
+    finding = 0;
+  };
+}
+var followed = /* @__PURE__ */ new Map();
+var following = 0;
+function follow() {
+  for (const lenses2 of followed.values()) lenses2.values().next().value?.update();
+  following = followed.size ? requestAnimationFrame(follow) : 0;
+}
+function bend(element, source) {
+  const whole = drawsWhole(source);
+  whole || drawsLens();
+  const filter = () => {
+    const made2 = createLens(element, source, GLASS);
+    let lenses2 = followed.get(source);
+    if (!lenses2) followed.set(source, lenses2 = /* @__PURE__ */ new Set());
+    lenses2.add(made2);
+    following ||= requestAnimationFrame(follow);
+    return {
+      setActive: made2.setActive,
+      update: made2.update,
+      refit: made2.refit,
+      destroy() {
+        const lenses3 = followed.get(source);
+        lenses3?.delete(made2);
+        if (lenses3 && !lenses3.size) followed.delete(source);
+        made2.destroy();
+      }
+    };
+  };
+  const plain = () => drawsLens() ? createDrawnLens(element, source, GLASS) : filter();
+  const lens = whole ? createOpticLens(element, source, GLASS, { instead: plain }) : plain();
+  let started = false;
+  if (whole && element.offsetWidth) {
+    started = true;
+    lens.setActive(true);
+  }
+  const fitting = refitting(element, () => {
+    paintRim(element);
+    if (started) return lens.refit();
+    started = true;
+    lens.setActive(true);
+  }, ["--lg-rim"], () => rimless(element), () => paintRim(element, true));
+  return {
+    refit: fitting.refit,
+    stop: () => {
+      fitting.stop();
+      lens.destroy();
+    }
+  };
+}
+var VAST = 8e4;
+function glassUnder(element) {
+  for (let at2 = element.parentElement; at2; at2 = at2.parentElement) {
+    if (at2.classList.contains("lg-glass")) return at2;
+    if (at2.hasAttribute("popover") || at2.matches("dialog, .lg-menu-card, .lg-combobox-card, .lg-context-menu-card")) return null;
+  }
+  return null;
+}
+function useRefraction(ref, selection = false, bendsBackdrop = true) {
+  const refit = (0, import_react18.useRef)(null);
+  useLayout(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (selection) fitSelection(element, bendsBackdrop && refractsBackdrop());
+    else {
+      element.toggleAttribute("data-within", !!glassUnder(element));
+      paintRim(element);
+    }
+  }, [
+    ref,
+    selection,
+    bendsBackdrop
+  ]);
+  useLayout(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (selection) {
+      const stop = refractSelection(element, bendsBackdrop);
+      refit.current = () => fitSelection(element, bendsBackdrop && refractsBackdrop());
+      return () => {
+        refit.current = null;
+        stop();
+      };
+    }
+    let across = 0;
+    let down = 0;
+    const whole = extent(element) ?? element;
+    const over2 = (source2) => source2 ? bend(element, source2) : refitting(element, () => {
+      paintRim(element);
+      if (bendsBackdrop && !flat(element) && refractsBackdrop() && whole.offsetWidth * whole.offsetHeight <= VAST) {
+        fitBackdropLens(element, GLASS, whole);
+        across = whole.offsetWidth;
+        down = whole.offsetHeight;
+      } else {
+        element.style.removeProperty("--lg-filter");
+        across = down = 0;
+      }
+    }, ["--lg-filter", "--lg-rim"], () => rimless(element), () => {
+      paintRim(element, true);
+      if (across && (element.offsetWidth > across + 1 || element.offsetHeight > down + 1)) {
+        element.style.removeProperty("--lg-filter");
+        across = down = 0;
+      }
+    }, true, whole !== element);
+    const behind = () => bendsBackdrop && !flat(element) && !element.hasAttribute("data-within") && !element.closest("dialog[data-over]") ? findBackdrop(element) : null;
+    let source = null;
+    let left = null;
+    let fitting = NONE;
+    let bare = false;
+    let stopStanding;
+    let stood = [];
+    const still = () => {
+      const content2 = source ?? left;
+      const box2 = reach(element);
+      const from = visibleBox(content2);
+      const now = [
+        box2.x,
+        box2.y,
+        box2.width,
+        box2.height,
+        from.x,
+        from.y,
+        from.width,
+        from.height
+      ];
+      if (now.every((value, index) => value === stood[index])) return;
+      stood = now;
+      if (!source && !content2.getClientRects().length) return void (left = null, hold(null));
+      if (standsWithin(box2, content2) !== !!source) find();
+    };
+    const hold = (next) => {
+      if (source) grown.unobserve(source);
+      left = next ? null : source ?? left;
+      if (!left?.isConnected || flat(element)) left = null;
+      source = next;
+      if (source) grown.observe(source);
+      stood = [];
+      if (!(source ?? left)) stopStanding = void stopStanding?.();
+      else stopStanding ??= onMoved(still);
+    };
+    const find = () => {
+      const found = behind();
+      if (found === source && !bare) return void (left && !left.isConnected && hold(source));
+      bare = false;
+      fitting.stop();
+      hold(found);
+      fitting = over2(found);
+      paintRim(element);
+    };
+    const laid = element.getBoundingClientRect();
+    let placed2 = false;
+    let looking = 0;
+    const grown = new ResizeObserver(() => {
+      const box2 = element.getBoundingClientRect();
+      const moved = !placed2 && !source && (box2.left !== laid.left || box2.top !== laid.top || box2.width !== laid.width || box2.height !== laid.height);
+      if (moved) placed2 = true;
+      if (source && !standsWithin(reach(element, box2), source)) {
+        fitting.stop();
+        fitting = NONE;
+        hold(null);
+        bare = true;
+        paintRim(element);
+      }
+      if (moved || bare) {
+        cancelAnimationFrame(looking);
+        looking = requestAnimationFrame(find);
+      }
+    });
+    hold(behind());
+    fitting = over2(source);
+    refit.current = () => fitting.refit();
+    grown.observe(element);
+    const stopWatching = onThemeChange(() => paintRim(element, false, true));
+    let level = flat(element);
+    const stopFinding = onBackdropChange(() => {
+      find();
+      if (level === flat(element)) return;
+      level = !level;
+      fitting.refit();
+    });
+    return () => {
+      refit.current = null;
+      grown.disconnect();
+      cancelAnimationFrame(looking);
+      stopWatching();
+      stopFinding();
+      stopStanding?.();
+      fitting.stop();
+      element.removeAttribute("data-rim");
+    };
+  }, [
+    ref,
+    selection,
+    bendsBackdrop
+  ]);
+  (0, import_react18.useEffect)(() => refit.current?.());
+}
+var SELECTION_PROPERTIES = [
+  "--lg-filter",
+  "--lg-rim",
+  "--lg-rim-bright"
+];
+function refractSelection(element, bendsBackdrop) {
+  const properties = bendsBackdrop ? SELECTION_PROPERTIES : SELECTION_PROPERTIES.filter((name) => name !== "--lg-filter");
+  const fit2 = () => fitSelection(element, bendsBackdrop && refractsBackdrop());
+  const fitting = refitting(element, fit2, properties, () => element.style.getPropertyValue("--lg-rim") || fit2());
+  if (!bendsBackdrop) return fitting.stop;
+  let level = flat(element);
+  const stopWatching = onBackdropChange(() => {
+    if (level === flat(element)) return;
+    level = !level;
+    fitting.refit();
+  });
+  return () => {
+    stopWatching();
+    fitting.stop();
+  };
+}
+var selections = /* @__PURE__ */ new Map();
+function profile(bezel2, thickness) {
+  const samples = /* @__PURE__ */ new Float32Array(128);
+  let maximum = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const t = Math.max(1e-3, i / (samples.length - 1));
+    const surface = (1 - (1 - t) ** 4) ** 0.25;
+    const incident = Math.atan((1 - t) ** 3 / surface ** 3);
+    const refracted = Math.asin(Math.sin(incident) / 1.5);
+    samples[i] = Math.tan(incident - refracted) * (thickness + surface * bezel2);
+    maximum = Math.max(maximum, samples[i]);
+  }
+  return {
+    samples,
+    maximum
+  };
+}
+function selectionMaps({ width, height, radius, exponent = 2 }) {
+  const density = Math.min(devicePixelRatio || 1, 2);
+  const bezel2 = clamp$4(Math.min(width, height) * 0.12, 4, 10);
+  const { samples, maximum } = profile(bezel2, clamp$4(Math.min(width, height) * 0.2, 8, 24));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(width * density);
+  canvas.height = Math.ceil(height * density);
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  const field = context.createImageData(canvas.width, canvas.height);
+  const shine = context.createImageData(canvas.width, canvas.height);
+  const bright = context.createImageData(canvas.width, canvas.height);
+  const at2 = {
+    distance: 0,
+    x: 0,
+    y: 0
+  };
+  for (let y2 = 0; y2 < canvas.height; y2++) for (let x = 0; x < canvas.width; x++) {
+    const px = (x + 0.5) * width / canvas.width - width / 2;
+    const py = (y2 + 0.5) * height / canvas.height - height / 2;
+    edgeOf(px, py, width / 2, height / 2, radius, exponent, at2);
+    const distance2 = -at2.distance;
+    const nx = at2.x * Math.sign(px);
+    const ny = at2.y * Math.sign(py);
+    let shift = 0;
+    if (distance2 >= 0 && distance2 < bezel2) {
+      const sample = distance2 / bezel2 * (samples.length - 1);
+      const lower = Math.floor(sample);
+      const a = samples[lower];
+      shift = a + (samples[Math.min(lower + 1, samples.length - 1)] - a) * (sample - lower);
+    }
+    const i = (y2 * canvas.width + x) * 4;
+    field.data[i] = Math.round(127.5 + nx * shift / maximum * 127.5);
+    field.data[i + 1] = Math.round(127.5 + ny * shift / maximum * 127.5);
+    field.data[i + 2] = 128;
+    field.data[i + 3] = 255;
+    const light = -(nx + ny) * Math.SQRT1_2;
+    const glint = Math.max(light, 0) ** 3;
+    const reflected = Math.max(-light, 0) ** 3;
+    shine.data[i] = shine.data[i + 1] = shine.data[i + 2] = 255;
+    let alpha = 0;
+    if (distance2 >= 0) {
+      const bands = [
+        0.18,
+        0.42,
+        0.66
+      ].map((centre) => Math.exp(-(((distance2 - centre) / 0.22) ** 2)));
+      const peak = Math.max(...bands);
+      alpha = peak * (0.06 + 0.8 * glint + 0.35 * reflected) * 0.85;
+      for (let channel = 0; channel < 3; channel++) shine.data[i + channel] = Math.round(255 * (0.65 + 0.35 * (peak ? bands[channel] / peak : 0)));
+      const wide = [
+        0.4,
+        0.5,
+        0.6
+      ].map((centre) => Math.exp(-(((distance2 - centre) / 0.4) ** 2)));
+      const top = Math.max(...wide);
+      for (let channel = 0; channel < 3; channel++) bright.data[i + channel] = Math.round(255 * (0.85 + 0.15 * (top ? wide[channel] / top : 0)));
+      bright.data[i + 3] = Math.round(clamp$4(top * (0.55 + 0.3 * glint + 0.15 * reflected), 0, 1) * 255);
+    }
+    shine.data[i + 3] = Math.round(clamp$4(alpha, 0, 1) * 255);
+  }
+  context.putImageData(field, 0, 0);
+  const displacement = canvas.toDataURL();
+  context.putImageData(shine, 0, 0);
+  const highlight = canvas.toDataURL();
+  context.putImageData(bright, 0, 0);
+  return {
+    displacement,
+    highlight,
+    brightHighlight: canvas.toDataURL(),
+    scale: maximum * 2
+  };
+}
+function selectionLens(shape) {
+  const { width, height } = shape;
+  const key2 = [
+    width,
+    height,
+    shape.radius,
+    shape.exponent ?? 2
+  ].join("-");
+  const cached = selections.get(key2);
+  if (cached) return cached;
+  const { displacement, highlight, brightHighlight, scale } = selectionMaps(shape);
+  const id3 = `glisse-selection-${selections.size}`;
+  const box2 = {
+    x: 0,
+    y: 0,
+    width,
+    height
+  };
+  const filter = svg("filter", {
+    id: id3,
+    ...box2,
+    filterUnits: "userSpaceOnUse",
+    primitiveUnits: "userSpaceOnUse",
+    "color-interpolation-filters": "sRGB"
+  });
+  filter.append(svg("feImage", {
+    href: displacement,
+    ...box2,
+    preserveAspectRatio: "none",
+    result: "field"
+  }));
+  for (const [name, factor, values] of [
+    [
+      "r",
+      1.035,
+      "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"
+    ],
+    [
+      "g",
+      1,
+      "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0"
+    ],
+    [
+      "b",
+      0.965,
+      "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0"
+    ]
+  ]) filter.append(svg("feDisplacementMap", {
+    in: "SourceGraphic",
+    in2: "field",
+    scale: scale * factor,
+    xChannelSelector: "R",
+    yChannelSelector: "G",
+    result: `${name}-ray`
+  }), svg("feColorMatrix", {
+    in: `${name}-ray`,
+    type: "matrix",
+    values,
+    result: name
+  }));
+  filter.append(svg("feComposite", {
+    in: "r",
+    in2: "g",
+    operator: "arithmetic",
+    k2: 1,
+    k3: 1,
+    result: "rg"
+  }), svg("feComposite", {
+    in: "rg",
+    in2: "b",
+    operator: "arithmetic",
+    k2: 1,
+    k3: 1
+  }));
+  container().append(filter);
+  const result = {
+    filter: `url("#${id3}")`,
+    rim: `url("${highlight}")`,
+    brightRim: `url("${brightHighlight}")`
+  };
+  selections.set(key2, result);
+  return result;
+}
+function fitSelection(element, filtered) {
+  const shape = shapeOf(element);
+  if (!shape) return;
+  const { filter, rim, brightRim } = selectionLens(shape);
+  if (filtered && flat(element)) element.style.removeProperty("--lg-filter");
+  else if (filtered) element.style.setProperty("--lg-filter", filter);
+  element.style.setProperty("--lg-rim", rim);
+  element.style.setProperty("--lg-rim-bright", brightRim);
+}
+var line = [];
+var turn = null;
+var pass = (from) => {
+  if (turn !== from) return;
+  turn = null;
+  line.shift()?.();
+};
+var SETTLE$1 = 300;
+var SETTLED = 2400;
+var rehearsed = /* @__PURE__ */ new Map();
+var marks = /* @__PURE__ */ new WeakMap();
+var marking = 0;
+function kindOf(control, lens = control) {
+  const behind = findBackdrop(control);
+  if (behind && !marks.has(behind)) marks.set(behind, ++marking);
+  const box2 = control.getBoundingClientRect();
+  const scaled = (drawn, laid) => laid ? (drawn / laid).toFixed(1) : "1.0";
+  return [
+    control.className,
+    control.dataset.variant ?? "",
+    "destructive" in control.dataset ? "destructive" : "",
+    "tint" in control.dataset ? control.style.getPropertyValue("--lg-tint") : "",
+    control.closest("[data-theme]")?.dataset.theme ?? "",
+    Math.round(lens.getBoundingClientRect().height),
+    scaled(box2.width, control.offsetWidth),
+    scaled(box2.height, control.offsetHeight),
+    behind ? marks.get(behind) : 0
+  ].join("|");
+}
+function rehearsing(run, end, kind, control) {
+  let cancel = () => {
+  };
+  let wait = 0;
+  let settle = SETTLE$1;
+  let changed = -Infinity;
+  let settling2 = false;
+  let stood = null;
+  let running = false;
+  const stand = (of) => {
+    stood = of;
+    rehearsed.set(of, (rehearsed.get(of) ?? 0) + 1);
+  };
+  const leave = () => {
+    if (stood === null) return;
+    const left = rehearsed.get(stood) - 1;
+    if (left) rehearsed.set(stood, left);
+    else rehearsed.delete(stood);
+    stood = null;
+  };
+  const go = () => {
+    turn = go;
+    cancel = whenCalm(() => {
+      const of = kind();
+      if (rehearsed.has(of)) {
+        stand(of);
+        return pass(go);
+      }
+      running = true;
+      run((drew) => {
+        running = false;
+        if (drew) stand(of);
+        pass(go);
+      });
+    });
+  };
+  const queue = () => {
+    settling2 = false;
+    if (turn) line.push(go);
+    else go();
+  };
+  const off = () => {
+    running = false;
+    clearTimeout(wait);
+    cancel();
+    end();
+    const at2 = line.indexOf(go);
+    if (at2 >= 0) line.splice(at2, 1);
+    pass(go);
+  };
+  const again = () => {
+    off();
+    leave();
+    const now = performance.now();
+    if (!settling2) settle = now - changed > 4 * SETTLED ? SETTLE$1 : Math.min(settle * 2, SETTLED);
+    changed = now;
+    settling2 = true;
+    wait = window.setTimeout(queue, settle);
+  };
+  const shown = () => document.hidden || again();
+  document.addEventListener("visibilitychange", shown);
+  const pressed = () => {
+    if (!running) return;
+    off();
+    queue();
+  };
+  const stops = [
+    onBackdropChange(again),
+    onThemeChange(again),
+    onPress(pressed)
+  ];
+  queue();
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    off();
+    leave();
+    document.removeEventListener("visibilitychange", shown);
+    stops.forEach((stop2) => stop2());
+  };
+  const retry = () => {
+    if (stopped || stood !== null || settling2 || turn === go || line.includes(go)) return;
+    queue();
+  };
+  if (control && typeof ResizeObserver !== "undefined") {
+    let was = !unseen(control);
+    const laid = new ResizeObserver(() => {
+      const now = !unseen(control);
+      if (now && !was) retry();
+      was = now;
+    });
+    laid.observe(control);
+    stops.push(() => laid.disconnect());
+  }
+  return Object.assign(stop, { retry });
+}
+var POINTER = {
+  grow: 6,
+  press: [417.6, 29.2],
+  release: [230, 23.7]
+};
+var TOUCH = {
+  grow: 15,
+  press: [515, 27.3],
+  release: [250, 11.8]
+};
+var STEPS$6 = 20;
+var stretches = (el) => getComputedStyle(el).getPropertyValue("--lg-press-stretch").trim() !== "none";
+var HELD = 120;
+function usePress(ref, active = true) {
   (0, import_react18.useEffect)(() => {
+    const el = ref.current;
+    if (!el || !active) return;
+    const value = [
+      1,
+      1,
+      0,
+      0
+    ];
+    const paint = () => {
+      el.style.scale = `${value[0]} ${value[1]}`;
+      el.style.translate = `${value[2]}px ${value[3]}px`;
+    };
+    const springs = value.map((initial, i) => createSpring(initial, ...POINTER.release, (next) => {
+      value[i] = next;
+      paint();
+    }));
+    let pointer = null;
+    const target = (next, [stiffness, damping]) => {
+      springs.forEach((spring, i) => {
+        spring.tune(stiffness, damping);
+        spring.set(next[i] ?? 0);
+      });
+    };
+    const track = (event) => {
+      if (!pointer) return;
+      const { box: box2, feel } = pointer;
+      el.style.setProperty("--lg-x", `${(event.clientX - box2.left) / box2.width * 100}%`);
+      el.style.setProperty("--lg-y", `${(event.clientY - box2.top) / box2.height * 100}%`);
+      const { width, height } = box2;
+      const base2 = 1 + feel.grow / Math.max(width, height);
+      const aspect = width / height;
+      const dx = (event.clientX - pointer.x) / aspect;
+      const dy = event.clientY - pointer.y;
+      const length = Math.hypot(dx, dy);
+      if (!length || !pointer.stretches) return target([
+        base2,
+        base2,
+        0,
+        0
+      ], feel.press);
+      const nx = dx / length;
+      const ny = dy / length;
+      const rubber = 1 - 1 / (1 + length / height / (5 * aspect));
+      const stretch = 1 + 6 / height * rubber * Math.abs(Math.abs(nx) - Math.abs(ny));
+      const horizontal = Math.abs(nx) > Math.abs(ny);
+      target([
+        base2 * (horizontal ? stretch : 1 / stretch),
+        base2 * (horizontal ? 1 / stretch : stretch),
+        nx * 8 * rubber,
+        ny * 8 * rubber
+      ], feel.press);
+    };
+    const move = (event) => {
+      if (event.pointerId === pointer?.id) track(event);
+    };
+    const end = (event) => {
+      if (event && event.pointerId !== pointer?.id) return;
+      const feel = pointer?.feel ?? POINTER;
+      pointer = null;
+      delete el.dataset.pressed;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      target([
+        1,
+        1,
+        0,
+        0
+      ], feel.release);
+    };
+    const down = (event) => {
+      if (!event.isPrimary || event.button !== 0 || pointer || el.matches(":disabled, [aria-disabled='true']")) return;
+      lift();
+      pointer = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        box: el.getBoundingClientRect(),
+        feel: event.pointerType === "mouse" ? POINTER : TOUCH,
+        stretches: stretches(el)
+      };
+      el.dataset.pressed = "";
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+      track(event);
+    };
+    let key2 = null;
+    const lift = () => {
+      if (!key2) return;
+      clearTimeout(key2.timer);
+      delete key2.at.dataset.pressed;
+      key2 = null;
+      window.removeEventListener("keyup", keyUp);
+      if (pointer) return;
+      delete el.dataset.pressed;
+      target([
+        1,
+        1,
+        0,
+        0
+      ], POINTER.release);
+    };
+    const keyUp = (event) => {
+      if (!key2 || event && event.key !== key2.key) return;
+      clearTimeout(key2.timer);
+      key2.timer = window.setTimeout(lift, Math.max(0, HELD - (performance.now() - key2.since)));
+    };
+    const keyDown = (event) => {
+      if (event.repeat || key2 || pointer || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const at2 = event.target.closest("button, a[href], [role='button']");
+      if (!at2 || !el.contains(at2) || at2.matches(":disabled, [aria-disabled='true']") || event.key === " " && at2.tagName === "A") return;
+      const box2 = el.getBoundingClientRect();
+      const middle = at2.getBoundingClientRect();
+      el.style.setProperty("--lg-x", `${(middle.left + middle.width / 2 - box2.left) / box2.width * 100}%`);
+      el.style.setProperty("--lg-y", `${(middle.top + middle.height / 2 - box2.top) / box2.height * 100}%`);
+      el.dataset.pressed = "";
+      at2.dataset.pressed = "";
+      const grown = 1 + POINTER.grow / Math.max(box2.width, box2.height, 1);
+      target([
+        grown,
+        grown,
+        0,
+        0
+      ], POINTER.press);
+      key2 = {
+        key: event.key,
+        at: at2,
+        since: performance.now(),
+        timer: 0
+      };
+      window.addEventListener("keyup", keyUp);
+    };
+    const reset = () => {
+      end();
+      lift();
+    };
+    let copy2 = null;
+    let frame3 = 0;
+    const call = () => {
+      cancelAnimationFrame(frame3);
+      copy2?.remove();
+      copy2 = null;
+    };
+    const ready = rehearsing((done) => {
+      if (quiet() || pointer || el.matches(":disabled") || unseen(el)) return done();
+      const { width, height } = el.getBoundingClientRect();
+      const pulled = stretches(el);
+      copy2 = understudy(el);
+      copy2.dataset.pressed = "";
+      copy2.style.setProperty("--lg-x", "50%");
+      copy2.style.setProperty("--lg-y", "50%");
+      let step = 0;
+      frame3 = requestAnimationFrame(function next() {
+        if (!copy2) return;
+        if (step === STEPS$6) {
+          call();
+          return done(true);
+        }
+        const amount = ++step / STEPS$6;
+        const grown = 1 + POINTER.grow / Math.max(width, height, 1) * Math.min(1, 2 * amount);
+        const pull = pulled ? Math.max(0, 2 * amount - 1) : 0;
+        const stretch = 1 + 3 / Math.max(height, 1) * pull;
+        copy2.style.scale = `${grown * stretch} ${grown / stretch}`;
+        copy2.style.translate = `${4.5 * pull}px 0px`;
+        frame3 = requestAnimationFrame(next);
+      });
+    }, call, () => `press|${kindOf(el)}`, el);
+    const enabled = new MutationObserver(() => el.matches(":disabled") || ready.retry());
+    enabled.observe(el, { attributeFilter: ["disabled"] });
+    for (let set = el.closest("fieldset"); set; set = set.parentElement?.closest("fieldset") ?? null) enabled.observe(set, { attributeFilter: ["disabled"] });
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("keydown", keyDown);
+    el.addEventListener("focusout", keyUp);
+    window.addEventListener("blur", reset);
+    return () => {
+      end();
+      lift();
+      ready();
+      enabled.disconnect();
+      springs.forEach((spring) => spring.stop());
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("keydown", keyDown);
+      el.removeEventListener("focusout", keyUp);
+      window.removeEventListener("blur", reset);
+      el.style.removeProperty("scale");
+      el.style.removeProperty("translate");
+    };
+  }, [ref, active]);
+}
+var SPOKES = [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+];
+var Spinner = /* @__PURE__ */ (0, import_react18.forwardRef)(function Spinner2({ size, className, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    ref,
+    role: "progressbar",
+    "aria-label": props["aria-labelledby"] ? void 0 : "Loading",
+    className: cx("lg-spinner", className),
+    "data-size": size,
+    ...props,
+    children: SPOKES.map((spoke) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": true }, spoke))
+  });
+});
+var widthOf = (el) => parseFloat(getComputedStyle(el).width) || el.offsetWidth;
+var Button = /* @__PURE__ */ (0, import_react18.forwardRef)(function Button2({ icon, variant = "glass", destructive, tint, loading, size, children, className, style, type = "button", onClick, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  usePress(ref);
+  useRefraction(ref);
+  const slides = icon == null && children != null;
+  const [spin, setSpin] = (0, import_react18.useState)(loading ? "in" : null);
+  if (loading && spin !== "in") setSpin("in");
+  else if (!loading && spin === "in") setSpin(slides ? "out" : null);
+  if (spin) icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, {
+    size: "sm",
+    "aria-hidden": true,
+    className: "lg-button-spinner",
+    "data-slide": slides ? "" : void 0
+  });
+  const springs = (0, import_react18.useRef)(null);
+  const rest = (0, import_react18.useRef)("");
+  const shown = (0, import_react18.useRef)(null);
+  const natural2 = (0, import_react18.useRef)(null);
+  const holds = [
+    children,
+    icon,
+    loading,
+    size,
+    spin
+  ];
+  if (ref.current && shown.current?.some((held2, i) => held2 !== holds[i]) && !ref.current.hasAttribute("data-morphing")) natural2.current = widthOf(ref.current);
+  (0, import_react18.useEffect)(() => {
+    const el = ref.current;
+    const settle = () => {
+      el.removeAttribute("data-morphing");
+      el.style.width = rest.current;
+    };
+    const held2 = {
+      spun: 1,
+      goal: 0,
+      spin: createSpring(1, 600, 46, (value) => {
+        if (value === held2.spun) {
+          el.style.removeProperty("--lg-spin");
+          if (!value) setSpin((now) => now === "out" ? null : now);
+        } else el.style.setProperty("--lg-spin", String(Math.min(1, Math.max(0, value))));
+      }),
+      width: createSpring(0, 600, 46, (value) => {
+        if (value === held2.goal) settle();
+        else el.style.width = `${value}px`;
+      })
+    };
+    springs.current = held2;
+    return () => {
+      held2.spin.stop();
+      held2.width.stop();
+      el.style.removeProperty("--lg-spin");
+      if (el.hasAttribute("data-morphing")) settle();
+      springs.current = null;
+    };
+  }, []);
+  const entered = (0, import_react18.useRef)(spin);
+  useLayout(() => {
+    const held2 = springs.current;
+    const before = entered.current;
+    entered.current = spin;
+    if (!held2 || before === spin || !spin) return;
+    held2.spun = spin === "in" ? 1 : 0;
+    if (before === null) held2.spin.set(0, true);
+    held2.spin.set(held2.spun);
+  }, [spin]);
+  useLayout(() => {
+    const el = ref.current;
+    const held2 = springs.current;
+    const before = natural2.current;
+    const first = shown.current === null;
+    shown.current = holds;
+    natural2.current = null;
+    if (!held2 || first || before === null && !el.hasAttribute("data-morphing")) return;
+    const moving2 = el.hasAttribute("data-morphing");
+    const from = moving2 ? widthOf(el) : before;
+    if (moving2) el.style.width = rest.current;
+    else rest.current = el.style.width;
+    const spun = el.style.getPropertyValue("--lg-spin");
+    if (spin) el.style.setProperty("--lg-spin", spin === "out" ? "0" : "1");
+    const to = widthOf(el);
+    if (spun) el.style.setProperty("--lg-spin", spun);
+    else el.style.removeProperty("--lg-spin");
+    if (!to || !from || from === to) {
+      if (moving2) {
+        held2.goal = to;
+        held2.width.set(to, true);
+      }
+      return;
+    }
+    el.setAttribute("data-morphing", "");
+    el.style.width = `${from}px`;
+    held2.goal = to;
+    if (!moving2) held2.width.set(from, true);
+    held2.width.set(to);
+  }, [
+    children,
+    icon,
+    loading,
+    size,
+    spin
+  ]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+    ref,
+    type,
+    className: cx("lg-glass lg-button", className),
+    "data-icon": icon == null ? void 0 : children == null ? "only" : "",
+    "data-variant": variant === "glass" ? void 0 : variant,
+    "data-destructive": destructive ? "" : void 0,
+    "data-tint": tint ? "" : void 0,
+    "data-size": size,
+    "data-loading": loading ? "" : void 0,
+    "aria-busy": loading || void 0,
+    "aria-disabled": loading || void 0,
+    onClick: loading ? (event) => event.preventDefault() : onClick,
+    style: tint ? {
+      ...style,
+      "--lg-tint": tint
+    } : style,
+    ...props,
+    children: [icon, children]
+  });
+});
+function useControllable(value, defaultValue, onChange) {
+  const [uncontrolled, setUncontrolled] = (0, import_react18.useState)(defaultValue);
+  const controlled = value !== void 0;
+  const handler = (0, import_react18.useRef)(onChange);
+  (0, import_react18.useEffect)(() => {
+    handler.current = onChange;
+  });
+  const set = (0, import_react18.useCallback)((next) => {
+    if (!controlled) setUncontrolled(next);
+    handler.current?.(next);
+  }, [controlled]);
+  return [controlled ? value : uncontrolled, set];
+}
+function Surface({ at: at2 }) {
+  useRefraction(at2);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    ref: at2,
+    className: "lg-glass lg-menu-surface",
+    "aria-hidden": true
+  });
+}
+function Rows({ items, plate }) {
+  const icons = items.some((item) => item !== "separator" && item.icon != null);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    ref: plate,
+    className: "lg-menu-plate",
+    "aria-hidden": true
+  }), items.map((item, index) => item === "separator" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    role: "separator",
+    className: "lg-menu-separator"
+  }, index) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+    type: "button",
+    role: "menuitem",
+    className: "lg-menu-item",
+    "data-index": index,
+    "data-destructive": item.destructive ? "" : void 0,
+    disabled: item.disabled,
+    children: [icons && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+      className: "lg-menu-icon",
+      "aria-hidden": true,
+      children: item.icon
+    }), item.label]
+  }, index))] });
+}
+var named = (row) => [...row.childNodes].filter((node) => !(node instanceof Element && node.classList.contains("lg-menu-icon"))).map((node) => node.textContent).join("").trim().toLowerCase();
+var TYPING = 1e3;
+var resistance = (value) => Math.sign(value) * 7 * (1 - Math.exp(-Math.abs(value) * 0.12 / 7));
+function plateOf(card2, plate) {
+  let current2 = null;
+  return (row) => {
+    if (current2 === row) return;
+    const first = !current2;
+    current2 = row;
+    if (!row) {
+      delete card2.dataset.scrubbing;
+      plate.style.opacity = "0";
+      return;
+    }
+    card2.dataset.scrubbing = "";
+    plate.style.width = `${row.offsetWidth}px`;
+    plate.style.height = `${row.offsetHeight}px`;
+    if (first) plate.style.transition = "none";
+    plate.style.transform = `translate(${row.offsetLeft}px, ${row.offsetTop}px)`;
+    plate.style.opacity = "1";
+    if (first) {
+      plate.offsetWidth;
+      plate.style.transition = "";
+    }
+  };
+}
+function listen(card2, highlight, on2) {
+  const rows = () => [...card2.querySelectorAll(".lg-menu-item:not(:disabled)")];
+  const offset = {
+    scale: 1,
+    x: 0,
+    y: 0
+  };
+  const paint = () => {
+    card2.style.scale = String(offset.scale);
+    card2.style.translate = `${offset.x}px ${offset.y}px`;
+  };
+  const scale = createSpring(1, 650, 36, (value) => {
+    offset.scale = value;
+    paint();
+  });
+  const x = createSpring(0, 600, 30, (value) => {
+    offset.x = value;
+    paint();
+  });
+  const y2 = createSpring(0, 600, 30, (value) => {
+    offset.y = value;
+    paint();
+  });
+  let gesture = null;
+  let suppressClickUntil = 0;
+  let typed = "";
+  let typedAt = -Infinity;
+  const rowAt = (clientX, clientY) => {
+    const row = document.elementFromPoint(clientX, clientY)?.closest(".lg-menu-item");
+    return row && !row.disabled && card2.contains(row) ? row : null;
+  };
+  const down = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      stretches: stretches(card2)
+    };
+    card2.setPointerCapture(event.pointerId);
+    card2.dataset.pressed = "";
+    scale.set(1 + 5 / Math.max(card2.offsetWidth, card2.offsetHeight, 200));
+    highlight(rowAt(event.clientX, event.clientY));
+  };
+  const move = (event) => {
+    if (!gesture) {
+      const row = event.pointerType === "mouse" ? rowAt(event.clientX, event.clientY) : null;
+      if (row) highlight(row);
+      return;
+    }
+    if (event.pointerId !== gesture.id) return;
+    highlight(rowAt(event.clientX, event.clientY));
+    if (!gesture.stretches) return;
+    x.set(resistance(event.clientX - gesture.x), true);
+    y2.set(resistance(event.clientY - gesture.y), true);
+  };
+  const end = (event) => {
+    if (event.pointerId !== gesture?.id) return;
+    const chosen = event.type === "pointerup" ? rowAt(event.clientX, event.clientY) : null;
+    highlight(null);
+    gesture = null;
+    delete card2.dataset.pressed;
+    scale.set(1);
+    x.set(0);
+    y2.set(0);
+    suppressClickUntil = performance.now() + 500;
+    chosen?.click();
+  };
+  const leave = (event) => {
+    if (!gesture && event.pointerType === "mouse") highlight(null);
+  };
+  const click = (event) => {
+    const row = event.target.closest(".lg-menu-item");
+    if (!row || event.detail !== 0 && performance.now() < suppressClickUntil) return;
+    on2.choose(Number(row.dataset.index));
+  };
+  const key2 = (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      on2.close(true);
+    } else if (event.key === "Tab") on2.close(false);
+    else if ([
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End"
+    ].includes(event.key)) {
+      event.preventDefault();
+      if (!gesture) highlight(null);
+      const list = rows();
+      const index = list.indexOf(document.activeElement);
+      list[event.key === "Home" || index < 0 && event.key === "ArrowDown" ? 0 : event.key === "End" || index < 0 ? list.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + list.length) % list.length]?.focus();
+    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const now = performance.now();
+      if (now - typedAt > TYPING) typed = "";
+      if (event.key === " " && !typed) return;
+      event.preventDefault();
+      typed += event.key.toLowerCase();
+      typedAt = now;
+      const again = [...typed].every((letter) => letter === typed[0]);
+      const sought = again ? typed[0] : typed;
+      const list = rows();
+      const from = list.indexOf(document.activeElement) + (again ? 1 : 0);
+      const found = list.map((_2, index) => list[(from + index + list.length) % list.length]).find((row) => named(row).startsWith(sought));
+      if (!found) return;
+      if (!gesture) highlight(null);
+      found.focus();
+    }
+  };
+  card2.addEventListener("pointerdown", down);
+  card2.addEventListener("pointermove", move);
+  card2.addEventListener("pointerleave", leave);
+  card2.addEventListener("pointerup", end);
+  card2.addEventListener("pointercancel", end);
+  card2.addEventListener("lostpointercapture", end);
+  card2.addEventListener("click", click);
+  card2.addEventListener("keydown", key2);
+  return () => {
+    [
+      scale,
+      x,
+      y2
+    ].forEach((spring) => spring.stop());
+    card2.removeEventListener("pointerdown", down);
+    card2.removeEventListener("pointermove", move);
+    card2.removeEventListener("pointerleave", leave);
+    card2.removeEventListener("pointerup", end);
+    card2.removeEventListener("pointercancel", end);
+    card2.removeEventListener("lostpointercapture", end);
+    card2.removeEventListener("click", click);
+    card2.removeEventListener("keydown", key2);
+  };
+}
+var STEPS$4 = 12;
+var EDGE = 8;
+var HOLD$1 = 500;
+var STRAY = 10;
+var clamp$3 = (value) => Math.min(1, Math.max(0, value));
+var ContextMenu = (0, import_react18.forwardRef)(function ContextMenu2({ items, "aria-label": label, disabled = false, onOpenChange, className, children, onContextMenu, ...props }, ref) {
+  const [phase, setPhase] = (0, import_react18.useState)("closed");
+  const [run, setRun] = (0, import_react18.useState)(0);
+  const areaRef = (0, import_react18.useRef)(null);
+  const cardRef = (0, import_react18.useRef)(null);
+  const surfaceRef = (0, import_react18.useRef)(null);
+  const contentRef = (0, import_react18.useRef)(null);
+  const plateRef = (0, import_react18.useRef)(null);
+  const springRef = (0, import_react18.useRef)(null);
+  const point2 = (0, import_react18.useRef)({
+    x: 0,
+    y: 0,
+    keys: false
+  });
+  const before = (0, import_react18.useRef)(null);
+  const held2 = (0, import_react18.useRef)(-Infinity);
+  const pressed = (0, import_react18.useRef)(null);
+  const latest = (0, import_react18.useRef)({
+    items,
+    onOpenChange
+  });
+  const mounted = phase !== "closed";
+  const ahead = phase === "ahead";
+  (0, import_react18.useImperativeHandle)(ref, () => areaRef.current, []);
+  (0, import_react18.useEffect)(() => {
+    latest.current = {
+      items,
+      onOpenChange
+    };
+  });
+  const openAt = (x, y2, keys2 = false) => {
+    point2.current = {
+      x,
+      y: y2,
+      keys: keys2
+    };
+    const had = !keys2 && pressed.current?.isConnected ? pressed.current : document.activeElement;
+    if (phaseNow.current !== "open") before.current = had;
+    pressed.current = null;
+    setRun((now) => now + 1);
+    setPhase("open");
+  };
+  const open = phase === "open";
+  const told = (0, import_react18.useRef)(open);
+  (0, import_react18.useEffect)(() => {
+    if (told.current === open) return;
+    told.current = open;
+    latest.current.onOpenChange?.(open);
+  }, [open]);
+  const drawn = (0, import_react18.useRef)(null);
+  const phaseNow = (0, import_react18.useRef)(phase);
+  (0, import_react18.useEffect)(() => {
+    phaseNow.current = phase;
+    if (ahead) return;
+    drawn.current?.(true);
+    drawn.current = null;
+  });
+  (0, import_react18.useEffect)(() => rehearsing((done) => {
+    if (quiet() || phaseNow.current !== "closed" || unseen(areaRef.current)) return done();
+    drawn.current = done;
+    setPhase("ahead");
+  }, () => setPhase((now) => now === "ahead" ? "closed" : now), () => `context-menu|${latest.current.items.length}|${kindOf(areaRef.current)}`, areaRef.current), []);
+  (0, import_react18.useEffect)(() => {
+    const area = areaRef.current;
+    if (disabled) return;
+    let timer = 0;
+    let from = {
+      x: 0,
+      y: 0
+    };
+    const cancel = () => clearTimeout(timer);
+    const down = (event) => {
+      cancel();
+      pressed.current = document.activeElement;
+      if (event.pointerType !== "touch" || !event.isPrimary || cardRef.current?.contains(event.target)) return;
+      from = {
+        x: event.clientX,
+        y: event.clientY
+      };
+      timer = window.setTimeout(() => {
+        held2.current = performance.now();
+        openAt(from.x, from.y);
+      }, HOLD$1);
+    };
+    const move = (event) => {
+      if (Math.hypot(event.clientX - from.x, event.clientY - from.y) > STRAY) cancel();
+    };
+    const click = (event) => {
+      if (performance.now() - held2.current > 1500 || cardRef.current?.contains(event.target)) return;
+      held2.current = -Infinity;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    area.addEventListener("pointerdown", down);
+    area.addEventListener("pointermove", move);
+    area.addEventListener("pointerup", cancel);
+    area.addEventListener("pointercancel", cancel);
+    area.addEventListener("click", click, true);
+    return () => {
+      cancel();
+      area.removeEventListener("pointerdown", down);
+      area.removeEventListener("pointermove", move);
+      area.removeEventListener("pointerup", cancel);
+      area.removeEventListener("pointercancel", cancel);
+      area.removeEventListener("click", click, true);
+    };
+  }, [disabled]);
+  const asked = (event) => {
+    onContextMenu?.(event);
+    if (disabled || event.defaultPrevented) return;
+    event.preventDefault();
+    if (cardRef.current?.contains(event.target)) return;
+    if (performance.now() - held2.current < 1e3) return;
+    const pointer = event.nativeEvent.pointerType;
+    if (event.button !== 2 && !event.ctrlKey && pointer !== "mouse" && pointer !== "touch" && pointer !== "pen") {
+      const focused2 = document.activeElement;
+      const box2 = (focused2 && areaRef.current.contains(focused2) ? focused2 : areaRef.current).getBoundingClientRect();
+      openAt(box2.left + Math.min(box2.width / 2, 24), box2.top + Math.min(box2.height / 2, 24), true);
+    } else openAt(event.clientX, event.clientY);
+  };
+  (0, import_react18.useEffect)(() => {
+    if (!mounted) return;
+    const card2 = cardRef.current;
+    const surface = surfaceRef.current;
+    const content2 = contentRef.current;
+    const highlight = plateOf(card2, plateRef.current);
+    const width = card2.offsetWidth;
+    const height = card2.offsetHeight;
+    const radius = parseFloat(getComputedStyle(card2).borderTopLeftRadius) || 0;
+    const seed = Math.min(2 * radius, width, height);
+    let leaving = false;
+    let held3 = 1;
+    let shown = 0;
+    const spring = createSpring(0, 600, 46, (value) => {
+      const fade = leaving ? clamp$3((value / held3 - 0.1) / 0.9) : 1;
+      const t = leaving ? held3 : shown = clamp$3(value);
+      const settled = t === 1;
+      const grown = t ** 1.45;
+      const w2 = seed + (width - seed) * grown;
+      const h22 = seed + (height - seed) * grown;
+      const scale = Math.min(1, 0.85 + 0.195 * grown);
+      card2.style.transform = fade === 1 ? "" : `scale(${0.96 + 0.04 * fade})`;
+      surface.style.width = settled ? "" : `${w2}px`;
+      surface.style.height = settled ? "" : `${h22}px`;
+      surface.style.opacity = String(clamp$3(t / 0.08) * fade);
+      content2.style.opacity = String(clamp$3((t - 0.3) / 0.4) * fade);
+      content2.style.transform = settled ? "" : `scale(${scale})`;
+      content2.style.filter = settled || t < 0.3 ? "" : `blur(${6 * (1 - grown)}px)`;
+      const across = Math.max(0, width - w2 / scale);
+      const down = Math.max(0, height - h22 / scale);
+      const [top, bottom] = card2.dataset.y === "end" ? [down, 0] : [0, down];
+      const [left, right] = card2.dataset.x === "end" ? [across, 0] : [0, across];
+      content2.style.clipPath = settled ? "" : `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius / scale}px)`;
+      if (leaving && !fade) setPhase((now) => now === "leaving" ? "closed" : now);
+    });
+    spring.paint();
+    if (ahead) {
+      card2.inert = true;
+      const area = areaRef.current.getBoundingClientRect();
+      card2.style.left = `${Math.max(0, Math.min(area.left, innerWidth - width))}px`;
+      card2.style.top = `${Math.max(0, Math.min(area.top, innerHeight - height))}px`;
+      let step = 0;
+      let frame3 = requestAnimationFrame(function next() {
+        if (step === STEPS$4) return setPhase((now) => now === "ahead" ? "closed" : now);
+        spring.set(++step / STEPS$4, true);
+        frame3 = requestAnimationFrame(next);
+      });
+      return () => {
+        cancelAnimationFrame(frame3);
+        spring.stop();
+      };
+    }
+    if (typeof card2.showPopover === "function") {
+      card2.setAttribute("popover", "manual");
+      try {
+        card2.showPopover();
+      } catch {
+        card2.removeAttribute("popover");
+      }
+    }
+    const { x, y: y2, keys: keys2 } = point2.current;
+    const back = x + width > innerWidth - EDGE && x - width >= EDGE;
+    const up = y2 + height > innerHeight - EDGE && y2 - height >= EDGE;
+    card2.dataset.x = back ? "end" : "start";
+    card2.dataset.y = up ? "end" : "start";
+    card2.style.transformOrigin = `${back ? "100%" : "0"} ${up ? "100%" : "0"}`;
+    card2.style.left = `${Math.max(EDGE, Math.min(back ? x - width : x, innerWidth - EDGE - width))}px`;
+    card2.style.top = `${Math.max(EDGE, Math.min(up ? y2 - height : y2, innerHeight - EDGE - height))}px`;
+    springRef.current = {
+      ...spring,
+      set(target, instant) {
+        if (target === 0 && !leaving) held3 = Math.max(shown, 0.05);
+        leaving = target === 0;
+        if (leaving) spring.tune(900, 60);
+        else spring.tune(600, 46);
+        spring.set(target, instant);
+      }
+    };
+    spring.set(1);
+    (keys2 && card2.querySelector(".lg-menu-item:not(:disabled)") || card2).focus({ preventScroll: true });
+    const opened = performance.now();
+    const close = (restoreFocus = true) => {
+      setPhase((now) => now === "open" ? "leaving" : now);
+      if (restoreFocus && before.current instanceof HTMLElement) before.current.focus({ preventScroll: true });
+    };
+    const choose = (index) => {
+      const item = latest.current.items[index];
+      if (!item || item === "separator") return;
+      close();
+      item.onSelect?.();
+    };
+    const unlisten = listen(card2, highlight, {
+      choose,
+      close: () => close()
+    });
+    const released = (event) => {
+      if (event.button !== 2 || performance.now() - opened < 350) return;
+      const row = event.target.closest(".lg-menu-item");
+      if (row && !row.disabled) choose(Number(row.dataset.index));
+    };
+    const outside = (event) => {
+      if (!(event.target instanceof Node && card2.contains(event.target))) close(false);
+    };
+    const away = () => close(false);
+    card2.addEventListener("pointerup", released);
+    document.addEventListener("pointerdown", outside, true);
+    addEventListener("scroll", outside, true);
+    addEventListener("resize", away);
+    addEventListener("blur", away);
+    return () => {
+      spring.stop();
+      unlisten();
+      springRef.current = null;
+      card2.removeEventListener("pointerup", released);
+      document.removeEventListener("pointerdown", outside, true);
+      removeEventListener("scroll", outside, true);
+      removeEventListener("resize", away);
+      removeEventListener("blur", away);
+    };
+  }, [
+    mounted,
+    ahead,
+    run
+  ]);
+  (0, import_react18.useEffect)(() => {
+    if (phase === "leaving") springRef.current?.set(0);
+  }, [phase]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+    ...props,
+    ref: areaRef,
+    className: cx("lg-context-menu", className),
+    onContextMenu: asked,
+    children: [children, mounted && (0, import_react_dom2.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+      ref: cardRef,
+      role: "menu",
+      tabIndex: -1,
+      "aria-label": label,
+      "aria-hidden": ahead || void 0,
+      className: "lg-menu-card lg-context-menu-card",
+      "data-phase": phase,
+      "data-lg-extent": "",
+      style: ahead ? void 0 : {
+        left: point2.current.x,
+        top: point2.current.y
+      },
+      "data-theme": areaRef.current?.closest("[data-theme]")?.getAttribute("data-theme") ?? void 0,
+      children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Surface, { at: surfaceRef }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+        ref: contentRef,
+        role: "none",
+        className: "lg-menu-content",
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rows, {
+          items,
+          plate: plateRef
+        })
+      })]
+    }, run), areaRef.current?.closest("dialog") ?? document.body)]
+  });
+});
+var locks = 0;
+var unlock = () => {
+};
+function lock() {
+  if (!locks++) {
+    const root3 = document.documentElement;
+    const body = document.body;
+    const { overflow, paddingRight } = root3.style;
+    const gutter = window.innerWidth - root3.clientWidth;
+    const [left, top] = [window.scrollX, window.scrollY];
+    root3.style.overflow = "hidden";
+    if (gutter > 0) root3.style.paddingRight = `${parseFloat(getComputedStyle(root3).paddingRight) + gutter}px`;
+    const jumped = window.scrollX !== left || window.scrollY !== top;
+    if (jumped) {
+      body.scrollLeft = left;
+      body.scrollTop = top;
+    }
+    unlock = () => {
+      root3.style.overflow = overflow;
+      root3.style.paddingRight = paddingRight;
+      if (jumped) window.scrollTo({
+        left,
+        top,
+        behavior: "instant"
+      });
+    };
+  }
+  return () => {
+    if (!--locks) unlock();
+  };
+}
+function useAhead(dialog, shown, name) {
+  const [ahead, setAhead] = (0, import_react18.useState)(false);
+  const done = (0, import_react18.useRef)(null);
+  const busy = (0, import_react18.useRef)(shown);
+  busy.current = shown;
+  (0, import_react18.useEffect)(() => rehearsing((finish) => {
+    const parent = dialog.current.parentElement;
+    if (quiet() || busy.current || !parent || unseen(parent)) return finish();
+    done.current = finish;
+    setAhead(true);
+  }, () => {
+    done.current = null;
+    setAhead(false);
+  }, () => `${name}|${dialog.current.className}|${dialog.current.closest("[data-theme]")?.dataset.theme ?? ""}`, dialog.current?.parentElement), [dialog, name]);
+  (0, import_react18.useEffect)(() => {
+    if (!shown || !done.current) return;
+    done.current();
+    done.current = null;
+    setAhead(false);
+  }, [shown]);
+  const drawn = (0, import_react18.useCallback)(() => {
+    setAhead(false);
+    done.current?.(true);
+    done.current = null;
+  }, []);
+  return [ahead && !shown, drawn];
+}
+function hide(root3) {
+  root3.dataset.ahead = "";
+  root3.inert = true;
+  root3.setAttribute("aria-hidden", "true");
+  return () => {
+    delete root3.dataset.ahead;
+    root3.inert = false;
+    root3.removeAttribute("aria-hidden");
+  };
+}
+function Card({ dialog, latest, ahead, open, className, children }) {
+  const cardRef = (0, import_react18.useRef)(null);
+  const scrimRef = (0, import_react18.useRef)(null);
+  const shown = (0, import_react18.useRef)(null);
+  (0, import_react18.useLayoutEffect)(() => {
+    const root3 = cardRef.current.closest("dialog");
+    if (!ahead && !root3.open) root3.toggleAttribute("data-over", root3.ownerDocument.querySelector("dialog.lg-dialog[open]") != null);
+  }, []);
+  useRefraction(cardRef);
+  (0, import_react18.useEffect)(() => {
+    const root3 = dialog.current;
+    const card2 = cardRef.current;
+    const scrim = scrimRef.current;
+    if (!ahead && !root3.open) root3.showModal();
+    let leaving = false;
+    let gone = false;
+    const spring = createSpring(0, 520, 42, (value) => {
+      const t = Math.min(1, Math.max(0, value));
+      card2.style.opacity = String(Math.min(1, t / 0.6));
+      card2.style.transform = value === 1 ? "" : `scale(${0.92 + 0.08 * value})`;
+      scrim.style.opacity = String(t);
+      if (leaving && value < 0.02 && !gone) {
+        gone = true;
+        if (root3.open) root3.close();
+        latest.current.left();
+      }
+    });
+    if (ahead) {
+      const show = hide(root3);
+      let step = 0;
+      let frame3 = requestAnimationFrame(function next() {
+        if (step === 20) return latest.current.drawn();
+        spring.set(++step / 20, true);
+        frame3 = requestAnimationFrame(next);
+      });
+      return () => {
+        cancelAnimationFrame(frame3);
+        spring.stop();
+        show();
+      };
+    }
+    const release = lock();
+    shown.current = (now) => {
+      leaving = !now;
+      if (leaving) spring.tune(900, 60);
+      else spring.tune(520, 42);
+      spring.set(now ? 1 : 0);
+    };
+    spring.paint();
+    shown.current(latest.current.open);
+    const cancel = (event) => {
+      event.preventDefault();
+      if (latest.current.dismissible && latest.current.open) latest.current.ask(false);
+    };
+    const shut = () => {
+      if (gone || root3.open) return;
+      gone = true;
+      if (latest.current.open) latest.current.ask(false);
+      latest.current.left();
+    };
+    const outside = () => latest.current.dismissible && latest.current.open && latest.current.ask(false);
+    root3.addEventListener("cancel", cancel);
+    root3.addEventListener("close", shut);
+    scrim.addEventListener("click", outside);
+    return () => {
+      shown.current = null;
+      gone = true;
+      spring.stop();
+      root3.removeEventListener("cancel", cancel);
+      root3.removeEventListener("close", shut);
+      scrim.removeEventListener("click", outside);
+      release();
+      if (root3.open) root3.close();
+    };
+  }, [
+    dialog,
+    latest,
+    ahead
+  ]);
+  (0, import_react18.useEffect)(() => shown.current?.(open), [open]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref: scrimRef,
+    className: "lg-dialog-scrim"
+  }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref: cardRef,
+    className: cx("lg-glass lg-dialog-card", className),
+    children
+  })] });
+}
+var Dialog = /* @__PURE__ */ (0, import_react18.forwardRef)(function Dialog2({ open: controlled, defaultOpen = false, onOpenChange, title, description, actions, dismissible = true, children, className, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  const id3 = (0, import_react18.useId)();
+  const [own3, setOwn] = (0, import_react18.useState)(defaultOpen);
+  const open = controlled ?? own3;
+  const [shown, setShown] = (0, import_react18.useState)(open);
+  if (open && !shown) setShown(true);
+  const [ahead, drawn] = useAhead(ref, shown, "dialog");
+  const latest = (0, import_react18.useRef)(null);
+  latest.current = {
+    open,
+    dismissible,
+    ask(next) {
+      if (controlled === void 0) setOwn(next);
+      onOpenChange?.(next);
+    },
+    left: () => setShown(false),
+    drawn
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dialog", {
+    ref,
+    role: dismissible ? void 0 : "alertdialog",
+    "aria-labelledby": title == null ? void 0 : `${id3}-title`,
+    "aria-describedby": description == null ? void 0 : `${id3}-description`,
+    className: cx("lg-dialog", className),
+    ...props,
+    children: [ahead && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
+      dialog: ref,
+      latest,
+      ahead: true,
+      open: false,
+      children: null
+    }, "ahead"), shown && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+      dialog: ref,
+      latest,
+      ahead: false,
+      open,
+      children: [
+        title != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+          id: `${id3}-title`,
+          className: "lg-dialog-title",
+          children: title
+        }),
+        description != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+          id: `${id3}-description`,
+          className: "lg-dialog-description",
+          children: description
+        }),
+        children,
+        actions != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+          className: "lg-dialog-actions",
+          children: actions
+        })
+      ]
+    }, "shown")]
+  });
+});
+var Glass = /* @__PURE__ */ (0, import_react18.forwardRef)(function Glass2({ variant, interactive = false, tint, className, style, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  usePress(ref, interactive);
+  useRefraction(ref);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    className: cx("lg-glass", className),
+    "data-variant": variant,
+    "data-interactive": interactive ? "" : void 0,
+    "data-tint": tint ? "" : void 0,
+    style: tint ? {
+      ...style,
+      "--lg-tint": tint
+    } : style,
+    ...props
+  });
+});
+var TILT = [
+  0,
+  0.4,
+  0.8,
+  4.5,
+  9.5,
+  11.1,
+  10.1,
+  8.4,
+  6.8,
+  4.9,
+  2.9,
+  1.9,
+  1.1,
+  0.2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+];
+var LEAN = Math.max(...TILT);
+var REACH = 24;
+var PER = 0.25;
+var MOST = 12;
+var STAGES = [
+  [0.15, 1],
+  [0.34, 0.8],
+  [0.6, 0.6],
+  [1, 0.4]
+];
+var ramps = /* @__PURE__ */ new Map();
+function ramp(end, up = false) {
+  const key2 = up ? -end : end;
+  let url = ramps.get(key2);
+  if (url === void 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 64;
+    const context = canvas.getContext("2d");
+    if (!context) return "";
+    const fade = up ? context.createLinearGradient(0, canvas.height, 0, 0) : context.createLinearGradient(0, 0, 0, canvas.height);
+    fade.addColorStop(Math.max(0, end - 0.4), "#000");
+    fade.addColorStop(end, "transparent");
+    context.fillStyle = fade;
+    context.fillRect(0, 0, 1, canvas.height);
+    url = canvas.toDataURL();
+    ramps.set(key2, url);
+  }
+  return url;
+}
+var made = 0;
+function soften(id3, foot = false) {
+  const filter = svg("filter", {
+    id: id3,
+    x: 0,
+    y: 0,
+    width: "100%",
+    height: "100%",
+    "color-interpolation-filters": "sRGB"
+  });
+  const band = (from, up) => {
+    const name = up ? "foot" : "";
+    const parts2 = [];
+    const blurs = [];
+    const boxed = (kind, attributes) => {
+      const part = svg(kind, {
+        x: 0,
+        y: 0,
+        ...attributes
+      });
+      parts2.push(part);
+      return part;
+    };
+    let last2 = "SourceGraphic";
+    STAGES.forEach(([, end], at2) => {
+      const blur = boxed("feGaussianBlur", {
+        in: "SourceGraphic",
+        stdDeviation: 0,
+        result: `${name}blurred${at2}`
+      });
+      blurs.push(blur);
+      filter.append(boxed("feImage", {
+        href: ramp(end, up),
+        preserveAspectRatio: "none",
+        result: `${name}ramp${at2}`
+      }), blur, boxed("feComposite", {
+        in: `${name}blurred${at2}`,
+        in2: `${name}ramp${at2}`,
+        operator: "in",
+        result: `${name}more${at2}`
+      }), boxed("feComposite", {
+        in: last2,
+        in2: `${name}ramp${at2}`,
+        operator: "out",
+        result: `${name}less${at2}`
+      }), boxed("feComposite", {
+        in: `${name}more${at2}`,
+        in2: `${name}less${at2}`,
+        operator: "arithmetic",
+        k1: 0,
+        k2: 1,
+        k3: 1,
+        k4: 0,
+        result: `${name}soft${at2}`
+      }));
+      last2 = `${name}soft${at2}`;
+    });
+    filter.append(boxed("feFlood", {
+      "flood-color": "#000",
+      result: `${name}band`
+    }), svg("feComposite", {
+      in: from,
+      in2: `${name}band`,
+      operator: "out",
+      result: `${name}sharp`
+    }), svg("feComposite", {
+      in: last2,
+      in2: `${name}sharp`,
+      operator: "arithmetic",
+      k1: 0,
+      k2: 1,
+      k3: 1,
+      k4: 0,
+      result: `${name}done`
+    }));
+    return (depth, width, y2) => {
+      for (const part of parts2) {
+        part.setAttribute("y", String(y2));
+        part.setAttribute("width", String(width));
+        part.setAttribute("height", String(depth));
+      }
+      const most = Math.min(MOST, depth * PER);
+      blurs.forEach((blur, at2) => blur.setAttribute("stdDeviation", String(Math.round(most * STAGES[at2][0] * 100) / 100)));
+    };
+  };
+  const top = band("SourceGraphic", false);
+  const bottom = foot ? band("done", true) : void 0;
+  return {
+    filter,
+    fit(depth, width, under = 0, height = 0) {
+      top(depth, width, 0);
+      bottom?.(under, width, Math.max(0, height - under));
+    }
+  };
+}
+function ScrollEdges({ view, bar = false, foot = false }) {
+  (0, import_react18.useEffect)(() => {
+    const element = view.current;
+    const around = element?.parentElement;
+    const edge = around?.querySelector(":scope > .lg-scroll-edge");
+    const below = foot ? around?.querySelector(":scope > .lg-scroll-edge[data-foot]") : null;
+    const scroller = around?.querySelector(":scope > .lg-scroller");
+    const length = scroller?.firstElementChild;
+    if (!element || !around || !edge || !scroller || !length) return;
+    const within2 = boxUnits() ? void 0 : soften(`lg-scroll-${++made}`, foot);
+    if (within2) container().append(within2.filter);
+    let state2 = "";
+    let under = "";
+    let over2 = "";
+    let most = 0;
+    let by = 1;
+    const follow2 = () => {
+      const to = element.scrollTop / by;
+      if (Math.abs(scroller.scrollTop - to) >= 1) scroller.scrollTop = to;
+    };
+    const lead = () => {
+      const to = scroller.scrollTop * by;
+      if (Math.abs(element.scrollTop - to) > by + 0.5) element.scrollTop = to;
+    };
+    const scrolled = () => {
+      const top = element.scrollTop;
+      const next = within2 ? String(top >= 1) : String(Math.round(Math.min(1, Math.max(0, top / REACH)) * 100) / 100);
+      if (next !== under) {
+        under = next;
+        if (!within2) around.style.setProperty("--lg-edge-top", next);
+        if (top >= 1 || !within2 && top > 0) around.dataset.under = "";
+        else delete around.dataset.under;
+      }
+      if (below && !within2) {
+        const left = most - top;
+        const rest = String(Math.round(Math.min(1, Math.max(0, left / REACH)) * 100) / 100);
+        if (rest !== over2) {
+          over2 = rest;
+          around.style.setProperty("--lg-edge-bottom", rest);
+          if (left > 0) around.dataset.over = "";
+          else delete around.dataset.over;
+        }
+      }
+      follow2();
+    };
+    const read = () => {
+      const scrolls = element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY);
+      const band = scrolls ? parseFloat(getComputedStyle(edge).height) || 0 : 0;
+      const beneath = scrolls && below ? parseFloat(getComputedStyle(below).height) || 0 : 0;
+      const width = around.clientWidth;
+      const next = scrolls ? `${band} ${beneath} ${width} ${element.scrollHeight} ${element.clientHeight}` : "";
+      if (next === state2) return;
+      state2 = next;
+      if (scrolls) {
+        const soften2 = within2 ? "filter" : "backdrop";
+        if (around.dataset.soften !== soften2) around.dataset.soften = soften2;
+        const gutter = `${scroller.offsetWidth - scroller.clientWidth}px`;
+        if (around.style.getPropertyValue("--lg-scroll-gutter") !== gutter) around.style.setProperty("--lg-scroll-gutter", gutter);
+        const tall = `${scroller.clientHeight * element.scrollHeight / element.clientHeight}px`;
+        if (length.style.height !== tall) length.style.height = tall;
+        by = (element.scrollHeight - element.clientHeight) / (scroller.scrollHeight - scroller.clientHeight || 1) || 1;
+        most = element.scrollHeight - element.clientHeight;
+        over2 = "";
+        scrolled();
+      } else delete around.dataset.soften;
+      if (!within2) return;
+      if (band > 0) {
+        within2.fit(band, width, beneath, around.clientHeight);
+        around.style.filter = `url(#${within2.filter.id})`;
+      } else around.style.removeProperty("filter");
+    };
+    read();
+    scrolled();
+    element.addEventListener("scroll", scrolled, { passive: true });
+    scroller.addEventListener("scroll", lead, { passive: true });
+    const sized2 = typeof ResizeObserver === "undefined" ? void 0 : new ResizeObserver(read);
+    const watch2 = () => {
+      if (!sized2) return;
+      sized2.disconnect();
+      sized2.observe(element);
+      for (const child of element.children) sized2.observe(child);
+    };
+    watch2();
+    const changed = sized2 && typeof MutationObserver !== "undefined" ? new MutationObserver(watch2) : void 0;
+    changed?.observe(element, { childList: true });
+    const freed = typeof MutationObserver !== "undefined" ? new MutationObserver(read) : void 0;
+    if (around.parentElement) freed?.observe(around.parentElement, {
+      attributes: true,
+      attributeFilter: ["data-top"]
+    });
+    return () => {
+      element.removeEventListener("scroll", scrolled);
+      scroller.removeEventListener("scroll", lead);
+      sized2?.disconnect();
+      changed?.disconnect();
+      freed?.disconnect();
+      within2?.filter.remove();
+      around.style.removeProperty("--lg-edge-top");
+      around.style.removeProperty("--lg-edge-bottom");
+      around.style.removeProperty("--lg-scroll-gutter");
+      around.style.removeProperty("filter");
+      delete around.dataset.soften;
+      delete around.dataset.under;
+      delete around.dataset.over;
+    };
+  }, [
+    view,
+    bar,
+    foot
+  ]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+      className: "lg-scroll-edge",
+      "data-bar": bar ? "" : void 0,
+      "aria-hidden": "true",
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {})
+      ]
+    }),
+    foot ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+      className: "lg-scroll-edge",
+      "data-foot": "",
+      "aria-hidden": "true",
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {})
+      ]
+    }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+      className: "lg-scroller",
+      "aria-hidden": "true",
+      tabIndex: -1,
+      children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", {})
+    })
+  ] });
+}
+var ModalContext = /* @__PURE__ */ (0, import_react18.createContext)(null);
+function useModal(part) {
+  const modal = (0, import_react18.useContext)(ModalContext);
+  if (!modal) throw new Error(`${part} must be inside a Modal`);
+  return modal;
+}
+var ModalHeader = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalHeader2({ className, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    className: cx("lg-sheet-bar lg-modal-bar", className),
+    ...props
+  });
+});
+var ModalTitle = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalTitle2({ className, ...props }, ref) {
+  const modal = useModal("ModalTitle");
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+    ref,
+    id: modal.title,
+    className: cx("lg-sheet-title", className),
+    ...props
+  });
+});
+var ModalAction = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalAction2({ className, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    className: cx("lg-sheet-action", className),
+    ...props
+  });
+});
+var ModalClose = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalClose2({ className, children, icon, onClick, ...props }, ref) {
+  const modal = useModal("ModalClose");
+  const cross2 = children == null && icon == null;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+    ref,
+    className: cx(cross2 && "lg-sheet-close", className),
+    "aria-label": cross2 ? "Close" : void 0,
+    icon: cross2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+      viewBox: "0 0 16 16",
+      width: "16",
+      height: "16",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.75",
+      strokeLinecap: "round",
+      "aria-hidden": "true",
+      children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M3.5 3.5l9 9M12.5 3.5l-9 9" })
+    }) : icon,
+    onClick: (event) => {
+      onClick?.(event);
+      if (!event.defaultPrevented) modal.close();
+    },
+    ...props,
+    children
+  });
+});
+var ModalBody = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalBody2({ className, ...props }, ref) {
+  const modal = useModal("ModalBody");
+  (0, import_react18.useImperativeHandle)(ref, () => modal.body.current);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+    className: "lg-scroll lg-modal-scroll",
+    children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+      ref: modal.body,
+      className: cx("lg-modal-body", className),
+      ...props
+    }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollEdges, {
+      view: modal.body,
+      bar: modal.bar
+    })]
+  });
+});
+var ModalFooter = /* @__PURE__ */ (0, import_react18.forwardRef)(function ModalFooter2({ className, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    className: cx("lg-modal-footer", className),
+    ...props
+  });
+});
+var part$1 = (node, type) => (0, import_react18.isValidElement)(node) && node.type === type;
+var Modal = /* @__PURE__ */ Object.assign((0, import_react18.forwardRef)(function Modal2({ open: controlled, defaultOpen = false, onOpenChange, title, closeButton = true, action, footer, dismissible = true, size, children, className, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  const bodyRef = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  const id3 = (0, import_react18.useId)();
+  const [own3, setOwn] = (0, import_react18.useState)(defaultOpen);
+  const open = controlled ?? own3;
+  const [shown, setShown] = (0, import_react18.useState)(open);
+  if (open && !shown) setShown(true);
+  const [ahead, drawn] = useAhead(ref, shown, "modal");
+  const latest = (0, import_react18.useRef)(null);
+  latest.current = {
+    open,
+    dismissible,
+    ask(next) {
+      if (controlled === void 0) setOwn(next);
+      onOpenChange?.(next);
+    },
+    left: () => setShown(false),
+    drawn
+  };
+  const held2 = import_react18.Children.toArray(children);
+  const header2 = held2.find((node) => part$1(node, ModalHeader)) ?? (title != null || closeButton || action != null ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ModalHeader, { children: [
+    title != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalTitle, { children: title }),
+    closeButton && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalClose, { "data-side": action != null ? "near" : "far" }),
+    action != null && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalAction, { children: action })
+  ] }) : null);
+  const foot = held2.find((node) => part$1(node, ModalFooter)) ?? (footer != null ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalFooter, { children: footer }) : null);
+  const body = held2.find((node) => part$1(node, ModalBody)) ?? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalBody, { children: held2.filter((node) => !part$1(node, ModalHeader) && !part$1(node, ModalFooter)) });
+  const named2 = part$1(header2, ModalHeader) && import_react18.Children.toArray(header2.props.children).some((node) => part$1(node, ModalTitle));
+  const within2 = {
+    title: `${id3}-title`,
+    body: bodyRef,
+    bar: header2 != null,
+    close: () => latest.current.open && latest.current.ask(false)
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dialog", {
+    ref,
+    "aria-labelledby": !named2 || props["aria-label"] != null ? void 0 : within2.title,
+    className: cx("lg-dialog lg-modal", className),
+    "data-size": size,
+    ...props,
+    children: [ahead && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
+      dialog: ref,
+      latest,
+      ahead: true,
+      open: false,
+      className: "lg-modal-card",
+      children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        className: "lg-ahead-thumb",
+        "aria-hidden": "true"
+      })
+    }, "ahead"), shown && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
+      dialog: ref,
+      latest,
+      ahead: false,
+      open,
+      className: "lg-modal-card",
+      children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ModalContext.Provider, {
+        value: within2,
+        children: [
+          body,
+          foot,
+          header2
+        ]
+      })
+    }, "shown")]
+  });
+}), {
+  Header: ModalHeader,
+  Title: ModalTitle,
+  Action: ModalAction,
+  Close: ModalClose,
+  Body: ModalBody,
+  Footer: ModalFooter
+});
+var ScrollArea = (0, import_react18.forwardRef)(function ScrollArea2({ bar, foot, className, style, children, ...props }, ref) {
+  const view = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(ref, () => view.current, []);
+  const length = (value) => typeof value === "number" ? `${value}px` : value;
+  const depth = {
+    ...bar == null ? void 0 : { "--lg-edge-top-size": length(bar) },
+    ...foot == null ? void 0 : { "--lg-edge-bottom-size": length(foot) }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+    className: cx("lg-scroll lg-scroll-area", className),
+    "data-bar": bar == null ? void 0 : "",
+    "data-foot": foot == null ? void 0 : "",
+    style: {
+      ...depth,
+      ...style
+    },
+    children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+      ...props,
+      ref: view,
+      className: "lg-scroll-view",
+      children
+    }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollEdges, {
+      view,
+      bar: bar != null,
+      foot: foot != null
+    })]
+  });
+});
+var held = (at2, moved) => moved || performance.now() - at2 >= 150;
+var clamp$1 = (value, min, max) => Math.min(max, Math.max(min, value));
+var keys = [
+  "ArrowLeft",
+  "ArrowRight",
+  "Home",
+  "End"
+];
+var REST = [
+  1024,
+  58.9,
+  676,
+  47.8
+];
+var UNDER = 0.5;
+var DRAG = [
+  2500,
+  94,
+  576,
+  44.2
+];
+var LENS$2 = {
+  strength: 0.2,
+  strengthProperty: "--lg-tab-bend",
+  dispersion: 4,
+  dispersionProperty: "--lg-tab-dispersion",
+  depth: 4,
+  dome: 0,
+  splay: 1,
+  ink: true,
+  blur: 3,
+  lightLifts: true
+};
+var SEGMENT_LENS = {
+  strength: 0.3,
+  strengthProperty: "--lg-segment-bend",
+  dispersion: 0.1,
+  depth: 2.5,
+  dome: 0,
+  splay: 1,
+  lightLifts: true
+};
+function attach({ bar, glass, thumb, labels, lensed, lens, tint, row }, options, bendsBackdrop, select, ahead = true) {
+  const tabs = [...labels.querySelectorAll(".lg-tab")];
+  let slot = 0;
+  let width = 0;
+  let height = 0;
+  let inset = 0;
+  let padding = 0;
+  let growX = 16;
+  let growY = 12;
+  let active = -1;
+  let shown = false;
+  let settleFrame = 0;
+  let gesture = null;
+  const state2 = {
+    x: 0,
+    lift: 0
+  };
+  const refraction = createLens(lens, lensed, options, labels);
+  const backdrop = bendsBackdrop && refractsBackdrop() ? createBackdropLens(lens, options) : null;
+  let lensing = false;
+  const mark = () => bar.toggleAttribute("data-away", active < 0 || Math.abs(state2.x - active * slot) > 0.5);
+  const measure2 = () => {
+    const style = getComputedStyle(bar);
+    padding = parseFloat(style.paddingLeft) || 0;
+    slot = (bar.clientWidth - padding - (parseFloat(style.paddingRight) || 0)) / tabs.length;
+    inset = parseFloat(style.getPropertyValue("--lg-thumb-inset")) || 0;
+    width = slot - 2 * inset;
+    height = lens.offsetHeight;
+    growX = parseFloat(style.getPropertyValue("--lg-lens-grow-x")) || 0;
+    growY = parseFloat(style.getPropertyValue("--lg-lens-grow-y")) || 0;
+  };
+  const paint = () => {
+    const { x: x2, lift: lift2 } = state2;
+    const sx = 1 + growX / width * lift2;
+    const sy = 1 + growY / height * lift2;
+    const transform = `translateX(${x2}px) scale(${sx}, ${sy})`;
+    lens.style.transform = tint.style.transform = transform;
+    if (thumb) thumb.style.transform = transform;
+    lens.style.setProperty("--lg-lift", String(clamp$1(lift2, 0, 1)));
+    lens.style.setProperty("--lg-lift-y", String(sy));
+    row.style.transform = `scale(${1 / sx}, ${1 / sy}) translate(${-x2 + (sx - 1) * (inset + width / 2)}px, ${(sy - 1) * (inset + height / 2)}px)`;
+    if (!gesture && lift2 < 0.01) delete bar.dataset.refracting;
+    mark();
+    if (lift2 > 0.01 !== lensing) {
+      lensing = lift2 > 0.01;
+      bar.toggleAttribute("data-lensing", lensing);
+      refraction.setActive(lensing);
+    }
+    const amount = clamp$1(lift2, 0, 1);
+    const under = clamp$1((lift2 - UNDER) / 0.5, 0, 1);
+    lens.style.setProperty("--lg-rest", String(clamp$1(1 - lift2 / UNDER, 0, 1)));
+    lens.style.setProperty("--lg-under", String(under));
+    bar.toggleAttribute("data-under", lift2 > UNDER);
+    refraction.update(amount);
+    backdrop?.update(under);
+  };
+  const x = createSpring(0, REST[0], REST[1], (value) => {
+    state2.x = value;
+    paint();
+  });
+  const lift = createSpring(0, REST[2], REST[3], (value) => {
+    state2.lift = value;
+    paint();
+  });
+  const move = (target, lifted, instant = false) => {
+    const [slideStiffness, slideDamping, liftStiffness, liftDamping] = gesture ? DRAG : REST;
+    x.tune(slideStiffness, slideDamping);
+    lift.tune(liftStiffness, liftDamping);
+    x.set(target, instant);
+    lift.set(lifted ? 1 : 0, instant);
+  };
+  const settle = (instant = false) => {
+    mark();
+    if (gesture) return;
+    const show = active >= 0;
+    if (show) delete bar.dataset.hidden;
+    else bar.dataset.hidden = "";
+    if (show) move(active * slot, false, instant || !shown);
+    shown = show;
+  };
+  const position = (event) => clamp$1(gesture.anchor + (event.clientX - gesture.x) / gesture.scale, 0, slot * (tabs.length - 1));
+  const light = (event, box2, scale) => {
+    const x2 = (event.clientX - box2.left) / scale;
+    glass.style.setProperty("--lg-x", `${clamp$1(x2 / (box2.width / scale) * 100, 0, 100)}%`);
+    lens.style.setProperty("--lg-x", `${clamp$1((x2 - padding - inset - state2.x) / width * 100, 0, 100)}%`);
+  };
+  const release = () => {
+    const old = gesture;
+    gesture = null;
+    delete bar.dataset.lifted;
+    delete lens.dataset.pressed;
+    if (old && bar.hasPointerCapture(old.id)) bar.releasePointerCapture(old.id);
+    return old;
+  };
+  let suppressClick = false;
+  const fit2 = () => {
+    measure2();
+    bar.toggleAttribute("data-light", parseFloat(getComputedStyle(lens).getPropertyValue("--lg-lens-shine")) < 0);
+    backdrop?.refit();
+  };
+  const onPointerDown = (event) => {
+    const tab = event.target.closest(".lg-tab");
+    if (!event.isPrimary || event.button !== 0 || gesture || !tab) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    cancelAnimationFrame(settleFrame);
+    settleFrame = 0;
+    fit2();
+    const box2 = bar.getBoundingClientRect();
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      anchor: tabs.indexOf(tab) * slot,
+      moved: false,
+      box: box2,
+      scale: bar.offsetWidth && box2.width ? box2.width / bar.offsetWidth : 1,
+      at: performance.now()
+    };
+    suppressClick = false;
+    bar.dataset.lifted = "";
+    bar.dataset.refracting = "";
+    delete bar.dataset.hidden;
+    lens.dataset.pressed = "";
+    light(event, box2, gesture.scale);
+    move(gesture.anchor, true, !shown);
+    shown = true;
+  };
+  const onPointerMove = (event) => {
+    if (event.pointerId !== gesture?.id) return;
+    if (!gesture.moved && Math.abs(event.clientX - gesture.x) > 6) {
+      gesture.moved = true;
+      bar.setPointerCapture(event.pointerId);
+    }
+    if (gesture.moved) move(position(event), true);
+    light(event, gesture.box, gesture.scale);
+  };
+  const onPointerEnd = (event) => {
+    if (event.pointerId !== gesture?.id) return;
+    if (event.type === "lostpointercapture" && event.target !== bar) return;
+    const index = Math.round(position(event) / slot);
+    const { moved, box: box2 } = release();
+    const near = event.clientY >= box2.top - 24 && event.clientY <= box2.bottom + 24;
+    if (event.type === "pointerup" && (moved || near)) {
+      suppressClick = true;
+      settleFrame = requestAnimationFrame(() => {
+        settleFrame = 0;
+        settle();
+      });
+      tabs[index]?.click();
+    } else {
+      suppressClick = moved;
+      settle();
+    }
+  };
+  const onTouchMove = (event) => {
+    if (gesture && event.cancelable && held(gesture.at, gesture.moved)) event.preventDefault();
+  };
+  const onClick = (event) => {
+    if (event.isTrusted && suppressClick && event.detail !== 0) {
+      suppressClick = false;
+      event.preventDefault();
+      return;
+    }
+    const tab = event.target.closest(".lg-tab");
+    if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const index = tabs.indexOf(tab);
+    if (tab instanceof HTMLAnchorElement) {
+      active = index;
+      settle();
+    }
+    select(index);
+  };
+  const onKeyDown = (event) => {
+    const tab = event.target.closest(".lg-tab");
+    if (!tab || tab instanceof HTMLAnchorElement || !keys.includes(event.key)) return;
+    event.preventDefault();
+    const current2 = tabs.indexOf(tab);
+    const index = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current2 + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+    select(index);
+    tabs[index]?.focus();
+  };
+  const reset = () => {
+    cancelAnimationFrame(settleFrame);
+    settleFrame = 0;
+    release();
+    settle(true);
+  };
+  const onVisibilityChange = () => {
+    if (document.hidden) reset();
+  };
+  const observer = new ResizeObserver(() => {
+    measure2();
+    if (!gesture) settle(true);
+  });
+  measure2();
+  bar.dataset.ready = "";
+  bar.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerEnd);
+  window.addEventListener("pointercancel", onPointerEnd);
+  bar.addEventListener("lostpointercapture", onPointerEnd);
+  bar.addEventListener("touchmove", onTouchMove, { passive: false });
+  bar.addEventListener("click", onClick, true);
+  bar.addEventListener("keydown", onKeyDown);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  window.addEventListener("blur", reset);
+  observer.observe(bar);
+  const ready = ahead ? rehearse$2(bar, options, bendsBackdrop, () => gesture ? -1 : active) : () => {
+  };
+  return {
+    setActive(index) {
+      cancelAnimationFrame(settleFrame);
+      settleFrame = 0;
+      active = index;
+      settle();
+    },
+    hold(amount) {
+      fit2();
+      bar.dataset.lifted = bar.dataset.refracting = lens.dataset.pressed = "";
+      x.set((active + (active ? -amount : amount) / 2) * slot, true);
+      lift.set(amount, true);
+    },
+    destroy() {
+      ready();
+      cancelAnimationFrame(settleFrame);
+      x.stop();
+      lift.stop();
+      refraction.destroy();
+      backdrop?.destroy();
+      observer.disconnect();
+      for (const key2 of [
+        "ready",
+        "hidden",
+        "lifted",
+        "refracting",
+        "lensing",
+        "away",
+        "light",
+        "under"
+      ]) delete bar.dataset[key2];
+      bar.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
+      bar.removeEventListener("lostpointercapture", onPointerEnd);
+      bar.removeEventListener("touchmove", onTouchMove);
+      bar.removeEventListener("click", onClick, true);
+      bar.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("blur", reset);
+    }
+  };
+}
+var STEPS$2 = 20;
+function rehearse$2(bar, options, bendsBackdrop, selected) {
+  let copy2 = null;
+  let instance = null;
+  let unfit = () => {
+  };
+  let frame3 = 0;
+  const end = () => {
+    cancelAnimationFrame(frame3);
+    unfit();
+    instance?.destroy();
+    copy2?.remove();
+    instance = copy2 = null;
+  };
+  const run = (done) => {
+    const index = selected();
+    if (quiet() || index < 0 || unseen(bar)) return done();
+    copy2 = understudy(bar);
+    const part = (selector) => copy2.querySelector(selector);
+    unfit = refractSelection(part(".lg-tab-lens"), bendsBackdrop === false);
+    instance = attach({
+      bar: copy2,
+      glass: part(".lg-tab-bar-glass"),
+      thumb: part(".lg-segmented-thumb"),
+      labels: part(".lg-tab-labels"),
+      lensed: part(".lg-tab-lensed"),
+      lens: part(".lg-tab-lens"),
+      tint: part(".lg-tab-tint"),
+      row: part(".lg-tab-row")
+    }, options, bendsBackdrop, () => {
+    }, false);
+    instance.setActive(index);
+    let step = 0;
+    frame3 = requestAnimationFrame(function next() {
+      if (step === STEPS$2) {
+        end();
+        return done(true);
+      }
+      instance.hold(++step / STEPS$2);
+      frame3 = requestAnimationFrame(next);
+    });
+  };
+  return rehearsing(run, end, () => kindOf(bar, bar.querySelector(".lg-tab-lens") ?? bar), bar);
+}
+function content(item) {
+  if (item.icon === void 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    className: "lg-tab-text",
+    children: item.label
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    className: "lg-tab-icon",
+    "aria-hidden": true,
+    children: item.icon
+  }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+    className: "lg-tab-label",
+    children: item.label
+  })] });
+}
+var Segments = /* @__PURE__ */ (0, import_react18.forwardRef)(function Segments2({ kind, items, value: valueProp, defaultValue = null, onValueChange, link: Link = "a", className, style, ...props }, forwardedRef) {
+  const segmented = kind === "segmented";
+  const barRef = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => barRef.current);
+  const glassRef = (0, import_react18.useRef)(null);
+  const thumbRef = (0, import_react18.useRef)(null);
+  const labelsRef = (0, import_react18.useRef)(null);
+  const lensedRef = (0, import_react18.useRef)(null);
+  const lensRef = (0, import_react18.useRef)(null);
+  const tintRef = (0, import_react18.useRef)(null);
+  const rowRef = (0, import_react18.useRef)(null);
+  const controller = (0, import_react18.useRef)(null);
+  const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
+  const selected = items.findIndex((item) => item.value === value);
+  const latest = (0, import_react18.useRef)({
+    items,
+    selected,
+    setValue
+  });
+  const signature = items.map((item) => item.value).join("\n");
+  const navigation = !segmented && items.every((item) => item.href !== void 0);
+  const icons = !segmented && items.some((item) => item.icon !== void 0);
+  useRefraction(glassRef);
+  useRefraction(lensRef, true, segmented);
+  (0, import_react18.useEffect)(() => {
+    latest.current = {
+      items,
+      selected,
+      setValue
+    };
+  });
+  (0, import_react18.useEffect)(() => {
+    const instance = attach({
+      bar: barRef.current,
+      glass: glassRef.current,
+      thumb: thumbRef.current,
+      labels: labelsRef.current,
+      lensed: lensedRef.current,
+      lens: lensRef.current,
+      tint: tintRef.current,
+      row: rowRef.current
+    }, segmented ? SEGMENT_LENS : LENS$2, !segmented, (index) => {
+      const item = latest.current.items[index];
+      if (item) latest.current.setValue(item.value);
+    });
+    instance.setActive(latest.current.selected);
+    controller.current = instance;
+    return () => {
+      instance.destroy();
+      controller.current = null;
+    };
+  }, [signature, segmented]);
+  useLayout(() => {
+    controller.current?.setActive(selected);
+  }, [selected]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+    ref: barRef,
+    role: segmented ? "radiogroup" : navigation ? "navigation" : "tablist",
+    "data-icons": icons ? "" : void 0,
+    className: cx(segmented ? "lg-segmented" : "lg-tab-bar", className),
+    style: {
+      ...style,
+      "--lg-index": Math.max(selected, 0),
+      "--lg-tabs": items.length
+    },
+    ...props,
+    children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: glassRef,
+        className: "lg-glass lg-tab-bar-glass",
+        "aria-hidden": true
+      }),
+      segmented && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: thumbRef,
+        className: "lg-segmented-thumb",
+        "aria-hidden": true
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: labelsRef,
+        className: "lg-tab-labels",
+        role: "none",
+        children: items.map((item, index) => item.href !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+          href: item.href,
+          className: "lg-tab",
+          "data-selected": index === selected ? "" : void 0,
+          "aria-current": index === selected ? "page" : void 0,
+          draggable: false,
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            className: "lg-tab-face",
+            children: content(item)
+          })
+        }, item.value) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+          type: "button",
+          role: segmented ? "radio" : "tab",
+          className: "lg-tab",
+          "data-selected": index === selected ? "" : void 0,
+          "aria-selected": segmented ? void 0 : index === selected,
+          "aria-checked": segmented ? index === selected : void 0,
+          tabIndex: index === selected || selected < 0 && index === 0 ? 0 : -1,
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            className: "lg-tab-face",
+            children: content(item)
+          })
+        }, item.value))
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: lensedRef,
+        className: "lg-tab-labels lg-tab-lensed",
+        "aria-hidden": true,
+        children: items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          className: "lg-tab-copy",
+          "data-selected": index === selected ? "" : void 0,
+          children: content(item)
+        }, item.value))
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: tintRef,
+        className: "lg-tab-tint",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          ref: rowRef,
+          className: "lg-tab-row",
+          children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            className: "lg-tab-copy",
+            children: content(item)
+          }, item.value))
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: lensRef,
+        className: "lg-glass lg-tab-lens",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "lg-tab-rim" })
+      })
+    ]
+  });
+});
+var SegmentedControl2 = /* @__PURE__ */ (0, import_react18.forwardRef)(function SegmentedControl3({ size, ...props }, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Segments, {
+    ref,
+    kind: "segmented",
+    "data-size": size,
+    ...props
+  });
+});
+var SidebarContext = (0, import_react18.createContext)(null);
+var WithinContext = (0, import_react18.createContext)({
+  collapsible: "none",
+  icons: false,
+  value: null,
+  select: () => {
+  }
+});
+var GroupContext = (0, import_react18.createContext)(null);
+var ItemContext = (0, import_react18.createContext)(null);
+var LENS$1 = {
+  strength: 0.75,
+  strengthProperty: "--lg-slider-bend",
+  dispersion: 0.65,
+  depth: 2,
+  dome: 5,
+  splay: 0.5
+};
+var OPTIC$1 = {
+  depth: 0.3,
+  bend: 2.6,
+  dispersion: -0.4,
+  blur: 0.3,
+  zoom: 1.08,
+  rim: 0.9
+};
+function lensOf({ thumb, bed, magnified, track, fill }, behind) {
+  const filtered = () => createLens(thumb, magnified, LENS$1, bed);
+  if (!drawsGlass()) return filtered();
+  return createOpticLens(thumb, behind && drawsWhole(behind) ? behind : null, LENS$1, {
+    layers: () => [track, fill],
+    replaces: bed,
+    tune: OPTIC$1,
+    instead: filtered
+  });
+}
+var STEPS$1 = 20;
+function rehearse$1(root3, busy) {
+  let copy2 = null;
+  let lens = null;
+  let frame3 = 0;
+  const end = () => {
+    cancelAnimationFrame(frame3);
+    lens?.destroy();
+    copy2?.remove();
+    lens = copy2 = null;
+  };
+  const run = (done) => {
+    if (quiet() || busy() || unseen(root3)) return done();
+    copy2 = understudy(root3);
+    for (const drawn of copy2.querySelectorAll(".lg-drawn")) drawn.remove();
+    const part = (selector) => copy2.querySelector(selector);
+    const thumb = part(".lg-slider-thumb");
+    const face = part(".lg-thumb-face");
+    lens = lensOf({
+      thumb,
+      bed: part(".lg-slider-bed:not(.lg-slider-magnified)"),
+      magnified: part(".lg-slider-magnified"),
+      track: part(".lg-slider-magnified .lg-slider-track"),
+      fill: part(".lg-slider-magnified .lg-slider-fill")
+    }, findBackdrop(root3));
+    const clear = drawsGlass() ? 0.95 : 0.85;
+    let step = 0;
+    frame3 = requestAnimationFrame(function next() {
+      if (step === STEPS$1) {
+        end();
+        return done(true);
+      }
+      const amount = ++step / STEPS$1;
+      thumb.style.scale = String(0.6 + 0.4 * amount);
+      copy2.style.setProperty("--lg-lift", String(amount));
+      face.style.opacity = String(1 - clear * amount);
+      lens.setActive(true);
+      lens.update();
+      frame3 = requestAnimationFrame(next);
+    });
+  };
+  return rehearsing(run, end, () => kindOf(root3, root3.querySelector(".lg-slider-thumb")), root3);
+}
+var Slider = /* @__PURE__ */ (0, import_react18.forwardRef)(function Slider2({ value: valueProp, defaultValue, onValueChange, min = 0, max = 100, step = 1, className, style, ...props }, forwardedRef) {
+  const rootRef = (0, import_react18.useRef)(null);
+  const inputRef = (0, import_react18.useRef)(null);
+  const bedRef = (0, import_react18.useRef)(null);
+  const trackRef = (0, import_react18.useRef)(null);
+  const fillRef = (0, import_react18.useRef)(null);
+  const magnifiedRef = (0, import_react18.useRef)(null);
+  const thumbRef = (0, import_react18.useRef)(null);
+  const lensRef = (0, import_react18.useRef)(null);
+  const faceRef = (0, import_react18.useRef)(null);
+  const rehearsal = (0, import_react18.useRef)(null);
+  const [value, setValue] = useControllable(valueProp, defaultValue ?? min, onValueChange);
+  const progress = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => inputRef.current);
+  (0, import_react18.useEffect)(() => {
+    const input = inputRef.current;
+    const thumb = thumbRef.current;
+    const face = faceRef.current;
+    const root3 = rootRef.current;
+    const drawn = drawsGlass();
+    const parts2 = {
+      thumb,
+      bed: bedRef.current,
+      magnified: magnifiedRef.current,
+      track: trackRef.current,
+      fill: fillRef.current
+    };
+    let behind = findBackdrop(root3);
+    let lens = lensRef.current = lensOf(parts2, behind);
+    let active = false;
+    const stopFinding = onBackdropChange(() => {
+      const found = findBackdrop(root3);
+      if (!drawn || found === behind) return;
+      behind = found;
+      lens.destroy();
+      lens = lensRef.current = lensOf(parts2, behind);
+      lens.setActive(active);
+      lens.update();
+    });
+    const lift = createSpring(0, 2e3, 80, (amount) => {
+      const lifted = Math.min(1, Math.max(0, amount));
+      thumb.style.scale = String(0.6 + 0.4 * amount);
+      root3.style.setProperty("--lg-lift", String(lifted));
+      face.style.opacity = String(1 - (drawn ? 0.95 : 0.85) * lifted);
+      lens.setActive(active = amount > 0.01);
+      lens.update();
+    });
+    let held2 = false;
+    const hold = () => {
+      if (input.disabled) return;
+      held2 = true;
+      lift.set(1);
+    };
+    const release = () => {
+      held2 = false;
+      lift.set(0);
+    };
+    const ready = rehearsal.current = rehearse$1(root3, () => held2 || input.disabled);
+    const ends = [
+      "pointerup",
+      "pointercancel",
+      "lostpointercapture",
+      "blur"
+    ];
+    input.addEventListener("pointerdown", hold);
+    ends.forEach((type) => input.addEventListener(type, release));
+    window.addEventListener("pointerup", release);
+    return () => {
+      lift.stop();
+      rehearsal.current = null;
+      ready();
+      stopFinding();
+      lens.destroy();
+      lensRef.current = null;
+      input.removeEventListener("pointerdown", hold);
+      ends.forEach((type) => input.removeEventListener(type, release));
+      window.removeEventListener("pointerup", release);
+    };
+  }, []);
+  (0, import_react18.useEffect)(() => {
+    if (!props.disabled) rehearsal.current?.retry();
+  }, [props.disabled]);
+  useLayout(() => {
+    lensRef.current?.update();
+  }, [progress]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+    ref: rootRef,
+    className: cx("lg-slider", className),
+    style: {
+      ...style,
+      "--lg-progress": progress
+    },
+    children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: bedRef,
+        className: "lg-slider-bed",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          className: "lg-slider-track",
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "lg-slider-fill" })
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: magnifiedRef,
+        className: "lg-slider-bed lg-slider-magnified",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          ref: trackRef,
+          className: "lg-slider-track",
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            ref: fillRef,
+            className: "lg-slider-fill"
+          })
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: thumbRef,
+        className: "lg-slider-thumb",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          ref: faceRef,
+          className: "lg-thumb-face"
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+        ref: inputRef,
+        type: "range",
+        min,
+        max,
+        step,
+        value,
+        onChange: (event) => setValue(event.currentTarget.valueAsNumber),
+        ...props
+      })
+    ]
+  });
+});
+var TRAVEL = 57.9 * (26 / 67);
+var unit2 = (value) => Math.min(1, Math.max(0, value));
+var LENS = {
+  strength: 0.45,
+  strengthProperty: "--lg-switch-bend",
+  dispersion: 1,
+  depth: 2,
+  dome: 6,
+  splay: 0.4
+};
+var OPTIC = {
+  depth: 0.35,
+  bend: 0.6,
+  dispersion: 0.5,
+  blur: 1,
+  zoom: 0.8,
+  saturate: 1.45,
+  rim: 0.9
+};
+var STEPS = 20;
+function rehearse(el, travel, busy) {
+  let copy2 = null;
+  let lens = null;
+  let frame3 = 0;
+  const end = () => {
+    cancelAnimationFrame(frame3);
+    lens?.destroy();
+    copy2?.remove();
+    lens = copy2 = null;
+  };
+  const run = (done) => {
+    if (quiet() || busy() || unseen(el)) return done();
+    copy2 = understudy(el);
+    const part = (selector) => copy2.querySelector(selector);
+    const thumb = part(".lg-switch-thumb");
+    const face = part(".lg-thumb-face");
+    lens = createLens(thumb, part(".lg-switch-inset"), LENS, part(".lg-switch-bed"));
+    let step = 0;
+    frame3 = requestAnimationFrame(function next() {
+      if (step === STEPS) {
+        end();
+        return done(true);
+      }
+      const amount = ++step / STEPS;
+      thumb.style.transform = `translate(${amount * travel()}px, -50%) scale(${0.65 + 0.25 * amount})`;
+      face.style.opacity = String(1 - 0.85 * amount);
+      copy2.style.setProperty("--lg-lift", String(amount));
+      lens.setActive(true);
+      lens.update();
+      frame3 = requestAnimationFrame(next);
+    });
+  };
+  return rehearsing(run, end, () => kindOf(el, el.querySelector(".lg-switch-thumb")), el);
+}
+var Switch = /* @__PURE__ */ (0, import_react18.forwardRef)(function Switch2({ checked: checkedProp, defaultChecked = false, onCheckedChange, className, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  const bedRef = (0, import_react18.useRef)(null);
+  const trackRef = (0, import_react18.useRef)(null);
+  const insetRef = (0, import_react18.useRef)(null);
+  const fillRef = (0, import_react18.useRef)(null);
+  const insetFillRef = (0, import_react18.useRef)(null);
+  const thumbRef = (0, import_react18.useRef)(null);
+  const faceRef = (0, import_react18.useRef)(null);
+  const [checked, setChecked] = useControllable(checkedProp, defaultChecked, onCheckedChange);
+  const travel = TRAVEL;
+  const latest = (0, import_react18.useRef)({
+    checked,
+    setChecked,
+    travel
+  });
+  const springs = (0, import_react18.useRef)(null);
+  const rehearsal = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  (0, import_react18.useEffect)(() => {
+    latest.current = {
+      checked,
+      setChecked,
+      travel
+    };
+    springs.current?.position.set(checked ? 1 : 0);
+    springs.current?.color.set(checked ? 1 : 0);
+  }, [
+    checked,
+    setChecked,
+    travel
+  ]);
+  (0, import_react18.useEffect)(() => {
+    springs.current?.position.paint();
+  }, [travel]);
+  (0, import_react18.useEffect)(() => {
+    const el = ref.current;
+    const fills = [fillRef.current, insetFillRef.current];
+    const thumb = thumbRef.current;
+    const face = faceRef.current;
+    const filtered = () => createLens(thumb, insetRef.current, LENS, bedRef.current);
+    const drawn = boxUnits() && drawsGlass();
+    const lens = drawn ? createOpticLens(thumb, null, LENS, {
+      layers: () => [trackRef.current, fillRef.current],
+      replaces: bedRef.current,
+      tune: OPTIC,
+      instead: filtered
+    }) : filtered();
+    let x = 0;
+    let scale = 0.65;
+    const paint = () => {
+      thumb.style.transform = `translate(${x}px, -50%) scale(${scale})`;
+      lens.update();
+    };
+    const initial = latest.current.checked ? 1 : 0;
+    const position = createSpring(initial, 1e3, 80, (value) => {
+      x = value * latest.current.travel;
+      paint();
+    });
+    const color = createSpring(initial, 1e3, 80, (value) => {
+      for (const fill of fills) fill.style.opacity = String(unit2(value));
+    });
+    const lift = createSpring(0, 2e3, 80, (value) => {
+      scale = 0.65 + 0.25 * value;
+      face.style.opacity = String(1 - 0.85 * unit2(value));
+      el.style.setProperty("--lg-lift", String(unit2(value)));
+      lens.setActive(value > 0.01);
+      paint();
+    });
+    springs.current = {
+      position,
+      color
+    };
+    position.paint();
+    color.paint();
+    lift.paint();
+    let gesture = null;
+    let ignoreClick = false;
+    const busy = () => !!gesture || el.disabled;
+    const ready = drawn ? liftAhead((amount) => lift.set(amount, true), busy) : rehearsal.current = rehearse(el, () => latest.current.travel, busy);
+    const sync = () => {
+      position.set(latest.current.checked ? 1 : 0);
+      color.set(latest.current.checked ? 1 : 0);
+    };
+    const settle = (next) => {
+      const old = gesture;
+      gesture = null;
+      lift.set(0);
+      if (old && el.hasPointerCapture(old.id)) el.releasePointerCapture(old.id);
+      if (next === void 0 || next === latest.current.checked) return sync();
+      latest.current.setChecked(next);
+      requestAnimationFrame(sync);
+    };
+    const down = (event) => {
+      if (!event.isPrimary || event.button !== 0 || el.disabled) return;
+      event.preventDefault();
+      ignoreClick = false;
+      const box2 = el.getBoundingClientRect();
+      gesture = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        from: latest.current.checked ? 1 : 0,
+        moved: false,
+        at: performance.now(),
+        box: box2,
+        scale: el.offsetWidth && box2.width ? box2.width / el.offsetWidth : 1
+      };
+      el.setPointerCapture(event.pointerId);
+      lift.set(1);
+    };
+    const move = (event) => {
+      if (event.pointerId !== gesture?.id) return;
+      const dx = (event.clientX - gesture.x) / gesture.scale;
+      const dy = Math.abs(event.clientY - gesture.y);
+      if (!held(gesture.at, gesture.moved) && dy > 10 && dy > Math.abs(dx) + 4) {
+        ignoreClick = true;
+        return settle();
+      }
+      if (!gesture.moved && Math.abs(dx) < 4) return;
+      gesture.moved = true;
+      const value = gesture.from + dx / latest.current.travel;
+      const overshoot = value < 0 ? value : value > 1 ? value - 1 : 0;
+      position.set(unit2(value) + overshoot / 22);
+      color.set(value > 0.5 ? 1 : 0);
+    };
+    const up = (event) => {
+      if (event.pointerId !== gesture?.id) return;
+      ignoreClick = true;
+      const { from, x: x2, moved, box: box2, scale: scale2 } = gesture;
+      const value = from + (event.clientX - x2) / scale2 / latest.current.travel;
+      const near = event.clientY >= box2.top - 24 && event.clientY <= box2.bottom + 24;
+      settle(moved ? value > 0.5 : near ? !latest.current.checked : void 0);
+    };
+    const keep = (event) => {
+      if (gesture && event.cancelable && held(gesture.at, gesture.moved)) event.preventDefault();
+    };
+    const cancel = () => {
+      if (!gesture) return;
+      ignoreClick = true;
+      settle();
+    };
+    const click = () => {
+      if (ignoreClick) ignoreClick = false;
+      else if (!el.disabled) latest.current.setChecked(!latest.current.checked);
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("lostpointercapture", cancel);
+    el.addEventListener("touchmove", keep, { passive: false });
+    el.addEventListener("click", click);
+    return () => {
+      springs.current = null;
+      rehearsal.current = null;
+      ready();
+      [
+        position,
+        color,
+        lift
+      ].forEach((spring) => spring.stop());
+      lens.destroy();
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", cancel);
+      el.removeEventListener("lostpointercapture", cancel);
+      el.removeEventListener("touchmove", keep);
+      el.removeEventListener("click", click);
+    };
+  }, []);
+  (0, import_react18.useEffect)(() => {
+    if (!props.disabled) rehearsal.current?.retry();
+  }, [props.disabled]);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+    ref,
+    type: "button",
+    role: "switch",
+    "aria-checked": checked,
+    className: cx("lg-switch", className),
+    ...props,
+    children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: bedRef,
+        className: "lg-switch-bed",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          ref: trackRef,
+          className: "lg-switch-track",
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            ref: fillRef,
+            className: "lg-switch-fill"
+          })
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: insetRef,
+        className: "lg-switch-bed lg-switch-inset",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          className: "lg-switch-track",
+          children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+            ref: insetFillRef,
+            className: "lg-switch-fill"
+          })
+        })
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+        ref: thumbRef,
+        className: "lg-switch-thumb",
+        "aria-hidden": true,
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+          ref: faceRef,
+          className: "lg-thumb-face"
+        })
+      })
+    ]
+  });
+});
+var TabBar = /* @__PURE__ */ (0, import_react18.forwardRef)(function TabBar2(props, ref) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Segments, {
+    ref,
+    kind: "tab-bar",
+    ...props
+  });
+});
+var isGroup = (entry) => Array.isArray(entry) && entry.every((item) => item != null && typeof item === "object" && !(0, import_react18.isValidElement)(item) && "label" in item);
+function Group({ items }) {
+  const ref = (0, import_react18.useRef)(null);
+  usePress(ref);
+  useRefraction(ref);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    role: "group",
+    className: "lg-glass lg-toolbar-group",
+    children: items.map((item, index) => {
+      const shared2 = {
+        className: "lg-toolbar-item",
+        "aria-label": item.icon == null ? void 0 : item.label,
+        title: item.icon == null ? void 0 : item.label,
+        onClick: item.onSelect,
+        children: item.icon ?? item.label
+      };
+      return item.href != null && !item.disabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+        href: item.href,
+        target: item.target,
+        rel: item.target === "_blank" ? "noopener" : void 0,
+        draggable: false,
+        ...shared2
+      }, index) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+        type: "button",
+        "aria-pressed": item.pressed,
+        disabled: item.disabled,
+        ...shared2
+      }, index);
+    })
+  });
+}
+var Toolbar = /* @__PURE__ */ (0, import_react18.forwardRef)(function Toolbar2({ items, className, onKeyDown, ...props }, forwardedRef) {
+  const ref = (0, import_react18.useRef)(null);
+  (0, import_react18.useImperativeHandle)(forwardedRef, () => ref.current);
+  const step = (event) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented || !event.target.matches(".lg-toolbar-item")) return;
+    const forward = getComputedStyle(ref.current).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const back = forward === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+    const by = event.key === forward ? 1 : event.key === back ? -1 : 0;
+    const edge = event.key === "Home" ? 0 : event.key === "End" ? -1 : null;
+    if (!by && edge === null) return;
+    const buttons = [...ref.current.querySelectorAll(".lg-toolbar-item:not(:disabled)")];
+    const to = edge === null ? buttons[buttons.indexOf(event.target) + by] : buttons.at(edge);
+    if (!to) return;
+    event.preventDefault();
+    to.focus();
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+    ref,
+    role: "toolbar",
+    className: cx("lg-toolbar", className),
+    onKeyDown: step,
+    ...props,
+    children: items.map((entry, index) => entry === "spacer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "lg-toolbar-spacer" }, index) : isGroup(entry) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { items: entry }, index) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+      className: "lg-toolbar-slot",
+      children: entry
+    }, index))
+  });
+});
+insertStyles(styles_default);
+
+// src/glass-view.js
+var h12 = import_react19.default.createElement;
+function useGlassTheme() {
+  const read = () => typeof document !== "undefined" && document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light";
+  const [theme, setTheme] = (0, import_react19.useState)(read);
+  (0, import_react19.useEffect)(() => {
+    if (typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => setTheme(read()));
+    observer.observe(document.body, { attributes: true, attributeFilter: ["data-ds-dark-theme"] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
+function valueForOption(options, raw) {
+  return options.find((option) => String(option) === raw) ?? raw;
+}
+function GlassControl({ control, state: state2, update, disabled, onAction }) {
+  const [open, setOpen] = (0, import_react19.useState)(false);
+  const key2 = control.bind?.startsWith("state.") ? control.bind.slice(6) : void 0;
+  switch (control.kind) {
+    case "switch":
+      return h12(Switch, { checked: Boolean(state2[key2]), disabled, "aria-label": control.label, onCheckedChange: (checked) => update(key2, checked) });
+    case "slider":
+      return h12(Slider, { value: Number(state2[key2]), disabled, "aria-label": control.label, onValueChange: (value) => update(key2, value) });
+    case "segmented":
+      return h12(SegmentedControl2, {
+        items: (control.options ?? []).map((option) => ({ value: String(option), label: String(option) })),
+        value: state2[key2] === void 0 ? null : String(state2[key2]),
+        disabled,
+        "aria-label": control.label,
+        onValueChange: (value) => update(key2, valueForOption(control.options, value))
+      });
+    case "tabs":
+      return h12(TabBar, {
+        items: (control.options ?? []).map((option) => ({ value: String(option), label: String(option) })),
+        value: state2[key2] === void 0 ? null : String(state2[key2]),
+        disabled,
+        "aria-label": control.label,
+        onValueChange: (value) => update(key2, valueForOption(control.options, value))
+      });
+    case "button":
+      return h12(Button, { variant: control.variant === "filled" ? "filled" : "glass", disabled: disabled || typeof onAction !== "function", onClick: () => onAction?.(control.action) }, control.text);
+    case "dialog":
+      return h12(
+        import_react19.default.Fragment,
+        null,
+        h12(Button, { variant: "glass", disabled, onClick: () => setOpen(true) }, control.text),
+        h12(Dialog, {
+          open,
+          onOpenChange: setOpen,
+          title: control.title,
+          description: control.description,
+          actions: h12(Button, { variant: "filled", onClick: () => setOpen(false) }, control.confirm ?? "\u5B8C\u6210")
+        }, control.body ? h12("p", null, control.body) : null)
+      );
+    default:
+      return null;
+  }
+}
+function GlassPanel({ node, state: state2, update, disabled, preview, onAction }) {
+  const theme = useGlassTheme();
+  const controls = node.controls ?? [];
+  const inline = controls.filter((control) => control.kind !== "button" && control.kind !== "dialog");
+  const actions = controls.filter((control) => control.kind === "button" || control.kind === "dialog");
+  const controlDisabled = disabled || preview;
+  return h12(
+    "section",
+    { "data-ui-node": node.id, "data-dgui-glass": true, "data-theme": theme, className: "dgui-glass" },
+    h12("div", { "data-glisse-backdrop": true, "aria-hidden": true, className: "dgui-glass-backdrop" }),
+    h12(
+      Glass,
+      { className: "dgui-glass-surface", variant: node.variant === "clear" ? "clear" : "regular", tint: node.tint, "aria-label": node.title ?? "Liquid Glass \u63A7\u4EF6" },
+      node.title && h12("h4", { className: "dgui-glass-title" }, node.title),
+      node.text && h12("p", { className: "dgui-glass-copy" }, node.text),
+      inline.length > 0 && h12(
+        "div",
+        { className: "dgui-glass-controls" },
+        inline.map((control, index) => h12(
+          "div",
+          { key: index, className: "dgui-glass-control" },
+          h12("span", { className: "dgui-glass-label" }, control.label),
+          h12(GlassControl, { control, state: state2, update, disabled: controlDisabled, onAction })
+        ))
+      ),
+      actions.length > 0 && h12(
+        Toolbar,
+        { className: "dgui-glass-toolbar", "aria-label": node.title ? `${node.title}\u64CD\u4F5C` : "\u64CD\u4F5C" },
+        actions.map((control, index) => h12(import_react19.default.Fragment, { key: index }, h12(GlassControl, { control, state: state2, update, disabled: controlDisabled, onAction })))
+      )
+    )
+  );
+}
+
+// src/view.js
+var h13 = import_react20.default.createElement;
+var display = (value) => value === void 0 || value === null ? "\u2014" : typeof value === "object" ? JSON.stringify(value) : String(value);
+function NumericInput({ id: id3, spec, value, onChange, invalidChanged, disabled }) {
+  const [draft, setDraft] = (0, import_react20.useState)(String(value)), [invalid, setInvalid] = (0, import_react20.useState)(false);
+  (0, import_react20.useEffect)(() => {
     setDraft(String(value));
     setInvalid(false);
-    invalidChanged(id2, false);
-  }, [value, id2, invalidChanged]);
-  return h12("input", {
-    id: id2,
+    invalidChanged(id3, false);
+  }, [value, id3, invalidChanged]);
+  return h13("input", {
+    id: id3,
     type: "number",
     value: draft,
     min: spec.min,
@@ -5574,26 +12313,26 @@ function NumericInput({ id: id2, spec, value, onChange, invalidChanged, disabled
     disabled,
     "aria-invalid": invalid,
     onChange(e) {
-      const text3 = e.target.value;
-      setDraft(text3);
-      const n2 = Number(text3), bad = text3.trim() === "" || !Number.isFinite(n2) || n2 < spec.min || n2 > spec.max || Math.abs((n2 - spec.min) / spec.step - Math.round((n2 - spec.min) / spec.step)) > 1e-6;
+      const text4 = e.target.value;
+      setDraft(text4);
+      const n2 = Number(text4), bad = text4.trim() === "" || !Number.isFinite(n2) || n2 < spec.min || n2 > spec.max || Math.abs((n2 - spec.min) / spec.step - Math.round((n2 - spec.min) / spec.step)) > 1e-6;
       setInvalid(bad);
-      invalidChanged(id2, bad);
+      invalidChanged(id3, bad);
       if (!bad) onChange(n2);
     }
   });
 }
-function Table({ rows, columns, id: id2, label }) {
-  return h12("div", { className: "dgui-table-wrap" }, h12(
+function Table({ rows, columns, id: id3, label }) {
+  return h13("div", { className: "dgui-table-wrap" }, h13(
     "table",
-    { "data-ui-node": id2 },
-    label && h12("caption", null, label),
-    h12("thead", null, h12("tr", null, columns.map((c) => h12("th", { key: c.key, scope: "col" }, c.label, c.unit ? ` (${c.unit})` : "")))),
-    h12("tbody", null, rows.length ? rows.map((row, i) => h12("tr", { key: i }, columns.map((c) => h12("td", { key: c.key, "data-numeric": typeof row[c.key] === "number" }, display(Object.hasOwn(row, c.key) ? row[c.key] : void 0))))) : h12("tr", null, h12("td", { colSpan: columns.length }, "\u6682\u65E0\u6570\u636E")))
+    { "data-ui-node": id3 },
+    label && h13("caption", null, label),
+    h13("thead", null, h13("tr", null, columns.map((c) => h13("th", { key: c.key, scope: "col" }, c.label, c.unit ? ` (${c.unit})` : "")))),
+    h13("tbody", null, rows.length ? rows.map((row, i) => h13("tr", { key: i }, columns.map((c) => h13("td", { key: c.key, "data-numeric": typeof row[c.key] === "number" }, display(Object.hasOwn(row, c.key) ? row[c.key] : void 0))))) : h13("tr", null, h13("td", { colSpan: columns.length }, "\u6682\u65E0\u6570\u636E")))
   ));
 }
 function Chart({ node, rows }) {
-  const [showData, setShowData] = (0, import_react18.useState)(false);
+  const [showData, setShowData] = (0, import_react20.useState)(false);
   const data = rows.slice(0, 40), values = data.map((r) => r[node.valueKey]);
   const low = node.kind === "line" && values.length ? Math.min(...values) : Math.min(0, ...values);
   const high = node.kind === "line" && values.length ? Math.max(...values) : Math.max(0, ...values), range = high - low || 1;
@@ -5602,26 +12341,26 @@ function Chart({ node, rows }) {
   const cell = 540 / Math.max(data.length, 1), labels = data.map((r) => r[node.labelKey]);
   const xMin = node.xScale === "linear" ? Math.min(...labels) : 0, xMax = node.xScale === "linear" ? Math.max(...labels) : 0;
   const x = (i) => node.xScale === "linear" ? xMax === xMin ? 314 : 44 + (labels[i] - xMin) / (xMax - xMin) * 540 : 44 + cell * (i + 0.5), baseline = y2(0);
-  const palette = ["var(--du-accent)", "var(--du-green)", "var(--du-violet)", "var(--du-amber)"];
-  return h12(
+  const palette2 = ["var(--du-accent)", "var(--du-green)", "var(--du-violet)", "var(--du-amber)"];
+  return h13(
     "figure",
     { className: "dgui-chart", "data-ui-node": node.id },
-    h12("figcaption", null, h12(Icon, { name: "chart" }), node.label, rows.length > 40 && "\uFF08\u56FE\u793A\u524D 40 \u9879\uFF09", node.unit && h12("span", { className: "dgui-chart-unit" }, `(${node.unit})`), h12("button", { type: "button", className: "dgui-chart-data-button", "aria-expanded": showData, onClick: () => setShowData(!showData) }, "\u56FE\u8868\u6570\u636E")),
-    h12("div", { className: "dgui-plot", tabIndex: 0, role: "region", "aria-label": `${node.label}\u56FE\u8868\uFF0C\u53EF\u6A2A\u5411\u6EDA\u52A8` }, h12(
+    h13("figcaption", null, h13(Icon, { name: "chart" }), node.label, rows.length > 40 && "\uFF08\u56FE\u793A\u524D 40 \u9879\uFF09", node.unit && h13("span", { className: "dgui-chart-unit" }, `(${node.unit})`), h13("button", { type: "button", className: "dgui-chart-data-button", "aria-expanded": showData, onClick: () => setShowData(!showData) }, "\u56FE\u8868\u6570\u636E")),
+    h13("div", { className: "dgui-plot", tabIndex: 0, role: "region", "aria-label": `${node.label}\u56FE\u8868\uFF0C\u53EF\u6A2A\u5411\u6EDA\u52A8` }, h13(
       "svg",
       { viewBox: `0 0 ${width} 205`, role: "img", "aria-label": `${node.label}\u3002\u5C55\u5F00\u56FE\u8868\u6570\u636E\u53EF\u67E5\u770B\u6BCF\u9879\u6570\u503C\u3002` },
-      [0, 0.5, 1].map((t) => h12("g", { key: t }, h12("line", { x1: 44, x2: 584, y1: y2(low + range * t), y2: y2(low + range * t), stroke: "var(--du-line)", strokeDasharray: "3 5" }), h12("text", { x: 35, y: y2(low + range * t) + 4, textAnchor: "end", fontSize: 14, fill: "var(--du-muted)" }, Number((low + range * t).toPrecision(3)).toLocaleString()))),
-      low <= 0 && high >= 0 && h12("line", { x1: 44, x2: 584, y1: baseline, y2: baseline, stroke: "var(--du-line)" }),
-      node.kind === "line" && h12("polyline", { points: data.map((r, i) => `${x(i)},${y2(r[node.valueKey])}`).join(" "), fill: "none", stroke: "var(--du-accent)", strokeWidth: 2.5, strokeLinejoin: "round" }),
-      data.map((r, i) => h12(
+      [0, 0.5, 1].map((t) => h13("g", { key: t }, h13("line", { x1: 44, x2: 584, y1: y2(low + range * t), y2: y2(low + range * t), stroke: "var(--du-line)", strokeDasharray: "3 5" }), h13("text", { x: 35, y: y2(low + range * t) + 4, textAnchor: "end", fontSize: 14, fill: "var(--du-muted)" }, Number((low + range * t).toPrecision(3)).toLocaleString()))),
+      low <= 0 && high >= 0 && h13("line", { x1: 44, x2: 584, y1: baseline, y2: baseline, stroke: "var(--du-line)" }),
+      node.kind === "line" && h13("polyline", { points: data.map((r, i) => `${x(i)},${y2(r[node.valueKey])}`).join(" "), fill: "none", stroke: "var(--du-accent)", strokeWidth: 2.5, strokeLinejoin: "round" }),
+      data.map((r, i) => h13(
         "g",
         { key: i },
-        node.kind === "bar" ? h12("rect", { x: x(i) - Math.min(40, cell * 0.3), y: Math.min(y2(r[node.valueKey]), baseline), width: Math.max(1, Math.min(80, cell * 0.6)), height: Math.abs(y2(r[node.valueKey]) - baseline), rx: 4, fill: palette[i % palette.length] }, h12("title", null, `${r[node.labelKey]}: ${r[node.valueKey]}`)) : h12("circle", { cx: x(i), cy: y2(r[node.valueKey]), r: 3.5, fill: "var(--du-accent)", stroke: "var(--du-bg)", strokeWidth: 1.5 }, h12("title", null, `${r[node.labelKey]}: ${r[node.valueKey]}`)),
-        data.length <= 12 && h12("text", { x: x(i), y: y2(r[node.valueKey]) + (r[node.valueKey] < 0 ? 14 : -8), textAnchor: node.xScale === "linear" && i === 0 ? "start" : node.xScale === "linear" && i === data.length - 1 ? "end" : "middle", fontSize: 14, fontWeight: 550, fill: "var(--du-ink)" }, Number(r[node.valueKey].toPrecision(4)).toLocaleString()),
-        (data.length <= 12 || i % Math.ceil(data.length / 12) === 0) && h12("text", { x: x(i), y: 192, textAnchor: "middle", fontSize: 14, fill: "var(--du-muted)" }, String(r[node.labelKey]).slice(0, 12))
+        node.kind === "bar" ? h13("rect", { x: x(i) - Math.min(40, cell * 0.3), y: Math.min(y2(r[node.valueKey]), baseline), width: Math.max(1, Math.min(80, cell * 0.6)), height: Math.abs(y2(r[node.valueKey]) - baseline), rx: 4, fill: palette2[i % palette2.length] }, h13("title", null, `${r[node.labelKey]}: ${r[node.valueKey]}`)) : h13("circle", { cx: x(i), cy: y2(r[node.valueKey]), r: 3.5, fill: "var(--du-accent)", stroke: "var(--du-bg)", strokeWidth: 1.5 }, h13("title", null, `${r[node.labelKey]}: ${r[node.valueKey]}`)),
+        data.length <= 12 && h13("text", { x: x(i), y: y2(r[node.valueKey]) + (r[node.valueKey] < 0 ? 14 : -8), textAnchor: node.xScale === "linear" && i === 0 ? "start" : node.xScale === "linear" && i === data.length - 1 ? "end" : "middle", fontSize: 14, fontWeight: 550, fill: "var(--du-ink)" }, Number(r[node.valueKey].toPrecision(4)).toLocaleString()),
+        (data.length <= 12 || i % Math.ceil(data.length / 12) === 0) && h13("text", { x: x(i), y: 192, textAnchor: "middle", fontSize: 14, fill: "var(--du-muted)" }, String(r[node.labelKey]).slice(0, 12))
       ))
     )),
-    h12("div", { hidden: !showData }, h12(Table, { rows, columns: [{ key: node.labelKey, label: "\u9879\u76EE" }, { key: node.valueKey, label: node.label, unit: node.unit }], id: `${node.id}-data` }))
+    h13("div", { hidden: !showData }, h13(Table, { rows, columns: [{ key: node.labelKey, label: "\u9879\u76EE" }, { key: node.valueKey, label: node.label, unit: node.unit }], id: `${node.id}-data` }))
   );
 }
 function UiView({ record, sessionId, sendPrompt, openFile, preview = false, replaceExportedCanvases = false }) {
@@ -5629,9 +12368,9 @@ function UiView({ record, sessionId, sendPrompt, openFile, preview = false, repl
   const showDetails = useViewDetails();
   const nativeStyle = useNativeStyle();
   const doc = record.document;
-  const viewId = import_react18.default.useId();
-  const root3 = (0, import_react18.useRef)(null), canvasAudits = (0, import_react18.useRef)(/* @__PURE__ */ new Map()), [audit, setAudit] = (0, import_react18.useState)(null), auditPending = (0, import_react18.useRef)(0);
-  const collectAudit = import_react18.default.useCallback(() => {
+  const viewId = import_react20.default.useId();
+  const root3 = (0, import_react20.useRef)(null), canvasAudits = (0, import_react20.useRef)(/* @__PURE__ */ new Map()), [audit, setAudit] = (0, import_react20.useState)(null), auditPending = (0, import_react20.useRef)(0);
+  const collectAudit = import_react20.default.useCallback(() => {
     clearTimeout(auditPending.current);
     auditPending.current = setTimeout(() => {
       if (!root3.current || preview) return;
@@ -5643,7 +12382,7 @@ function UiView({ record, sessionId, sendPrompt, openFile, preview = false, repl
       });
     }, 250);
   }, [record.documentId, record.documentRevision, sessionId, preview]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     canvasAudits.current.clear();
     collectAudit();
     window.addEventListener("resize", collectAudit);
@@ -5655,28 +12394,28 @@ function UiView({ record, sessionId, sendPrompt, openFile, preview = false, repl
       observer.disconnect();
     };
   }, [collectAudit]);
-  const onAudit = (id2, issues, coverage) => {
+  const onAudit = (id3, issues, coverage) => {
     if (!Array.isArray(issues)) return;
-    canvasAudits.current.set(id2, { coverage: coverage ? { ...coverage, nodeId: id2 } : void 0, issues: issues.filter((i) => Object.hasOwn(AUDIT_MESSAGES, i.code)).slice(0, 40).map((i) => ({ ...i, nodeId: id2 })) });
+    canvasAudits.current.set(id3, { coverage: coverage ? { ...coverage, nodeId: id3 } : void 0, issues: issues.filter((i) => Object.hasOwn(AUDIT_MESSAGES, i.code)).slice(0, 40).map((i) => ({ ...i, nodeId: id3 })) });
     collectAudit();
   };
   const { state: state2, setState, ready, status, issue, epoch, retry, useRemote, keepLocal } = useSavedState(record, sessionId, preview);
-  const [error, setError] = (0, import_react18.useState)(""), [actionStatus, setActionStatus] = (0, import_react18.useState)("");
-  const [busy, setBusy] = (0, import_react18.useState)(false), [invalidFields, setInvalidFields] = (0, import_react18.useState)({});
-  const pending2 = (0, import_react18.useRef)(false);
-  (0, import_react18.useEffect)(() => {
+  const [error, setError] = (0, import_react20.useState)(""), [actionStatus, setActionStatus] = (0, import_react20.useState)("");
+  const [busy, setBusy] = (0, import_react20.useState)(false), [invalidFields, setInvalidFields] = (0, import_react20.useState)({});
+  const pending2 = (0, import_react20.useRef)(false);
+  (0, import_react20.useEffect)(() => {
     setInvalidFields({});
   }, [epoch]);
-  const invalidChanged = import_react18.default.useCallback((id2, invalid) => setInvalidFields((previous) => previous[id2] === invalid ? previous : { ...previous, [id2]: invalid }), []);
+  const invalidChanged = import_react20.default.useCallback((id3, invalid) => setInvalidFields((previous) => previous[id3] === invalid ? previous : { ...previous, [id3]: invalid }), []);
   let computed;
   try {
     computed = evaluate(doc, state2);
   } catch (e) {
     computed = { error: e.message };
   }
-  const currentState = (0, import_react18.useRef)(state2);
+  const currentState = (0, import_react20.useRef)(state2);
   currentState.current = state2;
-  (0, import_react18.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     collectAudit();
   }, [state2, ready, collectAudit]);
   const updatePatch = (patch) => {
@@ -5716,142 +12455,144 @@ function UiView({ record, sessionId, sendPrompt, openFile, preview = false, repl
   function renderNode(n2) {
     if (n2.type === "sandbox" && exportedCanvases.has(n2.id)) return null;
     const props = { key: n2.id, "data-ui-node": n2.id, "data-tone": n2.tone, style: ["text", "heading", "callout"].includes(n2.type) ? typographyStyle(n2) : ["row", "column"].includes(n2.type) ? { gap: n2.gap, ...n2.columns ? { "--du-columns": n2.columns } : {} } : void 0 };
-    const copy2 = () => n2.spans ? n2.spans.map((span, i) => h12("span", { key: i, style: typographyStyle(span) }, span.text)) : display(resolve(n2.text));
+    const copy2 = () => n2.spans ? n2.spans.map((span, i) => h13("span", { key: i, style: typographyStyle(span) }, span.text)) : display(resolve(n2.text));
     switch (n2.type) {
       case "visual":
-        return h12(VisualView, { key: n2.id, node: n2, state: state2[n2.stateKey], update: (value) => updatePatch({ [n2.stateKey]: value }), disabled, preview, sendPrompt, openFile, documentTitle: doc.title, provenance: { documentId: record.documentId, sourceSessionId: record.sessionId, viewedSessionId: sessionId } });
+        return h13(VisualView, { key: n2.id, node: n2, state: state2[n2.stateKey], update: (value) => updatePatch({ [n2.stateKey]: value }), disabled, preview, sendPrompt, openFile, documentTitle: doc.title, provenance: { documentId: record.documentId, sourceSessionId: record.sessionId, viewedSessionId: sessionId } });
+      case "glass":
+        return h13(GlassPanel, { key: n2.id, node: n2, state: state2, update: (key2, value) => updatePatch({ [key2]: value }), disabled: disabled || !ready, preview, onAction: (key2) => followup(key2) });
       case "code":
-        return h12(CopyBlock, { key: n2.id, nodeId: n2.id, text: n2.code, lang: n2.lang, title: n2.title, wrap: n2.wrap, code: true, disabled: preview });
+        return h13(CopyBlock, { key: n2.id, nodeId: n2.id, text: n2.code, lang: n2.lang, title: n2.title, wrap: n2.wrap, code: true, disabled: preview });
       case "sandbox":
-        return h12(Sandbox, { key: n2.id, node: n2, document: doc, state: state2, data: doc.data, derived: computed.derived ?? {}, disabled, preview: preview || !ready, update: updatePatch, onAudit });
+        return h13(Sandbox, { key: n2.id, node: n2, document: doc, state: state2, data: doc.data, derived: computed.derived ?? {}, disabled, preview: preview || !ready, update: updatePatch, onAudit });
       case "heading":
-        return h12("h4", { ...props, className: "dgui-section-title" }, n2.icon && h12(Icon, { name: n2.icon }), h12("span", null, copy2()));
+        return h13("h4", { ...props, className: "dgui-section-title" }, n2.icon && h13(Icon, { name: n2.icon }), h13("span", null, copy2()));
       case "text":
       case "callout":
-        if (n2.copyable) return h12(CopyBlock, { key: n2.id, nodeId: n2.id, title: n2.title, text: n2.spans ? n2.spans.map((s) => s.text).join("") : display(resolve(n2.text)), disabled: preview, style: typographyStyle(n2) }, copy2());
-        return h12("p", { ...props, className: `dgui-copy${n2.type === "callout" ? " dgui-callout" : ""}${n2.icon ? " dgui-with-icon" : ""}` }, (n2.icon || n2.tone && n2.tone !== "neutral") && h12(Icon, { name: n2.icon ?? (n2.tone === "warning" || n2.tone === "danger" ? "warning" : n2.tone === "success" ? "check" : "info") }), h12("span", null, copy2()));
+        if (n2.copyable) return h13(CopyBlock, { key: n2.id, nodeId: n2.id, title: n2.title, text: n2.spans ? n2.spans.map((s) => s.text).join("") : display(resolve(n2.text)), disabled: preview, style: typographyStyle(n2) }, copy2());
+        return h13("p", { ...props, className: `dgui-copy${n2.type === "callout" ? " dgui-callout" : ""}${n2.icon ? " dgui-with-icon" : ""}` }, (n2.icon || n2.tone && n2.tone !== "neutral") && h13(Icon, { name: n2.icon ?? (n2.tone === "warning" || n2.tone === "danger" ? "warning" : n2.tone === "success" ? "check" : "info") }), h13("span", null, copy2()));
       case "row":
       case "column":
       case "card":
-        return h12("div", { ...props, className: `dgui-${n2.type}${n2.columns ? " dgui-grid" : ""}`, "data-surface": n2.surface, "data-columns": n2.columns }, n2.title && h12("h4", { className: "dgui-section-title" }, n2.icon && h12(Icon, { name: n2.icon }), h12("span", null, n2.title)), n2.children.map(renderNode));
+        return h13("div", { ...props, className: `dgui-${n2.type}${n2.columns ? " dgui-grid" : ""}`, "data-surface": n2.surface, "data-columns": n2.columns }, n2.title && h13("h4", { className: "dgui-section-title" }, n2.icon && h13(Icon, { name: n2.icon }), h13("span", null, n2.title)), n2.children.map(renderNode));
       case "badge":
-        return h12("span", { ...props, className: "dgui-tag" }, h12(Icon, { name: n2.icon ?? "info" }), display(resolve(n2.text)));
+        return h13("span", { ...props, className: "dgui-tag" }, h13(Icon, { name: n2.icon ?? "info" }), display(resolve(n2.text)));
       case "details":
-        return h12("details", { ...props, className: "dgui-details", open: n2.open }, h12("summary", null, h12(Icon, { name: n2.icon ?? "info" }), n2.title), h12("div", { className: "dgui-column" }, n2.children.map(renderNode)));
+        return h13("details", { ...props, className: "dgui-details", open: n2.open }, h13("summary", null, h13(Icon, { name: n2.icon ?? "info" }), n2.title), h13("div", { className: "dgui-column" }, n2.children.map(renderNode)));
       case "progress": {
         const v2 = resolve(n2.value), max = resolve(n2.max);
-        return h12("div", { ...props, className: "dgui-progress" }, h12("div", { className: "dgui-progress-label" }, h12("span", null, h12(Icon, { name: n2.icon ?? "gauge" }), n2.label), h12("span", null, `${display(v2)} / ${display(max)}${n2.unit ? " " + n2.unit : ""}`)), !computed.error && h12("progress", { value: v2, max, "aria-label": n2.label }), h12("small", null, !computed.error ? `${Number((v2 / max * 100).toFixed(1))}%` : "\u2014"));
+        return h13("div", { ...props, className: "dgui-progress" }, h13("div", { className: "dgui-progress-label" }, h13("span", null, h13(Icon, { name: n2.icon ?? "gauge" }), n2.label), h13("span", null, `${display(v2)} / ${display(max)}${n2.unit ? " " + n2.unit : ""}`)), !computed.error && h13("progress", { value: v2, max, "aria-label": n2.label }), h13("small", null, !computed.error ? `${Number((v2 / max * 100).toFixed(1))}%` : "\u2014"));
       }
       case "steps":
-        return h12("section", props, n2.title && h12("h4", { className: "dgui-section-title" }, n2.title), h12("ol", { className: "dgui-steps" }, n2.items.map((item, i) => h12("li", { key: i, "data-step-status": item.status }, h12("span", { className: "dgui-step-dot", "aria-hidden": true }, item.status === "done" ? h12(Icon, { name: "check" }) : item.status === "error" ? h12(Icon, { name: "warning" }) : i + 1), h12("div", null, h12("strong", null, item.title), item.status && h12("span", { className: "dgui-step-state" }, { pending: "\u5F85\u8FDB\u884C", active: "\u5F53\u524D\u6B65\u9AA4", done: "\u5DF2\u5B8C\u6210", error: "\u5F02\u5E38" }[item.status]), item.description && h12("p", null, item.description))))));
+        return h13("section", props, n2.title && h13("h4", { className: "dgui-section-title" }, n2.title), h13("ol", { className: "dgui-steps" }, n2.items.map((item, i) => h13("li", { key: i, "data-step-status": item.status }, h13("span", { className: "dgui-step-dot", "aria-hidden": true }, item.status === "done" ? h13(Icon, { name: "check" }) : item.status === "error" ? h13(Icon, { name: "warning" }) : i + 1), h13("div", null, h13("strong", null, item.title), item.status && h13("span", { className: "dgui-step-state" }, { pending: "\u5F85\u8FDB\u884C", active: "\u5F53\u524D\u6B65\u9AA4", done: "\u5DF2\u5B8C\u6210", error: "\u5F02\u5E38" }[item.status]), item.description && h13("p", null, item.description))))));
       case "metric": {
         const v2 = resolve(n2.value);
-        return h12("div", { ...props, className: "dgui-metric" }, h12("span", { className: "dgui-metric-label" }, h12(Icon, { name: n2.icon ?? "gauge" }), n2.label), h12(MetricValue, { value: v2, preview: preview || !ready, expressive: true }, typeof v2 === "number" ? formatNumber(v2, n2.decimals ?? 2) : display(v2), " ", h12("small", null, n2.unit)));
+        return h13("div", { ...props, className: "dgui-metric" }, h13("span", { className: "dgui-metric-label" }, h13(Icon, { name: n2.icon ?? "gauge" }), n2.label), h13(MetricValue, { value: v2, preview: preview || !ready, expressive: true }, typeof v2 === "number" ? formatNumber(v2, n2.decimals ?? 2) : display(v2), " ", h13("small", null, n2.unit)));
       }
       case "input":
       case "slider":
       case "select":
       case "toggle": {
-        const k2 = n2.bind.split(".")[1], spec = doc.state[k2], v2 = state2[k2], id2 = `dgui-${record.documentId}-${n2.id}-${viewId}`;
+        const k2 = n2.bind.split(".")[1], spec = doc.state[k2], v2 = state2[k2], id3 = `dgui-${record.documentId}-${n2.id}-${viewId}`;
         let control;
-        if (n2.type === "select" && n2.variant === "segmented" && spec.options.length >= 2 && spec.options.length <= 8) control = h12(SegmentedControl, { id: id2, label: n2.label, options: spec.options, value: v2, disabled: !ready, onChange: (value) => update(k2, value) });
-        else if (n2.type === "select") control = h12("select", { id: id2, value: spec.options.indexOf(v2), disabled: !ready, onChange: (e) => update(k2, spec.options[Number(e.target.value)]) }, spec.options.map((o, i) => h12("option", { key: i, value: i }, display(o))));
-        else if (n2.type === "toggle") control = h12(ElasticToggle, { id: id2, checked: v2, disabled: !ready, onChange: (value) => update(k2, value) });
-        else if (n2.type === "toggle") control = h12("input", { id: id2, className: "dgui-toggle", type: "checkbox", checked: v2, disabled: !ready, onChange: (e) => update(k2, e.target.checked) });
-        else if (n2.type === "slider") control = h12(import_react18.default.Fragment, null, h12("input", { id: id2, style: { "--du-range": (spec.max > spec.min ? (v2 - spec.min) / (spec.max - spec.min) * 100 : 0) + "%" }, type: "range", min: spec.min, max: spec.max, step: spec.step, value: v2, disabled: !ready, onChange: (e) => update(k2, Number(e.target.value)) }), h12("output", { htmlFor: id2 }, display(v2)));
-        else if (spec.type === "number") control = h12(NumericInput, { id: id2, spec, value: v2, disabled: !ready, invalidChanged, onChange: (value) => update(k2, value) });
-        else control = h12("input", { id: id2, type: "text", value: v2, maxLength: 8192, disabled: !ready, onChange: (e) => update(k2, e.target.value) });
-        if (n2.type === "input" && spec.type === "number") control = h12(Stepper, { value: v2, spec, label: n2.label, disabled: !ready, onChange: (value) => update(k2, value) }, control);
-        return h12("div", { ...props, className: "dgui-control" }, h12(n2.type === "select" && n2.variant === "segmented" && spec.options.length >= 2 && spec.options.length <= 8 ? "span" : "label", { htmlFor: id2, className: "dgui-control-label" }, h12(Icon, { name: n2.type === "toggle" ? "layers" : n2.type === "select" ? "target" : "sliders" }), h12("span", null, n2.label)), control);
+        if (n2.type === "select" && n2.variant === "segmented" && spec.options.length >= 2 && spec.options.length <= 8) control = h13(SegmentedControl, { id: id3, label: n2.label, options: spec.options, value: v2, disabled: !ready, onChange: (value) => update(k2, value) });
+        else if (n2.type === "select") control = h13("select", { id: id3, value: spec.options.indexOf(v2), disabled: !ready, onChange: (e) => update(k2, spec.options[Number(e.target.value)]) }, spec.options.map((o, i) => h13("option", { key: i, value: i }, display(o))));
+        else if (n2.type === "toggle") control = h13(ElasticToggle, { id: id3, checked: v2, disabled: !ready, onChange: (value) => update(k2, value) });
+        else if (n2.type === "toggle") control = h13("input", { id: id3, className: "dgui-toggle", type: "checkbox", checked: v2, disabled: !ready, onChange: (e) => update(k2, e.target.checked) });
+        else if (n2.type === "slider") control = h13(import_react20.default.Fragment, null, h13("input", { id: id3, style: { "--du-range": (spec.max > spec.min ? (v2 - spec.min) / (spec.max - spec.min) * 100 : 0) + "%" }, type: "range", min: spec.min, max: spec.max, step: spec.step, value: v2, disabled: !ready, onChange: (e) => update(k2, Number(e.target.value)) }), h13("output", { htmlFor: id3 }, display(v2)));
+        else if (spec.type === "number") control = h13(NumericInput, { id: id3, spec, value: v2, disabled: !ready, invalidChanged, onChange: (value) => update(k2, value) });
+        else control = h13("input", { id: id3, type: "text", value: v2, maxLength: 8192, disabled: !ready, onChange: (e) => update(k2, e.target.value) });
+        if (n2.type === "input" && spec.type === "number") control = h13(Stepper, { value: v2, spec, label: n2.label, disabled: !ready, onChange: (value) => update(k2, value) }, control);
+        return h13("div", { ...props, className: "dgui-control" }, h13(n2.type === "select" && n2.variant === "segmented" && spec.options.length >= 2 && spec.options.length <= 8 ? "span" : "label", { htmlFor: id3, className: "dgui-control-label" }, h13(Icon, { name: n2.type === "toggle" ? "layers" : n2.type === "select" ? "target" : "sliders" }), h13("span", null, n2.label)), control);
       }
       case "button":
       case "link": {
         const common = { ...props, className: "dgui-button", "data-variant": n2.variant ?? (n2.action ? "primary" : "secondary") };
-        if (n2.href && !preview) return h12(ExpressiveAction, { tag: "a", text: n2.text, icon: n2.icon ?? "external", ...common, href: n2.href, target: "_blank", rel: "noopener noreferrer", title: n2.href }, n2.text, h12(Icon, { name: n2.icon ?? "external" }));
-        if (n2.path) return h12(ExpressiveAction, { text: n2.text, icon: n2.icon ?? "file", ...common, type: "button", disabled: preview || !openFile, title: openFile ? n2.path : "\u5F53\u524D\u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u6587\u4EF6\u6253\u5F00\u63A5\u53E3", onClick: async () => {
+        if (n2.href && !preview) return h13(ExpressiveAction, { tag: "a", text: n2.text, icon: n2.icon ?? "external", ...common, href: n2.href, target: "_blank", rel: "noopener noreferrer", title: n2.href }, n2.text, h13(Icon, { name: n2.icon ?? "external" }));
+        if (n2.path) return h13(ExpressiveAction, { text: n2.text, icon: n2.icon ?? "file", ...common, type: "button", disabled: preview || !openFile, title: openFile ? n2.path : "\u5F53\u524D\u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u6587\u4EF6\u6253\u5F00\u63A5\u53E3", onClick: async () => {
           try {
             await openFile(n2.path);
             setError("");
           } catch (e) {
             setError("\u6253\u5F00\u6587\u4EF6\u5931\u8D25\uFF1A" + e.message);
           }
-        } }, n2.text, h12(Icon, { name: n2.icon ?? "file" }));
-        return h12(ExpressiveAction, { text: n2.text, icon: n2.icon ?? "arrow", ...common, type: "button", disabled: preview || disabled || !sendPrompt || !n2.action, onClick: () => followup(n2.action) }, n2.text, h12(Icon, { name: n2.icon ?? "arrow" }));
+        } }, n2.text, h13(Icon, { name: n2.icon ?? "file" }));
+        return h13(ExpressiveAction, { text: n2.text, icon: n2.icon ?? "arrow", ...common, type: "button", disabled: preview || disabled || !sendPrompt || !n2.action, onClick: () => followup(n2.action) }, n2.text, h13(Icon, { name: n2.icon ?? "arrow" }));
       }
       case "divider":
-        return h12("div", { ...props, className: "dgui-divider", role: "separator" }, n2.label && h12("span", null, n2.label));
+        return h13("div", { ...props, className: "dgui-divider", role: "separator" }, n2.label && h13("span", null, n2.label));
       case "table":
-        return computed.error ? null : h12(Table, { key: n2.id, id: n2.id, label: n2.label, rows: resolve(n2.rows), columns: n2.columns });
+        return computed.error ? null : h13(Table, { key: n2.id, id: n2.id, label: n2.label, rows: resolve(n2.rows), columns: n2.columns });
       case "chart":
-        return computed.error ? null : h12(Chart, { key: n2.id, node: n2, rows: resolve(n2.rows) });
+        return computed.error ? null : h13(Chart, { key: n2.id, node: n2, rows: resolve(n2.rows) });
       default:
         return null;
     }
   }
   if (doc.nodes.every((n2) => n2.type === "sandbox" && exportedCanvases.has(n2.id))) return null;
-  return h12(
+  return h13(
     "section",
     { ref: root3, className: "dgui-root", "data-document-revision": record.documentRevision ?? 0, "data-dgui-build": BUILD_INFO.id, "data-dsh-generative-ui": record.documentId, "data-preset": doc.presentation?.preset ?? ({ comparison: "comparison", guide: "list", report: "reading" }[doc.presentation?.layout] ?? "brief"), "data-visual-style": nativeStyle, "data-layout": doc.presentation?.layout, "data-accent": doc.presentation?.accent, "data-density": doc.presentation?.density, "data-preview": preview || void 0, "aria-label": doc.title, "aria-busy": preview || void 0 },
-    doc.title && doc.title !== "\u5185\u5BB9" && !(doc.nodes[0]?.type === "heading" && typeof doc.nodes[0].text === "string" && doc.nodes[0].text.trim() === doc.title.trim()) && h12("header", { className: "dgui-header" }, h12("strong", { className: "dgui-header-title" }, doc.title)),
-    !preview && deliveryDiagnostics(doc).length > 0 && h12("p", { className: "dgui-tool-error", role: "status" }, "\u90E8\u5206\u5185\u5BB9\u672A\u751F\u6210\uFF1B\u6A21\u578B\u53EF\u4FEE\u590D\u5F53\u524D\u754C\u9762\u3002"),
-    h12("div", { key: epoch, className: "dgui-content" }, doc.nodes.map(renderNode)),
-    (Object.keys(doc.state).length > 0 || issue || actionStatus) && h12("div", { className: showDetails || issue || actionStatus ? "dgui-status" : "dgui-sr-only", role: "status", "data-status": /失败|冲突/.test(status) ? "error" : /正在|等待/.test(status) ? "pending" : "saved" }, h12(Icon, { name: /失败|冲突/.test(status) ? "warning" : /正在|等待/.test(status) ? "database" : "check" }), h12("span", null, status), actionStatus && h12("span", null, ` \xB7 ${actionStatus}`)),
-    issue && h12(
+    doc.title && doc.title !== "\u5185\u5BB9" && !(doc.nodes[0]?.type === "heading" && typeof doc.nodes[0].text === "string" && doc.nodes[0].text.trim() === doc.title.trim()) && h13("header", { className: "dgui-header" }, h13("strong", { className: "dgui-header-title" }, doc.title)),
+    !preview && deliveryDiagnostics(doc).length > 0 && h13("p", { className: "dgui-tool-error", role: "status" }, "\u90E8\u5206\u5185\u5BB9\u672A\u751F\u6210\uFF1B\u6A21\u578B\u53EF\u4FEE\u590D\u5F53\u524D\u754C\u9762\u3002"),
+    h13("div", { key: epoch, className: "dgui-content" }, doc.nodes.map(renderNode)),
+    (Object.keys(doc.state).length > 0 || issue || actionStatus) && h13("div", { className: showDetails || issue || actionStatus ? "dgui-status" : "dgui-sr-only", role: "status", "data-status": /失败|冲突/.test(status) ? "error" : /正在|等待/.test(status) ? "pending" : "saved" }, h13(Icon, { name: /失败|冲突/.test(status) ? "warning" : /正在|等待/.test(status) ? "database" : "check" }), h13("span", null, status), actionStatus && h13("span", null, ` \xB7 ${actionStatus}`)),
+    issue && h13(
       "div",
       { className: "dgui-recovery" },
-      issue.kind === "conflict" ? h12(
-        import_react18.default.Fragment,
+      issue.kind === "conflict" ? h13(
+        import_react20.default.Fragment,
         null,
-        h12("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: useRemote }, "\u4F7F\u7528\u5DF2\u4FDD\u5B58\u53C2\u6570"),
-        h12("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: keepLocal }, "\u4FDD\u7559\u672C\u9875\u53C2\u6570\u5E76\u91CD\u8BD5")
-      ) : h12("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: retry }, issue.kind === "load" ? "\u91CD\u65B0\u8BFB\u53D6\u53C2\u6570" : "\u91CD\u8BD5\u4FDD\u5B58")
+        h13("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: useRemote }, "\u4F7F\u7528\u5DF2\u4FDD\u5B58\u53C2\u6570"),
+        h13("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: keepLocal }, "\u4FDD\u7559\u672C\u9875\u53C2\u6570\u5E76\u91CD\u8BD5")
+      ) : h13("button", { type: "button", className: "dgui-secondary", disabled: status === "\u6B63\u5728\u6062\u590D\u53C2\u6570\u2026", onClick: retry }, issue.kind === "load" ? "\u91CD\u65B0\u8BFB\u53D6\u53C2\u6570" : "\u91CD\u8BD5\u4FDD\u5B58")
     ),
-    (error || computed.error) && h12("p", { className: "dgui-error", role: "alert" }, error || computed.error),
-    Object.values(invalidFields).some(Boolean) && h12("p", { className: "dgui-error", role: "alert" }, "\u8BF7\u8F93\u5165\u8303\u56F4\u5185\u4E14\u7B26\u5408\u6B65\u957F\u7684\u6570\u503C\u3002"),
-    showDetails && !preview && audit && h12("details", { className: "dgui-fallback dgui-audit" }, h12("summary", null, "\u663E\u793A\u68C0\u67E5"), h12("p", null, `${audit.width}px \xB7 ${audit.theme === "dark" ? "\u6DF1\u8272" : "\u6D45\u8272"} \xB7 \u542F\u53D1\u5F0F\u89C2\u5BDF\uFF0C\u4E0D\u4EE3\u8868\u5B8C\u6574\u89C6\u89C9\u9A8C\u6536\u3002`), h12("p", null, "\u672A\u8986\u76D6\uFF1A\u590D\u6742\u80CC\u666F\u3001\u906E\u6321\u5173\u7CFB\u53CA SVG \u914D\u8272\uFF1B\u62A5\u544A\u4E0D\u7B49\u4E8E\u5B8C\u6574\u65E0\u969C\u788D\u68C0\u67E5\u3002"), audit.coverage?.some((c) => c.truncated) && h12("p", null, "\u5185\u5BB9\u8F83\u591A\uFF0C\u672C\u6B21\u53EA\u68C0\u67E5\u4E86\u6BCF\u4E2A\u533A\u57DF\u7684\u524D 2000 \u4E2A\u5143\u7D20\u3002"), audit.issues.length ? h12("ul", null, audit.issues.map((i, j2) => h12("li", { key: j2 }, AUDIT_MESSAGES[i.code], i.nodeId ? `\uFF08${i.nodeId}\uFF09` : ""))) : h12("p", null, "\u672C\u6B21\u68C0\u67E5\u672A\u53D1\u73B0\u6240\u8986\u76D6\u7684\u95EE\u9898\u3002")),
-    showDetails && !preview && h12(HistoryView, { record, sessionId }),
-    showDetails && h12("details", { className: "dgui-fallback" }, h12("summary", null, Object.keys(doc.state).length ? "\u539F\u59CB\u6587\u5B57\u8BF4\u660E\u4E0E\u521D\u59CB\u53C2\u6570" : "\u539F\u59CB\u6587\u5B57\u8BF4\u660E"), h12("p", null, doc.fallback), Object.keys(doc.state).length > 0 && h12("pre", null, JSON.stringify(initialState(doc), null, 2)))
+    (error || computed.error) && h13("p", { className: "dgui-error", role: "alert" }, error || computed.error),
+    Object.values(invalidFields).some(Boolean) && h13("p", { className: "dgui-error", role: "alert" }, "\u8BF7\u8F93\u5165\u8303\u56F4\u5185\u4E14\u7B26\u5408\u6B65\u957F\u7684\u6570\u503C\u3002"),
+    showDetails && !preview && audit && h13("details", { className: "dgui-fallback dgui-audit" }, h13("summary", null, "\u663E\u793A\u68C0\u67E5"), h13("p", null, `${audit.width}px \xB7 ${audit.theme === "dark" ? "\u6DF1\u8272" : "\u6D45\u8272"} \xB7 \u542F\u53D1\u5F0F\u89C2\u5BDF\uFF0C\u4E0D\u4EE3\u8868\u5B8C\u6574\u89C6\u89C9\u9A8C\u6536\u3002`), h13("p", null, "\u672A\u8986\u76D6\uFF1A\u590D\u6742\u80CC\u666F\u3001\u906E\u6321\u5173\u7CFB\u53CA SVG \u914D\u8272\uFF1B\u62A5\u544A\u4E0D\u7B49\u4E8E\u5B8C\u6574\u65E0\u969C\u788D\u68C0\u67E5\u3002"), audit.coverage?.some((c) => c.truncated) && h13("p", null, "\u5185\u5BB9\u8F83\u591A\uFF0C\u672C\u6B21\u53EA\u68C0\u67E5\u4E86\u6BCF\u4E2A\u533A\u57DF\u7684\u524D 2000 \u4E2A\u5143\u7D20\u3002"), audit.issues.length ? h13("ul", null, audit.issues.map((i, j2) => h13("li", { key: j2 }, AUDIT_MESSAGES[i.code], i.nodeId ? `\uFF08${i.nodeId}\uFF09` : ""))) : h13("p", null, "\u672C\u6B21\u68C0\u67E5\u672A\u53D1\u73B0\u6240\u8986\u76D6\u7684\u95EE\u9898\u3002")),
+    showDetails && !preview && h13(HistoryView, { record, sessionId }),
+    showDetails && h13("details", { className: "dgui-fallback" }, h13("summary", null, Object.keys(doc.state).length ? "\u539F\u59CB\u6587\u5B57\u8BF4\u660E\u4E0E\u521D\u59CB\u53C2\u6570" : "\u539F\u59CB\u6587\u5B57\u8BF4\u660E"), h13("p", null, doc.fallback), Object.keys(doc.state).length > 0 && h13("pre", null, JSON.stringify(initialState(doc), null, 2)))
   );
 }
-var UiBoundary = class extends import_react18.default.Component {
+var UiBoundary = class extends import_react20.default.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   render() {
-    return this.state.failed ? h12("div", { className: "dgui-root", role: "alert" }, "\u4EA4\u4E92\u754C\u9762\u65E0\u6CD5\u663E\u793A\u3002", h12("pre", null, this.props.fallback)) : this.props.children;
+    return this.state.failed ? h13("div", { className: "dgui-root", role: "alert" }, "\u4EA4\u4E92\u754C\u9762\u65E0\u6CD5\u663E\u793A\u3002", h13("pre", null, this.props.fallback)) : this.props.children;
   }
 };
 function ToolView(props) {
-  if (props.phase === "preparing" || props.phase === "start" || typeof props.block?.argsRaw === "string") return h12("p", { className: "dgui-pending", role: "status" }, "\u6B63\u5728\u751F\u6210\u754C\u9762\uFF1B\u5B8C\u6574\u5185\u5BB9\u4F1A\u9010\u6B65\u9884\u89C8\u3002");
+  if (props.phase === "preparing" || props.phase === "start" || typeof props.block?.argsRaw === "string") return h13("p", { className: "dgui-pending", role: "status" }, "\u6B63\u5728\u751F\u6210\u754C\u9762\uFF1B\u5B8C\u6574\u5185\u5BB9\u4F1A\u9010\u6B65\u9884\u89C8\u3002");
   const fallback = (props.block.content ?? []).filter((x) => x.type === "text").map((x) => x.text).join("\n");
-  if (props.block.isError) return h12("div", { className: "dgui-tool-error", role: "alert" }, h12(Icon, { name: "warning" }), h12("span", null, fallback || "\u754C\u9762\u672A\u751F\u6210\uFF0C\u8BF7\u68C0\u67E5\u5DE5\u5177\u53C2\u6570\u3002"));
+  if (props.block.isError) return h13("div", { className: "dgui-tool-error", role: "alert" }, h13(Icon, { name: "warning" }), h13("span", null, fallback || "\u754C\u9762\u672A\u751F\u6210\uFF0C\u8BF7\u68C0\u67E5\u5DE5\u5177\u53C2\u6570\u3002"));
   const raw = props.block.meta?.dshGenerativeUi;
   if (raw?.version === 1) {
     try {
       validateDocument(raw.document);
-      return h12("p", { className: "dgui-pending", role: "status" }, "\u754C\u9762\u5DF2\u751F\u6210\uFF0C\u6574\u8F6E\u56DE\u7B54\u7ED3\u675F\u540E\u542F\u7528\u4EA4\u4E92\u3002");
+      return h13("p", { className: "dgui-pending", role: "status" }, "\u754C\u9762\u5DF2\u751F\u6210\uFF0C\u6574\u8F6E\u56DE\u7B54\u7ED3\u675F\u540E\u542F\u7528\u4EA4\u4E92\u3002");
     } catch {
     }
   }
-  return h12(ValidatedView, { ...props, raw, fallback });
+  return h13(ValidatedView, { ...props, raw, fallback });
 }
 function TurnUiView(props) {
   const stream = props.turn.data.get("dshUiStream");
-  return h12(import_react18.default.Fragment, null, stream && typeof stream === "object" && !Array.isArray(stream) && h12(StreamSurface, { stream, sessionId: props.sessionId, committedIds: (props.turn.data.get("dshGenerativeUi") ?? []).filter((r) => r.displayReady && !r.isPatch).map((r) => r.raw.documentId) }), (props.turn.data.get("dshGenerativeUi") ?? []).filter((r) => r.displayReady === true).map((r) => r.isPatch ? h12(PatchNotice, { key: `patch-${r.seq}`, raw: r.raw }) : h12(PresentationView, { key: r.raw.documentId, ...r, sessionId: props.sessionId, sendPrompt: props.sendPrompt, openFile: props.openFile, scope: props.presentationScope })));
+  return h13(import_react20.default.Fragment, null, stream && typeof stream === "object" && !Array.isArray(stream) && h13(StreamSurface, { stream, sessionId: props.sessionId, committedIds: (props.turn.data.get("dshGenerativeUi") ?? []).filter((r) => r.displayReady && !r.isPatch).map((r) => r.raw.documentId) }), (props.turn.data.get("dshGenerativeUi") ?? []).filter((r) => r.displayReady === true).map((r) => r.isPatch ? h13(PatchNotice, { key: `patch-${r.seq}`, raw: r.raw }) : h13(PresentationView, { key: r.raw.documentId, ...r, sessionId: props.sessionId, sendPrompt: props.sendPrompt, openFile: props.openFile, scope: props.presentationScope })));
 }
 function PatchNotice({ raw }) {
-  (0, import_react18.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     try {
       if (raw) publishDocument(raw);
     } catch {
     }
   }, [raw]);
-  return h12("p", { className: "dgui-copy" }, "\u754C\u9762\u4FEE\u6539\u5DF2\u4FDD\u5B58\uFF1B\u539F\u754C\u9762\u5DF2\u66F4\u65B0\u3002");
+  return h13("p", { className: "dgui-copy" }, "\u754C\u9762\u4FEE\u6539\u5DF2\u4FDD\u5B58\uFF1B\u539F\u754C\u9762\u5DF2\u66F4\u65B0\u3002");
 }
 function ValidatedView({ raw, fallback, sessionId, sendPrompt, openFile, replaceExportedCanvases = false }) {
   const { record: current2, status, retry } = useCurrentDocument(raw ?? {}, sessionId);
-  const result = (0, import_react18.useMemo)(() => {
+  const result = (0, import_react20.useMemo)(() => {
     try {
       if (!current2 || current2.version !== 1 || typeof current2.documentId !== "string" || typeof current2.callId !== "string") return null;
       return { ...current2, document: validateDocument(current2.document) };
@@ -5859,13 +12600,13 @@ function ValidatedView({ raw, fallback, sessionId, sendPrompt, openFile, replace
       return null;
     }
   }, [current2]);
-  if (!result) return h12("div", { className: "dgui-root" }, h12("p", null, "\u6587\u5B57\u7ED3\u679C\uFF08\u672A\u63D0\u4F9B\u517C\u5BB9\u7684\u754C\u9762\u6570\u636E\uFF09"), h12("pre", null, fallback));
-  return h12(
-    import_react18.default.Fragment,
+  if (!result) return h13("div", { className: "dgui-root" }, h13("p", null, "\u6587\u5B57\u7ED3\u679C\uFF08\u672A\u63D0\u4F9B\u517C\u5BB9\u7684\u754C\u9762\u6570\u636E\uFF09"), h13("pre", null, fallback));
+  return h13(
+    import_react20.default.Fragment,
     null,
-    status === "error" && h12("div", { className: "dgui-root dgui-document-warning", role: "status" }, h12("p", null, "\u672A\u80FD\u786E\u8BA4\u6700\u65B0\u754C\u9762\u7248\u672C\uFF0C\u5F53\u524D\u663E\u793A\u5DF2\u77E5\u7248\u672C\u3002"), h12("button", { type: "button", className: "dgui-secondary", onClick: retry }, "\u91CD\u65B0\u8BFB\u53D6\u6700\u65B0\u754C\u9762")),
-    status === "loading" && h12("p", { className: "dgui-copy", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u6700\u65B0\u754C\u9762\u7248\u672C\u2026"),
-    h12(UiBoundary, { key: `${result.documentId}:${sessionId}`, fallback: fallback ?? result.document.fallback }, h12(UiView, { key: `${result.documentId}:${sessionId}`, record: result, sessionId, sendPrompt, openFile, replaceExportedCanvases }))
+    status === "error" && h13("div", { className: "dgui-root dgui-document-warning", role: "status" }, h13("p", null, "\u672A\u80FD\u786E\u8BA4\u6700\u65B0\u754C\u9762\u7248\u672C\uFF0C\u5F53\u524D\u663E\u793A\u5DF2\u77E5\u7248\u672C\u3002"), h13("button", { type: "button", className: "dgui-secondary", onClick: retry }, "\u91CD\u65B0\u8BFB\u53D6\u6700\u65B0\u754C\u9762")),
+    status === "loading" && h13("p", { className: "dgui-copy", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u6700\u65B0\u754C\u9762\u7248\u672C\u2026"),
+    h13(UiBoundary, { key: `${result.documentId}:${sessionId}`, fallback: fallback ?? result.document.fallback }, h13(UiView, { key: `${result.documentId}:${sessionId}`, record: result, sessionId, sendPrompt, openFile, replaceExportedCanvases }))
   );
 }
 
@@ -5950,7 +12691,7 @@ var streamUiDefinition = {
 
 // src/native-style.js
 var root2 = ".dgui-root[data-preset][data-visual-style]";
-var grammar = (id2, css) => css.replaceAll("&", root2 + "[data-visual-style=" + id2 + "]");
+var grammar = (id3, css) => css.replaceAll("&", root2 + "[data-visual-style=" + id3 + "]");
 var NATIVE_STYLE_CSS = VISUAL_STYLES.map((s) => {
   const n2 = STYLE_SYSTEM[s.id].native;
   return `${root2}[data-visual-style=${s.id}]{--du-style-base:${s.preview.accent};--du-style-color:var(--du-style-base);--du-style-wash:${s.preview.bg};--du-title-size:${n2.title}px;--du-title-weight:${n2.weight};--du-content-gap:${n2.gap}px;--du-radius:${n2.radius}px;--du-radius-inner:${n2.radius - 4}px;--du-metric-size:${n2.metric}px;--du-feedback-ms:${n2.feedback};--du-motion-gain:${n2.gain}}`;
@@ -6070,54 +12811,54 @@ body[data-ds-dark-theme] ${root2}[data-preset=reading],body[data-ds-dark-theme] 
 `;
 
 // src/style-previews.js
-var import_react19 = __toESM(require("react"), 1);
-var h13 = import_react19.default.createElement;
+var import_react21 = __toESM(require("react"), 1);
+var h14 = import_react21.default.createElement;
 var PREVIEW_LAYOUTS = [["text", "\u6587\u5B57\u8BF4\u660E"], ["comparison", "\u53CC\u5217\u5BF9\u6BD4"], ["list", "\u5206\u9694\u5217\u8868"], ["summary", "\u6570\u636E\u6458\u8981"], ["controls", "\u63A7\u4EF6\u8868\u5355"], ["flow", "\u6D41\u7A0B\u56FE\u89E3"]];
-var header = (text3) => h13("div", { className: "dgui-header" }, h13("strong", { className: "dgui-header-title" }, text3));
-var copy = (text3) => h13("p", { className: "dgui-copy" }, text3);
-var card = (title, text3) => h13("div", { key: title, className: "dgui-card" }, h13("strong", { className: "dgui-section-title" }, title), copy(text3));
-var metric2 = (number2, label) => h13("div", { key: label, className: "dgui-metric" }, h13("span", { className: "dgui-metric-label" }, label), h13("strong", null, number2));
+var header = (text4) => h14("div", { className: "dgui-header" }, h14("strong", { className: "dgui-header-title" }, text4));
+var copy = (text4) => h14("p", { className: "dgui-copy" }, text4);
+var card = (title, text4) => h14("div", { key: title, className: "dgui-card" }, h14("strong", { className: "dgui-section-title" }, title), copy(text4));
+var metric2 = (number2, label) => h14("div", { key: label, className: "dgui-metric" }, h14("span", { className: "dgui-metric-label" }, label), h14("strong", null, number2));
 function StyleSample({ styleId, layout = "text" }) {
   let body, title;
   if (layout === "text") {
     title = "\u5148\u4EA4\u4ED8\u4E00\u4E2A\u53EF\u7528\u7248\u672C";
-    const content = h13("div", { className: "dgui-column" }, copy("\u628A\u76EE\u6807\u7F29\u5C0F\uFF0C\u628A\u5173\u952E\u4F53\u9A8C\u505A\u597D\u3002"), h13("p", { className: "dgui-copy dgui-sample-note" }, "\u5148\u9A8C\u8BC1\uFF0C\u518D\u9010\u6B65\u5B8C\u5584\u3002"));
-    body = styleId === "soft" ? card("\u4ECA\u5929\u7684\u91CD\u70B9", "\u628A\u76EE\u6807\u7F29\u5C0F\uFF0C\u628A\u5173\u952E\u4F53\u9A8C\u505A\u597D\u3002") : content;
-    if (styleId === "soft") body = h13(import_react19.default.Fragment, null, body, h13("p", { className: "dgui-copy dgui-sample-note" }, "\u5148\u9A8C\u8BC1\uFF0C\u518D\u9010\u6B65\u5B8C\u5584\u3002"));
+    const content2 = h14("div", { className: "dgui-column" }, copy("\u628A\u76EE\u6807\u7F29\u5C0F\uFF0C\u628A\u5173\u952E\u4F53\u9A8C\u505A\u597D\u3002"), h14("p", { className: "dgui-copy dgui-sample-note" }, "\u5148\u9A8C\u8BC1\uFF0C\u518D\u9010\u6B65\u5B8C\u5584\u3002"));
+    body = styleId === "soft" ? card("\u4ECA\u5929\u7684\u91CD\u70B9", "\u628A\u76EE\u6807\u7F29\u5C0F\uFF0C\u628A\u5173\u952E\u4F53\u9A8C\u505A\u597D\u3002") : content2;
+    if (styleId === "soft") body = h14(import_react21.default.Fragment, null, body, h14("p", { className: "dgui-copy dgui-sample-note" }, "\u5148\u9A8C\u8BC1\uFF0C\u518D\u9010\u6B65\u5B8C\u5584\u3002"));
   } else if (layout === "comparison") {
     title = "\u4E24\u79CD\u63A8\u8FDB\u65B9\u5F0F";
-    body = h13("div", { className: "dgui-row" }, card("\u5148\u505A\u5C0F\u7248\u672C", "\u9A8C\u8BC1\u91CD\u70B9"), card("\u5148\u94FA\u5168\u529F\u80FD", "\u8986\u76D6\u9700\u6C42"));
+    body = h14("div", { className: "dgui-row" }, card("\u5148\u505A\u5C0F\u7248\u672C", "\u9A8C\u8BC1\u91CD\u70B9"), card("\u5148\u94FA\u5168\u529F\u80FD", "\u8986\u76D6\u9700\u6C42"));
   } else if (layout === "summary") {
     title = "\u8BA9\u91CD\u70B9\u4E00\u773C\u53EF\u89C1";
-    body = h13("div", { className: "dgui-row" }, metric2("3", "\u63A8\u8FDB\u9636\u6BB5"), metric2("1", "\u6838\u5FC3\u76EE\u6807"));
+    body = h14("div", { className: "dgui-row" }, metric2("3", "\u63A8\u8FDB\u9636\u6BB5"), metric2("1", "\u6838\u5FC3\u76EE\u6807"));
   } else if (layout === "controls") {
     title = "\u8BA9\u53C2\u6570\u76F4\u63A5\u8BF4\u8BDD";
-    body = h13("div", { className: "dgui-column" }, h13("div", { className: "dgui-control" }, h13("span", { className: "dgui-control-label" }, "\u6BCF\u5468\u6295\u5165"), h13("output", null, "12 \u5C0F\u65F6"), h13("span", { className: "dgui-sample-track" }, h13("i"))), h13("div", { className: "dgui-sample-options" }, ["\u8F7B\u91CF", "\u5747\u8861", "\u6DF1\u5165"].map((t, i) => h13("span", { key: t, "data-selected": i === 1 || void 0 }, t))));
+    body = h14("div", { className: "dgui-column" }, h14("div", { className: "dgui-control" }, h14("span", { className: "dgui-control-label" }, "\u6BCF\u5468\u6295\u5165"), h14("output", null, "12 \u5C0F\u65F6"), h14("span", { className: "dgui-sample-track" }, h14("i"))), h14("div", { className: "dgui-sample-options" }, ["\u8F7B\u91CF", "\u5747\u8861", "\u6DF1\u5165"].map((t, i) => h14("span", { key: t, "data-selected": i === 1 || void 0 }, t))));
   } else {
     title = "\u628A\u590D\u6742\u95EE\u9898\u8BB2\u6E05\u695A";
-    body = h13("ol", { className: "dgui-steps", "data-sample-layout": layout }, ["\u660E\u786E\u76EE\u6807", "\u89E3\u91CA\u5173\u7CFB", "\u7ED9\u51FA\u884C\u52A8"].map((text3, i) => h13("li", { key: text3 }, h13("span", { className: "dgui-step-dot" }, layout === "list" ? "\u2713" : String(i + 1).padStart(2, "0")), h13("div", null, h13("strong", null, text3), layout === "list" && h13("p", null, ["\u5148\u6293\u4F4F\u91CD\u70B9", "\u7528\u56FE\u5F62\u8BF4\u660E", "\u6536\u6210\u4E0B\u4E00\u6B65"][i])))));
+    body = h14("ol", { className: "dgui-steps", "data-sample-layout": layout }, ["\u660E\u786E\u76EE\u6807", "\u89E3\u91CA\u5173\u7CFB", "\u7ED9\u51FA\u884C\u52A8"].map((text4, i) => h14("li", { key: text4 }, h14("span", { className: "dgui-step-dot" }, layout === "list" ? "\u2713" : String(i + 1).padStart(2, "0")), h14("div", null, h14("strong", null, text4), layout === "list" && h14("p", null, ["\u5148\u6293\u4F4F\u91CD\u70B9", "\u7528\u56FE\u5F62\u8BF4\u660E", "\u6536\u6210\u4E0B\u4E00\u6B65"][i])))));
   }
-  return h13("div", { className: "dgui-root dgui-style-preview", "data-preset": "brief", "data-visual-style": styleId, "data-layout": layout, "aria-hidden": true }, header(title), h13("div", { className: "dgui-content" }, body));
+  return h14("div", { className: "dgui-root dgui-style-preview", "data-preset": "brief", "data-visual-style": styleId, "data-layout": layout, "aria-hidden": true }, header(title), h14("div", { className: "dgui-content" }, body));
 }
 function StyleOptions({ value, disabled, onChange }) {
-  const [layout, setLayout] = (0, import_react19.useState)("text"), id2 = (0, import_react19.useId)();
-  return h13(
+  const [layout, setLayout] = (0, import_react21.useState)("text"), id3 = (0, import_react21.useId)();
+  return h14(
     "div",
     null,
-    h13("div", { className: "dgui-preview-tabs", role: "tablist", "aria-label": "\u6392\u7248\u9884\u89C8" }, PREVIEW_LAYOUTS.map(([key2, label], i) => h13("button", { key: key2, type: "button", role: "tab", id: id2 + "-" + key2, "aria-selected": layout === key2, "aria-controls": id2 + "-panel", tabIndex: layout === key2 ? 0 : -1, onClick: () => setLayout(key2), onKeyDown: (e) => {
+    h14("div", { className: "dgui-preview-tabs", role: "tablist", "aria-label": "\u6392\u7248\u9884\u89C8" }, PREVIEW_LAYOUTS.map(([key2, label], i) => h14("button", { key: key2, type: "button", role: "tab", id: id3 + "-" + key2, "aria-selected": layout === key2, "aria-controls": id3 + "-panel", tabIndex: layout === key2 ? 0 : -1, onClick: () => setLayout(key2), onKeyDown: (e) => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
       e.preventDefault();
       const n2 = e.key === "Home" ? 0 : e.key === "End" ? PREVIEW_LAYOUTS.length - 1 : (i + (e.key === "ArrowLeft" ? -1 : 1) + PREVIEW_LAYOUTS.length) % PREVIEW_LAYOUTS.length;
       setLayout(PREVIEW_LAYOUTS[n2][0]);
       e.currentTarget.parentElement.children[n2].focus();
     } }, label))),
-    h13("div", { role: "tabpanel", id: id2 + "-panel", "aria-labelledby": id2 + "-" + layout }, h13("div", { className: "dgui-style-options", role: "radiogroup", "aria-label": "\u89C6\u89C9\u98CE\u683C" }, VISUAL_STYLES.map((s, i) => h13("button", { key: s.id, type: "button", role: "radio", "aria-checked": value === s.id, "aria-label": s.name, disabled, tabIndex: value === s.id ? 0 : -1, className: "dgui-style-option", "data-style": s.id, onClick: () => onChange(s.id), onKeyDown: (e) => {
+    h14("div", { role: "tabpanel", id: id3 + "-panel", "aria-labelledby": id3 + "-" + layout }, h14("div", { className: "dgui-style-options", role: "radiogroup", "aria-label": "\u89C6\u89C9\u98CE\u683C" }, VISUAL_STYLES.map((s, i) => h14("button", { key: s.id, type: "button", role: "radio", "aria-checked": value === s.id, "aria-label": s.name, disabled, tabIndex: value === s.id ? 0 : -1, className: "dgui-style-option", "data-style": s.id, onClick: () => onChange(s.id), onKeyDown: (e) => {
       if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
       e.preventDefault();
       const n2 = e.key === "Home" ? 0 : e.key === "End" ? VISUAL_STYLES.length - 1 : (i + (["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1) + VISUAL_STYLES.length) % VISUAL_STYLES.length;
       e.currentTarget.parentElement.children[n2].focus();
       onChange(VISUAL_STYLES[n2].id);
-    } }, h13(StyleSample, { styleId: s.id, layout }), h13("div", { className: "dgui-style-name" }, s.name, h13("span", { "aria-hidden": true }, value === s.id ? "\u2713" : "")), h13("div", { className: "dgui-style-description" }, s.description)))))
+    } }, h14(StyleSample, { styleId: s.id, layout }), h14("div", { className: "dgui-style-name" }, s.name, h14("span", { "aria-hidden": true }, value === s.id ? "\u2713" : "")), h14("div", { className: "dgui-style-description" }, s.description)))))
   );
 }
 var STYLE_SETTINGS_CSS = `
@@ -6282,39 +13023,39 @@ body[data-ds-dark-theme] .dgui-root,.dgui-root[data-preview-theme=dark]{--du-acc
 ` + SOFT_CSS + READING_CSS + NATIVE_STYLE_CSS + MOTION_CSS + EXPRESSIVE_CSS + STYLE_SETTINGS_CSS) + HOST_BOUNDARY_CSS;
 
 // src/motion-library.js
-var import_react20 = __toESM(require("react"), 1);
-var h14 = import_react20.default.createElement;
+var import_react22 = __toESM(require("react"), 1);
+var h15 = import_react22.default.createElement;
 function MotionLibrary() {
-  const [open, setOpen] = (0, import_react20.useState)(false), [months, setMonths] = (0, import_react20.useState)(1), [seats, setSeats] = (0, import_react20.useState)(2), [checks, setChecks] = (0, import_react20.useState)([false, false, false]), style = useNativeStyle();
+  const [open, setOpen] = (0, import_react22.useState)(false), [months, setMonths] = (0, import_react22.useState)(1), [seats, setSeats] = (0, import_react22.useState)(2), [checks, setChecks] = (0, import_react22.useState)([false, false, false]), style = useNativeStyle();
   const total = 29 * months * seats, done = checks.filter(Boolean).length;
-  return h14("section", { "aria-label": "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B" }, h14("h4", null, "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B"), h14("p", null, "\u53EF\u76F4\u63A5\u64CD\u4F5C\u7684\u672C\u5730\u6F14\u793A\u3002\u793A\u4F8B\u4EF7\u683C\u4E0D\u662F\u62A5\u4EF7\uFF0C\u52FE\u9009\u4E0D\u4EE3\u8868\u5DF2\u6267\u884C\u68C0\u67E5\uFF1B\u64CD\u4F5C\u4E0D\u4F1A\u8C03\u7528\u6A21\u578B\u6216\u6539\u52A8\u8BBE\u7F6E\u3002"), h14("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u4EA4\u4E92\u6F14\u793A" : "\u4F53\u9A8C\u4EA4\u4E92\u6F14\u793A"), open && h14(
+  return h15("section", { "aria-label": "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B" }, h15("h4", null, "\u52A8\u6001\u4EA4\u4E92\u6848\u4F8B"), h15("p", null, "\u53EF\u76F4\u63A5\u64CD\u4F5C\u7684\u672C\u5730\u6F14\u793A\u3002\u793A\u4F8B\u4EF7\u683C\u4E0D\u662F\u62A5\u4EF7\uFF0C\u52FE\u9009\u4E0D\u4EE3\u8868\u5DF2\u6267\u884C\u68C0\u67E5\uFF1B\u64CD\u4F5C\u4E0D\u4F1A\u8C03\u7528\u6A21\u578B\u6216\u6539\u52A8\u8BBE\u7F6E\u3002"), h15("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u4EA4\u4E92\u6F14\u793A" : "\u4F53\u9A8C\u4EA4\u4E92\u6F14\u793A"), open && h15(
     "section",
     { className: "dgui-root", "data-preset": "brief", "data-visual-style": style, "data-motion-demo": true },
-    h14("h4", null, "\u65B9\u6848\u5207\u6362\u4E0E\u9884\u7B97\u8054\u52A8"),
-    h14(SegmentedControl, { id: "demo-period", label: "\u793A\u4F8B\u8D2D\u4E70\u6708\u6570", options: [1, 3, 12], value: months, onChange: setMonths }),
-    h14("div", { className: "dgui-control" }, h14("label", { htmlFor: "demo-seats" }, "\u793A\u4F8B\u4F7F\u7528\u4EBA\u6570"), h14("input", { id: "demo-seats", type: "range", min: 1, max: 8, value: seats, style: { "--du-range": (seats - 1) / 7 * 100 + "%" }, onChange: (e) => setSeats(Number(e.target.value)) }), h14("output", { htmlFor: "demo-seats" }, seats)),
-    h14("div", { className: "dgui-metric" }, h14("span", { className: "dgui-metric-label" }, "\u793A\u4F8B\u5355\u4EF7 29 \u5143/\u4EBA/\u6708"), h14(MetricValue, { value: total, expressive: true }, total, " ", h14("small", null, "\u5143"))),
-    h14("div", { className: "dgui-control" }, h14("label", { htmlFor: "demo-quantity" }, "\u6570\u91CF\u6B65\u8FDB"), h14(Stepper, { value: seats, spec: { min: 1, max: 8, step: 1 }, label: "\u793A\u4F8B\u4EBA\u6570", onChange: setSeats }, h14("input", { id: "demo-quantity", type: "number", min: 1, max: 8, value: seats, onChange: (e) => {
+    h15("h4", null, "\u65B9\u6848\u5207\u6362\u4E0E\u9884\u7B97\u8054\u52A8"),
+    h15(SegmentedControl, { id: "demo-period", label: "\u793A\u4F8B\u8D2D\u4E70\u6708\u6570", options: [1, 3, 12], value: months, onChange: setMonths }),
+    h15("div", { className: "dgui-control" }, h15("label", { htmlFor: "demo-seats" }, "\u793A\u4F8B\u4F7F\u7528\u4EBA\u6570"), h15("input", { id: "demo-seats", type: "range", min: 1, max: 8, value: seats, style: { "--du-range": (seats - 1) / 7 * 100 + "%" }, onChange: (e) => setSeats(Number(e.target.value)) }), h15("output", { htmlFor: "demo-seats" }, seats)),
+    h15("div", { className: "dgui-metric" }, h15("span", { className: "dgui-metric-label" }, "\u793A\u4F8B\u5355\u4EF7 29 \u5143/\u4EBA/\u6708"), h15(MetricValue, { value: total, expressive: true }, total, " ", h15("small", null, "\u5143"))),
+    h15("div", { className: "dgui-control" }, h15("label", { htmlFor: "demo-quantity" }, "\u6570\u91CF\u6B65\u8FDB"), h15(Stepper, { value: seats, spec: { min: 1, max: 8, step: 1 }, label: "\u793A\u4F8B\u4EBA\u6570", onChange: setSeats }, h15("input", { id: "demo-quantity", type: "number", min: 1, max: 8, value: seats, onChange: (e) => {
       const v2 = Number(e.target.value);
       if (Number.isInteger(v2) && v2 >= 1 && v2 <= 8) setSeats(v2);
     } }))),
-    h14("h4", null, "\u52FE\u9009\u4E0E\u8FDB\u5EA6\u53CD\u9988"),
-    h14("div", { className: "dgui-column" }, ["\u8BF4\u660E\u6587\u6863\u5DF2\u68C0\u67E5", "\u5B9E\u9645\u6D4B\u8BD5\u5DF2\u5B8C\u6210", "\u8BB8\u53EF\u8BC1\u5DF2\u786E\u8BA4"].map((label, i) => h14("label", { key: label, className: "dgui-control" }, label, h14(ElasticToggle, { checked: checks[i], onChange: (value) => setChecks((previous) => previous.map((v2, n2) => n2 === i ? value : v2)) })))),
-    h14("div", { className: "dgui-progress" }, h14("span", null, done + " / 3 \u9879"), h14("progress", { value: done, max: 3, "aria-label": "\u6F14\u793A\u5B8C\u6210\u8FDB\u5EA6" })),
-    h14(ExpressiveAction, { text: "\u91CD\u7F6E\u672C\u5730\u6F14\u793A", className: "dgui-button", "data-variant": "primary", type: "button", onClick: () => {
+    h15("h4", null, "\u52FE\u9009\u4E0E\u8FDB\u5EA6\u53CD\u9988"),
+    h15("div", { className: "dgui-column" }, ["\u8BF4\u660E\u6587\u6863\u5DF2\u68C0\u67E5", "\u5B9E\u9645\u6D4B\u8BD5\u5DF2\u5B8C\u6210", "\u8BB8\u53EF\u8BC1\u5DF2\u786E\u8BA4"].map((label, i) => h15("label", { key: label, className: "dgui-control" }, label, h15(ElasticToggle, { checked: checks[i], onChange: (value) => setChecks((previous) => previous.map((v2, n2) => n2 === i ? value : v2)) })))),
+    h15("div", { className: "dgui-progress" }, h15("span", null, done + " / 3 \u9879"), h15("progress", { value: done, max: 3, "aria-label": "\u6F14\u793A\u5B8C\u6210\u8FDB\u5EA6" })),
+    h15(ExpressiveAction, { text: "\u91CD\u7F6E\u672C\u5730\u6F14\u793A", className: "dgui-button", "data-variant": "primary", type: "button", onClick: () => {
       setMonths(1);
       setSeats(2);
       setChecks([false, false, false]);
     } }),
-    h14(CopyBlock, { code: true, lang: "bash", title: "\u590D\u5236\u771F\u5B9E\u5185\u5BB9", text: "git status\ngit diff" })
+    h15(CopyBlock, { code: true, lang: "bash", title: "\u590D\u5236\u771F\u5B9E\u5185\u5BB9", text: "git status\ngit diff" })
   ));
 }
 
 // src/video-capabilities.js
-var import_react21 = __toESM(require("react"), 1);
-var h15 = import_react21.default.createElement;
+var import_react23 = __toESM(require("react"), 1);
+var h16 = import_react23.default.createElement;
 function VideoCapabilities() {
-  const [report, setReport] = (0, import_react21.useState)(), [error, setError] = (0, import_react21.useState)(""), [busy, setBusy] = (0, import_react21.useState)(false);
+  const [report, setReport] = (0, import_react23.useState)(), [error, setError] = (0, import_react23.useState)(""), [busy, setBusy] = (0, import_react23.useState)(false);
   const check = async () => {
     setBusy(true);
     setError("");
@@ -6328,21 +13069,21 @@ function VideoCapabilities() {
       setBusy(false);
     }
   };
-  return h15("section", { "aria-label": "\u89C6\u9891\u5236\u4F5C\u73AF\u5883" }, h15("h4", null, "\u89C6\u9891\u5236\u4F5C"), h15("p", null, "\u53EF\u4EE5\u8BA9\u6A21\u578B\u5236\u4F5C\u53EF\u7F16\u8F91\u52A8\u6548\u5E76\u5BFC\u51FA MP4\uFF0C\u4E5F\u80FD\u68C0\u67E5\u3001\u622A\u53D6\u548C\u62FC\u63A5\u672C\u5730\u89C6\u9891\uFF0C\u6DFB\u52A0\u914D\u97F3\u3001\u591A\u8F68\u914D\u4E50\u4E0E\u5B9A\u65F6\u5B57\u5E55\u3002\u666E\u901A UI \u4E0D\u4F1A\u81EA\u52A8\u5BFC\u51FA\u89C6\u9891\u3002"), h15("button", { type: "button", className: "dgui-secondary", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u89C6\u9891\u73AF\u5883"), report && h15(import_react21.default.Fragment, null, h15("p", { role: "status" }, "\u6D4F\u89C8\u5668\uFF1A" + (report.browser ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFmpeg\uFF1A" + (report.ffmpeg ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFprobe\uFF1A" + (report.ffprobe ? "\u53EF\u7528" : "\u7F3A\u5931")), h15("p", null, "\u914D\u97F3\uFF1A" + (report.voice?.configured ? "MiniMax \u5DF2\u914D\u7F6E" : "\u672A\u914D\u7F6E") + "\u3002\u914D\u97F3\u4F1A\u8C03\u7528\u4ED8\u8D39 API\uFF1B\u4F7F\u7528\u5B98\u65B9 mmx \u8BA4\u8BC1\u6216 MINIMAX_API_KEY\uFF0C\u4E0D\u590D\u5236 DSH \u6A21\u578B\u5BC6\u94A5\u3002"), (!report.browser || !report.ffmpeg || !report.ffprobe) && h15("p", null, "\u9700\u8981\u672C\u673A Chrome/Edge \u6216 Chromium\uFF0C\u4EE5\u53CA FFmpeg/FFprobe\u3002\u53EF\u7528 DSH_MOTION_BROWSER\u3001DSH_MOTION_FFMPEG\u3001DSH_MOTION_FFPROBE \u914D\u7F6E\u8DEF\u5F84\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u4E0B\u8F7D\u5927\u578B\u8FD0\u884C\u65F6\u3002")), error && h15("p", { role: "alert" }, error));
+  return h16("section", { "aria-label": "\u89C6\u9891\u5236\u4F5C\u73AF\u5883" }, h16("h4", null, "\u89C6\u9891\u5236\u4F5C"), h16("p", null, "\u53EF\u4EE5\u8BA9\u6A21\u578B\u5236\u4F5C\u53EF\u7F16\u8F91\u52A8\u6548\u5E76\u5BFC\u51FA MP4\uFF0C\u4E5F\u80FD\u68C0\u67E5\u3001\u622A\u53D6\u548C\u62FC\u63A5\u672C\u5730\u89C6\u9891\uFF0C\u6DFB\u52A0\u914D\u97F3\u3001\u591A\u8F68\u914D\u4E50\u4E0E\u5B9A\u65F6\u5B57\u5E55\u3002\u666E\u901A UI \u4E0D\u4F1A\u81EA\u52A8\u5BFC\u51FA\u89C6\u9891\u3002"), h16("button", { type: "button", className: "dgui-secondary", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u89C6\u9891\u73AF\u5883"), report && h16(import_react23.default.Fragment, null, h16("p", { role: "status" }, "\u6D4F\u89C8\u5668\uFF1A" + (report.browser ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFmpeg\uFF1A" + (report.ffmpeg ? "\u53EF\u7528" : "\u7F3A\u5931") + " \xB7 FFprobe\uFF1A" + (report.ffprobe ? "\u53EF\u7528" : "\u7F3A\u5931")), h16("p", null, "\u914D\u97F3\uFF1A" + (report.voice?.configured ? "MiniMax \u5DF2\u914D\u7F6E" : "\u672A\u914D\u7F6E") + "\u3002\u914D\u97F3\u4F1A\u8C03\u7528\u4ED8\u8D39 API\uFF1B\u4F7F\u7528\u5B98\u65B9 mmx \u8BA4\u8BC1\u6216 MINIMAX_API_KEY\uFF0C\u4E0D\u590D\u5236 DSH \u6A21\u578B\u5BC6\u94A5\u3002"), (!report.browser || !report.ffmpeg || !report.ffprobe) && h16("p", null, "\u9700\u8981\u672C\u673A Chrome/Edge \u6216 Chromium\uFF0C\u4EE5\u53CA FFmpeg/FFprobe\u3002\u53EF\u7528 DSH_MOTION_BROWSER\u3001DSH_MOTION_FFMPEG\u3001DSH_MOTION_FFPROBE \u914D\u7F6E\u8DEF\u5F84\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u4E0B\u8F7D\u5927\u578B\u8FD0\u884C\u65F6\u3002")), error && h16("p", { role: "alert" }, error));
 }
 
 // src/settings.js
-var import_react24 = __toESM(require("react"), 1);
+var import_react26 = __toESM(require("react"), 1);
 
 // src/runtime-diagnostics.js
-var import_react22 = __toESM(require("react"), 1);
-var h16 = import_react22.default.createElement;
+var import_react24 = __toESM(require("react"), 1);
+var h17 = import_react24.default.createElement;
 var activation = { active: false, channel: "\u672A\u6FC0\u6D3B", sidebar: false };
 function setRuntimeActivation(patch) {
   activation = { ...activation, ...patch };
 }
 function RuntimeDiagnostics() {
-  const [report, setReport] = (0, import_react22.useState)(), [error, setError] = (0, import_react22.useState)(""), [busy, setBusy] = (0, import_react22.useState)(false);
+  const [report, setReport] = (0, import_react24.useState)(), [error, setError] = (0, import_react24.useState)(""), [busy, setBusy] = (0, import_react24.useState)(false);
   const check = async () => {
     setBusy(true);
     setError("");
@@ -6359,11 +13100,11 @@ function RuntimeDiagnostics() {
       setBusy(false);
     }
   };
-  return h16("section", { "aria-label": "\u8FD0\u884C\u72B6\u6001" }, h16("h4", null, "\u8FD0\u884C\u72B6\u6001"), h16("p", null, "\u5BA2\u6237\u7AEF\uFF1A" + (activation.active ? "\u5DF2\u6FC0\u6D3B" : "\u6B63\u5728\u6FC0\u6D3B") + " \xB7 " + activation.channel), h16("button", { className: "dgui-secondary", type: "button", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u8FD0\u884C\u72B6\u6001"), report && h16(import_react22.default.Fragment, null, h16("p", null, "\u6784\u5EFA\uFF1A" + report.build.id + (report.build.id === BUILD_INFO.id ? " \xB7 \u524D\u540E\u7AEF\u4E00\u81F4" : " \xB7 \u524D\u540E\u7AEF\u4E0D\u540C\uFF0C\u8BF7\u91CD\u542F\u5BBF\u4E3B\u5E76\u5237\u65B0")), h16("p", null, "\u672C\u5730\u8D44\u6E90\uFF1A" + (report.assets.every((a) => a.available) && report.assetRouteOK ? "\u6B63\u5E38" : "\u6709\u7F3A\u5931\u6216\u8DEF\u7531\u4E0D\u53EF\u7528")), h16("p", null, "\u540C\u8F6E\u4FEE\u590D\u63A5\u53E3\uFF1A" + (report.feedbackHookRegistered ? "\u5DF2\u6CE8\u518C" : "\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528") + " \xB7 \u539F\u751F\u4FA7\u680F\uFF1A" + (activation.sidebar ? "\u5DF2\u63A5\u5165" : "\u5F53\u524D\u5BBF\u4E3B\u672A\u63D0\u4F9B")), h16("p", null, "\u63A7\u4EF6\u4E0E\u6A21\u578B\u811A\u672C\u5728\u6574\u8F6E\u7ED3\u675F\u540E\u542F\u7528\uFF1B\u4E0D\u6539\u53D8\u5BBF\u4E3B\u6743\u9650\u3002")), error && h16("p", { role: "alert" }, error));
+  return h17("section", { "aria-label": "\u8FD0\u884C\u72B6\u6001" }, h17("h4", null, "\u8FD0\u884C\u72B6\u6001"), h17("p", null, "\u5BA2\u6237\u7AEF\uFF1A" + (activation.active ? "\u5DF2\u6FC0\u6D3B" : "\u6B63\u5728\u6FC0\u6D3B") + " \xB7 " + activation.channel), h17("button", { className: "dgui-secondary", type: "button", disabled: busy, onClick: check }, busy ? "\u6B63\u5728\u68C0\u67E5\u2026" : "\u68C0\u67E5\u8FD0\u884C\u72B6\u6001"), report && h17(import_react24.default.Fragment, null, h17("p", null, "\u6784\u5EFA\uFF1A" + report.build.id + (report.build.id === BUILD_INFO.id ? " \xB7 \u524D\u540E\u7AEF\u4E00\u81F4" : " \xB7 \u524D\u540E\u7AEF\u4E0D\u540C\uFF0C\u8BF7\u91CD\u542F\u5BBF\u4E3B\u5E76\u5237\u65B0")), h17("p", null, "\u672C\u5730\u8D44\u6E90\uFF1A" + (report.assets.every((a) => a.available) && report.assetRouteOK ? "\u6B63\u5E38" : "\u6709\u7F3A\u5931\u6216\u8DEF\u7531\u4E0D\u53EF\u7528")), h17("p", null, "\u540C\u8F6E\u4FEE\u590D\u63A5\u53E3\uFF1A" + (report.feedbackHookRegistered ? "\u5DF2\u6CE8\u518C" : "\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528") + " \xB7 \u539F\u751F\u4FA7\u680F\uFF1A" + (activation.sidebar ? "\u5DF2\u63A5\u5165" : "\u5F53\u524D\u5BBF\u4E3B\u672A\u63D0\u4F9B")), h17("p", null, "\u63A7\u4EF6\u4E0E\u6A21\u578B\u811A\u672C\u5728\u6574\u8F6E\u7ED3\u675F\u540E\u542F\u7528\uFF1B\u4E0D\u6539\u53D8\u5BBF\u4E3B\u6743\u9650\u3002")), error && h17("p", { role: "alert" }, error));
 }
 
 // src/scene-library.js
-var import_react23 = __toESM(require("react"), 1);
+var import_react25 = __toESM(require("react"), 1);
 
 // lib/scene-library.js
 var SCENES = Object.freeze([
@@ -6378,28 +13119,28 @@ var SCENES = Object.freeze([
 ]);
 
 // src/scene-library.js
-var h17 = import_react23.default.createElement;
+var h18 = import_react25.default.createElement;
 function SceneLibrary() {
-  const [open, setOpen] = (0, import_react23.useState)(false), [selected, select] = (0, import_react23.useState)("brief"), [status, setStatus] = (0, import_react23.useState)("");
-  const scene = SCENES.find((s) => s.id === selected);
-  return h17("section", { "aria-label": "\u573A\u666F\u6848\u4F8B\u5E93" }, h17("h4", null, "\u573A\u666F\u6848\u4F8B\u5E93"), h17("p", null, "\u6309\u7528\u9014\u9884\u89C8\u77ED\u6848\u4F8B\u3002\u6848\u4F8B\u5C55\u793A\u7ED3\u6784\uFF0C\u751F\u6210\u65F6\u4F1A\u9002\u914D\u5F53\u524D\u5F15\u5BFC\u98CE\u683C\uFF1B\u63A7\u4EF6\u5728\u6B64\u5904\u53EA\u4F5C\u9884\u89C8\u3002"), h17("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u6848\u4F8B" : "\u6D4F\u89C8\u6848\u4F8B"), open && h17(import_react23.default.Fragment, null, h17("div", { className: "dgui-row dgui-scene-choices", role: "group", "aria-label": "\u9009\u62E9\u6848\u4F8B" }, SCENES.map((s) => h17("button", { className: "dgui-secondary", key: s.id, type: "button", "aria-pressed": s.id === selected, onClick: () => {
+  const [open, setOpen] = (0, import_react25.useState)(false), [selected, select] = (0, import_react25.useState)("brief"), [status, setStatus] = (0, import_react25.useState)("");
+  const scene2 = SCENES.find((s) => s.id === selected);
+  return h18("section", { "aria-label": "\u573A\u666F\u6848\u4F8B\u5E93" }, h18("h4", null, "\u573A\u666F\u6848\u4F8B\u5E93"), h18("p", null, "\u6309\u7528\u9014\u9884\u89C8\u77ED\u6848\u4F8B\u3002\u6848\u4F8B\u5C55\u793A\u7ED3\u6784\uFF0C\u751F\u6210\u65F6\u4F1A\u9002\u914D\u5F53\u524D\u5F15\u5BFC\u98CE\u683C\uFF1B\u63A7\u4EF6\u5728\u6B64\u5904\u53EA\u4F5C\u9884\u89C8\u3002"), h18("button", { className: "dgui-secondary", type: "button", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "\u6536\u8D77\u6848\u4F8B" : "\u6D4F\u89C8\u6848\u4F8B"), open && h18(import_react25.default.Fragment, null, h18("div", { className: "dgui-row dgui-scene-choices", role: "group", "aria-label": "\u9009\u62E9\u6848\u4F8B" }, SCENES.map((s) => h18("button", { className: "dgui-secondary", key: s.id, type: "button", "aria-pressed": s.id === selected, onClick: () => {
     select(s.id);
     setStatus("");
-  } }, s.name))), h17(UiView, { key: selected, record: { documentId: "scene-" + selected, document: validateDocument(scene.spec) }, sessionId: "scene-preview", preview: true }), h17("button", { className: "dgui-secondary", type: "button", onClick: async () => {
+  } }, s.name))), h18(UiView, { key: selected, record: { documentId: "scene-" + selected, document: validateDocument(scene2.spec) }, sessionId: "scene-preview", preview: true }), h18("button", { className: "dgui-secondary", type: "button", onClick: async () => {
     try {
-      await navigator.clipboard.writeText(scene.prompt);
+      await navigator.clipboard.writeText(scene2.prompt);
       setStatus("\u9700\u6C42\u5DF2\u590D\u5236\uFF0C\u53EF\u4EE5\u4FEE\u6539\u540E\u53D1\u7ED9\u6A21\u578B\u3002");
     } catch {
       setStatus("\u590D\u5236\u4E0D\u53EF\u7528\uFF0C\u8BF7\u590D\u5236\u4E0B\u9762\u7684\u9700\u6C42\u3002");
     }
-  } }, "\u590D\u5236\u6848\u4F8B\u9700\u6C42"), h17("p", null, scene.prompt), status && h17("p", { role: "status" }, status)));
+  } }, "\u590D\u5236\u6848\u4F8B\u9700\u6C42"), h18("p", null, scene2.prompt), status && h18("p", { role: "status" }, status)));
 }
 
 // src/settings.js
-var h18 = import_react24.default.createElement;
+var h19 = import_react26.default.createElement;
 function ModeSettings({ scope: scope2 }) {
-  const [snapshot2, setSnapshot] = (0, import_react24.useState)(() => scope2.getSnapshot()), [busy, setBusy] = (0, import_react24.useState)(false), [message, setMessage] = (0, import_react24.useState)(""), pending2 = (0, import_react24.useRef)(false);
-  (0, import_react24.useEffect)(() => scope2.subscribe(() => setSnapshot(scope2.getSnapshot())), [scope2]);
+  const [snapshot2, setSnapshot] = (0, import_react26.useState)(() => scope2.getSnapshot()), [busy, setBusy] = (0, import_react26.useState)(false), [message, setMessage] = (0, import_react26.useState)(""), pending2 = (0, import_react26.useRef)(false);
+  (0, import_react26.useEffect)(() => scope2.subscribe(() => setSnapshot(scope2.getSnapshot())), [scope2]);
   const ready = snapshot2.status === "ready" && snapshot2.value !== void 0;
   async function change(mode, key2 = "designMode") {
     if (pending2.current || !ready) return;
@@ -6420,30 +13161,30 @@ function ModeSettings({ scope: scope2 }) {
       setBusy(false);
     }
   }
-  return h18(
+  return h19(
     "section",
     { className: "dgui-root dgui-settings", "aria-label": "DSH Motion UI \u8BBE\u7F6E" },
-    h18("h3", null, "DSH Motion UI"),
-    h18("label", { htmlFor: "dgui-design-mode" }, "\u8BBE\u8BA1\u6A21\u5F0F"),
-    h18("select", { id: "dgui-design-mode", value: snapshot2.value?.designMode ?? "guided", disabled: !ready || busy, onChange: (e) => change(e.target.value) }, h18("option", { value: "guided" }, "\u5F15\u5BFC\u6A21\u5F0F"), h18("option", { value: "free" }, "\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F")),
-    h18("p", null, "\u5F15\u5BFC\u6A21\u5F0F\u63D0\u4F9B\u8BBE\u8BA1\u6280\u80FD\u3001\u7EC4\u4EF6\u534F\u8BAE\u4E0E\u793A\u4F8B\u3002\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F\u53EA\u63D0\u4F9B\u753B\u5E03\u63A5\u53E3\u4E0E\u4EA4\u4E92\u7EA6\u675F\uFF0C\u5E03\u5C40\u3001\u56FE\u5F62\u3001\u914D\u8272\u548C\u52A8\u753B\u7531\u6A21\u578B\u51B3\u5B9A\uFF1B\u4E24\u79CD\u6A21\u5F0F\u7684\u8FD0\u884C\u6743\u9650\u76F8\u540C\u3002"),
-    h18("p", null, "\u4E24\u79CD\u6A21\u5F0F\u90FD\u4F1A\u6307\u5BFC\u6A21\u578B\u5224\u65AD\u4F55\u65F6\u4E3B\u52A8\u4F7F\u7528 UI\uFF0C\u5E76\u4F18\u5148\u4EA4\u4ED8\u5C0F\u800C\u5B8C\u6574\u7684\u754C\u9762\u3002"),
-    h18("h4", null, "\u89C6\u89C9\u98CE\u683C\uFF08\u4EC5\u9650\u5F15\u5BFC\u6A21\u5F0F\uFF09"),
-    h18("p", null, "\u70B9\u51FB\u98CE\u683C\u5361\u7247\u5373\u4FDD\u5B58\uFF0C\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002\u4E0B\u65B9\u53EF\u5207\u6362\u6392\u7248\u9884\u89C8\uFF0C\u4EC5\u4F9B\u6BD4\u8F83\uFF0C\u4E0D\u9650\u5236\u751F\u6210\u6392\u7248\u3002\u81EA\u7531\u6A21\u5F0F\u4E0D\u6CE8\u5165\u98CE\u683C\u6307\u5BFC\u4E0E\u6848\u4F8B\uFF0C\u7531\u6A21\u578B\u81EA\u4E3B\u8BBE\u8BA1\u3002"),
-    h18(StyleOptions, { value: snapshot2.value?.visualStyle ?? DEFAULT_VISUAL_STYLE, disabled: !ready || busy || snapshot2.value?.designMode === "free", onChange: (value) => change(value, "visualStyle") }),
-    h18("p", null, "\u6587\u5B57\u3001\u5BF9\u6BD4\u3001\u5217\u8868\u3001\u6458\u8981\u4E0E\u6D41\u7A0B\u7684\u6392\u7248\u4EA4\u7ED9\u6A21\u578B\u6309\u5185\u5BB9\u81EA\u9009\u3002\u540C\u4E00\u56DE\u590D\u53EF\u7EC4\u5408\u591A\u5757\u4E0D\u540C\u6392\u7248\u7684\u754C\u9762\u3002"),
-    h18("p", null, "\u754C\u9762\u7EDF\u4E00\u901A\u8FC7\u6B63\u6587\u6807\u8BB0\u5B9A\u4F4D\u3002DSH \u4FA7\u680F\u7684\u201C\u667A\u80FD UI\u201D\u5165\u53E3\u53EF\u67E5\u770B\u5F53\u524D\u4F1A\u8BDD\u7684\u754C\u9762\uFF0C\u6B63\u6587\u548C\u4FA7\u680F\u5171\u4EAB\u5DF2\u4FDD\u5B58\u53C2\u6570\u3002"),
-    h18("label", { htmlFor: "dgui-show-details" }, h18("input", { id: "dgui-show-details", type: "checkbox", checked: snapshot2.value?.showDetails === true, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "showDetails") }), " \u663E\u793A\u754C\u9762\u8BE6\u60C5"),
-    h18("p", null, "\u9ED8\u8BA4\u9690\u85CF\u5E95\u90E8\u7684\u53C2\u6570\u72B6\u6001\u3001\u539F\u59CB\u8BF4\u660E\u3001\u663E\u793A\u68C0\u67E5\u548C\u7248\u672C\u5386\u53F2\u3002\u5BFC\u51FA\u4E0E\u91CD\u7F6E\u53EF\u901A\u8FC7\u753B\u5E03\u53F3\u4E0A\u89D2\u64CD\u4F5C\u83DC\u5355\u4F7F\u7528\uFF1B\u9519\u8BEF\u63D0\u793A\u59CB\u7EC8\u4FDD\u7559\u3002"),
-    h18("p", null, "\u6B64\u8BBE\u7F6E\u5F71\u54CD\u5F53\u524D profile \u540E\u7EED\u8BF7\u6C42\u3002\u5DF2\u6709\u4E0A\u4E0B\u6587\u53EF\u80FD\u4FDD\u7559\u65E7\u6307\u5BFC\uFF0C\u5BF9\u6BD4\u6A21\u5F0F\u65F6\u8BF7\u65B0\u5EFA\u4F1A\u8BDD\u3002"),
-    h18("label", null, h18("input", { type: "checkbox", checked: snapshot2.value?.autoRepair !== false, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "autoRepair") }), " \u81EA\u52A8\u53CD\u9988\u754C\u9762\u751F\u6210\u95EE\u9898"),
-    h18("p", null, "\u6700\u591A\u4E24\u6B21\u53BB\u91CD\u63D0\u9192\uFF0C\u4E0D\u9650\u5236\u6A21\u578B\u601D\u8003\u65F6\u957F\uFF1B\u53D6\u6D88\u751F\u6210\u65F6\u4E0D\u518D\u89E6\u53D1\u4FEE\u590D\u3002"),
-    h18(SceneLibrary),
-    h18(MotionLibrary),
-    h18(VideoCapabilities),
-    h18(RuntimeDiagnostics),
-    !ready && h18("p", { role: "status" }, snapshot2.status === "unavailable" ? "\u63D2\u4EF6\u8BBE\u7F6E\u4E0D\u53EF\u7528\uFF0C\u8BF7\u786E\u8BA4\u5BBF\u4E3B\u5DF2\u52A0\u8F7D\u65B0\u7248\u63D2\u4EF6\u3002" : "\u6B63\u5728\u8BFB\u53D6\u8BBE\u7F6E\u2026"),
-    message && h18("p", { role: "status" }, message)
+    h19("h3", null, "DSH Motion UI"),
+    h19("label", { htmlFor: "dgui-design-mode" }, "\u8BBE\u8BA1\u6A21\u5F0F"),
+    h19("select", { id: "dgui-design-mode", value: snapshot2.value?.designMode ?? "guided", disabled: !ready || busy, onChange: (e) => change(e.target.value) }, h19("option", { value: "guided" }, "\u5F15\u5BFC\u6A21\u5F0F"), h19("option", { value: "free" }, "\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F")),
+    h19("p", null, "\u5F15\u5BFC\u6A21\u5F0F\u63D0\u4F9B\u8BBE\u8BA1\u6280\u80FD\u3001\u7EC4\u4EF6\u534F\u8BAE\u4E0E\u793A\u4F8B\u3002\u81EA\u7531\u8BBE\u8BA1\u6A21\u5F0F\u53EA\u63D0\u4F9B\u753B\u5E03\u63A5\u53E3\u4E0E\u4EA4\u4E92\u7EA6\u675F\uFF0C\u5E03\u5C40\u3001\u56FE\u5F62\u3001\u914D\u8272\u548C\u52A8\u753B\u7531\u6A21\u578B\u51B3\u5B9A\uFF1B\u4E24\u79CD\u6A21\u5F0F\u7684\u8FD0\u884C\u6743\u9650\u76F8\u540C\u3002"),
+    h19("p", null, "\u4E24\u79CD\u6A21\u5F0F\u90FD\u4F1A\u6307\u5BFC\u6A21\u578B\u5224\u65AD\u4F55\u65F6\u4E3B\u52A8\u4F7F\u7528 UI\uFF0C\u5E76\u4F18\u5148\u4EA4\u4ED8\u5C0F\u800C\u5B8C\u6574\u7684\u754C\u9762\u3002"),
+    h19("h4", null, "\u89C6\u89C9\u98CE\u683C\uFF08\u4EC5\u9650\u5F15\u5BFC\u6A21\u5F0F\uFF09"),
+    h19("p", null, "\u70B9\u51FB\u98CE\u683C\u5361\u7247\u5373\u4FDD\u5B58\uFF0C\u4ECE\u4E0B\u4E00\u6B21\u8BF7\u6C42\u5F00\u59CB\u751F\u6548\u3002\u4E0B\u65B9\u53EF\u5207\u6362\u6392\u7248\u9884\u89C8\uFF0C\u4EC5\u4F9B\u6BD4\u8F83\uFF0C\u4E0D\u9650\u5236\u751F\u6210\u6392\u7248\u3002\u81EA\u7531\u6A21\u5F0F\u4E0D\u6CE8\u5165\u98CE\u683C\u6307\u5BFC\u4E0E\u6848\u4F8B\uFF0C\u7531\u6A21\u578B\u81EA\u4E3B\u8BBE\u8BA1\u3002"),
+    h19(StyleOptions, { value: snapshot2.value?.visualStyle ?? DEFAULT_VISUAL_STYLE, disabled: !ready || busy || snapshot2.value?.designMode === "free", onChange: (value) => change(value, "visualStyle") }),
+    h19("p", null, "\u6587\u5B57\u3001\u5BF9\u6BD4\u3001\u5217\u8868\u3001\u6458\u8981\u4E0E\u6D41\u7A0B\u7684\u6392\u7248\u4EA4\u7ED9\u6A21\u578B\u6309\u5185\u5BB9\u81EA\u9009\u3002\u540C\u4E00\u56DE\u590D\u53EF\u7EC4\u5408\u591A\u5757\u4E0D\u540C\u6392\u7248\u7684\u754C\u9762\u3002"),
+    h19("p", null, "\u754C\u9762\u7EDF\u4E00\u901A\u8FC7\u6B63\u6587\u6807\u8BB0\u5B9A\u4F4D\u3002DSH \u4FA7\u680F\u7684\u201C\u667A\u80FD UI\u201D\u5165\u53E3\u53EF\u67E5\u770B\u5F53\u524D\u4F1A\u8BDD\u7684\u754C\u9762\uFF0C\u6B63\u6587\u548C\u4FA7\u680F\u5171\u4EAB\u5DF2\u4FDD\u5B58\u53C2\u6570\u3002"),
+    h19("label", { htmlFor: "dgui-show-details" }, h19("input", { id: "dgui-show-details", type: "checkbox", checked: snapshot2.value?.showDetails === true, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "showDetails") }), " \u663E\u793A\u754C\u9762\u8BE6\u60C5"),
+    h19("p", null, "\u9ED8\u8BA4\u9690\u85CF\u5E95\u90E8\u7684\u53C2\u6570\u72B6\u6001\u3001\u539F\u59CB\u8BF4\u660E\u3001\u663E\u793A\u68C0\u67E5\u548C\u7248\u672C\u5386\u53F2\u3002\u5BFC\u51FA\u4E0E\u91CD\u7F6E\u53EF\u901A\u8FC7\u753B\u5E03\u53F3\u4E0A\u89D2\u64CD\u4F5C\u83DC\u5355\u4F7F\u7528\uFF1B\u9519\u8BEF\u63D0\u793A\u59CB\u7EC8\u4FDD\u7559\u3002"),
+    h19("p", null, "\u6B64\u8BBE\u7F6E\u5F71\u54CD\u5F53\u524D profile \u540E\u7EED\u8BF7\u6C42\u3002\u5DF2\u6709\u4E0A\u4E0B\u6587\u53EF\u80FD\u4FDD\u7559\u65E7\u6307\u5BFC\uFF0C\u5BF9\u6BD4\u6A21\u5F0F\u65F6\u8BF7\u65B0\u5EFA\u4F1A\u8BDD\u3002"),
+    h19("label", null, h19("input", { type: "checkbox", checked: snapshot2.value?.autoRepair !== false, disabled: !ready || busy, onChange: (e) => change(e.target.checked, "autoRepair") }), " \u81EA\u52A8\u53CD\u9988\u754C\u9762\u751F\u6210\u95EE\u9898"),
+    h19("p", null, "\u6700\u591A\u4E24\u6B21\u53BB\u91CD\u63D0\u9192\uFF0C\u4E0D\u9650\u5236\u6A21\u578B\u601D\u8003\u65F6\u957F\uFF1B\u53D6\u6D88\u751F\u6210\u65F6\u4E0D\u518D\u89E6\u53D1\u4FEE\u590D\u3002"),
+    h19(SceneLibrary),
+    h19(MotionLibrary),
+    h19(VideoCapabilities),
+    h19(RuntimeDiagnostics),
+    !ready && h19("p", { role: "status" }, snapshot2.status === "unavailable" ? "\u63D2\u4EF6\u8BBE\u7F6E\u4E0D\u53EF\u7528\uFF0C\u8BF7\u786E\u8BA4\u5BBF\u4E3B\u5DF2\u52A0\u8F7D\u65B0\u7248\u63D2\u4EF6\u3002" : "\u6B63\u5728\u8BFB\u53D6\u8BBE\u7F6E\u2026"),
+    message && h19("p", { role: "status" }, message)
   );
 }
 
@@ -6468,9 +13209,9 @@ var fenceUiDefinition = {
       const blocks = (event.data.message?.content ?? []).flatMap((b2, index) => b2.type === "text" ? [{ step, index, text: b2.text }] : []);
       return { ...state2, everUi: state2.everUi || blocks.some((b2) => /(?:```|~~~)(?:dsh-ui|motion-ui|svg)/i.test(b2.text)), anchorSeq: state2.anchorSeq ?? event.seq, blocks: [...state2.blocks.filter((b2) => b2.step !== step), ...blocks].slice(-48) };
     }
-    const chunk = event.type === "chunkrow/text-chunks" ? { index: event.data.index, text: event.data.texts.join("") } : event.data.chunk, previous = state2.blocks.find((b2) => b2.step === step && b2.index === chunk.index), text3 = (previous?.text ?? "") + (chunk.text ?? chunk.delta ?? "");
-    if (text3.length > 262144) return state2;
-    return { ...state2, everUi: state2.everUi || /(?:```|~~~)(?:dsh-ui|motion-ui|svg)/i.test(text3), anchorSeq: state2.anchorSeq ?? event.seq, blocks: [...state2.blocks.filter((b2) => b2 !== previous), { step, index: chunk.index, text: text3 }].slice(-48) };
+    const chunk = event.type === "chunkrow/text-chunks" ? { index: event.data.index, text: event.data.texts.join("") } : event.data.chunk, previous = state2.blocks.find((b2) => b2.step === step && b2.index === chunk.index), text4 = (previous?.text ?? "") + (chunk.text ?? chunk.delta ?? "");
+    if (text4.length > 262144) return state2;
+    return { ...state2, everUi: state2.everUi || /(?:```|~~~)(?:dsh-ui|motion-ui|svg)/i.test(text4), anchorSeq: state2.anchorSeq ?? event.seq, blocks: [...state2.blocks.filter((b2) => b2 !== previous), { step, index: chunk.index, text: text4 }].slice(-48) };
   },
   publication: () => "immediate",
   buildViewNode(c) {
@@ -6480,36 +13221,36 @@ var fenceUiDefinition = {
 };
 
 // src/fence-view.js
-var import_react25 = __toESM(require("react"), 1);
+var import_react27 = __toESM(require("react"), 1);
 var import_client2 = require("react-dom/client");
 
 // lib/fences.js
-function extractUiFences(text3) {
-  if (typeof text3 !== "string" || new TextEncoder().encode(text3).length > 262144) return [];
-  const lines = text3.split("\n"), out = [];
+function extractUiFences(text4) {
+  if (typeof text4 !== "string" || new TextEncoder().encode(text4).length > 262144) return [];
+  const lines = text4.split("\n"), out = [];
   let fence = null;
-  for (const line of lines) {
+  for (const line2 of lines) {
     if (!fence) {
-      const m2 = line.match(/^ {0,3}(`{3,}|~{3,})(dsh-ui|motion-ui|svg)\s*$/i);
+      const m2 = line2.match(/^ {0,3}(`{3,}|~{3,})(dsh-ui|motion-ui|svg)\s*$/i);
       if (m2) fence = { delimiter: m2[1][0], count: m2[1].length, language: m2[2].toLowerCase(), lines: [] };
       continue;
     }
-    if (new RegExp("^ {0,3}" + (fence.delimiter === "`" ? "`" : "~") + "{" + fence.count + ",}\\s*$").test(line)) {
+    if (new RegExp("^ {0,3}" + (fence.delimiter === "`" ? "`" : "~") + "{" + fence.count + ",}\\s*$").test(line2)) {
       out.push({ language: fence.language, raw: fence.lines.join("\n"), complete: true });
       fence = null;
       if (out.length >= 24) break;
-    } else fence.lines.push(line);
+    } else fence.lines.push(line2);
   }
   if (fence && out.length < 24) out.push({ language: fence.language, raw: fence.lines.join("\n"), complete: false });
   return out;
 }
 
 // src/fence-view.js
-var h19 = import_react25.default.createElement;
+var h20 = import_react27.default.createElement;
 var roots3 = /* @__PURE__ */ new WeakMap();
 function FenceContent({ document: document2, sessionId, source, settled, sendPrompt }) {
-  const [record, setRecord] = (0, import_react25.useState)(), [error, setError] = (0, import_react25.useState)("");
-  (0, import_react25.useEffect)(() => {
+  const [record, setRecord] = (0, import_react27.useState)(), [error, setError] = (0, import_react27.useState)("");
+  (0, import_react27.useEffect)(() => {
     if (!settled) return;
     let active = true;
     fetch("/api/plugins/dsh-generative-ui/fence", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ document: document2, sessionId, source }) }).then(async (r) => {
@@ -6526,7 +13267,7 @@ function FenceContent({ document: document2, sessionId, source, settled, sendPro
       active = false;
     };
   }, [document2, sessionId, source, settled]);
-  return h19(UiBoundary, { fallback: document2.fallback }, h19(UiView, { record: record ?? { document: document2, documentId: "fence-preview-" + source }, sessionId, sendPrompt, preview: !record, replaceExportedCanvases: true }), error && h19("p", { role: "alert" }, error));
+  return h20(UiBoundary, { fallback: document2.fallback }, h20(UiView, { record: record ?? { document: document2, documentId: "fence-preview-" + source }, sessionId, sendPrompt, preview: !record, replaceExportedCanvases: true }), error && h20("p", { role: "alert" }, error));
 }
 function candidates(state2) {
   const steps = /* @__PURE__ */ new Map();
@@ -6536,13 +13277,13 @@ function candidates(state2) {
   }
   const all = [];
   for (const [step, blocks] of steps) {
-    const text3 = blocks.sort((a, b2) => a.index - b2.index).map((b2) => b2.text).join("\n");
-    for (const [fence, index] of extractUiFences(text3).map((f, i) => [f, i])) {
+    const text4 = blocks.sort((a, b2) => a.index - b2.index).map((b2) => b2.text).join("\n");
+    for (const [fence, index] of extractUiFences(text4).map((f, i) => [f, i])) {
       let spec;
       try {
         if (state2.settled) {
-          const result = resolveSourceFence(fence.raw, { svg: fence.language === "svg" });
-          if (result.marker) continue;
+          const result = resolveSettledFence(fence);
+          if (result === null || result.marker) continue;
           all.push({ key: `${state2.turn}:${step}:${index}`, raw: fence.raw, document: result.document, error: result.valid ? void 0 : result.diagnostics.map((d) => d.message).join("; ") });
           continue;
         }
@@ -6570,8 +13311,8 @@ function dispose2(e) {
   e.entries.delete(e.key);
 }
 function FenceNodeView({ node, sessionId, sendPrompt }) {
-  const anchor = (0, import_react25.useRef)(null), state2 = node.data;
-  (0, import_react25.useLayoutEffect)(() => {
+  const anchor = (0, import_react27.useRef)(null), state2 = node.data;
+  (0, import_react27.useLayoutEffect)(() => {
     const scroll = anchor.current?.closest("[data-conversation-scroll]");
     if (!scroll) return;
     let entries = roots3.get(scroll);
@@ -6591,8 +13332,8 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
           dispose2(e);
           return;
         }
-        const current2 = candidates(e.state), keys = new Set(current2.map((c) => c.key));
-        for (const [k2, v2] of e.views) if (e.state.settled && !keys.has(k2) || (e.state.invalidated ?? []).includes(Number(k2.split(":")[1])) && !keys.has(k2)) {
+        const current2 = candidates(e.state), keys2 = new Set(current2.map((c) => c.key));
+        for (const [k2, v2] of e.views) if (e.state.settled && !keys2.has(k2) || (e.state.invalidated ?? []).includes(Number(k2.split(":")[1])) && !keys2.has(k2)) {
           if (v2.block) v2.block.style.display = v2.display;
           v2.host.remove();
           queueMicrotask(() => v2.root.unmount());
@@ -6610,7 +13351,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
           const fingerprint = JSON.stringify(candidate.document) + ":" + candidate.error + ":" + e.state.settled;
           if (v2.fingerprint !== fingerprint) {
             v2.fingerprint = fingerprint;
-            v2.root.render(candidate.error ? h19("p", { className: "dgui-tool-error", role: "alert" }, "\u754C\u9762\u672A\u5B8C\u6210\uFF1A" + candidate.error) : h19(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
+            v2.root.render(candidate.error ? h20("p", { className: "dgui-tool-error", role: "alert" }, "\u754C\u9762\u672A\u5B8C\u6210\uFF1A" + candidate.error) : h20(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
           }
           const block = [...scroll.querySelectorAll("div.md-code-block,.code-block,.code-block-small,pre")].find((b2) => !b2.closest("[data-dsh-generative-ui]") && String(b2.closest("[data-chat-turn]")?.dataset.chatTurn) === String(e.state.turn) && (b2.querySelector("code")?.textContent ?? b2.querySelector("pre")?.textContent ?? (b2.matches("pre") ? b2.textContent : "")).trim() === candidate.raw.trim());
           if (block) {
@@ -6637,7 +13378,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
     e.sendPrompt = sendPrompt;
     e.queue();
   }, [state2, sessionId, sendPrompt]);
-  return h19("span", { ref: anchor, hidden: true });
+  return h20("span", { ref: anchor, hidden: true });
 }
 
 // src/visual-styles.js
@@ -6657,8 +13398,8 @@ function inputAssetIds(value) {
   if (!Array.isArray(clips)) return [];
   return [...new Set(clips.slice(0, 256).flatMap((clip) => {
     if (typeof clip?.path !== "string") return [];
-    const parts = clip.path.replaceAll("\\", "/").split("/"), id2 = parts.at(-2);
-    return parts.at(-1) === "video.mp4" && uuid.test(id2) ? [id2] : [];
+    const parts2 = clip.path.replaceAll("\\", "/").split("/"), id3 = parts2.at(-2);
+    return parts2.at(-1) === "video.mp4" && uuid.test(id3) ? [id3] : [];
   }))];
 }
 function visibleMediaRecords(records2) {
@@ -6715,11 +13456,11 @@ var mediaHistoryDefinition = {
 };
 
 // src/media-source.js
-var import_react26 = require("react");
+var import_react28 = require("react");
 function useMediaSource(url) {
   const native = typeof location !== "undefined" && location.protocol === "dsh-app:";
-  const [attempt, setAttempt] = (0, import_react26.useState)(0), [state2, setState] = (0, import_react26.useState)({ src: native ? null : url, loading: native, error: "" });
-  (0, import_react26.useEffect)(() => {
+  const [attempt, setAttempt] = (0, import_react28.useState)(0), [state2, setState] = (0, import_react28.useState)({ src: native ? null : url, loading: native, error: "" });
+  (0, import_react28.useEffect)(() => {
     if (!native) {
       setState({ src: url, loading: false, error: "" });
       return;
@@ -6749,9 +13490,9 @@ function useMediaSource(url) {
 }
 
 // src/media-player.js
-var import_react27 = __toESM(require("react"), 1);
+var import_react29 = __toESM(require("react"), 1);
 var import_client3 = require("react-dom/client");
-var h20 = import_react27.default.createElement;
+var h21 = import_react29.default.createElement;
 var players = /* @__PURE__ */ new Set();
 var preferenceKey = "dsh-motion-ui:video-playback";
 function formatMediaTime(seconds) {
@@ -6773,10 +13514,10 @@ function remember(v2) {
   }
 }
 function VideoPlayer({ record }) {
-  const video = (0, import_react27.useRef)(null), root3 = (0, import_react27.useRef)(null), [prefs] = (0, import_react27.useState)(preferences), [playing, setPlaying] = (0, import_react27.useState)(false), [time, setTime] = (0, import_react27.useState)(0), [duration, setDuration] = (0, import_react27.useState)(record.duration ?? 0), [ready, setReady] = (0, import_react27.useState)(false), [volume, setVolume] = (0, import_react27.useState)(prefs.volume), [muted, setMuted] = (0, import_react27.useState)(prefs.muted), [rate, setRate] = (0, import_react27.useState)(prefs.rate), [fullscreen, setFullscreen] = (0, import_react27.useState)(false), [error, setError] = (0, import_react27.useState)(""), [notice, setNotice] = (0, import_react27.useState)("");
+  const video = (0, import_react29.useRef)(null), root3 = (0, import_react29.useRef)(null), [prefs] = (0, import_react29.useState)(preferences), [playing, setPlaying] = (0, import_react29.useState)(false), [time, setTime] = (0, import_react29.useState)(0), [duration, setDuration] = (0, import_react29.useState)(record.duration ?? 0), [ready, setReady] = (0, import_react29.useState)(false), [volume, setVolume] = (0, import_react29.useState)(prefs.volume), [muted, setMuted] = (0, import_react29.useState)(prefs.muted), [rate, setRate] = (0, import_react29.useState)(prefs.rate), [fullscreen, setFullscreen] = (0, import_react29.useState)(false), [error, setError] = (0, import_react29.useState)(""), [notice, setNotice] = (0, import_react29.useState)("");
   const mediaUrl = mediaAssetUrl(record, "video.mp4"), transport = useMediaSource(mediaUrl), src = transport.src, poster = mediaAssetUrl(record, "poster.jpg"), playbackError = error || transport.error;
-  const lastVolume = (0, import_react27.useRef)(prefs.volume || 0.8);
-  const drag = (0, import_react27.useRef)(null), pendingSeek = (0, import_react27.useRef)(null);
+  const lastVolume = (0, import_react29.useRef)(prefs.volume || 0.8);
+  const drag = (0, import_react29.useRef)(null), pendingSeek = (0, import_react29.useRef)(null);
   function beginSeek(e) {
     const v2 = video.current;
     if (!v2 || !ready) return;
@@ -6799,8 +13540,8 @@ function VideoPlayer({ record }) {
     if (active.resume) video.current.play().catch(() => {
     });
   }
-  (0, import_react27.useEffect)(() => {
-    const v2 = video.current, container = root3.current;
+  (0, import_react29.useEffect)(() => {
+    const v2 = video.current, container2 = root3.current;
     if (!v2) return;
     players.add(v2);
     v2.volume = prefs.volume;
@@ -6808,7 +13549,7 @@ function VideoPlayer({ record }) {
     v2.playbackRate = prefs.rate;
     const stop = () => v2.pause(), hidden = () => {
       if (document.hidden) stop();
-    }, fs = () => setFullscreen(document.fullscreenElement === container);
+    }, fs = () => setFullscreen(document.fullscreenElement === container2);
     document.addEventListener("visibilitychange", hidden);
     window.addEventListener("pagehide", stop);
     document.addEventListener("fullscreenchange", fs);
@@ -6872,11 +13613,11 @@ function VideoPlayer({ record }) {
       else seek((video.current?.currentTime ?? 0) + (k2 === "arrowleft" ? -5 : 5));
     }
   }
-  const button = (name, icon, fn2, extra = {}) => h20("button", { type: "button", "aria-label": name, title: name, onClick: fn2, ...extra }, h20(Icon, { name: icon }));
-  return h20(
+  const button = (name, icon, fn2, extra = {}) => h21("button", { type: "button", "aria-label": name, title: name, onClick: fn2, ...extra }, h21(Icon, { name: icon }));
+  return h21(
     "section",
     { ref: root3, className: "motion-video-player", "data-motion-video": record.id, "aria-label": "\u89C6\u9891\u64AD\u653E\u5668", onKeyDown: key2 },
-    h20("video", {
+    h21("video", {
       ref: video,
       src: src ?? void 0,
       poster: poster ?? void 0,
@@ -6926,37 +13667,37 @@ function VideoPlayer({ record }) {
       onClick: toggle,
       onDoubleClick: full
     }),
-    h20(
+    h21(
       "div",
       { className: "motion-video-controls" },
-      h20("input", { className: "motion-video-seek", type: "range", min: 0, max: duration || 1, step: 0.05, value: Math.min(time, duration || 1), disabled: !ready, "aria-label": "\u64AD\u653E\u8FDB\u5EA6\uFF08\u79D2\uFF09", "aria-valuetext": formatMediaTime(time) + " / " + formatMediaTime(duration), onPointerDown: beginSeek, onPointerUp: () => endSeek(), onPointerCancel: () => endSeek(true), onLostPointerCapture: () => endSeek(true), onChange: (e) => changeSeek(e.currentTarget.value) }),
+      h21("input", { className: "motion-video-seek", type: "range", min: 0, max: duration || 1, step: 0.05, value: Math.min(time, duration || 1), disabled: !ready, "aria-label": "\u64AD\u653E\u8FDB\u5EA6\uFF08\u79D2\uFF09", "aria-valuetext": formatMediaTime(time) + " / " + formatMediaTime(duration), onPointerDown: beginSeek, onPointerUp: () => endSeek(), onPointerCancel: () => endSeek(true), onLostPointerCapture: () => endSeek(true), onChange: (e) => changeSeek(e.currentTarget.value) }),
       button(playing ? "\u6682\u505C\u89C6\u9891" : "\u64AD\u653E\u89C6\u9891", playing ? "pause" : "play", toggle, { disabled: !!playbackError || !src }),
-      h20("output", { className: "motion-video-time", "aria-label": "\u64AD\u653E\u65F6\u95F4" }, formatMediaTime(time) + " / " + formatMediaTime(duration)),
-      h20("div", { className: "motion-video-volume" }, button(muted || volume === 0 ? "\u53D6\u6D88\u9759\u97F3" : "\u9759\u97F3\u89C6\u9891", muted || volume === 0 ? "volumeOff" : "volume", mute, { "aria-pressed": muted || volume === 0 }), h20("input", { type: "range", min: 0, max: 1, step: 0.05, value: muted ? 0 : volume, "aria-label": "\u89C6\u9891\u97F3\u91CF", "aria-valuetext": Math.round((muted ? 0 : volume) * 100) + "%", onChange: (e) => {
+      h21("output", { className: "motion-video-time", "aria-label": "\u64AD\u653E\u65F6\u95F4" }, formatMediaTime(time) + " / " + formatMediaTime(duration)),
+      h21("div", { className: "motion-video-volume" }, button(muted || volume === 0 ? "\u53D6\u6D88\u9759\u97F3" : "\u9759\u97F3\u89C6\u9891", muted || volume === 0 ? "volumeOff" : "volume", mute, { "aria-pressed": muted || volume === 0 }), h21("input", { type: "range", min: 0, max: 1, step: 0.05, value: muted ? 0 : volume, "aria-label": "\u89C6\u9891\u97F3\u91CF", "aria-valuetext": Math.round((muted ? 0 : volume) * 100) + "%", onChange: (e) => {
         const v2 = video.current;
         v2.volume = Number(e.currentTarget.value);
         v2.muted = v2.volume === 0;
       } })),
-      h20("select", { "aria-label": "\u64AD\u653E\u901F\u5EA6", title: "\u64AD\u653E\u901F\u5EA6", value: rate, onChange: (e) => {
+      h21("select", { "aria-label": "\u64AD\u653E\u901F\u5EA6", title: "\u64AD\u653E\u901F\u5EA6", value: rate, onChange: (e) => {
         video.current.playbackRate = Number(e.currentTarget.value);
-      } }, [0.5, 1, 1.25, 1.5, 2].map((v2) => h20("option", { key: v2, value: v2 }, v2 + "\xD7"))),
+      } }, [0.5, 1, 1.25, 1.5, 2].map((v2) => h21("option", { key: v2, value: v2 }, v2 + "\xD7"))),
       button(fullscreen ? "\u9000\u51FA\u5168\u5C4F" : "\u5168\u5C4F\u64AD\u653E", fullscreen ? "minimize" : "fullscreen", full),
-      h20("a", { href: mediaUrl, download: "video.mp4", "aria-label": "\u4E0B\u8F7D\u89C6\u9891", title: "\u4E0B\u8F7D\u89C6\u9891" }, h20(Icon, { name: "download" })),
-      record.files.includes("source.html") && h20("a", { className: "motion-video-source", href: mediaAssetUrl(record, "source.html"), download: "source.html" }, "\u6E90\u7801"),
-      record.files.includes("project.zip") && h20("a", { className: "motion-video-source", href: mediaAssetUrl(record, "project.zip"), download: "project.zip" }, "\u5DE5\u7A0B")
+      h21("a", { href: mediaUrl, download: "video.mp4", "aria-label": "\u4E0B\u8F7D\u89C6\u9891", title: "\u4E0B\u8F7D\u89C6\u9891" }, h21(Icon, { name: "download" })),
+      record.files.includes("source.html") && h21("a", { className: "motion-video-source", href: mediaAssetUrl(record, "source.html"), download: "source.html" }, "\u6E90\u7801"),
+      record.files.includes("project.zip") && h21("a", { className: "motion-video-source", href: mediaAssetUrl(record, "project.zip"), download: "project.zip" }, "\u5DE5\u7A0B")
     ),
-    transport.loading && h20("p", { className: "motion-video-message", role: "status" }, "\u6B63\u5728\u8F7D\u5165\u89C6\u9891\uFF0C\u5B8C\u6210\u540E\u53EF\u62D6\u52A8\u5B9A\u4F4D\u2026"),
-    playbackError && h20("div", { className: "motion-video-message", role: "alert" }, h20("span", null, playbackError), h20("button", { type: "button", onClick: () => {
+    transport.loading && h21("p", { className: "motion-video-message", role: "status" }, "\u6B63\u5728\u8F7D\u5165\u89C6\u9891\uFF0C\u5B8C\u6210\u540E\u53EF\u62D6\u52A8\u5B9A\u4F4D\u2026"),
+    playbackError && h21("div", { className: "motion-video-message", role: "alert" }, h21("span", null, playbackError), h21("button", { type: "button", onClick: () => {
       setError("");
       transport.native ? transport.retry() : video.current.load();
     } }, "\u91CD\u65B0\u52A0\u8F7D")),
-    notice && h20("p", { className: "motion-video-message", role: "status" }, notice)
+    notice && h21("p", { className: "motion-video-message", role: "status" }, notice)
   );
 }
 function MediaRecords({ records: records2, sessionId }) {
-  const owner = (0, import_react27.useRef)({});
-  (0, import_react27.useLayoutEffect)(() => presentMedia(owner.current, sessionId, records2), [records2, sessionId]);
-  return h20(import_react27.default.Fragment, null, visibleMediaRecords(records2.filter((r) => r.sessionId === sessionId)).map((record) => h20(VideoPlayer, { key: record.id, record })));
+  const owner = (0, import_react29.useRef)({});
+  (0, import_react29.useLayoutEffect)(() => presentMedia(owner.current, sessionId, records2), [records2, sessionId]);
+  return h21(import_react29.default.Fragment, null, visibleMediaRecords(records2.filter((r) => r.sessionId === sessionId)).map((record) => h21(VideoPlayer, { key: record.id, record })));
 }
 var mediaRoots = /* @__PURE__ */ new WeakMap();
 var allMediaRoots = /* @__PURE__ */ new Set();
@@ -7000,8 +13741,8 @@ function placeOutsideFold(entry) {
   });
 }
 function MediaNodeView({ node, sessionId }) {
-  const anchor = (0, import_react27.useRef)(null), [inline, setInline] = (0, import_react27.useState)(false), state2 = node.data;
-  (0, import_react27.useLayoutEffect)(() => {
+  const anchor = (0, import_react29.useRef)(null), [inline, setInline] = (0, import_react29.useState)(false), state2 = node.data;
+  (0, import_react29.useLayoutEffect)(() => {
     const scroll = anchor.current?.closest("[data-conversation-scroll]");
     if (!scroll) {
       setInline(true);
@@ -7039,14 +13780,14 @@ function MediaNodeView({ node, sessionId }) {
     const fingerprint = JSON.stringify(state2.records);
     if (entry.fingerprint !== fingerprint) {
       entry.fingerprint = fingerprint;
-      entry.root.render(h20(MediaRecords, { records: state2.records ?? [], sessionId }));
+      entry.root.render(h21(MediaRecords, { records: state2.records ?? [], sessionId }));
     }
   }, [state2, sessionId]);
-  return h20(import_react27.default.Fragment, null, h20("span", { ref: anchor, hidden: true }), inline && h20(MediaRecords, { records: state2.records ?? [], sessionId }));
+  return h21(import_react29.default.Fragment, null, h21("span", { ref: anchor, hidden: true }), inline && h21(MediaRecords, { records: state2.records ?? [], sessionId }));
 }
 function MediaToolView({ block, phase }) {
-  if (block?.isError) return h20("p", { className: "dgui-tool-error", role: "alert" }, (block.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n"));
-  return h20("p", { className: "dgui-pending", role: "status" }, phase === "preparing" || phase === "start" || typeof block?.argsRaw === "string" ? "\u6B63\u5728\u5236\u4F5C\u89C6\u9891\u2026" : "\u89C6\u9891\u5DF2\u751F\u6210\uFF0C\u53EF\u5728\u5BF9\u8BDD\u4E2D\u64AD\u653E\u3002");
+  if (block?.isError) return h21("p", { className: "dgui-tool-error", role: "alert" }, (block.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n"));
+  return h21("p", { className: "dgui-pending", role: "status" }, phase === "preparing" || phase === "start" || typeof block?.argsRaw === "string" ? "\u6B63\u5728\u5236\u4F5C\u89C6\u9891\u2026" : "\u89C6\u9891\u5DF2\u751F\u6210\uFF0C\u53EF\u5728\u5BF9\u8BDD\u4E2D\u64AD\u653E\u3002");
 }
 var MEDIA_PLAYER_CSS = `
 .motion-video-player{position:relative;min-width:0;width:100%;margin:16px 0;border:1px solid #34363d;border-radius:22px;overflow:hidden;background:#101114;color:#f5f6f8;box-shadow:0 10px 26px -20px #0009;color-scheme:dark}
@@ -7059,6 +13800,21 @@ var MEDIA_PLAYER_CSS = `
 @media(forced-colors:active){.motion-video-player{border:1px solid CanvasText}.motion-video-controls button,.motion-video-controls a,.motion-video-controls select{border:1px solid ButtonText}.motion-video-controls input[type=range]{appearance:auto}}
 `;
 
+// src/glass-styles.js
+var GLASS_CSS = `
+.dgui-glass{position:relative;isolation:isolate;margin:8px 0;padding:4px;border-radius:26px;min-width:0}
+.dgui-glass-backdrop{position:absolute;inset:0;z-index:-1;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--du-accent) 22%,transparent),color-mix(in srgb,var(--du-violet) 16%,transparent) 52%,color-mix(in srgb,var(--du-green) 18%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--du-bg) 45%,transparent)}
+.dgui-glass-surface{position:relative;display:flex;flex-direction:column;gap:14px;padding:20px 22px;min-width:0;border-radius:22px}
+.dgui-glass-title{margin:0;font-size:17px;line-height:1.4;font-weight:650;color:var(--lg-foreground,var(--du-ink))}
+.dgui-glass-copy{margin:0;font-size:13px;line-height:1.75;color:var(--lg-muted,var(--du-muted))}
+.dgui-glass-controls{display:grid;gap:12px;min-width:0}
+.dgui-glass-control{display:grid;grid-template-columns:minmax(110px,1fr) minmax(170px,1.5fr);align-items:center;gap:12px;min-width:0}
+.dgui-glass-label{font-size:13px;line-height:1.6;color:var(--lg-foreground,var(--du-ink))}
+.dgui-glass-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;padding-top:2px}
+@media(max-width:520px){.dgui-glass-control{grid-template-columns:1fr}.dgui-glass-surface{padding:16px}.dgui-glass-toolbar{justify-content:flex-start}}
+@media(forced-colors:active){.dgui-glass-backdrop{display:none}.dgui-glass-surface{border:1px solid CanvasText}}
+`;
+
 // src/client.jsx
 var inject = ["slots", "sessions", "conversation", "uiConversation", "configForms"];
 function apply(ctx) {
@@ -7066,7 +13822,7 @@ function apply(ctx) {
   console.info("[motion-ui] client active; channel=conversation-events/fence-dom");
   const scope2 = ctx.configForms.get("motion-ui");
   configureViewSettings(scope2);
-  ctx.slots.inject("plugins.bundle.config", () => ctx.slots.register({ name: "plugins.bundle.config", key: "dsh-motion-ui" }, (props) => import_react28.default.createElement(ModeSettings, { ...props, scope: scope2 })));
+  ctx.slots.inject("plugins.bundle.config", () => ctx.slots.register({ name: "plugins.bundle.config", key: "dsh-motion-ui" }, (props) => import_react30.default.createElement(ModeSettings, { ...props, scope: scope2 })));
   ctx.uiConversation.events.register(turnUiDefinition);
   ctx.uiConversation.events.register(streamUiDefinition);
   ctx.uiConversation.events.register(fenceUiDefinition);
@@ -7083,7 +13839,7 @@ function apply(ctx) {
   ctx.effect(() => {
     const style = document.createElement("style");
     style.dataset.plugin = "dsh-generative-ui";
-    style.textContent = CSS2 + VISUAL_CSS + MEDIA_PLAYER_CSS;
+    style.textContent = CSS2 + VISUAL_CSS + MEDIA_PLAYER_CSS + GLASS_CSS;
     document.head.append(style);
     return () => style.remove();
   });
@@ -7095,10 +13851,10 @@ function apply(ctx) {
   }, ToolView));
   ctx.inject?.(["sidebarRightTabs", "sidebarRight"], (panel) => {
     setRuntimeActivation({ sidebar: true });
-    const id2 = "dsh-generative-ui:panel", kind = "dsh-generative-ui";
-    panel.sidebarRightTabs.register({ id: id2, kind, title: () => "\u667A\u80FD UI", guide: [{ id: id2 + ":entry", order: 43, title: () => "\u667A\u80FD UI", description: () => "\u5F53\u524D\u4F1A\u8BDD\u7684\u4EA4\u4E92\u754C\u9762" }] });
-    panel.slots.inject("sidebar.right.pane.tab", () => panel.slots.register({ name: "sidebar.right.pane.tab", key: id2, inject: (sessionId) => ({ sendPrompt: (prompt) => ctx.sessions.scope(sessionId).get("conversation").send(prompt) }) }, UiPanel));
-    panel.slots.inject("sidebar.right.pane.tab.title", () => panel.slots.register({ name: "sidebar.right.pane.tab.title", key: id2 }, () => "\u667A\u80FD UI"));
+    const id3 = "dsh-generative-ui:panel", kind = "dsh-generative-ui";
+    panel.sidebarRightTabs.register({ id: id3, kind, title: () => "\u667A\u80FD UI", guide: [{ id: id3 + ":entry", order: 43, title: () => "\u667A\u80FD UI", description: () => "\u5F53\u524D\u4F1A\u8BDD\u7684\u4EA4\u4E92\u754C\u9762" }] });
+    panel.slots.inject("sidebar.right.pane.tab", () => panel.slots.register({ name: "sidebar.right.pane.tab", key: id3, inject: (sessionId) => ({ sendPrompt: (prompt) => ctx.sessions.scope(sessionId).get("conversation").send(prompt) }) }, UiPanel));
+    panel.slots.inject("sidebar.right.pane.tab.title", () => panel.slots.register({ name: "sidebar.right.pane.tab.title", key: id3 }, () => "\u667A\u80FD UI"));
     panel.effect(() => setPanelOpener((documentId, sessionId) => {
       focusUi(documentId, sessionId);
       panel.sidebarRight.openTab(kind);

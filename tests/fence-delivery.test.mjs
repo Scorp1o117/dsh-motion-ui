@@ -5,12 +5,12 @@ import {resolveSettledFence, resolveSourceFence} from '../lib/delivery.js';
 
 test('delivery contract states the only two legal dsh-ui fence bodies and when to omit the fence', () => {
   const contract = [DELIVERY_CONTRACT, NATIVE_CONTRACT, TOOL_DIRECTORY].join('\n');
-  assert.match(contract, /EXACTLY one returned bare documentId or one complete valid JSON document/);
-  assert.match(contract, /Never write placeholder text, a plan, a description of intended UI, or partially written JSON/);
-  assert.match(contract, /If no render tool call succeeded this turn, do not output any dsh-ui\/motion-ui fence at all/);
+  assert.match(contract, /EXACTLY one bare returned documentId or one complete valid JSON document/);
+  assert.match(contract, /no placeholder text, plan, description or partial JSON/);
+  assert.match(contract, /If no render tool succeeded this turn, emit no dsh-ui\/motion-ui fence/);
   assert.match(contract, /Argument keys are not shared across tools/);
-  assert.match(contract, /fallback belongs to render_ui's document \(document\.fallback\)/);
-  assert.match(contract, /does not exist on render_text \(content goes in blocks\)/);
+  assert.match(contract, /fallback belongs to render_ui document\.fallback/);
+  assert.match(contract, /render_text content goes in blocks/);
 });
 
 test('placeholder and plan text can never become a settled source candidate', () => {

@@ -14,6 +14,20 @@
 - `tests/verify-style-settings.mjs`、`tests/verify-freeform.mjs`、`tests/verify-motion.mjs` 通过。
 - 隔离 DSH Web 0.2.2-rc.5 实测 1440×900 亮/暗、390×844、分类切换、保存、重载回读与恢复默认；证据见 `evidence/settings-redesign/`。
 
+## 0.8.14 — 2026-12-05
+
+### 自造 documentId 的围栏触发自动催修（Issue #10）
+
+- turn-stopping 的 marker 分支不再无条件 `continue`：marker 只有在存储里确实存在该文档时才算有效交付；自造的 id 记为失败围栏，沿用每轮最多两次的催修额度，提示模型调用渲染工具并原样复制返回的 documentId。此前这类围栏被静默放行，客户端按 id 取文档得到 404 后退回成代码块。
+- `lib/store.js` 新增同步 `UiStore.has(id)`；`index.js` 把 store 传给 `registerFenceFeedback`；未传 store 时行为与之前一致。
+- `lib/delivery.js` 的 `resolveSourceFence()` 保持不改：客户端用它跳过 marker 交给 PresentationView，浏览器端没有存储访问能力。
+- 回归测试：编造 id → 记为失败并催修；引用真实已保存文档 → 仍算有效交付。
+
+### 验证
+
+- `npm test` 171 项通过；`npm run build`、`npm run check` 通过。
+- `npm run verify:release`：单元、构建、语法与其余浏览器回归步骤通过；`mechanism` 与 `card-layout` 两步在发布机环境不稳定，未完整跑通。
+
 ## 0.8.13 — 2026-12-02
 
 ### dsh-ui 围栏交付加固（Issue #7）

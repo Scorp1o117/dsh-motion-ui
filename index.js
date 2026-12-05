@@ -58,7 +58,7 @@ export function apply(ctx,config={}) {
   const store = new UiStore(dshHomePath('plugins', 'dsh-generative-ui'));
 
   const settings=()=>typeof config.get==='function'?config.get():config;
-  const feedback=registerFenceFeedback(ctx,()=>settings().autoRepair!==false);
+  const feedback=registerFenceFeedback(ctx,()=>settings().autoRepair!==false,store);
   const placement=value=>`\nPlace this exact fenced marker in your answer at the intended UI position:\n\`\`\`dsh-ui\n${value.documentId}\n\`\`\``;
   ctx.effect(()=>ctx.tools.register(defineRenderTool({
     name:'render_text',description:"Format native text, comparisons, steps, copyable text/code and link buttons without HTML. blocks is a direct array of strings/native nodes with optional IDs. State/formulas require render_ui; custom graphics require render_canvas. Several calls create independent documents.",

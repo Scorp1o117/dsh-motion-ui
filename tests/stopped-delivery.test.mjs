@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {textDocument} from '../lib/text-document.js';
+import {UiStore} from '../lib/store.js';
 import {registerFenceFeedback,isUiDeliveryAnnouncement} from '../lib/fence-feedback.js';
 
 test('mixed text vocabulary and typed object-row table retain content and presentation',()=>{
@@ -73,4 +77,46 @@ test('visible UI announcements without delivery are recovered conservatively',()
  }
  for(const text of ['1. 整理文件\n2. 提交代码','流程图表示步骤及先后关系。','一 GiB 等于 1073741824 字节。','```dsh-ui\n{"items":[]}\n```'])assert.equal(isUiDeliveryAnnouncement(text),false,text);
  assert.equal(isUiDeliveryAnnouncement('用流程图看最清楚。','什么时候用流程图更合适？'),false);
+});
+
+test('a marker fence citing an unsaved document id is a failed delivery and uses the repair budget',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'motion-marker-missing-'));try{
+  const store=new UiStore(dir),handlers=new Map(),notices=[],session={id:'marker',header:{version:4}},agent={session,steer:m=>notices.push(m)};
+  assert.equal(store.has('8dc7cf57-39a5-4c8c-a6e7-32b445aa26e2'),false);assert.equal(store.has('not-a-document-id'),false);
+  registerFenceFeedback({on:(k,f)=>handlers.set(k,f)},()=>true,store);
+  const observe=e=>handlers.get('session/event')(session,e),stop=()=>handlers.get('agent/turn-stopping')({agent,turn:1,signal:new AbortController().signal});
+  observe({type:'turn/start',data:{turn:1}});
+  // No render call this turn: the only fence cites an invented documentId.
+  observe({type:'assistant/message',data:{step:0,message:{content:[{type:'text',text:'```dsh-ui\n8dc7cf57-39a5-4c8c-a6e7-32b445aa26e2\n```'}]}}});
+  stop();stop();assert.equal(notices.length,1);
+  const text=notices[0].content[0].text;
+  assert.match(text,/8dc7cf57-39a5-4c8c-a6e7-32b445aa26e2/);assert.match(text,/no saved document has that id/);assert.match(text,/copy the exact documentId it returns/);
+  assert.match(text,/Correct only the failed source fence/);
+  // Two nudges per turn remain the budget; a third invented id is not nudged again.
+  observe({type:'assistant/message',data:{step:1,message:{content:[{type:'text',text:'```dsh-ui\na5f72211-39a5-4c8c-a6e7-32b445aa26e2\n```'}]}}});
+  stop();assert.equal(notices.length,2);
+  observe({type:'assistant/message',data:{step:2,message:{content:[{type:'text',text:'```dsh-ui\nbaa2d12d-39a5-4c8c-a6e7-32b445aa26e2\n```'}]}}});
+  stop();assert.equal(notices.length,2);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});
+
+test('a marker fence citing a saved document id stays a valid delivery',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'motion-marker-saved-'));try{
+  const store=new UiStore(dir),record=await store.create({title:'测试',items:[{type:'text',content:'已保存'}]},{sessionId:'marker',callId:'call'});
+  assert.equal(store.has(record.documentId),true);
+  const handlers=new Map(),notices=[],session={id:'marker',header:{version:4}},agent={session,steer:m=>notices.push(m)};
+  registerFenceFeedback({on:(k,f)=>handlers.set(k,f)},()=>true,store);
+  const observe=e=>handlers.get('session/event')(session,e),stop=()=>handlers.get('agent/turn-stopping')({agent,turn:1,signal:new AbortController().signal});
+  observe({type:'turn/start',data:{turn:1}});
+  observe({type:'tool/call',data:{name:'render_ui',callId:'call'}});
+  observe({type:'tool/result',data:{message:{toolCallId:'call',isError:false,content:[{type:'text',text:'UI documentId='+record.documentId}]}}});
+  observe({type:'assistant/message',data:{step:1,message:{content:[{type:'text',text:'```dsh-ui\n'+record.documentId+'\n```'}]}}});
+  stop();stop();assert.equal(notices.length,0);
+  // Without a store there is nothing to verify against, so markers keep their meaning.
+  const unwired=new Map(),quiet=[];registerFenceFeedback({on:(k,f)=>unwired.set(k,f)});
+  const plain={id:'unwired',header:{version:4},snapshotEvents:()=>[]},unwiredAgent={session:plain,steer:m=>quiet.push(m)};
+  unwired.get('session/event')(plain,{type:'turn/start',data:{turn:1}});
+  unwired.get('session/event')(plain,{type:'assistant/message',data:{step:0,message:{content:[{type:'text',text:'```dsh-ui\n'+record.documentId+'\n```'}]}}});
+  unwired.get('agent/turn-stopping')({agent:unwiredAgent,turn:1,signal:new AbortController().signal});assert.equal(quiet.length,0);
+ }finally{await rm(dir,{recursive:true,force:true})}
 });

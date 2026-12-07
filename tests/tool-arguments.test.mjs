@@ -66,3 +66,16 @@ test('the shared guard and prompt policy stay one contract', () => {
   const error = unknownArgumentError('render_text', 'fallback', {allowed: ['blocks']});
   assert.match(error.message, /^DSH UI: unknown render_text argument fallback; fallback belongs to render_ui's document/);
 });
+
+test('padded argument names are repaired while unknown spellings keep their whitespace visible', () => {
+  const args = {title: '说明', 'blocks ': [{type: 'text', text: '正文'}]};
+  assert.equal(assertArguments('render_text', args, ['title', 'preset', 'accent', 'blocks']), args);
+  assert.equal(Object.hasOwn(args, 'blocks '), false);
+  assert.deepEqual(args.blocks, [{type: 'text', text: '正文'}]);
+  // A collision keeps both spellings visible instead of silently picking one.
+  assert.throws(() => assertArguments('render_text', {'blocks ': [], blocks: []}, ['blocks']), error =>
+    /unknown render_text argument "blocks "/.test(error.message) && /surrounding whitespace/.test(error.message));
+  // A real typo still reports the owning tool and quotes the padded key.
+  assert.throws(() => assertArguments('render_text', {'fallback ': 'x'}, ['blocks']), error =>
+    /unknown render_text argument "fallback "; fallback belongs to render_ui/.test(error.message));
+});

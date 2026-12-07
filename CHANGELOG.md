@@ -1,4 +1,18 @@
-## 未发布 — 设置页改版
+## 0.8.15 — 2026-12-07
+
+### 校验报错指向真正的出错点（Issue #13 / #12）
+
+- 嵌套规则先于逐类型取值校验：`row` / `column` / `card` / `details` 之外的组件再带 `children` 时，直接报「不接受 children，只有 row/column/card/details 可以嵌套子节点」，并说明该改写成什么；不再退化成 `invalid value at text`（#13）。
+- 所有取值诊断都带节点路径：缺值报 `node.c1.text is missing; supply a string, boolean or finite number`，取值不合法报 `node.c1.value ...`，不再只有字段名（#13）。
+- 字段名先 trim 再匹配：`'size '`、`' color'` 这类带前后空格的键按合法字段处理，并照常走该字段自己的取值检查；真的不认识时把原样拼写用引号显示（`"blocks "`），不再让不可见空格把人引到别的字段（#12）。
+- 工具参数同一套口径：`assertArguments` 先 trim 再匹配，未知参数报错里带可见空白提示，双拼写冲突报错而不是静默挑一个。
+- 回归用例：`tests/protocol.test.mjs`、`tests/tool-arguments.test.mjs` 各新增一组，覆盖嵌套拦截、节点路径、trim 修复、可见空白与真 typo。
+
+### 验证
+
+- `npm test` 174 项通过；`npm run check`、`npm run build` 通过。
+
+## 0.8.14 已包含 — 设置页改版（原「未发布」标记，实际随 v0.8.14 发出）
 
 ### 设置页
 

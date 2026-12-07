@@ -1,3 +1,17 @@
+## 0.8.16 — 2026-12-07
+
+### fix: render_ui 缺字段报错回显实际传入的顶层键（Issue #15）
+
+- `document.nodes` 缺失/类型错误时改报具体形态并回显**模型原始入参**的顶层键：`document.nodes is missing. Received document keys: version, title, fallback, presentation.`、`document.nodes must be an array (received string). Received document keys: …`。取的是入参 `input`，不是补齐 `state/data/derived/actions` 之后的 `doc`，所以不会列出模型没传的键。
+- 同一条报错里点明纪律：每次调用都要发完整 document，只发改动字段会掉 nodes；保留 `nodes:[{id:"heading",…}]` 示例与「不要只发 state/data/derived」提示。
+- 没传 state 时不再拼空的 `Declared state keys: ` 尾巴；传了才追加 `; declared state keys: …`。
+- `document.version` 缺失时同样带 `Received document keys: …`；`NATIVE_CONTRACT` 补一句「Always send the COMPLETE document in one call …」，指引改动已有文档走 `patch_ui`/`update_ui`。
+- 回归用例：`tests/protocol.test.mjs` 新增一组，覆盖缺 nodes（无空尾巴）、带 state、`nodes:"oops"` 类型错误、缺 version 与完整文档照常通过。
+
+### 验证
+
+- `npm test` 175 项通过；`npm run check`、`npm run build` 通过。
+
 ## 0.8.15 — 2026-12-07
 
 ### 校验报错指向真正的出错点（Issue #13 / #12）

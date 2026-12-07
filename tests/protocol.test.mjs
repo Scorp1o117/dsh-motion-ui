@@ -145,3 +145,26 @@ test('conditional strings and comparison aliases reach the complete text project
   const next=evaluate(doc,{...initialState(doc),bits:8}).derived;
   assert.equal(next.exceeds,true);assert.equal(next.changed,true);assert.equal(next.verdict,'超过理论预算');
 });
+
+test('missing nodes/version errors echo the received top-level keys instead of only the desired shape', () => {
+  const base = { version: 1, title: '回显', fallback: '说明' };
+  // #15 A: no nodes — name the fault, echo the actual input keys, demand the complete document, and never leave an empty state tail.
+  assert.throws(() => validateDocument({ ...base, presentation: { layout: 'guide' } }), error =>
+    error.message.includes('document.nodes is missing. Received document keys: version, title, fallback, presentation.') &&
+    /render_ui needs the COMPLETE document on every call/.test(error.message) &&
+    /loses nodes/.test(error.message) &&
+    /Include nodes:\[\{id:"heading",type:"heading",text:"\.\.\."\},\.\.\.\]/.test(error.message) &&
+    /do not resend state\/data\/derived alone/.test(error.message) &&
+    !/declared state keys/i.test(error.message));
+  // #15 B: declared state is still named when the model actually sent it.
+  assert.throws(() => validateDocument({ ...base, state: { people: { type: 'number', default: 2, min: 1, max: 9, step: 1 } } }),
+    /document\.nodes is missing\. Received document keys: version, title, fallback, state\..*; declared state keys: people$/s);
+  // #15 C: a wrong type is not reported as "missing".
+  assert.throws(() => validateDocument({ ...base, nodes: 'oops' }),
+    /document\.nodes must be an array \(received string\)\. Received document keys: version, title, fallback, nodes\./);
+  // #15 D: a missing version echoes too, and keeps the partial-patch repair hint.
+  assert.throws(() => validateDocument({ title: '回显', fallback: '说明' }),
+    /document\.version is missing\. Received document keys: title, fallback\. .*not a partial patch/s);
+  // A complete document is untouched.
+  assert.doesNotThrow(() => validateDocument({ ...base, nodes: [{ id: 'heading', type: 'heading', text: '标题' }] }));
+});

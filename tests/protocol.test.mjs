@@ -11,6 +11,44 @@ test('unknown-field errors identify the valid scope without accepting invented c
   assert.throws(()=>validateDocument(node),e=>/unknown field.*onchange/.test(e.message)&&/allowed fields/.test(e.message));
   assert.doesNotThrow(()=>validateDocument(calculatorExample));
 });
+test('leaf components reject children before per-type value checks and name the node path', () => {
+  const base = nodes => ({ version: 1, title: 'Nesting', fallback: 'Nesting rule', nodes });
+  const nested = [{ id: 'inner', type: 'text', text: '嵌套正文' }];
+  // #13 A: children only — the nesting rule must beat `value(n.text)`.
+  assert.throws(() => validateDocument(base([{ id: 'c9', type: 'callout', children: nested }])), error =>
+    /node\.c9: callout does not accept children/.test(error.message) &&
+    /only row\/column\/card\/details nest child nodes/.test(error.message) &&
+    /Put the copy in text \(or spans\), or wrap this node in a card\/row\/column/.test(error.message));
+  // #13 B: text and children together — the same nesting rule wins over unknown-field.
+  assert.throws(() => validateDocument(base([{ id: 'c1', type: 'callout', text: '提示', children: nested }])), /node\.c1: callout does not accept children.*Remove children/);
+  // Missing required values name their node and field instead of a bare value label.
+  for (const [node, message] of [
+    [{ id: 'h1', type: 'heading' }, /node\.h1\.text is missing/],
+    [{ id: 'b1', type: 'badge' }, /node\.b1\.text is missing/],
+    [{ id: 'm1', type: 'metric', label: '总量' }, /node\.m1\.value is missing/],
+    [{ id: 'p1', type: 'progress', label: '进度', value: 1 }, /node\.p1\.max is missing/]
+  ]) assert.throws(() => validateDocument(base([node])), message);
+  // Legal nesting and leaf content are untouched.
+  assert.doesNotThrow(() => validateDocument(base([
+    { id: 'c', type: 'callout', text: '提示' },
+    { id: 'group', type: 'row', children: [{ id: 'metric', type: 'metric', label: '总量', value: 1 }] }
+  ])));
+});
+test('field names match after trimming and keep whitespace visible when unknown', () => {
+  const doc = { version: 1, title: 'Whitespace', fallback: '字段名空白', nodes: [{ id: 'n1', type: ' text ', text: '正文', 'size ': 'lg', ' color': 'accent' }] };
+  const result = validateDocument(doc);
+  assert.equal(result.nodes[0].type, 'text');
+  assert.equal(result.nodes[0].size, 'lg');
+  assert.equal(result.nodes[0].color, 'accent');
+  assert.equal(Object.hasOwn(result.nodes[0], 'size '), false);
+  // A repaired field still goes through its own value checks.
+  assert.throws(() => validateDocument({ version: 1, title: 't', fallback: 'f', nodes: [{ id: 'n2', type: 'text', text: '正文', 'color ': 'chartreuse' }] }), /node\.n2\.color must be/);
+  // Unknown keys quote the spelling, so the invisible whitespace becomes visible.
+  assert.throws(() => validateDocument({ version: 1, title: 't', fallback: 'f', nodes: [{ id: 'n3', type: 'text', text: '正文', 'chidren ': 'accent' }] }), error =>
+    /unknown field node\.n3\."chidren "/.test(error.message) && /Field names cannot carry surrounding whitespace/.test(error.message));
+  // Genuine typos keep the plain key and the allow-list.
+  assert.throws(() => validateDocument({ version: 1, title: 't', fallback: 'f', nodes: [{ id: 'n4', type: 'text', text: '正文', colour: 'accent' }] }), /unknown field node\.n4\.colour; allowed fields at node\.n4:.*color/);
+});
 test('calculator recomputes from current inputs and preserves an independent fallback', () => {
   const doc = validateDocument(calculatorExample), state = initialState(doc);
   assert.ok(Math.abs(evaluate(doc, state).derived.weightGiB - 12.5728547573) < 1e-8);

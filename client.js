@@ -4338,7 +4338,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
 }
 
 // lib/build-info.js
-var BUILD_INFO = Object.freeze({ "version": "0.8.16", "id": "0.8.16+12955cf8baed", "sourceHash": "12955cf8baed404d2b38cbfcb5f5a532ade2d63ee1330341d3f4aa5eda8c4c02" });
+var BUILD_INFO = Object.freeze({ "version": "0.8.17", "id": "0.8.17+8ee9be972898", "sourceHash": "8ee9be97289848b661eb36f77920c9bb81789bf17405c7d067c15f9cf597a5d2" });
 
 // lib/refinement.js
 var AUDIT_MESSAGES = Object.freeze({ overflow: "\u5185\u5BB9\u8D85\u51FA\u89C6\u53E3\u5BBD\u5EA6", smallText: "\u6587\u5B57\u5B9E\u9645\u663E\u793A\u5C3A\u5BF8\u5C0F\u4E8E 12px", contrast: "\u6587\u5B57\u4E0E\u80CC\u666F\u5BF9\u6BD4\u5EA6\u504F\u4F4E", missingLabel: "\u4EA4\u4E92\u63A7\u4EF6\u7F3A\u5C11\u53EF\u8BBF\u95EE\u540D\u79F0", runtimeError: "\u753B\u5E03\u62A5\u544A\u8FD0\u884C\u5F02\u5E38", clippedText: "\u6587\u5B57\u53EF\u80FD\u88AB\u9690\u85CF\u6216\u88C1\u5207", cardTextOverflow: "\u6587\u5B57\u8D85\u51FA\u5361\u7247\u5185\u5BB9\u8FB9\u754C\uFF1B\u8BF7\u4FDD\u7559\u9634\u5F71\u5E76\u8C03\u6574\u5BB9\u5668\u5C3A\u5BF8\u3001\u5185\u8FB9\u8DDD\u6216\u6587\u5B57\u6392\u7248", bottomWhitespace: "\u5185\u5BB9\u4E0B\u65B9\u5B58\u5728\u660E\u663E\u7A7A\u767D" });
@@ -5693,7 +5693,7 @@ function useExportedCanvases(record, sessionId, enabled) {
 // src/glass-view.js
 var import_react19 = __toESM(require("react"), 1);
 
-// node_modules/glisse/dist/index.js
+// ../../dsh-plugins/dsh-motion-ui/node_modules/glisse/dist/index.js
 var import_react18 = require("react");
 var import_jsx_runtime = require("react/jsx-runtime");
 var import_react_dom2 = require("react-dom");
@@ -13715,6 +13715,27 @@ function extractUiFences(text4) {
   return out;
 }
 
+// lib/fence-display.js
+var FENCE_FAILURE_TEXT = "\u754C\u9762\u672A\u751F\u6210\uFF0C\u8BF7\u68C0\u67E5\u4EA4\u4ED8\u5185\u5BB9\u3002";
+var MARKER_MISSING_TEXT = "\u5F15\u7528\u7684\u754C\u9762\u672A\u627E\u5230\uFF0C\u6B63\u5728\u4FEE\u590D\u3002";
+function fenceNoticeText(candidate) {
+  if (!candidate) return "";
+  if (candidate.notice) return candidate.notice;
+  return candidate.error ? FENCE_FAILURE_TEXT : "";
+}
+function missingMarkerNotice(raws, knownIds) {
+  const known = knownIds instanceof Set ? knownIds : new Set(knownIds ?? []);
+  for (const raw of raws ?? []) {
+    const id3 = typeof raw === "string" ? raw.trim() : "";
+    if (id3 && !known.has(id3)) return MARKER_MISSING_TEXT;
+  }
+  return "";
+}
+function markerNoticeCandidate(turn2, raws, knownIds) {
+  const notice = missingMarkerNotice(raws, knownIds);
+  return notice ? { key: `${turn2}:marker:missing`, raw: "", document: void 0, error: void 0, notice } : null;
+}
+
 // src/fence-view.js
 var h21 = import_react28.default.createElement;
 var roots3 = /* @__PURE__ */ new WeakMap();
@@ -13739,13 +13760,13 @@ function FenceContent({ document: document2, sessionId, source, settled, sendPro
   }, [document2, sessionId, source, settled]);
   return h21(UiBoundary, { fallback: document2.fallback }, h21(UiView, { record: record ?? { document: document2, documentId: "fence-preview-" + source }, sessionId, sendPrompt, preview: !record, replaceExportedCanvases: true }), error && h21("p", { role: "alert" }, error));
 }
-function candidates(state2) {
+function candidates(state2, sessionId) {
   const steps = /* @__PURE__ */ new Map();
   for (const b2 of state2.blocks) {
     if (!steps.has(b2.step)) steps.set(b2.step, []);
     steps.get(b2.step).push(b2);
   }
-  const all = [];
+  const all = [], markers = [];
   for (const [step, blocks] of steps) {
     const text4 = blocks.sort((a, b2) => a.index - b2.index).map((b2) => b2.text).join("\n");
     for (const [fence, index] of extractUiFences(text4).map((f, i) => [f, i])) {
@@ -13753,7 +13774,11 @@ function candidates(state2) {
       try {
         if (state2.settled) {
           const result = resolveSettledFence(fence);
-          if (result === null || result.marker) continue;
+          if (result === null) continue;
+          if (result.marker) {
+            markers.push(fence.raw);
+            continue;
+          }
           all.push({ key: `${state2.turn}:${step}:${index}`, raw: fence.raw, document: result.document, error: result.valid ? void 0 : result.diagnostics.map((d) => d.message).join("; ") });
           continue;
         }
@@ -13765,12 +13790,15 @@ function candidates(state2) {
       }
     }
   }
+  const missing = markerNoticeCandidate(state2.turn, markers, new Set(uiRecords().filter((r) => r.sessionId === sessionId).map((r) => r.raw.documentId)));
+  if (missing) all.push(missing);
   return all;
 }
 function dispose2(e) {
   if (e.disposed) return;
   e.disposed = true;
   clearTimeout(e.timer);
+  e.unsubscribeUi?.();
   e.observer.disconnect();
   for (const v2 of e.views.values()) {
     if (v2.block) v2.block.style.display = v2.display;
@@ -13802,7 +13830,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
           dispose2(e);
           return;
         }
-        const current2 = candidates(e.state), keys2 = new Set(current2.map((c) => c.key));
+        const current2 = candidates(e.state, sessionId), keys2 = new Set(current2.map((c) => c.key));
         for (const [k2, v2] of e.views) if (e.state.settled && !keys2.has(k2) || (e.state.invalidated ?? []).includes(Number(k2.split(":")[1])) && !keys2.has(k2)) {
           if (v2.block) v2.block.style.display = v2.display;
           v2.host.remove();
@@ -13818,12 +13846,13 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
             v2 = { host, root: (0, import_client2.createRoot)(host) };
             e.views.set(candidate.key, v2);
           }
-          const fingerprint = JSON.stringify(candidate.document) + ":" + candidate.error + ":" + e.state.settled;
+          const fingerprint = JSON.stringify(candidate.document) + ":" + candidate.error + ":" + (candidate.notice ?? "") + ":" + e.state.settled;
           if (v2.fingerprint !== fingerprint) {
             v2.fingerprint = fingerprint;
-            v2.root.render(candidate.error ? h21("p", { className: "dgui-tool-error", role: "alert" }, "\u754C\u9762\u672A\u5B8C\u6210\uFF1A" + candidate.error) : h21(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
+            const notice = fenceNoticeText(candidate);
+            v2.root.render(notice ? h21("p", { className: "dgui-tool-error", role: "alert" }, notice) : h21(FenceContent, { document: candidate.document, source: candidate.key, sessionId, settled: e.state.settled, sendPrompt: e.sendPrompt }));
           }
-          const block = [...scroll.querySelectorAll("div.md-code-block,.code-block,.code-block-small,pre")].find((b2) => !b2.closest("[data-dsh-generative-ui]") && String(b2.closest("[data-chat-turn]")?.dataset.chatTurn) === String(e.state.turn) && (b2.querySelector("code")?.textContent ?? b2.querySelector("pre")?.textContent ?? (b2.matches("pre") ? b2.textContent : "")).trim() === candidate.raw.trim());
+          const block = candidate.raw.trim() ? [...scroll.querySelectorAll("div.md-code-block,.code-block,.code-block-small,pre")].find((b2) => !b2.closest("[data-dsh-generative-ui]") && String(b2.closest("[data-chat-turn]")?.dataset.chatTurn) === String(e.state.turn) && (b2.querySelector("code")?.textContent ?? b2.querySelector("pre")?.textContent ?? (b2.matches("pre") ? b2.textContent : "")).trim() === candidate.raw.trim()) : void 0;
           if (block) {
             if (v2.block !== block) {
               if (v2.block) v2.block.style.display = v2.display;
@@ -13843,6 +13872,7 @@ function FenceNodeView({ node, sessionId, sendPrompt }) {
       };
       e.observer = new MutationObserver(e.queue);
       e.observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+      e.unsubscribeUi = subscribeUi(e.queue);
     }
     e.state = state2;
     e.sendPrompt = sendPrompt;

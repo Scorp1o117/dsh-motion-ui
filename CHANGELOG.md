@@ -1,3 +1,28 @@
+## 0.8.17 — 2026-12-08
+
+### 常驻契约字段表回到同源（Issue #17 / T1）
+
+- `NATIVE_CONTRACT` 末尾改成注入 `componentGuide()`（与 `ui_catalog` 的 native 通道同一来源），字段表由 `lib/components.js` 的 `COMPONENTS` 生成；`callout`、`details`、`badge`、`progress`、`divider`、`visual` 六个组件的字段盲区一次性消失，以后新增组件自动覆盖。
+- 删掉契约里手写的逐组件字段清单（`metric:{label,value,…}`、`table:{…}` 这类），只保留类型/取值/行为约束的散文（decimals 0..6、steps 1..12 直接项、row.columns 1..4 等），字段名唯一来源是生成表。
+- 体积：free 提示词 10163 → 11513 字符（+1350，其中生成表 1146）。`tests/freeform.test.mjs` 预算从 10500 调到 11800，断言的失败信息里带实际长度与上调原因；guided 提示词最大 15513 字符，仍在既有的 16000 断言内。
+- 回归用例：`tests/component-contract.test.mjs` 断言常驻契约整体包含 `componentGuide()`、逐个组件（含原先缺失的六个）字段表与生成结果一致；另有一道 lint 式断言——契约里任何「组件名 {字段列表}」都必须是生成结果，防止再写回手抄副本。
+
+### 坏 fence 的用户文案不再直出内部诊断（Issue #17 / T2）
+
+- 围栏校验失败时用户侧只显示 `界面未生成，请检查交付内容。`，与 render 工具失败路径（`界面未生成，请检查工具参数。`）口径一致；不再出现 `Invalid JSON`、`Unexpected token` 和被截断的输入片段。
+- 原始 diagnostic 仍在 `candidate.error` 上，继续经 motion-repair / fence-feedback 提供模型，不丢失。展示文案统一走新增的 `lib/fence-display.js`。
+- 回归用例：`tests/fence-presentation.test.mjs` 用真实坏 JSON 断言模型侧仍有解析器消息、用户侧那句不含任何解析器措辞；并断言 `src/fence-view.js` 不再出现 `界面未完成：` 拼接。
+
+### marker 未命中给用户一行提示（Issue #17 / T3）
+
+- `candidates()` 不再对 UUID marker 静默 `continue`：同轮引用的 id 在本次会话已保存文档里查不到时，补一行 `引用的界面未找到，正在修复。`；同轮多个未命中只提示一次，命中（含同轮既有命中又有未命中）不提示。服务端 #10 的 `has()` 记账与催修逻辑不动。
+- fence 渲染另订阅界面注册表，文档一落库提示即消失，避免真 marker 短暂误判成未命中。
+- 回归用例：`tests/fence-presentation.test.mjs` 覆盖「命中不提示」「未命中提示一次」「多个未命中仍只有一条」。
+
+### 验证
+
+- `npm test` 179 项通过；`npm run check`、`npm run build` 通过。
+
 ## 0.8.16 — 2026-12-07
 
 ### fix: render_ui 缺字段报错回显实际传入的顶层键（Issue #15）

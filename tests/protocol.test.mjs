@@ -146,25 +146,40 @@ test('conditional strings and comparison aliases reach the complete text project
   assert.equal(next.exceeds,true);assert.equal(next.changed,true);assert.equal(next.verdict,'超过理论预算');
 });
 
-test('missing nodes/version errors echo the received top-level keys instead of only the desired shape', () => {
+test('missing root errors name both root shapes and echo the received top-level keys', () => {
   const base = { version: 1, title: '回显', fallback: '说明' };
-  // #15 A: no nodes — name the fault, echo the actual input keys, demand the complete document, and never leave an empty state tail.
+  const root = /document has no root shape: send exactly one, native v1 \{version:1,title,fallback,nodes:\[\.\.\.\]\} or extended \{title,items:\[\.\.\.\]\}\./;
+  // #19 A: neither nodes nor items — name both root shapes, echo the actual input keys, demand the complete document, and never leave an empty state tail.
   assert.throws(() => validateDocument({ ...base, presentation: { layout: 'guide' } }), error =>
-    error.message.includes('document.nodes is missing. Received document keys: version, title, fallback, presentation.') &&
+    root.test(error.message) &&
+    error.message.includes('Received document keys: version, title, fallback, presentation.') &&
     /render_ui needs the COMPLETE document on every call/.test(error.message) &&
     /loses nodes/.test(error.message) &&
     /Include nodes:\[\{id:"heading",type:"heading",text:"\.\.\."\},\.\.\.\]/.test(error.message) &&
     /do not resend state\/data\/derived alone/.test(error.message) &&
     !/declared state keys/i.test(error.message));
-  // #15 B: declared state is still named when the model actually sent it.
-  assert.throws(() => validateDocument({ ...base, state: { people: { type: 'number', default: 2, min: 1, max: 9, step: 1 } } }),
-    /document\.nodes is missing\. Received document keys: version, title, fallback, state\..*; declared state keys: people$/s);
-  // #15 C: a wrong type is not reported as "missing".
+  // #19 B: an empty object is the same fault, not a version complaint, and echoes "(none)".
+  assert.throws(() => validateDocument({}), error => root.test(error.message) && /Received document keys: \(none\)\./.test(error.message));
+  // #15 B / #19 C: declared state is still named when the model actually sent it.
+  assert.throws(() => validateDocument({ ...base, state: { people: { type: 'number', default: 2, min: 1, max: 9, step: 1 } } }), error =>
+    root.test(error.message) && /Received document keys: version, title, fallback, state\..*; declared state keys: people$/s.test(error.message));
+  // #15 C: a present but wrong root type is not reported as "missing".
   assert.throws(() => validateDocument({ ...base, nodes: 'oops' }),
     /document\.nodes must be an array \(received string\)\. Received document keys: version, title, fallback, nodes\./);
   // #15 D: a missing version echoes too, and keeps the partial-patch repair hint.
-  assert.throws(() => validateDocument({ title: '回显', fallback: '说明' }),
-    /document\.version is missing\. Received document keys: title, fallback\. .*not a partial patch/s);
+  assert.throws(() => validateDocument({ title: '回显', fallback: '说明', nodes: [{ id: 'heading', type: 'heading', text: '标题' }] }),
+    /document\.version is missing\. Received document keys: title, fallback, nodes\. .*not a partial patch/s);
   // A complete document is untouched.
   assert.doesNotThrow(() => validateDocument({ ...base, nodes: [{ id: 'heading', type: 'heading', text: '标题' }] }));
+});
+
+test('exactly one root shape: items-only and nodes-only documents stay valid, mixed or missing roots stay rejected', () => {
+  const node = { id: 'heading', type: 'heading', text: '标题' }, extended = { title: '扩展', items: [{ type: 'text', text: '正文' }] };
+  assert.doesNotThrow(() => validateDocument(extended));
+  assert.doesNotThrow(() => validateDocument({ version: 1, title: '原生', fallback: '说明', nodes: [node] }));
+  // Extended roots keep their auto-filled version/fallback; nothing new is demanded of them.
+  assert.equal(validateDocument(extended).version, 1);
+  assert.ok(validateDocument(extended).fallback);
+  assert.throws(() => validateDocument({ version: 1, title: '混合', fallback: '说明', nodes: [node], items: [{ type: 'text', text: '正文' }] }), /unknown field document\.items/);
+  assert.throws(() => validateDocument({ version: 1, title: '空', fallback: '说明' }), /document has no root shape/);
 });

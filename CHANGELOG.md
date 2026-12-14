@@ -1,3 +1,19 @@
+## 0.8.18 — 2026-12-14
+
+### fix: name both document root shapes in the schema prose and the runtime fault (Issue #19)
+
+The document root shape cannot be a schema keyword on this parameter channel, so the schema states the invariant in prose and `validateDocument()` rejects a call with neither root before the version check, naming both shapes and echoing the received keys. 细节：
+
+- 参数通道结论：Host 用 `@deepseek-ai/dsh-tools` 的 `parameterSchemaSpecToJsonSchema()` 编译 `lib/tool-schema.js` 这份 DSL，根节点被固定重建为 `{type,properties,required}`。顶层 `anyOf` 没有承载位置；写进 `document` 节点会被 `JsonSchemaError: parameters.document.anyOf is not supported by the value schema DSL` 直接拒绝，等于工具注册失败。
+- 为什么不用 `oneOf` 做等价表达：`oneOf` 能编译（实测只 +129 字节），但它把**所有**参数错误压成同一句 `"document" must match exactly one oneOf branch (matched 0)`——实测缺根、混合根、组件 `type` 非法全变成这一句，`validateDocument()` 那套逐字段诊断在工具调用路径上再也走不到；无条件 `required:['nodes']` 又会让 extended `{title,items}` 永久非法。所以根形态规则留在运行时（`lib/protocol.js`），schema 只加一句散文。
+- 报错分流：两种根形态都缺时新文案 `document has no root shape: send exactly one, native v1 {version:1,title,fallback,nodes:[...]} or extended {title,items:[...]}. Received document keys: …`，保留「每次都要发完整 document / 不要只发 state、data、derived」的提示与 `; declared state keys: …` 尾巴；`nodes` 键存在但类型错（`null`/字符串）仍是原来的 `document.nodes must be an array (received …)`。issue 里的 `{version,title,fallback,presentation}` 现在在 `version` 检查之前就被点名。
+- `version`/`fallback` 不加 `required:true`：运行时只对原生形态要求它们，extended `{title,items}` 由 `visualDocument()` 补 `version:1` 与 fallback，加了会把合法 extended 文档判死；`title` 保持 `required:true` 不动（两种形态都带标题，extended 的兜底标题只是占位）。
+- 回归用例：新增 `tests/tool-schema.test.mjs`（schema 仍是闭合浅对象、两个根形态写进 description、参数通道根键只有 `type/properties/required`、`anyOf` 被拒、`oneOf` 诊断退化、运行时两形态合法而混合根/缺根被拒）；`tests/protocol.test.mjs` 的 #15 那组按新文案改写并补 `{}`；`tests/travel-budget.test.mjs` 同步。
+
+### 验证
+
+- `npm test` 183 项通过；`npm run check`、`npm run build` 通过。
+
 ## 0.8.17 — 2026-12-13
 
 ### 常驻契约字段表回到同源（Issue #17 / T1）

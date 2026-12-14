@@ -16,8 +16,8 @@ test('formula cells work in chart and table without reinterpreting literal data'
  for(const source of['ceil(-2.5)','floor(-2.5)'])assert.ok(compileExpression(source));
 });
 test('missing roots, nested children and chart cells report precise repair locations',()=>{
- const absent=structuredClone(travelBudget);delete absent.nodes;assert.throws(()=>validateDocument(absent),/document.nodes.*SAME complete document/);
- assert.throws(()=>validateDocument({data:{rows:[]},derived:{}}),/document.version is missing.*not a partial patch/);
+ const absent=structuredClone(travelBudget);delete absent.nodes;assert.throws(()=>validateDocument(absent),/document has no root shape.*SAME complete document/);
+ assert.throws(()=>validateDocument({data:{rows:[]},derived:{}}),/document has no root shape.*native v1.*extended \{title,items/);
  const bad=structuredClone(travelBudget);bad.nodes[2].children[0].children={};assert.throws(()=>validateDocument(bad),/nodes\[2\].children\[0\].children must be an array/);
  const broken=structuredClone(travelBudget);broken.data={comp:[{k:'m',n:'餐饮'}]};broken.nodes.find(n=>n.type==='chart').rows={ref:'data.comp'};assert.throws(()=>validateDocument(broken),/node.chart.rows\[0\].*missing field\(s\) label, value.*Available keys: k, n/);
  for(const value of[{ref:'derived.missing'},{op:'eval',args:[]},{expr:'state.people;alert(1)'},{map:{source:'data.rows',fields:{}}}]){const input=structuredClone(travelBudget);input.nodes.find(n=>n.type==='chart').rows[0].value=value;assert.throws(()=>validateDocument(input))}

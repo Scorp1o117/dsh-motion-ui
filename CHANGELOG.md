@@ -1,3 +1,20 @@
+## 0.8.20 — 2026-12-23
+
+### fix: repair second-round #21 regressions — PTC dispatch turn resolution and DSHUI.snapshot property API
+
+Two 0.8.19 retest failures are fixed. First, real DSH 0.3.0-rc.4 persists `tool/ptc-dispatch` as a log-only event with only `type/seq/time/data` and no `turn` field (its `data` holds `rootCallId/parentCallId/subCallId/name/arguments/isError/content/meta`), while the outer `run_code` `tool/result` has no `meta`. The 0.8.19 PTC branch required `event.data.turn !== undefined`, so it never matched; PTC now resolves the turn from durable `tool/call` `callId <-> turn` mappings via `rootCallId`/`parentCallId`, with an enclosing `turn/start`..`turn/end` seq-interval fallback, keeping seq ordering, `documentId + documentRevision` dedupe, `turn/end` release and the ordinary `tool/result` path unchanged. Second, the sandbox API exposes `DSHUI.snapshot` as a read-only property getter, while some contract/example text used function-call notation and the placeholder snapshot was `disabled:true` before the first snapshot arrived; the contract/catalog/design wording and examples are now consistently aligned on the property getter, and canvas scripts are injected only after the first snapshot payload is installed so `DSHUI.snapshot` and the immediate `subscribe` callback hold real state. Not verified against a real DSH Desktop 0.3.0-rc.4 session end-to-end. 细节：
+
+- PTC 归集（`src/history.js`）：`match` 记录 `tool/call` 的 `callId -> turn` 映射（有界 4096 条），`tool/ptc-dispatch` 依次通过 `parentCallId`、`rootCallId` 解析所属 turn；若映射缺失则回退到 `turn/start`..`turn/end` 的 `seq` 区间，不再读取 `event.data.turn`。失败事件（`data.isError === true` 或 `data.message.isError === true`）仍被过滤；普通 `tool/result` 的既有行为不变。
+- 真实形状回归：新增 `tests/fixtures/dsh-0.3-ptc.mjs`，按真实 DSH 0.3 落盘形状生成事件（`tool/ptc-dispatch` 顶层仅 `type/seq/time/data`、`data` 无 `turn`，外层 `run_code` `tool/result` 无 `meta`）；`tests/history.test.mjs` 的 PTC 用例全部改用该夹具，删除了手写 `data.turn` 的假夹具，并补充 rootCallId/parentCallId 与 seq 区间兜底的用例。
+- 标准模式沙箱（`lib/sandbox.js`）：`DSHUI.snapshot` 统一为只读属性 getter（`DSHUI.snapshot.state`，不是函数调用）；占位快照补 `visible:true`；用户脚本只在收到首个宿主 `snapshot` 消息、注入真实 `disabled:false` 状态之后才执行，避免首次 snapshot 到达前出现空状态卡死。
+- 契约/示例同步：`lib/prompt-contract.js`、`lib/catalog.js`、`lib/canvas-design.js` 明确 `DSHUI.snapshot` 为只读对象属性（非函数），`DSHUI.subscribe(fn)` 立即传入当前快照对象；现有示例本就是属性读法，无需改写。
+- 新增测试 `tests/snapshot-api.test.mjs`：断言契约/示例/实现三者一致（无 `DSHUI.snapshot()` 调用、所有内置 canvas 脚本按属性读取、沙箱模板含 `get snapshot()`），并用 `node:vm` 驱动真实 `sandboxDocument` 模板验证首次 snapshot 前不执行用户脚本、`DSHUI.snapshot` 为对象、`subscribe` 与 `setState` 在首次 snapshot 后可用。
+
+### 验证
+
+- `npm test` 189 项通过；`npm run check`、`npm run build` 通过（`client.js`、`lib/build-info.js`、`lib/export-runtime-bundle.js` 已重建，版本 0.8.20）。
+- 仍未经真实 DSH Desktop 0.3.0-rc.4 会话端到端复测（本仓库无对应宿主）；PTC 路径按真实事件形状夹具与 DSH 0.3 契约回归，沙箱在本地 Chromium iframe 做过冒烟验证。
+
 ## 0.8.19 — 2026-12-23
 
 ### fix: collect PTC nested `tool/ptc-dispatch` UI metadata in the turn projection (Issue #21)

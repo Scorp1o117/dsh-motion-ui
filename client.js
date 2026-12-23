@@ -4342,7 +4342,7 @@ function Sandbox({ node, document: doc, state: state2, data, derived, disabled, 
 }
 
 // lib/build-info.js
-var BUILD_INFO = Object.freeze({ "version": "0.8.18", "id": "0.8.18+a9b047b70487", "sourceHash": "a9b047b7048793f197e85cd5c1bedecb426eb7e51f86a1e51d8cfe850b8f6dfc" });
+var BUILD_INFO = Object.freeze({ "version": "0.8.19", "id": "0.8.19+7c89850ce679", "sourceHash": "7c89850ce679a5fcee8e271188ef4092f020b05887f6ab739160b7a448af4768" });
 
 // lib/refinement.js
 var AUDIT_MESSAGES = Object.freeze({ overflow: "\u5185\u5BB9\u8D85\u51FA\u89C6\u53E3\u5BBD\u5EA6", smallText: "\u6587\u5B57\u5B9E\u9645\u663E\u793A\u5C3A\u5BF8\u5C0F\u4E8E 12px", contrast: "\u6587\u5B57\u4E0E\u80CC\u666F\u5BF9\u6BD4\u5EA6\u504F\u4F4E", missingLabel: "\u4EA4\u4E92\u63A7\u4EF6\u7F3A\u5C11\u53EF\u8BBF\u95EE\u540D\u79F0", runtimeError: "\u753B\u5E03\u62A5\u544A\u8FD0\u884C\u5F02\u5E38", clippedText: "\u6587\u5B57\u53EF\u80FD\u88AB\u9690\u85CF\u6216\u88C1\u5207", cardTextOverflow: "\u6587\u5B57\u8D85\u51FA\u5361\u7247\u5185\u5BB9\u8FB9\u754C\uFF1B\u8BF7\u4FDD\u7559\u9634\u5F71\u5E76\u8C03\u6574\u5BB9\u5668\u5C3A\u5BF8\u3001\u5185\u8FB9\u8DDD\u6216\u6587\u5B57\u6392\u7248", bottomWhitespace: "\u5185\u5BB9\u4E0B\u65B9\u5B58\u5728\u660E\u663E\u7A7A\u767D" });
@@ -12655,13 +12655,35 @@ function ValidatedView({ raw, fallback, sessionId, sendPrompt, openFile, replace
 }
 
 // src/history.js
+var isPtcDispatch = (event) => event.type === "tool/ptc-dispatch";
+function uiMeta(event) {
+  if (event.type === "tool/result") {
+    if (event.surfaceOp !== "append" || event.data?.message?.isError) return null;
+  } else if (isPtcDispatch(event)) {
+    if (event.data?.isError === true || event.data?.message?.isError === true) return null;
+  } else return null;
+  const meta = event.data?.meta;
+  if (!meta || typeof meta !== "object") return null;
+  const isPatch = !!meta.dshGenerativeUiPatch;
+  const raw = meta.dshGenerativeUi ?? meta.dshGenerativeUiPatch;
+  if (!raw) return null;
+  return { raw, isPatch };
+}
+function fallbackText2(event, raw, ptc) {
+  const content2 = event.data?.message?.content;
+  if (Array.isArray(content2)) {
+    return content2.filter((c) => c?.type === "text").map((c) => c?.text ?? "").join("\n");
+  }
+  if (ptc) return typeof raw?.document?.fallback === "string" ? raw.document.fallback : "";
+  return "";
+}
 var turnUiDefinition = {
   kind: "dshGenerativeUi",
   match(event) {
     if (event.type === "turn/start") return { id: String(event.data.turn), role: "start" };
     if (event.type === "turn/end") return { id: String(event.data.turn), role: "update" };
-    if (event.type === "tool/result" && event.surfaceOp === "append" && !event.data.message.isError && (event.data.meta?.dshGenerativeUi || event.data.meta?.dshGenerativeUiPatch))
-      return { id: String(event.data.turn), role: "update" };
+    if (event.type === "tool/result" && uiMeta(event)) return { id: String(event.data.turn), role: "update" };
+    if (isPtcDispatch(event) && event.data?.turn !== void 0 && uiMeta(event)) return { id: String(event.data.turn), role: "update" };
     return null;
   },
   start(_context, match) {
@@ -12673,11 +12695,16 @@ var turnUiDefinition = {
       if (context.state.settled) return context.state;
       return { ...context.state, settled: true, records: context.state.records.map((r) => ({ ...r, displayReady: true })) };
     }
-    if (event.type !== "tool/result") return context.state;
-    const isPatch = !!event.data.meta.dshGenerativeUiPatch, raw = event.data.meta.dshGenerativeUi ?? event.data.meta.dshGenerativeUiPatch;
-    if (context.state.records.some((r) => r.raw.documentId === raw.documentId && (r.raw.documentRevision ?? 0) >= (raw.documentRevision ?? 0))) return context.state;
-    const fallback = (event.data.message.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n");
-    return { ...context.state, records: [...context.state.records, { seq: event.seq, raw, fallback, displayReady: context.state.settled === true, ...isPatch ? { isPatch: true } : {} }] };
+    if (event.type !== "tool/result" && !isPtcDispatch(event)) return context.state;
+    const picked = uiMeta(event);
+    if (!picked) return context.state;
+    const { raw, isPatch } = picked;
+    const records2 = context.state.records ?? [];
+    if (records2.some((r) => r.raw.documentId === raw.documentId && (r.raw.documentRevision ?? 0) >= (raw.documentRevision ?? 0))) return context.state;
+    const fallback = fallbackText2(event, raw, isPtcDispatch(event));
+    const record = { seq: event.seq, raw, fallback, displayReady: context.state.settled === true, ...isPatch ? { isPatch: true } : {} };
+    const ordered = [...records2, record].sort((a, b2) => (a.seq ?? 0) - (b2.seq ?? 0));
+    return { ...context.state, records: ordered };
   },
   buildLocationData(context, scope2, previous) {
     if (scope2 !== "turn" || !context.state) return null;

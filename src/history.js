@@ -1,19 +1,47 @@
 // State-only conversation extension: standard durable tool results remain the source of truth.
 //
-// DSH 0.3.0-rc.4 PTC (programmatic tool calling) note:
-// A canvas rendered inside `run_code` is persisted as a log-only
-// `tool/ptc-dispatch` event instead of a top-level `tool/result` with `meta`.
-// Event shape assumptions (from the issue report / DSH session contract):
-// - `event.type === 'tool/ptc-dispatch'`
-// - `event.seq` is the monotonic ordering key (same as every session event)
-// - `event.data.turn` identifies the turn, `event.data.name` is the inner tool
-// - `event.data.isError` (optional, false on success) marks failures
-// - `event.data.meta.dshGenerativeUi` / `dshGenerativeUiPatch` carries the same
-//   presentation payload used by top-level `tool/result.data.meta`
-// The outer `run_code` `tool/result` may carry no `meta` at all, so both event
-// kinds feed the same per-turn record list, sorted by `seq` and deduplicated by
-// documentId/documentRevision (older revisions never replace newer ones).
+// DSH 0.3.0-rc.4 PTC (programmatic tool calling) persisted shape:
+// - `tool/ptc-dispatch` is a log-only event whose top level is only
+//   `{ type, seq, time, data }`; `data` is
+//   `{ rootCallId, parentCallId, subCallId, name, arguments, isError, content, meta? }`.
+//   It carries NO `turn`/`step` fields.
+// - `tool/ptc-dispatch-start` carries the same call ids without a result/meta.
+// - The outer `run_code` `tool/call` has `{ turn, step, callId, name, arguments }`,
+//   and its result `tool/result` has `{ turn, step, message, meta? }` with no `meta`.
+// `rootCallId`/`parentCallId` point at the enclosing durable `tool/call`, so we
+// remember durable call ids per turn in `match` and resolve PTC dispatches from
+// that map (with a seq-interval fallback between `turn/start` and `turn/end`).
+// All matching events feed the same per-turn record list, sorted by `seq` and
+// deduplicated by documentId/documentRevision (older revisions never replace newer ones).
+const PTC_TRACK_LIMIT = 4096;
+const callTurns = new Map();
+const turnRanges = new Map();
+const remember = (map, key, value) => {
+  if (key === undefined || key === null) return;
+  if (map.size >= PTC_TRACK_LIMIT && !map.has(key)) map.delete(map.keys().next().value);
+  map.set(key, value);
+};
 const isPtcDispatch = event => event.type === 'tool/ptc-dispatch';
+
+function rememberToolCall(data) {
+  if (!data || typeof data.callId !== 'string') return;
+  if (Number.isSafeInteger(data.turn) && data.turn >= 0) remember(callTurns, data.callId, data.turn);
+}
+
+function turnOfPtcDispatch(event) {
+  const data = event.data ?? {};
+  for (const callId of [data.parentCallId, data.rootCallId]) {
+    if (typeof callId === 'string' && callTurns.has(callId)) return callTurns.get(callId);
+  }
+  let best, bestStart;
+  for (const [turn, range] of turnRanges) {
+    if (range.start <= event.seq && (range.end === undefined || event.seq <= range.end) && (best === undefined || range.start > bestStart)) {
+      best = turn;
+      bestStart = range.start;
+    }
+  }
+  return best;
+}
 
 function uiMeta(event) {
   if (event.type === 'tool/result') {
@@ -41,13 +69,36 @@ function fallbackText(event, raw, ptc) {
 export const turnUiDefinition = {
   kind: 'dshGenerativeUi',
   match(event) {
-    if (event.type === 'turn/start') return { id: String(event.data.turn), role: 'start' };
-    if (event.type === 'turn/end') return { id: String(event.data.turn), role: 'update' };
+    if (event.type === 'turn/start') {
+      const turn = event.data.turn;
+      if (Number.isSafeInteger(turn) && turn >= 0) remember(turnRanges, turn, { start: Number.isSafeInteger(event.seq) ? event.seq : Number.NEGATIVE_INFINITY, end: undefined });
+      return { id: String(turn), role: 'start' };
+    }
+    if (event.type === 'turn/end') {
+      const turn = event.data.turn;
+      if (Number.isSafeInteger(turn) && Number.isSafeInteger(event.seq)) {
+        const range = turnRanges.get(turn);
+        if (range) range.end = event.seq;
+        else remember(turnRanges, turn, { start: Number.NEGATIVE_INFINITY, end: event.seq });
+      }
+      return { id: String(turn), role: 'update' };
+    }
+    if (event.type === 'tool/call') {
+      rememberToolCall(event.data);
+      return null;
+    }
     if (event.type === 'tool/result' && uiMeta(event)) return { id: String(event.data.turn), role: 'update' };
-    if (isPtcDispatch(event) && event.data?.turn !== undefined && uiMeta(event)) return { id: String(event.data.turn), role: 'update' };
+    if (isPtcDispatch(event) && uiMeta(event)) {
+      const turn = turnOfPtcDispatch(event);
+      if (turn !== undefined) return { id: String(turn), role: 'update' };
+    }
     return null;
   },
-  start(_context, match) { return { turn: match.event.data.turn, settled: false, records: [] }; },
+  start(_context, match) {
+    const turn = match.event.type === 'turn/start' ? match.event.data.turn : match.event.data?.turn;
+    if (Number.isSafeInteger(turn)) remember(turnRanges, turn, { start: Number.isSafeInteger(match.event.seq) ? match.event.seq : Number.NEGATIVE_INFINITY, end: undefined });
+    return { turn, settled: false, records: [] };
+  },
   update(context, match) {
     const event = match.event;
     if (event.type === 'turn/end') {

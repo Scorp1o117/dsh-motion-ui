@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { turnUiDefinition as d } from '../src/history.js';
+import { turnStart, turnEnd, toolCall, ptcDispatchStart, ptcDispatch, toolResult, uiRecord } from './fixtures/dsh-0.3-ptc.mjs';
+
 test('turn UI replays successful appended results and filters errors/replacements', () => {
   const start = { type: 'turn/start', data: { turn: 3 } };
   let state = d.start({}, { event: start });
@@ -31,63 +33,95 @@ test('turn/end alone releases successful results, including interrupted/error tu
   }
 });
 
-test('PTC nested dispatch metadata is collected per turn, settles on turn/end and leaves the outer run_code result neutral', () => {
-  const start = { type: 'turn/start', data: { turn: 21 } };
+test('real DSH 0.3 PTC dispatch metadata is collected via durable tool/call mapping without data.turn and settles on turn/end', () => {
+  const start = turnStart(690, 21);
   let state = d.start({}, { event: start });
-  const apply = event => {
-    const match = d.match(event);
-    if (match) state = d.update({ state }, { event });
-    return match;
-  };
-  // tool/call(run_code) -> tool/ptc-dispatch(render_canvas, meta) -> tool/result(run_code, no meta)
-  assert.equal(d.match({ type: 'tool/call', seq: 1, data: { turn: 21, step: 1, callId: 'call_67acrm8t', name: 'run_code', arguments: '{}' } }), null);
-  const raw = { version: 1, documentId: 'b9626c34-81a8-4a13-9c1a-66fbf23e14a5', documentRevision: 0, sessionId: 's1', callId: 'inner', document: { version: 1, title: '画布', fallback: '画布说明', nodes: [{ id: 'canvas', type: 'text', text: 'ok' }] } };
-  const dispatch = { type: 'tool/ptc-dispatch', seq: 4, data: { turn: 21, step: 1, callId: 'inner', name: 'render_canvas', isError: false, meta: { dshGenerativeUi: raw } } };
-  assert.equal(d.match(dispatch).role, 'update');
-  apply(dispatch);
-  assert.equal(state.records.length, 1);
-  assert.equal(state.records[0].raw.documentId, raw.documentId);
-  assert.equal(state.records[0].seq, 4);
-  assert.equal(state.records[0].fallback, '画布说明');
-  assert.equal(state.records[0].displayReady, false);
-  // Outer run_code result has no meta: must not create a record or crash.
-  const outer = { type: 'tool/result', surfaceOp: 'append', seq: 5, data: { turn: 21, step: 1, message: { content: [{ type: 'text', text: 'done' }], isError: false } } };
-  assert.equal(d.match(outer), null);
-  apply(outer);
-  assert.equal(state.records.length, 1);
-  // Duplicate nested dispatch at the same revision is ignored.
+  assert.equal(d.match(start).role, 'start');
+  // Outer run_code tool/call carries turn+callId; nested dispatch events carry only call ids.
+  const outerCall = toolCall(691, { turn: 21, step: 1, callId: 'call_67acrm8t', name: 'run_code', arguments: '{"code":"const r=await tools.render_canvas({...})"}' });
+  assert.equal(d.match(outerCall), null);
+  const innerStart = ptcDispatchStart(692, {
+    rootCallId: 'call_67acrm8t', parentCallId: 'call_67acrm8t', subCallId: 'call_67acrm8t:ptc:1',
+    name: 'render_canvas', arguments: { title: '画布' }
+  });
+  assert.equal(d.match(innerStart), null);
+  const raw = uiRecord('b9626c34-81a8-4a13-9c1a-66fbf23e14a5', 0, '画布说明');
+  const dispatch = ptcDispatch(697, {
+    rootCallId: 'call_67acrm8t', parentCallId: 'call_67acrm8t', subCallId: 'call_67acrm8t:ptc:1',
+    name: 'render_canvas', arguments: { title: '画布' }, isError: false,
+    content: [{ type: 'text', text: '画布说明\nUI documentId=b9626c34-81a8-4a13-9c1a-66fbf23e14a5; documentRevision=0.' }],
+    meta: { dshGenerativeUi: raw }
+  });
+  // Real persisted log-only shape: top level has only type/seq/time/data, and data has no turn.
+  assert.deepEqual(Object.keys(dispatch).sort(), ['data', 'seq', 'time', 'type']);
+  assert.equal(Object.hasOwn(dispatch.data, 'turn'), false);
+  assert.equal('turn' in dispatch, false);
+  const matched = d.match(dispatch);
+  assert.equal(matched.id, '21');
+  assert.equal(matched.role, 'update');
   state = d.update({ state }, { event: dispatch });
   assert.equal(state.records.length, 1);
-  const end = { type: 'turn/end', seq: 9, data: { turn: 21, reason: { kind: 'completed' } } };
+  assert.equal(state.records[0].raw.documentId, raw.documentId);
+  assert.equal(state.records[0].seq, 697);
+  assert.equal(state.records[0].fallback, '画布说明');
+  assert.equal(state.records[0].displayReady, false);
+  // Outer run_code result is a real surface event with turn/step/message and NO meta.
+  const outer = toolResult(705, { turn: 21, step: 1, callId: 'call_67acrm8t', text: 'done' });
+  assert.equal(outer.data.turn, 21);
+  assert.equal('meta' in outer.data, false);
+  assert.equal(d.match(outer), null);
+  state = d.update({ state }, { event: outer });
+  assert.equal(state.records.length, 1);
+  // Same revision repeated is ignored.
+  state = d.update({ state }, { event: dispatch });
+  assert.equal(state.records.length, 1);
+  const end = turnEnd(720, 21);
+  assert.equal(d.match(end).role, 'update');
   state = d.update({ state }, { event: end });
   assert.equal(state.settled, true);
   assert.equal(state.records[0].displayReady, true);
-  assert.equal(d.buildLocationData({ state }, 'turn').value[0].displayReady, true);
+  const location = d.buildLocationData({ state }, 'turn');
+  assert.equal(location.turn, 21);
+  assert.equal(location.value[0].displayReady, true);
 });
 
 test('PTC dispatches merge with ordinary tool/result, sort by seq and ignore failed calls', () => {
-  let state = d.start({}, { event: { type: 'turn/start', data: { turn: 5 } } });
-  const doc = id => ({ version: 1, documentId: id, documentRevision: 0, sessionId: 's1', callId: id, document: { version: 1, title: id, fallback: id, nodes: [{ id: 'n', type: 'text', text: id }] } });
-  const normal = { type: 'tool/result', surfaceOp: 'append', seq: 3, data: { turn: 5, message: { content: [], isError: false }, meta: { dshGenerativeUi: doc('normal-doc') } } };
-  const ptc = { type: 'tool/ptc-dispatch', seq: 7, data: { turn: 5, name: 'render_canvas', isError: false, meta: { dshGenerativeUi: doc('ptc-doc') } } };
-  const failed = { type: 'tool/ptc-dispatch', seq: 8, data: { turn: 5, name: 'render_canvas', isError: true, meta: { dshGenerativeUi: doc('failed-doc') } } };
-  const failedResult = { type: 'tool/ptc-dispatch', seq: 8, data: { turn: 5, name: 'render_canvas', isError: false, message: { isError: true }, meta: { dshGenerativeUi: doc('failed-message-doc') } } };
+  let state = d.start({}, { event: turnStart(1, 5) });
+  const call = toolCall(2, { turn: 5, step: 1, callId: 'call_merge', name: 'run_code' });
+  assert.equal(d.match(call), null);
+  const normal = toolResult(3, { turn: 5, step: 1, callId: 'call_native', meta: { dshGenerativeUi: uiRecord('normal-doc') } });
+  const ptc = ptcDispatch(7, {
+    rootCallId: 'call_merge', parentCallId: 'call_merge', subCallId: 'call_merge:ptc:1',
+    name: 'render_canvas', meta: { dshGenerativeUi: uiRecord('ptc-doc') }
+  });
+  const failed = ptcDispatch(8, {
+    rootCallId: 'call_merge', parentCallId: 'call_merge', subCallId: 'call_merge:ptc:2',
+    name: 'render_canvas', isError: true, meta: { dshGenerativeUi: uiRecord('failed-doc') }
+  });
   // Replay out of order: PTC event (seq 7) arrives before the normal result (seq 3).
   for (const event of [ptc, normal]) {
-    assert.equal(d.match(event).role, 'update');
+    const match = d.match(event);
+    assert.equal(match.id, '5');
+    assert.equal(match.role, 'update');
     state = d.update({ state }, { event });
   }
   assert.deepEqual(state.records.map(r => [r.seq, r.raw.documentId]), [[3, 'normal-doc'], [7, 'ptc-doc']]);
   assert.equal(d.match(failed), null);
-  assert.equal(d.match(failedResult), null);
   assert.equal(d.update({ state }, { event: failed }), state);
-  assert.equal(d.update({ state }, { event: failedResult }), state);
 });
 
 test('PTC patch metadata stays a patch, dedupes by revision and keeps newer revisions', () => {
-  let state = d.start({}, { event: { type: 'turn/start', data: { turn: 8 } } });
-  const create = { type: 'tool/ptc-dispatch', seq: 10, data: { turn: 8, name: 'render_canvas', isError: false, meta: { dshGenerativeUi: { version: 1, documentId: 'ptc-doc', documentRevision: 0, document: { version: 1, title: 't', fallback: 'f', nodes: [{ id: 'n', type: 'text', text: 'a' }] } } } } };
-  const patch = revision => ({ type: 'tool/ptc-dispatch', seq: 11 + revision, data: { turn: 8, name: 'patch_ui', isError: false, meta: { dshGenerativeUiPatch: { documentId: 'ptc-doc', documentRevision: revision, document: { version: 1, title: 't', fallback: 'f', nodes: [{ id: 'n', type: 'text', text: 'b' }] } } } } });
+  let state = d.start({}, { event: turnStart(1, 8) });
+  assert.equal(d.match(toolCall(2, { turn: 8, step: 1, callId: 'call_patch', name: 'run_code' })), null);
+  const create = ptcDispatch(10, {
+    rootCallId: 'call_patch', parentCallId: 'call_patch', subCallId: 'call_patch:ptc:1',
+    name: 'render_canvas', meta: { dshGenerativeUi: uiRecord('ptc-doc', 0, 'f') }
+  });
+  const patch = revision => ptcDispatch(11 + revision, {
+    rootCallId: 'call_patch', parentCallId: 'call_patch', subCallId: `call_patch:ptc:${revision + 1}`,
+    name: 'patch_ui', meta: { dshGenerativeUiPatch: uiRecord('ptc-doc', revision, 'f') }
+  });
+  assert.equal(d.match(create).id, '8');
   state = d.update({ state }, { event: create });
   const firstPatch = patch(1);
   assert.equal(d.match(firstPatch).role, 'update');
@@ -101,5 +135,38 @@ test('PTC patch metadata stays a patch, dedupes by revision and keeps newer revi
   assert.equal(state.records.length, 3);
   assert.equal(state.records[2].raw.documentRevision, 2);
   assert.equal(d.update({ state }, { event: firstPatch }), state);
-  assert.equal(d.match({ type: 'tool/ptc-dispatch', seq: 20, data: { turn: 8, name: 'patch_ui', isError: true, meta: { dshGenerativeUiPatch: { documentId: 'ptc-doc', documentRevision: 3 } } } }), null);
+  assert.equal(d.match(ptcDispatch(20, {
+    rootCallId: 'call_patch', parentCallId: 'call_patch', subCallId: 'call_patch:ptc:9',
+    name: 'patch_ui', isError: true, meta: { dshGenerativeUiPatch: uiRecord('ptc-doc', 3, 'f') }
+  })), null);
+});
+
+test('PTC dispatch turn resolution follows rootCallId or parentCallId and the enclosing turn seq interval', () => {
+  let turn30 = d.start({}, { event: turnStart(100, 30) });
+  assert.equal(d.match(toolCall(101, { turn: 30, step: 1, callId: 'call_root_30', name: 'run_code' })), null);
+  const rootResolved = ptcDispatch(103, {
+    rootCallId: 'call_root_30', parentCallId: 'call_root_30:unknown', subCallId: 'call_root_30:unknown:ptc:1',
+    name: 'render_canvas', meta: { dshGenerativeUi: uiRecord('root-doc') }
+  });
+  assert.deepEqual(d.match(rootResolved), { id: '30', role: 'update' });
+  turn30 = d.update({ state: turn30 }, { event: rootResolved });
+  assert.equal(turn30.records[0].raw.documentId, 'root-doc');
+  let turn31 = d.start({}, { event: turnStart(110, 31) });
+  assert.equal(d.match(toolCall(111, { turn: 31, step: 1, callId: 'call_root_31', name: 'run_code' })), null);
+  const parentResolved = ptcDispatch(113, {
+    rootCallId: 'call_unseen_root', parentCallId: 'call_root_31', subCallId: 'call_root_31:ptc:1',
+    name: 'render_canvas', meta: { dshGenerativeUi: uiRecord('parent-doc') }
+  });
+  assert.deepEqual(d.match(parentResolved), { id: '31', role: 'update' });
+  turn31 = d.update({ state: turn31 }, { event: parentResolved });
+  assert.equal(turn31.records[0].raw.documentId, 'parent-doc');
+  // No tool/call observed for this turn: fall back to the turn/start..turn/end seq interval.
+  let intervalState = d.start({}, { event: turnStart(9000, 42) });
+  const intervalResolved = ptcDispatch(9002, {
+    rootCallId: 'call_unseen_root', parentCallId: 'call_unseen_parent', subCallId: 'call_unseen_parent:ptc:1',
+    name: 'render_canvas', meta: { dshGenerativeUi: uiRecord('interval-doc') }
+  });
+  assert.deepEqual(d.match(intervalResolved), { id: '42', role: 'update' });
+  intervalState = d.update({ state: intervalState }, { event: intervalResolved });
+  assert.equal(intervalState.records[0].raw.documentId, 'interval-doc');
 });

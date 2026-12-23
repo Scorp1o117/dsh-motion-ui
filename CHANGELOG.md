@@ -1,3 +1,18 @@
+## 0.8.19 — 2026-12-23
+
+### fix: collect PTC nested `tool/ptc-dispatch` UI metadata in the turn projection (Issue #21)
+
+In DSH 0.3.0-rc.4 PTC mode, `render_canvas` runs nested inside `run_code`: the presentation payload (`meta.dshGenerativeUi` / `dshGenerativeUiPatch`) is persisted on the nested `tool/ptc-dispatch` event while the outer `tool/result` has no `meta`. `turnUiDefinition` only matched top-level `tool/result`, so the turn never produced a `dshGenerativeUi` record, the turn-tail never registered the document, and the `dsh-ui` UUID marker stayed a plain code block. 细节：
+
+- `src/history.js` 的 `turnUiDefinition.match/update` 现在同时接受成功的 `tool/ptc-dispatch`（`data.isError !== true` 且 `data.message.isError !== true`），从同一处 `event.data.meta` 读取 `dshGenerativeUi` / `dshGenerativeUiPatch`，并沿用原有 isPatch、documentRevision 去重与 `turn/end` 后 `displayReady:true` 的语义；普通 `tool/result` 行为不变。
+- 记录按 `seq` 排序合并，兼容 PTC dispatch 与外层 `tool/result` 乱序/重放；PTC 事件没有 `message.content` 时 fallback 取 `raw.document.fallback`。事件形状假设已写在源码注释里（`tool/ptc-dispatch`、`data.turn`、`data.meta`、`data.isError`）。
+- 回归用例：`tests/history.test.mjs` 覆盖 PTC dispatch 收集与 `turn/end` 后 `displayReady=true`、普通 tool/result 不回归、乱序按 seq 排序、失败/消息错误过滤、重复事件与旧 revision 去重、PTC patch 场景。
+
+### 验证
+
+- `npm test` 186 项通过；`npm run check`、`npm run build` 通过。
+- 未在真实 DSH 0.3.0-rc.4 会话中端到端验证（本仓库无 DSH 0.3.0-rc.4 宿主代码）。
+
 ## 0.8.18 — 2026-12-14
 
 ### fix: name both document root shapes in the schema prose and the runtime fault (Issue #19)
